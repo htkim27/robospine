@@ -1,0 +1,32 @@
+# robospine
+
+> **Session start:** read `HANDOFF.md` first — it holds the current state, next tasks, and working notes from the previous session.
+
+## Project Purpose (Always Keep in Mind)
+
+**Archive** published LLM robot-use harness efforts, and on that evidence base, build the **most stable, effective, and extensible harness framework**.
+The ultimate goal is to build a **harness that enables long-horizon tasks** and achieves SoTA on benchmarks.
+
+- **Stable**: Deterministic safety boundaries, fail-stop and recovery mechanisms, reproducible execution.
+- **Effective**: Only include components in the default configuration whose effects are verified by controlled experiments.
+- **Extensible**: Minimal core + swappable design axes (action interface, execution unit, perception, memory, concurrency, safety, sub-policies). Model-agnostic and embodiment-agnostic.
+
+Every decision should be judged by: "Is this grounded in archived evidence, and does it contribute to the three criteria above?"
+
+## Focus: Frontier Models Using Robots
+
+The target is **frontier API models (GPT-6 Astra and later: Sol, Opus 5.x, Gemini 4, ...) operating robots through a harness**, training-free. Not training VLAs or other learned policies.
+
+- **Survey scope**: tag every archived system as
+  - `core` — a frontier API model is the top-level controller in the action path and the system works without training. Primary evidence for core defaults and experiment design.
+  - `transfer` — open/fine-tuned models, learned-policy-centric systems, or methods without an LLM loop. Use only for ideas that can move into the harness layer (plugin candidates, design principles); never compare their numbers directly.
+- **Learned sub-policies (VLA/WAM)** are an optional plugin axis, not part of the core.
+- **Experiments**: simulation first, frontier APIs; report cost and latency alongside success, since API inference dominates episode time.
+- **Fairness**: separate zero-shot results from per-task practice/adaptation (e.g., memory built on training layouts) and report the practice budget.
+See `survey/` for the survey archive and `README.md` for the project roadmap.
+
+## Working Rules
+
+- Verify numbers and claims against primary sources (arXiv full text, official repos) and tag verification status (`found` / `abs` / `abs+` / `full*` / `full`; definitions in `survey/README.md`).
+- Do not use secondary articles, vendor blogs, or LLM-generated reports as evidence.
+- Do not include Claude attribution lines in commit messages or PRs.

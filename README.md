@@ -1,9 +1,69 @@
 # robospine
 
-A unified, model-agnostic, and embodiment-agnostic framework for benchmarking and integrating LLM-driven **"Robot Use"** agent harnesses.
+An evidence-based harness framework for **frontier models using robots** — built to make
+**long-horizon tasks** work, training-free.
 
-- **Model-agnostic** — swap LLM/VLM backends without changing the agent or robot code.
-- **Embodiment-agnostic** — run the same harness on simulators or real robots through one interface.
-- **Harness benchmarking** — compare agent harnesses under the same models, embodiments, and tasks.
+We archive published robot-use harnesses, verify their architectural claims against primary
+sources, and build a harness from what the evidence supports:
 
-> 🚧 Early stage — under active development.
+- **Stable** — deterministic safety boundaries, fail-stop and recovery, reproducible runs.
+- **Effective** — only components whose effect is verified by controlled ablations become defaults.
+- **Extensible** — minimal core + swappable plugins (action interface, execution unit, perception,
+  memory, concurrency, safety, learned sub-policies). Model- and embodiment-agnostic interfaces;
+  validated and tuned on frontier API models (GPT-6 Astra and later).
+
+> 🚧 Early stage — survey & archive in progress.
+
+## Survey Archive
+
+Chronological archive of robot-use harnesses, each verified against primary sources (arXiv full text, official repos). Dates are arXiv v1 submissions.
+**Tier**: `core` = frontier API model is the top-level controller, training-free · `transfer` = open/fine-tuned models or learned-policy-centric; used for ideas only.
+Archive criteria and the full candidate list (screened, demoted, unverified): [`survey/candidates.md`](survey/candidates.md).
+
+### Archived systems
+
+Every system is read for what it contributes to **one or more axes of our harness**. Axes: `action` interface · `exec` execution unit / chaining · `percep` perception & geometry · `memory` · `verify` progress / transition verification · `concur` concurrency · `safety` · `subpolicy` learned sub-policies · `cost`.
+
+| Date | System | Tier | Axes | Gist | Paper |
+|---|---|---|---|---|---|
+| 2026-07 | [ASPIRE](survey/systems/2026-07-00_aspire.md) | core | memory, verify | Coding agent + per-primitive execution traces + verified repair-skill library | [2607.00272](https://arxiv.org/abs/2607.00272) |
+| 2026-07-13 | [VIA](survey/systems/2026-07-13_via.md) | core | action, exec | Visual target-gripper interface; stage and refine waypoints before executing | [2607.11119](https://arxiv.org/abs/2607.11119) |
+| 2026-08-17 | [BATON](survey/systems/2026-08-17_baton.md) | transfer | verify | Transition checks (invocation / handoff / lookahead) — ablated, unique evidence | [2608.16889](https://arxiv.org/abs/2608.16889) |
+| 2026-09 | [RoboProbe L3 (official baseline)](survey/systems/2026-09-00_roboprobe-l3.md) | core | action, exec | GPT-6 Astra on RoboDojo: RGB only, `move_eef` + `give_up`, last 2 images | [repo](https://github.com/RoboProbe/RoboProbe) |
+| 2026-09-24 | [Robo-Harness K1](survey/systems/2026-09-24_k1.md) | core | percep, memory | Perception as tools (SAM 3, depth, 3D anchors, grasp candidates); same-model RGB-only vs K1 | [2609.29389](https://arxiv.org/abs/2609.29389) |
+| 2026-10-08 | [Gamma](survey/systems/2026-10-08_gamma.md) | transfer | verify, memory | Append-only memory; every claim mechanically audited — audit ablated, unique evidence | [2610.12793](https://arxiv.org/abs/2610.12793) |
+| 2026-10-08 | [MeMoREval](survey/systems/2026-10-08_memoreval.md) | core | memory | What to store: text vs descriptions vs raw frames vs scene graph | [2610.12561](https://arxiv.org/abs/2610.12561) |
+| 2026-10-12 | [Frontier VLM on RoboMME](survey/systems/2026-10-12_embodied-astra-robomme.md) | core | memory, verify | Full episode context as memory; premature "done" is the top failure | [2610.17350](https://arxiv.org/abs/2610.17350) |
+| 2026-10-13 | [EmbodiedEvo](survey/systems/2026-10-13_embodiedevo.md) | core | memory | Skills + Lessons written in a practice scene, frozen for test | [2610.18867](https://arxiv.org/abs/2610.18867) |
+| 2026-10-14 | [Astranomy](survey/systems/2026-10-14_astranomy.md) | core | action, memory, subpolicy, cost | Astra Direct / Agentic / Orchestrated; EEF vs joint vs B-spline; context policies; cost | [page](https://research.nvidia.com/labs/srl/projects/astranomy/) |
+| 2026-10-16 | [HexaShell](survey/systems/2026-10-16_hexashell.md) | core | exec, percep, memory, safety | Sandboxed Python-cell harness + geometry tools; per-task skill docs (RoboDojo SR 69.9 → 85.0) | [2610.23479](https://arxiv.org/abs/2610.23479) |
+| 2026-10-26 | [EBench profiling](survey/systems/2026-10-26_ebench.md) | core | subpolicy, exec, cost | Direct control vs frontier agent calling a frozen VLA/WAM as a tool | [2610.35832](https://arxiv.org/abs/2610.35832) |
+| 2026-11-01 | [uni-robot-agent](survey/systems/2026-11-01_uni-robot-agent.md) | core | concur, percep, action, cost | Unified tools + two-level concurrency; same-model harness swaps | [2611.01560](https://arxiv.org/abs/2611.01560) |
+| 2026-11-06 | [AMP1](survey/systems/2026-11-06_amp1.md) | core | action, percep, memory | Frontier model programs the robot via SDK; assistive tools hurt strong models | [2611.09892](https://arxiv.org/abs/2611.09892) |
+| 2026-11-08 | [SimplEvo](survey/systems/2026-11-08_simplevo.md) | core | memory, cost | Task memory from one demo + bounded lesson file rewritten after each episode | [2611.11509](https://arxiv.org/abs/2611.11509) |
+| 2026-11-11 | [JustRUA](survey/systems/2026-11-11_justrua.md) | core | action, exec, percep, memory | Controlled ablation of harness axes on RoboDojo (29.7 → 50.3) | [2611.16009](https://arxiv.org/abs/2611.16009) |
+| 2026-11-12 | [Reins](survey/systems/2026-11-12_reins.md) | core | exec, concur, verify, percep | Guarded action chains + async narrator; real dual-arm long-horizon tasks | [2611.16632](https://arxiv.org/abs/2611.16632) |
+
+Not archived (screened or demoted, with reasons): [`survey/candidates.md`](survey/candidates.md).
+
+### Key insights (so far)
+
+Details and evidence: [`survey/synthesis.md`](survey/synthesis.md) (cross-axis patterns) · [`survey/axis-memory.md`](survey/axis-memory.md) (memory axis: what goes into core vs plugins).
+
+1. **Harness, not model, sets the ceiling.** Same GPT-6 Astra on RoboDojo: official harness SR 22.5 → HexaShell 69.9 (85.0 with skills); score 29.0 → uni-robot-agent 51.9; Long-horizon 21.5 → 52.2 (JustRUA). Same Qwen: 1.9 → 31.4 by swapping harness (uni).
+2. **Harness thickness must match model strength.** Assistive grasp/place tools cost the top models up to −7.5 pts and give weak models up to +17.6 (AMP1); interfaces multiply weaker models' success (VIA: Sol 25 → 73) but barely move Astra (93 → 100); perception tools turn Haiku 5.5 from 10.7 into 51.6 but add only +7 for Opus 5.5 (AMP1). → assistive tools belong in model-tier plugins, not the core.
+3. **The first long-horizon bottleneck is decision budget × latency.** 84% of direct-control failures on EBench hit the step limit; inference is 41–78% of episode time (Reins). Carry more *verified* work per decision (guarded chains, code cells) and overlap thinking with acting (uni: 4.8–73.7% shorter episodes).
+4. **Absolute EEF targets, short motions, geometry computed outside the LLM.** EEF 66.3 vs joint 50.2 vs B-spline 38.8 (Astranomy); absolute beats relative/semantic and a 20-step cap lifts Precision 9.4 → 25.0 (JustRUA); camera parameters lift Astra 31.3 → 55.0 (uni); replacing images with text collapses to 36.8 (AMP1).
+5. **Failures cluster at transitions and unverified "done".** Transition checks: BATON 63.5 → 30–47 without them; premature completion is #1 on RoboMME (25/63); mechanical audit +14.8 pts (Gamma). Progress state must pass deterministic checks.
+6. **Memory axis — core: raw log + text-full/image-bounded context + verified task state; plugins: practice-built lessons/skills.** Raw frames beat descriptions (70 vs 60, MeMoREval); text-full + recent images ≈ full history (Astranomy). Practice-built memory is the largest single lever but is task-specific: EBench long 27.3 → 76.3 (SimplEvo), RoboDojo Long 54.6 → 82.9 (HexaShell skills), RoboDojo 26.4 → 84.1 (AMP1) — and memory written by a strong model lifts weaker ones (AMP1: Qwen3.8-Flash-Next 19.3 → 45.4).
+7. **Cost is a first-class metric.** Inference is ~97% of wall-clock (Astranomy). Persistent sessions: $36.40 vs $1.96 per episode for +8.5 pts (Astranomy), while a thin SDK harness runs Opus 5.5 at $1.39 per episode (AMP1); Astra $21.29 vs Qwen $1.09 per episode (uni); skills cut reasoning tokens 44% (HexaShell).
+
+**Open gaps we target:** decision budget vs. geometry effects are confounded (JustRUA); short caps × guarded chains never compared; verification gates untested in pure frontier direct control; concurrency's effect on *success* unmeasured; harness thickness × model tier never studied as a factorial; zero-shot vs. per-task practice rarely separated.
+
+## Roadmap
+
+1. **Survey & Archive** (current) — Chronologically archive Frontier-LLM(Astra and post models) robot-use harnesses and verify architectural insights against primary sources ([`survey/`](survey/)).
+2. **Framework Design** — Define the minimal but essential core and swappable plugins derived from the survey.
+3. **Experiment 1: Simulation Diagnosis & Core Ablation** — Run frontier APIs in simulation (no real hardware) to analyze model behavior patterns, measure each core harness element's contribution via controlled ablations, and identify bottlenecks blocking long-horizon tasks.
+4. **Experiment 2: Plugin & Harness Extension** — Implement and evaluate plugins (swappable modules) or new harness mechanisms targeting the bottlenecks identified in Experiment 1.
+5. **Experiment 3: Real-Hardware Validation** — Deploy the simulation-validated core and plugin harness on real robots to verify sim-to-real transfer, real-time latency, deterministic safety boundaries, and long-horizon stability.
