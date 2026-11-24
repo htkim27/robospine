@@ -20,29 +20,29 @@ Chronological archive of robot-use harnesses, each verified against primary sour
 **Tier**: `core` = frontier API model is the top-level controller, training-free · `transfer` = open/fine-tuned models or learned-policy-centric; used for ideas only.
 Archive criteria and the full candidate list (screened, demoted, unverified): [`survey/candidates.md`](survey/candidates.md).
 
-### Archived systems
+### Archived harnesses
 
 Every system is read for what it contributes to **one or more axes of our harness**. Axes: `action` interface · `exec` execution unit / chaining · `percep` perception & geometry · `memory` · `verify` progress / transition verification · `concur` concurrency · `safety` · `subpolicy` learned sub-policies · `cost`.
 
 | Date | System | Tier | Axes | Gist | Paper |
 |---|---|---|---|---|---|
-| 2026-07 | [ASPIRE](survey/systems/2026-07-00_aspire.md) | core | memory, verify | Coding agent + per-primitive execution traces + verified repair-skill library | [2607.00272](https://arxiv.org/abs/2607.00272) |
-| 2026-07-13 | [VIA](survey/systems/2026-07-13_via.md) | core | action, exec | Visual target-gripper interface; stage and refine waypoints before executing | [2607.11119](https://arxiv.org/abs/2607.11119) |
-| 2026-08-17 | [BATON](survey/systems/2026-08-17_baton.md) | transfer | verify | Transition checks (invocation / handoff / lookahead) — ablated, unique evidence | [2608.16889](https://arxiv.org/abs/2608.16889) |
-| 2026-09 | [RoboProbe L3 (official baseline)](survey/systems/2026-09-00_roboprobe-l3.md) | core | action, exec | GPT-6 Astra on RoboDojo: RGB only, `move_eef` + `give_up`, last 2 images | [repo](https://github.com/RoboProbe/RoboProbe) |
-| 2026-09-24 | [Robo-Harness K1](survey/systems/2026-09-24_k1.md) | core | percep, memory | Perception as tools (SAM 3, depth, 3D anchors, grasp candidates); same-model RGB-only vs K1 | [2609.29389](https://arxiv.org/abs/2609.29389) |
-| 2026-10-08 | [Gamma](survey/systems/2026-10-08_gamma.md) | transfer | verify, memory | Append-only memory; every claim mechanically audited — audit ablated, unique evidence | [2610.12793](https://arxiv.org/abs/2610.12793) |
-| 2026-10-08 | [MeMoREval](survey/systems/2026-10-08_memoreval.md) | core | memory | What to store: text vs descriptions vs raw frames vs scene graph | [2610.12561](https://arxiv.org/abs/2610.12561) |
-| 2026-10-12 | [Frontier VLM on RoboMME](survey/systems/2026-10-12_embodied-astra-robomme.md) | core | memory, verify | Full episode context as memory; premature "done" is the top failure | [2610.17350](https://arxiv.org/abs/2610.17350) |
-| 2026-10-13 | [EmbodiedEvo](survey/systems/2026-10-13_embodiedevo.md) | core | memory | Skills + Lessons written in a practice scene, frozen for test | [2610.18867](https://arxiv.org/abs/2610.18867) |
-| 2026-10-14 | [Astranomy](survey/systems/2026-10-14_astranomy.md) | core | action, memory, subpolicy, cost | Astra Direct / Agentic / Orchestrated; EEF vs joint vs B-spline; context policies; cost | [page](https://research.nvidia.com/labs/srl/projects/astranomy/) |
-| 2026-10-16 | [HexaShell](survey/systems/2026-10-16_hexashell.md) | core | exec, percep, memory, safety | Sandboxed Python-cell harness + geometry tools; per-task skill docs (RoboDojo SR 69.9 → 85.0) | [2610.23479](https://arxiv.org/abs/2610.23479) |
-| 2026-10-26 | [EBench profiling](survey/systems/2026-10-26_ebench.md) | core | subpolicy, exec, cost | Direct control vs frontier agent calling a frozen VLA/WAM as a tool | [2610.35832](https://arxiv.org/abs/2610.35832) |
-| 2026-11-01 | [uni-robot-agent](survey/systems/2026-11-01_uni-robot-agent.md) | core | concur, percep, action, cost | Unified tools + two-level concurrency; same-model harness swaps | [2611.01560](https://arxiv.org/abs/2611.01560) |
-| 2026-11-06 | [AMP1](survey/systems/2026-11-06_amp1.md) | core | action, percep, memory | Frontier model programs the robot via SDK; assistive tools hurt strong models | [2611.09892](https://arxiv.org/abs/2611.09892) |
-| 2026-11-08 | [SimplEvo](survey/systems/2026-11-08_simplevo.md) | core | memory, cost | Task memory from one demo + bounded lesson file rewritten after each episode | [2611.11509](https://arxiv.org/abs/2611.11509) |
-| 2026-11-11 | [JustRUA](survey/systems/2026-11-11_justrua.md) | core | action, exec, percep, memory | Controlled ablation of harness axes on RoboDojo (29.7 → 50.3) | [2611.16009](https://arxiv.org/abs/2611.16009) |
-| 2026-11-12 | [Reins](survey/systems/2026-11-12_reins.md) | core | exec, concur, verify, percep | Guarded action chains + async narrator; real dual-arm long-horizon tasks | [2611.16632](https://arxiv.org/abs/2611.16632) |
+| 2026-07 | [ASPIRE](survey/harnesses/2026-07-00_aspire.md) | core | memory, verify | Coding agent + per-primitive execution traces + verified repair-skill library | [2607.00272](https://arxiv.org/abs/2607.00272) |
+| 2026-07-13 | [VIA](survey/harnesses/2026-07-13_via.md) | core | action, exec | Visual target-gripper interface; stage and refine waypoints before executing | [2607.11119](https://arxiv.org/abs/2607.11119) |
+| 2026-08-17 | [BATON](survey/harnesses/2026-08-17_baton.md) | transfer | verify | Transition checks (invocation / handoff / lookahead) — ablated, unique evidence | [2608.16889](https://arxiv.org/abs/2608.16889) |
+| 2026-09-21 | [RoboProbe L3 (official baseline)](survey/harnesses/2026-09-21_roboprobe-l3.md) | core | action, exec | GPT-6 Astra on RoboDojo: RGB only, `move_eef` + `give_up`, last 2 images | [repo](https://github.com/RoboProbe/RoboProbe) |
+| 2026-09-24 | [Robo-Harness K1](survey/harnesses/2026-09-24_k1.md) | core | percep, memory | Perception as tools (SAM 3, depth, 3D anchors, grasp candidates); same-model RGB-only vs K1 | [2609.29389](https://arxiv.org/abs/2609.29389) |
+| 2026-10-08 | [Gamma](survey/harnesses/2026-10-08_gamma.md) | transfer | verify, memory | Append-only memory; every claim mechanically audited — audit ablated, unique evidence | [2610.12793](https://arxiv.org/abs/2610.12793) |
+| 2026-10-08 | [MeMoREval](survey/harnesses/2026-10-08_memoreval.md) | core | memory | What to store: text vs descriptions vs raw frames vs scene graph | [2610.12561](https://arxiv.org/abs/2610.12561) |
+| 2026-10-12 | [Frontier VLM on RoboMME](survey/harnesses/2026-10-12_embodied-astra-robomme.md) | core | memory, verify | Full episode context as memory; premature "done" is the top failure | [2610.17350](https://arxiv.org/abs/2610.17350) |
+| 2026-10-13 | [EmbodiedEvo](survey/harnesses/2026-10-13_embodiedevo.md) | core | memory | Skills + Lessons written in a practice scene, frozen for test | [2610.18867](https://arxiv.org/abs/2610.18867) |
+| 2026-10-14 | [Astranomy](survey/harnesses/2026-10-14_astranomy.md) | core | action, memory, subpolicy, cost | Astra Direct / Agentic / Orchestrated; EEF vs joint vs B-spline; context policies; cost | [page](https://research.nvidia.com/labs/srl/projects/astranomy/) |
+| 2026-10-16 | [HexaShell](survey/harnesses/2026-10-16_hexashell.md) | core | exec, percep, memory, safety | Sandboxed Python-cell harness + geometry tools; per-task skill docs (RoboDojo SR 69.9 → 85.0) | [2610.23479](https://arxiv.org/abs/2610.23479) |
+| 2026-10-26 | [EBench profiling](survey/harnesses/2026-10-26_ebench.md) | core | subpolicy, exec, cost | Direct control vs frontier agent calling a frozen VLA/WAM as a tool | [2610.35832](https://arxiv.org/abs/2610.35832) |
+| 2026-11-01 | [uni-robot-agent](survey/harnesses/2026-11-01_uni-robot-agent.md) | core | concur, percep, action, cost | Unified tools + two-level concurrency; same-model harness swaps | [2611.01560](https://arxiv.org/abs/2611.01560) |
+| 2026-11-06 | [AMP1](survey/harnesses/2026-11-06_amp1.md) | core | action, percep, memory | Frontier model programs the robot via SDK; assistive tools hurt strong models | [2611.09892](https://arxiv.org/abs/2611.09892) |
+| 2026-11-08 | [SimplEvo](survey/harnesses/2026-11-08_simplevo.md) | core | memory, cost | Task memory from one demo + bounded lesson file rewritten after each episode | [2611.11509](https://arxiv.org/abs/2611.11509) |
+| 2026-11-11 | [JustRUA](survey/harnesses/2026-11-11_justrua.md) | core | action, exec, percep, memory | Controlled ablation of harness axes on RoboDojo (29.7 → 50.3) | [2611.16009](https://arxiv.org/abs/2611.16009) |
+| 2026-11-12 | [Reins](survey/harnesses/2026-11-12_reins.md) | core | exec, concur, verify, percep | Guarded action chains + async narrator; real dual-arm long-horizon tasks | [2611.16632](https://arxiv.org/abs/2611.16632) |
 
 Not archived (screened or demoted, with reasons): [`survey/candidates.md`](survey/candidates.md).
 

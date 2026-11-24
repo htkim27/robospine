@@ -1,6 +1,6 @@
 # 후보 목록
 
-아카이브(`systems/`)에 들어가지 않은 항목을 모은다. 아카이브된 시스템 목록은 루트 [README](../README.md#archived-systems)에 있다.
+아카이브(`harnesses/`)에 들어가지 않은 항목을 모은다. 아카이브된 하네스 목록은 루트 [README](../README.md#archived-harnesses)에 있다.
 
 ## 아카이브 판단 기준
 
@@ -17,6 +17,8 @@
 
 - **2026-11-23 격상**: VIA, K1, Astranomy, HexaShell, uni-robot-agent, AMP1
 - **2026-11-23 격하**: RoboHarness(Huang), RoboHarness(Qu), 2AM, Matrix with Steps
+- **2026-11-24 격상**: RAX (본문 §10.1에서 Claude Opus 5.5 / GPT-6 확인. 같은 모델 RGB-D vs RGB ablation, 병렬 탐색, 에이전트 vs 프로그램 비용 측정)
+- **2026-11-24 스크리닝 추가**: HomeBody, Unitree RobotSkills (사용자 제보)
 
 ## Candidate: 노트 있음 (격하됨)
 
@@ -32,6 +34,7 @@
 | 날짜 | 이름 | 출처 | 제어 모델 | 축 | 미달 사유 / 메모 |
 |---|---|---|---|---|---|
 | 2026-01-28 | FAEA | [2601.20334](https://arxiv.org/abs/2601.20334), [code](https://github.com/robiemusketeer/faea-sim) | Opus 4.5 (Agent SDK) | exec | 시뮬레이터 특권 상태(ground truth) 사용. Astra 이전 모델 |
+| 2026-09 (코드 10-05) | HomeBody | [project](https://tml.stanford.edu/homebody/), [code](https://github.com/Stanford-TML/homebody) | GPT-6 Astra (기본), Claude Opus 5.5 (둘만 검증됨) | memory, action, safety | core 구조다. Unitree G1 휴머노이드가 Astra로 집을 탐색하고, Real2Sim 디지털 트윈과 공간 메모리를 만든 뒤 스킬(Navigate / Pick / Place / 서랍)로 long-horizon 가사를 한다. 하위 제어는 사전 학습 AMO. **논문이 없다** (arXiv 검색 0건, 2026-11-24). 성공률, 기준선, ablation이 없고 README에 "모델당 2회" 정도만 있다. 공개 코드와 논문 결과에 쓴 SuperOdometry 버전이 다르다. **논문이 나오면 재검토.** 실패 사유를 VLM에 돌려주는 스킬 계약, 기억 / 회상 스킬, 데드맨과 운영자 정지 요구는 memory / safety 축 참고 |
 | 2026-09-09 | Show-Harness | [2609.10522](https://arxiv.org/abs/2609.10522) | Gemini 3.1 Pro (제로샷) / Qwen 2B FT | action, verify | 이산적인 시맨틱 행동 단위 + 플러그인 ablation이 있지만 Table 2와 ablation은 요약으로만 확인. 표본 20회. **재검토 후보**: JustRUA의 "시맨틱 연산은 손해"와 대비되는 결과 |
 | 2026-09-22 | Know Your Body (KnowBody) | [2609.28530](https://arxiv.org/abs/2609.28530) | 이름 없는 동결 VLM ("GPT6"는 미확인) | verify, memory | 모델명 미확인, 방법당 16회, 초기화와 혼재된 비교. 별도 증거 검토자, 바꿀 수 없는 안전 제약 S는 설계 참고용 |
 | 2026-09-23 | RegenHarness | [2609.27612](https://arxiv.org/abs/2609.27612) | Qwen3-VL-Plus 등 | verify, safety, memory | 실험 없음 (프로토콜만 정의). 증거 게이트 커밋, 역할 분리 컨텍스트, 실패 시 닫히는 안전 거부는 **verify / safety 축 설계 참고** |
@@ -40,7 +43,7 @@
 | 2026-10-01 | OpenRUA | [2610.02459](https://arxiv.org/abs/2610.02459), [code](https://github.com/terminalworld/OpenRUA) | Opus 5 / GPT-6 Astra | action | core지만 하네스 요소 ablation 없음. 프리미티브 없이 ROS 2 터미널만 주는 "최소 인터페이스" 사례 (AMP1의 기본 하네스 결과와 같은 방향). **재검토 후보** |
 | 2026-10-05 | Inspect Robots | [2610.06306](https://arxiv.org/abs/2610.06306) | Astra, Sol, Opus 5.5 등 | safety, eval | 평가 프레임워크. 가드(클리핑, 이동 거리 상한)와 위험 지시 거부 미니 벤치마크. ablation 없고 수치는 그림에만 있음. **safety 축과 평가 인프라 참고** |
 | 2026-10-08 | Embodied Turing Machines (COAP) | [2610.12369](https://arxiv.org/abs/2610.12369) | 테스트 때는 모델 없음 (오프라인에서 Opus 5.5가 코드 작성) | percep, verify | 실행 경로에 LLM이 없어서 core 정의 밖. RoboDojo SR 70.24, Long 56.4. 상태를 코드 변수로 두고 근거를 반환하는 프리미티브는 참고용 |
-| 2026-10-15 | RAX | [2610.22496](https://arxiv.org/abs/2610.22496) | 이름 없는 동결 LLM (Claude Code / Codex) | exec, memory, safety, concur | 모델명 미확인, 태스크별 탐색 예산(4–64 에피소드). RoboDojo 78.3. RGB-D 31.1 vs RGB만 13.8. 프로그램 컴파일과 백엔드 안전 한계. **본문 정밀 확인 후 재검토** |
+| 2026-10-28 | Unitree RobotSkills | [code](https://github.com/unitreerobotics/unitree_robotskills) | GPT-6 Astra (내비게이션 기본), Qwen3-VL, DeepSeek 등 | action, concur, safety | vendor (Unitree 공식 org). `SKILL.md` 기반 스킬 묶음(그림, 오목, 장기, 내비게이션, 마커 정리)으로 G1-D / R1-D / R1-7a에 연결한다. 논문과 정량 평가가 없다 (추론 20–30초 / 스텝 정도만 기재). 장기 수는 Fairy-Stockfish가 둔다. **safety 축 설계 참고**: 그리퍼 해제 전 사람의 명시적 확인(모델이 스스로 승인 생성 금지), LiDAR 반사 정지(0.45 m)와 감속 구역, 이동 거리 / 속도 상한, 모델 침묵 8초 후 정지 워치독, 재시도 횟수 제한. **concur 참고**: 움직이는 동안 추론 (명령 스트림 병합) |
 
 ## Candidate: 미검증 (`found`)
 

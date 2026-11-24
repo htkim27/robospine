@@ -9,7 +9,7 @@
 
 | 산출물 | 상태 |
 |---|---|
-| `survey/systems/` | 아카이브 **17개** (core 15, transfer 2). 파일명 `YYYY-MM-DD_<name>.md` (v1 제출일) |
+| `survey/harnesses/` | 아카이브 **17개** (core 15, transfer 2). 파일명 `YYYY-MM-DD_<name>.md` (v1 제출일) |
 | `survey/candidate-notes/` | 격하된 4개의 노트 (RoboHarness Huang / Qu, 2AM, Matrix with Steps) |
 | `survey/candidates.md` | **아카이브 판단 기준** + 격하 / 스크리닝 / 미검증 후보와 사유 |
 | `survey/synthesis.md` | 축별 패턴 9개, RoboDojo 현황표(같은 Astra 기준), 코어 / 플러그인 잠정 표, 실험 공백 7개 |
@@ -54,7 +54,7 @@
 - 논문 읽기는 `web-fetch` 에이전트에 맡긴다. arXiv HTML(`https://arxiv.org/html/<id>`)은 **약 40k자 단위로 잘리므로** 오프셋을 옮겨 가며 끝까지 읽으라고 명시한다.
 - **도구가 만든 요약은 자주 틀린다.** "섹션이 없다"고 잘못 말하는 경우가 많다. 그래서 "원문에서 본 수치만 VERIFIED, 나머지는 UNVERIFIED"로 보고하게 지시한다.
 - 여러 편을 병렬로 읽을 때는 한 메시지에 에이전트 호출을 여러 개 넣는다. 결과가 너무 짧게 오면 SendMessage로 전체 보고서를 다시 요청한다.
-- 새 시스템 파일은 `survey/systems/_template.md` 형식을 쓴다. 헤더에 **Tier / 축 / 검증 상태(읽은 범위)**를 꼭 적는다.
+- 새 시스템 파일은 `survey/harnesses/_template.md` 형식을 쓴다. 헤더에 **Tier / 축 / 검증 상태(읽은 범위)**를 꼭 적는다.
 - 아카이브를 바꾸면 함께 갱신할 곳: `README.md` 표와 insights, `candidates.md`, `synthesis.md`, (메모리 관련이면) `axis-memory.md`. 그리고 이 HANDOFF.md
 
 ## 6. 다음 세션 시작 프롬프트 (복사해서 사용)
@@ -63,7 +63,7 @@
 robospine 레포 작업을 이어서 하자. 먼저 CLAUDE.md와 HANDOFF.md를 읽고 현재 상태를 파악해줘.
 그다음 HANDOFF.md "4. 다음 할 일"의 1번(candidate 재검토: RAX, Show-Harness, OpenRUA)부터 진행해줘.
 각 논문은 web-fetch로 본문 끝까지 원문 확인하고, candidates.md의 아카이브 기준으로 격상 여부를 판단한 뒤,
-격상하면 systems/ 파일 작성과 README·synthesis·candidates 갱신까지 해줘.
+격상하면 harnesses/ 파일 작성과 README·synthesis·candidates 갱신까지 해줘.
 끝나면 2번(안전 축 조사, survey/axis-safety.md)으로 넘어가자.
 작업 단위마다 결과를 요약해서 보여주고, 커밋 전에 확인받아줘.
 ```

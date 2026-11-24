@@ -1,6 +1,6 @@
 # 종합: 하네스 축별 반복 패턴 (long-horizon 중심)
 
-> 근거: `systems/` 아래 아카이브 17개. 메모리 축의 상세 내용은 [axis-memory.md](axis-memory.md)에 있다.
+> 근거: `harnesses/` 아래 아카이브 17개. 메모리 축의 상세 내용은 [axis-memory.md](axis-memory.md)에 있다.
 > candidate(격하되거나 스크리닝된 것)는 **보조 근거**로만 괄호 안에 표시한다.
 > 시스템이 추가될 때마다 갱신한다. 각 주장 옆에 근거 시스템을 적는다.
 
