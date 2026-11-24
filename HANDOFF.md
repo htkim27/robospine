@@ -1,6 +1,6 @@
 # HANDOFF — 다음 세션 인계
 
-> 마지막 갱신: 2026-11-24
+> 마지막 갱신: 2026-11-25
 > 다음 세션은 이 문서와 `CLAUDE.md`를 먼저 읽고 시작한다.
 
 ## 1. 지금 어디까지 왔나
@@ -9,17 +9,17 @@
 
 | 산출물 | 상태 |
 |---|---|
-| `survey/harnesses/` | 아카이브 **17개** (core 15, transfer 2). 파일명 `YYYY-MM-DD_<name>.md` (v1 제출일) |
+| `survey/harnesses/` | 아카이브 **18개** (core 16, transfer 2). 파일명 `YYYY-MM-DD_<name>.md` (v1 제출일). **2026-11-25 전부 새 형식으로 재작성** (TL;DR → 하네스 카드 → 등급 붙은 설계 결정 → Mermaid 흐름 → 성과 → 가져갈 것 → 주의 → 부록) |
 | `survey/candidate-notes/` | 격하된 4개의 노트 (RoboHarness Huang / Qu, 2AM, Matrix with Steps) |
 | `survey/candidates.md` | **아카이브 판단 기준** + 격하 / 스크리닝 / 미검증 후보와 사유 |
 | `survey/synthesis.md` | 축별 패턴 9개, RoboDojo 현황표(같은 Astra 기준), 코어 / 플러그인 잠정 표, 실험 공백 7개 |
 | `survey/axis-memory.md` | 메모리 축 설계. M0–M2는 코어, M3–M5는 플러그인 |
 | `README.md` | Survey Archive 표(Axes 열 포함), Key insights 7개, Open gaps |
+| `.claude/skills/` | `survey-watch`(갱신·발굴), `survey-triage`(격상 판단), **`survey-write`(하네스 파일 작성 형식과 톤)** |
 
 **검증 상태**
-- `full`: VIA, AMP1, uni-robot-agent, BATON, Reins, Gamma, MeMoREval, RoboMME, SimplEvo
-- `full*` (일부 부록 미확인): K1, Astranomy, HexaShell, ASPIRE, EBench, EmbodiedEvo, JustRUA
-- `abs+`: RoboProbe L3
+- `full`: ASPIRE, VIA, BATON, K1, Gamma, MeMoREval, RoboMME, EmbodiedEvo, EBench, RAX, SimplEvo, JustRUA, Reins
+- `full*` (일부 미확인): RoboProbe L3 (논문 §4 이후 요약), Astranomy (논문 미공개, 프로젝트 페이지 끝 잘림), HexaShell (부록 I–K), uni-robot-agent (부록 요약만), AMP1 (S7 비용 요약만)
 
 ## 2. 꼭 지킬 것 (CLAUDE.md 요약)
 
@@ -40,12 +40,11 @@
 
 ## 4. 다음 할 일 (우선순위 순)
 
-1. **candidate 재검토 3건** (`candidates.md`의 "재검토 후보")
-   - **RAX** (2610.22496): RoboDojo 78.3. 본문 정밀 확인, 특히 제어 모델명과 태스크별 탐색 예산. 기준을 충족하면 격상
+1. **candidate 재검토 2건** (RAX는 2026-11-25 격상 완료)
    - **Show-Harness** (2609.10522): 시맨틱 행동 단위 + 플러그인 ablation. JustRUA의 "시맨틱은 손해"와 상충하는 부분 확인
    - **OpenRUA** (2610.02459): 최소 인터페이스(ROS 2 터미널만) 사례. 하네스 두께 패턴의 근거가 되는지 확인
-2. **안전 축 조사 → `survey/axis-safety.md`**: 근거가 가장 얇은 축이다. Inspect Robots(가드), RegenHarness(실패 시 닫히는 안전 거부), RAX(백엔드 한계), HexaShell(샌드박스, dry-run), KnowBody(바꿀 수 없는 제약 S), AMP1(충돌 검사가 선택 사항) 비교
-3. **`full*` → `full` 보강**: JustRUA 부록 G–I, EBench 부록 B.3–E, Astranomy §4.2–7 (도구로 못 읽음, PDF가 나오면 재시도), HexaShell 부록 I–K, RoboProbe 논문(2609.24170 추정) 확인
+2. **안전 축 조사 → `survey/axis-safety.md`**: 근거가 가장 얇은 축이다. RAX(백엔드 검사 + 한계 이름 반환, 실물 코드 `real/franka` 브랜치), RoboProbe(실물 위험 행동으로 평가 중단), uni(`unsafe_motion`), HexaShell(샌드박스, dry-run), Astranomy(호스트 검증, 안전 정지), Inspect Robots(가드), RegenHarness(실패 시 닫히는 거부), KnowBody(바꿀 수 없는 제약 S), Unitree RobotSkills(해제 전 사람 확인, 워치독), AMP1(충돌 검사가 선택 사항) 비교
+3. **`full*` → `full` 보강**: HexaShell 부록 I–K, uni 부록 A–G 원문, AMP1 S7 / Table S3, RoboProbe 논문 §4 이후, Astranomy arXiv 공개 여부. HomeBody 논문 공개 여부 (candidates.md 재검토 조건)
 4. **미검증 후보 스크리닝**: Harness VLA (2607.08448), Zetta (2608.16590), RACaP (2609.29394), Agent as Policy (2609.12541), PhysEvo (2610.08995) 등
 5. **로드맵 2단계 착수 준비**: `synthesis.md`의 코어 / 플러그인 표를 바탕으로 프레임워크 스펙 초안 작성. 벤치마크는 RoboDojo 공식 프로토콜을 1순위로 두고, 설치 가능 여부와 GPU 요구 사항, 라이선스 확인 ([RoboDojo](https://github.com/robodojo-benchmark/RoboDojo), [RoboProbe](https://github.com/RoboProbe/RoboProbe), [uni-robot-agent](https://github.com/Open-RUA/uni-robot-agent)는 코드 공개됨)
 
@@ -54,16 +53,17 @@
 - 논문 읽기는 `web-fetch` 에이전트에 맡긴다. arXiv HTML(`https://arxiv.org/html/<id>`)은 **약 40k자 단위로 잘리므로** 오프셋을 옮겨 가며 끝까지 읽으라고 명시한다.
 - **도구가 만든 요약은 자주 틀린다.** "섹션이 없다"고 잘못 말하는 경우가 많다. 그래서 "원문에서 본 수치만 VERIFIED, 나머지는 UNVERIFIED"로 보고하게 지시한다.
 - 여러 편을 병렬로 읽을 때는 한 메시지에 에이전트 호출을 여러 개 넣는다. 결과가 너무 짧게 오면 SendMessage로 전체 보고서를 다시 요청한다.
-- 새 시스템 파일은 `survey/harnesses/_template.md` 형식을 쓴다. 헤더에 **Tier / 축 / 검증 상태(읽은 범위)**를 꼭 적는다.
+- 하네스 파일은 **`survey-write` 스킬**로 쓴다 (형식은 `survey/harnesses/_template.md`, 본보기는 Reins / JustRUA / RoboProbe). 핵심: 베팅 한 문장, 하네스 카드(고정 용어), 설계 결정마다 문제 → 설계 → 증거(A/B/C/D) → 판정, 다이어그램은 Mermaid.
+- 에이전트가 그림을 못 읽으면 이미지 URL만 가져오게 하고, 저장된 파일을 Read로 직접 본다 (Reins Fig. 1, 2를 이렇게 확인).
+- 표 칸 안의 `|`는 행을 깨뜨린다. `∣`(U+2223)로 바꾼다.
 - 아카이브를 바꾸면 함께 갱신할 곳: `README.md` 표와 insights, `candidates.md`, `synthesis.md`, (메모리 관련이면) `axis-memory.md`. 그리고 이 HANDOFF.md
 
 ## 6. 다음 세션 시작 프롬프트 (복사해서 사용)
 
 ```
 robospine 레포 작업을 이어서 하자. 먼저 CLAUDE.md와 HANDOFF.md를 읽고 현재 상태를 파악해줘.
-그다음 HANDOFF.md "4. 다음 할 일"의 1번(candidate 재검토: RAX, Show-Harness, OpenRUA)부터 진행해줘.
-각 논문은 web-fetch로 본문 끝까지 원문 확인하고, candidates.md의 아카이브 기준으로 격상 여부를 판단한 뒤,
-격상하면 harnesses/ 파일 작성과 README·synthesis·candidates 갱신까지 해줘.
+그다음 HANDOFF.md "4. 다음 할 일"의 1번(candidate 재검토: Show-Harness, OpenRUA)부터 survey-triage 스킬로 진행해줘.
+격상하면 survey-write 스킬로 harnesses/ 파일을 쓰고 README·synthesis·candidates 갱신까지 해줘.
 끝나면 2번(안전 축 조사, survey/axis-safety.md)으로 넘어가자.
 작업 단위마다 결과를 요약해서 보여주고, 커밋 전에 확인받아줘.
 ```
