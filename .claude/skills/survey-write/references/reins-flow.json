@@ -1,0 +1,222 @@
+{
+ "init": "%%{init: {\"flowchart\": {\"nodeSpacing\": 12, \"rankSpacing\": 14, \"padding\": 4}, \"themeVariables\": {\"fontSize\": \"15px\"}}}%%",
+ "rows": [
+  {
+   "id": "NARRATOR",
+   "sub": "2nd instance",
+   "color": "#7C3AED",
+   "cls": "narrator",
+   "fill": "#EDE9FE",
+   "nodes": [
+    [
+     "narrator",
+     "[2.5] narrator call j",
+     "reports changes",
+     "≤ 20 frames"
+    ]
+   ]
+  },
+  {
+   "id": "ROBOT",
+   "sub": "2× AirBot Play",
+   "color": "#6B7280",
+   "cls": "robot",
+   "fill": "#F3F4F6",
+   "nodes": [
+    [
+     "arm",
+     "[2.7] arms",
+     "execute motions",
+     "≤ 0.15 m/axis"
+    ],
+    [
+     "sensors",
+     "sensors",
+     "measure",
+     "RGB-D · current"
+    ]
+   ]
+  },
+  {
+   "id": "HARNESS",
+   "sub": "code",
+   "color": "#16A34A",
+   "cls": "harness",
+   "fill": "#DCFCE7",
+   "nodes": [
+    [
+     "chain",
+     "[2.2] chain executor",
+     "runs a_k",
+     "≤ 8 calls · ≤ 16 runs"
+    ],
+    [
+     "tools",
+     "[2.3] measuring tools",
+     "measure & judge",
+     "held? contact? xyz"
+    ],
+    [
+     "ledger",
+     "[2.4] ledger",
+     "tracks plan steps",
+     "refuses early done"
+    ],
+    [
+     "context",
+     "[2.6] context manager",
+     "builds y_k, h_k+1",
+     "images → stubs @+30k"
+    ]
+   ]
+  },
+  {
+   "id": "ACTOR",
+   "sub": "main loop",
+   "color": "#2563EB",
+   "cls": "actor",
+   "fill": "#DBEAFE",
+   "nodes": [
+    [
+     "callK",
+     "[2.1] LLM call k",
+     "decides a_k",
+     "Sol · Astra · Opus"
+    ],
+    [
+     "callK1",
+     "LLM call k+1",
+     "decides again",
+     null
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "callK",
+   "chain",
+   "① a_k",
+   "sync",
+   true
+  ],
+  [
+   "callK",
+   "ledger",
+   "① a_k",
+   "sync",
+   false
+  ],
+  [
+   "chain",
+   "arm",
+   "② commands",
+   "sync",
+   true
+  ],
+  [
+   "sensors",
+   "tools",
+   "③ readings",
+   "sync",
+   false
+  ],
+  [
+   "tools",
+   "chain",
+   "④ r_i,m",
+   "sync",
+   false
+  ],
+  [
+   "chain",
+   "context",
+   "⑤ r_k",
+   "sync",
+   false
+  ],
+  [
+   "ledger",
+   "context",
+   "⑤ status",
+   "sync",
+   true
+  ],
+  [
+   "sensors",
+   "context",
+   "⑤ I_k, q_k",
+   "sync",
+   false
+  ],
+  [
+   "context",
+   "callK1",
+   "⑥ h_k+1",
+   "sync",
+   false
+  ],
+  [
+   "sensors",
+   "narrator",
+   "frames",
+   "async",
+   false
+  ],
+  [
+   "narrator",
+   "context",
+   "e_j",
+   "async",
+   false
+  ]
+ ],
+ "pins": [
+  [
+   "ACTOR",
+   "callK",
+   3
+  ],
+  [
+   "HARNESS",
+   "tools",
+   4
+  ],
+  [
+   "ROBOT",
+   "sensors",
+   3
+  ],
+  [
+   "NARRATOR",
+   "narrator",
+   5
+  ]
+ ],
+ "focus": {
+  "2.1": [
+   "callK",
+   "callK1"
+  ],
+  "2.2": [
+   "chain"
+  ],
+  "2.3": [
+   "tools",
+   "sensors"
+  ],
+  "2.4": [
+   "ledger"
+  ],
+  "2.5": [
+   "narrator"
+  ],
+  "2.6": [
+   "context"
+  ],
+  "2.7": [
+   "chain",
+   "arm"
+  ]
+ }
+}

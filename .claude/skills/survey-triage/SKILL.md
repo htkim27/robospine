@@ -44,9 +44,9 @@ If the case is borderline, say so and give the strongest argument each way. Unsu
 
 ## 4. Write
 
-**Archive.** Write the entry with the `survey-write` skill: it owns the format (`survey/harnesses/_template.md`: TL;DR → 하네스 카드 → graded design decisions → Mermaid flow → results → takeaways → caveats → appendix), the tone, and the harness-internals reading checklist. Reuse what you already read in Gate 2 and fetch only what is missing.
+**Archive.** Write the entry with the `survey-write` skill: it owns the page format (main architecture diagram → deep dive per component → numbered findings in prose → appendix), the Mermaid diagram rules and readability check, the tone, and the harness-internals reading checklist. Reuse what you already read in Gate 2 and fetch only what is missing.
 
-Then propagate (survey-write §6 covers the same list):
+Then propagate (survey-write §8 covers the same list):
 - `README.md`: archive table row; key insights only if a claim changes.
 - `synthesis.md`: lineage, patterns, the RoboDojo table, and open gaps. Mark contradictions explicitly instead of overwriting.
 - `axis-memory.md`, if the entry bears on memory.
