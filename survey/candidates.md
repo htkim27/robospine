@@ -19,19 +19,15 @@
 - **2026-11-23 격하**: RoboHarness(Huang), RoboHarness(Qu), 2AM, Matrix with Steps
 - **2026-11-24 격상**: RAX (본문 §10.1에서 Claude Opus 5.5 / GPT-6 확인. 같은 모델 RGB-D vs RGB ablation, 병렬 탐색, 에이전트 vs 프로그램 비용 측정)
 - **2026-11-24 스크리닝 추가**: HomeBody, Unitree RobotSkills (사용자 제보)
+- **2026-11-25 격상 (survey-triage)**: Embo-Harness, PyRUA-Lean, LEASH, Auriga, LogLook (전체 검토 권장 상위 5건, 본문 full 읽음)
 - **2026-11-25 survey-watch**: 전체 검토 권장 11건 신규 (아래 표), 스크리닝 13건, Context 6건, 미검증 10건 추가. PyRUA-Lean은 미검증(리더보드 엔트리)에서 전체 검토 권장으로 이동
 
 ## Candidate: 전체 검토 권장 (survey-watch, `abs`–`abs+`)
 
-core이면서 하네스 축에 측정된 근거가 있어 보이는 항목이다. 아직 스크리닝 수준(초록 + HTML 앞부분, 뒷부분은 도구 요약)이라 수치는 `survey-triage`의 본문 확인 전까지 인용하지 않는다. 우선순위 순.
+core이면서 하네스 축에 측정된 근거가 있어 보이는 항목이다. 상위 5건(Embo-Harness, PyRUA-Lean, LEASH, Auriga, LogLook)은 2026-11-25 격상해 표에서 뺐다. 아직 스크리닝 수준(초록 + HTML 앞부분, 뒷부분은 도구 요약)이라 수치는 `survey-triage`의 본문 확인 전까지 인용하지 않는다. 우선순위 순.
 
 | 우선 | 날짜 | 이름 | 출처 | 제어 모델 | 축 | 측정된 근거 / 메모 |
 |---|---|---|---|---|---|---|
-| 1 | 2026-11-23 | Embo-Harness | [2611.31201](https://arxiv.org/abs/2611.31201), [project](https://dravenalg.github.io/projects/Embo-Harness/) | GPT-6 Astra (xhigh) | action, exec, percep, subpolicy | **한 요소씩 바꾼 레시피 ablation** (RoboLab 20개 태스크): 절대 / 델타 EEF / 관절, 청크 4 / 8 / 15 / 30 (8이 최고), 시점 2개 vs 1개 65.0 vs 30.0, 해상도 224 → 640 65.0 → 83.3, 추론 강도, 명시적 계획(손해), VLA 정제 도구 90.0 → 96.7. 비동기 실행, 실패 리마인더는 기각. RoboLab-120 83.3 SR. 전체 시각 기록 유지 (자르면 KV 캐시 적중 95% → 25%). **주의**: 레시피를 같은 RoboLab 부분 집합에서 골랐고 표본 수 표기가 모순 (3회 vs 33회) |
-| 2 | 2026-10-01 | PyRUA-Lean (Fewer Tokens, Better Action) | [2610.01939](https://arxiv.org/abs/2610.01939), [code](https://github.com/DAGroup-PKU/PyRUA-Lean) | GPT-6 Astra | action, cost | **같은 Astra와 같은 프리미티브로 Python 셀 vs 도구 호출**, 700개 인스턴스 (LIBERO-PRO, RoboTwin 2.0, RoboCasa365): 63.1 → 71.7, 둘 다 성공한 인스턴스에서 LLM 호출 −49%, 입력 토큰 −65%. RoboDojo SR 51.6 / 점수 58.2 (VLA, 특권 정보 없음). 4B 코더 GRPO 학습은 별도 (transfer). 행동 인터페이스 축의 A급 후보. JustRUA / AMP1(코드 SDK)와 대조 |
-| 3 | 2026-11-10 | LEASH | [2611.14115](https://arxiv.org/abs/2611.14115), [project](https://zhuqinfeng1999.github.io/LEASH) | Astra, GPT-6.1 Sol, Luna, Gemini 4 Argon, Opus 5.5, Grok 4.7 | **safety** | 태스크 / 행동 / 커밋 3단 게이트 + 공유 안전 정책, 거부 시 플래너가 재계획. **같은 플래너 유무 비교**: 시뮬 RoboRisk-S 276회 / 조건, Astra 피해율 11.2 → 0.0, 안전 성공 79.0 → 80.8. 실물 13회 / 조건, 모든 모델 피해율 → 0 (Grok 제외). 게이트 모델이 "Jev"(버전 미기재). 시간과 비용 증가가 작다고 함 (수치 미확인). **axis-safety 1순위 근거** |
-| 4 | 2026-10-31 | Auriga | [2611.01112](https://arxiv.org/abs/2611.01112), [code](https://github.com/lose4578/Auriga) | GPT-6 Astra (high) | verify, safety, percep, memory | 단일 진입 게이트(시뮬 정지 상태에서 궤적 미리 보기, 단계별 허용 오차, 이탈 시 정지 + 영수증), VGGT / SAM 3.1 3D 인지, 명시적 태스크 믿음 + 컨텍스트 밖 증거 기록. RoboDojo 6,300회 SR 57.7 / 점수 64.0 (같은 Astra 기준 하네스 22.5 / 29.0), RoboCasa365 73.2. 210회 진단: 특권 물체 이동 76.2 대비 격차의 68.3% 해소. **주의**: 하네스 13회 개발 반복을 같은 42개 태스크에서 측정 (공정성) |
-| 5 | 2026-10-23 | LogLook | [2610.32348](https://arxiv.org/abs/2610.32348) | GPT-6 Astra | **memory**, cost | **같은 코드 / 프롬프트 / 예산에서 메모리만 교체**: 실행 근거 로그 + 변화 감지 프레임 vs 노트만. 모션 플래너 256회 92.6 vs 91.4 (유의하지 않음), 토큰 40.5k vs 71.3k (−43%), 이미지 46 vs 114. π0.5 실행기 128회 81.2 vs 81.2, 토큰 57.4k vs 118.6k. RoboMME 테스트 93.5. axis-memory의 M1(원본 로그) 근거 후보 |
 | 6 | 2026-11-23 | ACAP | [2611.31205](https://arxiv.org/abs/2611.31205), [project](https://projects.zxhezexin.com/acap) | GPT-6 Astra | **concur** | 제어 그룹별 비동기 코딩 에이전트, 이벤트 대기, 명령 소유권 이전. 실물 5개 플랫폼, 72회 / 25개 설정: Direct 19.04분 → ACAP 13.67분 (−28%), 반복 90회에서 6개 태스크 모두 단축. **동시성 축의 드문 측정 근거**. 주의: Direct는 멤버 추론 강도가 달라 혼재, 시뮬 없음, 토큰 미보고 |
 | 7 | 2026-11-20 | Tripwire | [2611.27182](https://arxiv.org/abs/2611.27182) | GPT-6.1 Sol (+ VLA / WAM 하위 정책, Qwen3.5-9B 트립와이어 VLM) | concur, safety, subpolicy | 에이전트가 정책 실행 중 인터럽트 조건을 Python으로 직접 작성 (샌드박스, 6,000자, 검사당 VLM 2회 / 4초). **같은 에이전트 / 도구 / 프롬프트에서 호출 시간 대신 트립와이어**: XR 사람 있을 때 31.0 → 38.7, 접촉 없음 61.3 → 81.3, 에이전트 호출 30.3 → 19.4회 / 분. 실물 40회 25 vs 5. 학습 없음 |
 | 8 | 2026-11-16 | ForceHarness | [2611.21099](https://arxiv.org/abs/2611.21099), [project](https://showlab.github.io/ForceHarness) | GPT-6 Astra (+ Sol, Fable 5.2 전이) | percep, action | 힘 프리미티브 12개 (접촉 이벤트에서 자동 종료) + 물리량을 불확실성과 함께 돌려주는 번역 계층. **같은 Astra에서 힘 유무**: 실물 3.3 → 90.0, HiddenPhys 62.1 → 96.4, ForceBench 70.0 → 87.5. 비용 −45%와 작은 모델 결과는 미확인. 접촉 작업 플러그인 후보 |

@@ -9,17 +9,19 @@
 
 | 산출물 | 상태 |
 |---|---|
-| `survey/harnesses/` | 아카이브 **18개** (core 16, transfer 2). 파일명 `YYYY-MM-DD_<name>.md` (v1 제출일). **2026-11-25 전부 새 형식으로 재작성** (TL;DR → 하네스 카드 → 등급 붙은 설계 결정 → Mermaid 흐름 → 성과 → 가져갈 것 → 주의 → 부록) |
+| `survey/harnesses/` | 아카이브 **23개** (core 21, transfer 2. 2026-11-25 Embo-Harness, PyRUA-Lean, LEASH, Auriga, LogLook 추가). 파일명 `YYYY-MM-DD_<name>.md` (v1 제출일). **2026-11-25 전부 새 형식으로 재작성** (TL;DR → 하네스 카드 → 등급 붙은 설계 결정 → Mermaid 흐름 → 성과 → 가져갈 것 → 주의 → 부록) |
 | `survey/candidate-notes/` | 격하된 4개의 노트 (RoboHarness Huang / Qu, 2AM, Matrix with Steps) |
 | `survey/candidates.md` | **아카이브 판단 기준** + 격하 / 스크리닝 / 미검증 후보와 사유 |
 | `survey/synthesis.md` | 축별 패턴 9개, RoboDojo 현황표(같은 Astra 기준), 코어 / 플러그인 잠정 표, 실험 공백 7개 |
 | `survey/axis-memory.md` | 메모리 축 설계. M0–M2는 코어, M3–M5는 플러그인 |
+| `survey/design-notes.md` | 근거는 아니지만 설계에 쓸 메커니즘 (축별, 2026-11-25 생성) |
+| `survey/ecosystem.md`, `survey/watch-log.md` | 생태계 신호, `survey-watch` 실행 기록 (2026-11-25 생성) |
 | `README.md` | Survey Archive 표(Axes 열 포함), Key insights 7개, Open gaps |
 | `.claude/skills/` | `survey-watch`(갱신·발굴), `survey-triage`(격상 판단), **`survey-write`(하네스 파일 작성 형식과 톤)** |
 
 **검증 상태**
-- `full`: ASPIRE, VIA, BATON, K1, Gamma, MeMoREval, RoboMME, EmbodiedEvo, EBench, RAX, SimplEvo, JustRUA, Reins
-- `full*` (일부 미확인): RoboProbe L3 (논문 §4 이후 요약), Astranomy (논문 미공개, 프로젝트 페이지 끝 잘림), HexaShell (부록 I–K), uni-robot-agent (부록 요약만), AMP1 (S7 비용 요약만)
+- `full`: ASPIRE, VIA, BATON, K1 (v2), Gamma, MeMoREval, RoboMME, EmbodiedEvo, EBench, RAX, SimplEvo, JustRUA, Reins, PyRUA-Lean, LogLook, Auriga, LEASH, Embo-Harness
+- `full*` (일부 미확인): RoboProbe L3 (논문 §4 이후 요약), Astranomy (논문 미공개, 프로젝트 페이지 끝 잘림), HexaShell (부록 I–K), uni-robot-agent (부록 요약만), AMP1 (v4 원문 전체 확인, 그림에만 있는 값과 프롬프트 소스 미확인)
 
 ## 2. 꼭 지킬 것 (CLAUDE.md 요약)
 
@@ -40,7 +42,7 @@
 
 ## 4. 다음 할 일 (우선순위 순)
 
-0. **survey-watch 2026-11-25 결과 처리** (`survey/watch-log.md`): `candidates.md` "전체 검토 권장" 11건을 `survey-triage`로 판단한다. 우선순위: **Embo-Harness** (2611.31201, Astra 레시피를 한 요소씩 ablation, RoboLab-120 83.3), **PyRUA-Lean** (2610.01939, 같은 Astra로 코드 셀 vs 도구 호출 700회, 토큰 −65%), **LEASH**, **Auriga** (RoboDojo SR 57.7, 공정성 확인), **LogLook** (메모리만 교체, 토큰 −43%). 그다음 ACAP (동시성), Tripwire, ForceHarness, RobotUse, 2611.09030, MIP
+0. **survey-watch 2026-11-25 남은 후보**: 상위 5건(Embo-Harness, PyRUA-Lean, LEASH, Auriga, LogLook)은 같은 날 격상 완료. 남은 6건을 `survey-triage`로: **ACAP** (동시성, 실험 공백 5), **Tripwire**, ForceHarness, RobotUse, 2611.09030 (transfer 후보), MIP. 기존 스크리닝 행의 아이디어(HomeBody, Unitree RobotSkills, RegenHarness, Inspect Robots, KnowBody, COAP)를 `survey/design-notes.md`로 옮길지 결정
    - **K1 헤드라인 변경 반영 완료**: v2에서 짝지은 60건 Astra 63.3 → 93.3 (p≈1.2×10⁻⁴). 3절 결론 4번의 근거가 더 강해짐
 1. **candidate 재검토 2건** (RAX는 2026-11-25 격상 완료)
    - **Show-Harness** (2609.10522): 시맨틱 행동 단위 + 플러그인 ablation. JustRUA의 "시맨틱은 손해"와 상충하는 부분 확인
