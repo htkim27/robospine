@@ -2,7 +2,7 @@
 
 > 이 문서는 별도 연구 트랙이 아니라 **우리 하네스의 메모리 축**을 설계하기 위한 조사다. 다른 축(행동 인터페이스, 실행 단위, 인지, 동시성, 안전, 하위 정책)은 [synthesis.md](synthesis.md)에 있다.
 > 질문: 메모리 관련 공개 연구 중 **하네스의 코어나 플러그인으로 넣을 요소**가 무엇이고, 각각 어떻게 설계해야 안정적이고 효과적이며 확장 가능한가?
-> 근거: 아카이브 시스템의 메모리 관련 부분 (SimplEvo, Gamma, MeMoREval, EmbodiedEvo, RoboMME, AMP1, HexaShell, K1, Astranomy, Reins, JustRUA, EBench, ASPIRE). 2AM과 Matrix with Steps는 candidate로 격하됐으므로 **보조 근거**로만 쓴다.
+> 근거: 아카이브 시스템의 메모리 관련 부분 (SimplEvo, Gamma, MeMoREval, EmbodiedEvo, RoboMME, AMP1, HexaShell, K1, Astranomy, Reins, JustRUA, EBench, ASPIRE, LogLook, Auriga, Embo-Harness). 2AM과 Matrix with Steps는 candidate로 격하됐으므로 **보조 근거**로만 쓴다.
 > 시스템이 추가될 때마다 갱신한다.
 
 ## 근거의 층 (core / transfer)
@@ -18,6 +18,8 @@
 | AMP1 | Gemini 4 Argon / Opus 5.5 (노트 + 코드 메모리) | **core** |
 | HexaShell | GPT-6 Astra (태스크별 스킬 문서) | **core** |
 | K1, Astranomy | Gemini Flash / Astra (컨텍스트 정책 ablation) | **core** |
+| LogLook | GPT-6 Astra (실행 로그 vs 노트, 같은 코드) | **core** |
+| Auriga, Embo-Harness | GPT-6 Astra (태스크 믿음 + 컨텍스트 밖 기록 / 전체 시각 기록과 캐시) | **core** |
 | (candidate) 2AM | Qwen3.8-27B + 학습된 행동 모델 | 보조 근거 (에이전트 쪽 메모리 배치) |
 | (candidate) Matrix with Steps | LLM 로봇 루프 없음 | 보조 근거 (쓰기 게이트 원칙) |
 
@@ -39,6 +41,8 @@
   - RoboMME: 전체 컨텍스트만으로 92.1%
   - Reins: 텍스트는 전부 남기고 이미지만 압축
 - **텍스트는 전부, 이미지는 제한.** Astranomy(Agentic, 23개 태스크, 원문 확인): 전체 히스토리 100 / 텍스트 전체 + 최근 이미지 95.7 / 최근 텍스트 + 최근 이미지 73.9 / 이미지만 56.5. K1: 이미지 K=0이 83.3으로 K=3(61.1)보다 높고, 텍스트 N=8이 N=4(55.6)보다 높음 (18건, 약한 근거).
+- **원본 실행 기록은 성공은 같고 비용이 절반이다.** LogLook(같은 코드 / 프롬프트 / 예산, RoboMME): 행동마다 측정값을 붙인 실행 로그 + 모든 노트 + 감시점 변화 감지 프레임 vs 최신 노트 + 최근 8개 행동 + 모든 프레임. 256회 92.6 vs 91.4, 토큰 40.5k vs 71.3k, 이미지 46 vs 114. 노트만 쪽 실패의 다수는 횟수 드리프트, 사실 누락, 시연 오독이었다. 요소를 하나씩 빼도(64회) 성공은 떨어지지 않았다.
+- **캐시를 지키는 것도 메모리 설계다.** 시각 기록을 자르면 KV 캐시 적중 95% → 25% (Embo-Harness). Auriga는 기록을 컨텍스트 밖에 두고 압축 때 태스크 믿음만 다시 넣는다.
 - **구조화된 공간 상태가 추가 이득을 준다.** MeMoREval에서 씬그래프를 더하자 75로 올랐다(공간 배치, 위치 질문). Reins도 물체 ID와 측정 형상을 영속 기록으로 유지한다.
 - **한계선이 있다.** RoboMME는 에피소드가 약 240 스텝이다. RoboMemArena(1,000 스텝 이상)와 EBench long에서는 전체 컨텍스트만으로 부족하다. EBench는 에피소드당 3.77M 토큰을 썼고, Reins는 컨텍스트 압축 정책을 따로 둬야 했다.
 
@@ -111,8 +115,8 @@
 | 계층 | 배치 | 내용 | 누가 쓰나 | 검증 | 근거 |
 |---|---|---|---|---|---|
 | **M0 원본 로그** | 코어 | 프레임, 행동, 결과, 센서 시계열. 스텝 단위로 검색 | 하네스가 자동으로 | – | MeMoREval, ASPIRE 트레이스 |
-| **M1 작업 컨텍스트** | 코어 | 텍스트는 전부, 이미지는 제한, 캐시 친화적 덧붙이기 | 하네스 | – | JustRUA, Reins, RoboMME |
-| **M2 태스크 상태** | 코어 | 단계 장부(done-check 포함), 물체 레지스트리 / 씬그래프, 팔별 파지 상태 | LLM이 제안 → 하네스가 검증 후 반영 | **필수** (admit / defer / correct / reject) | Gamma, Reins, BATON, uni |
+| **M1 작업 컨텍스트** | 코어 | 텍스트는 전부, 이미지는 제한, 캐시 친화적 덧붙이기 | 하네스 | – | JustRUA, Reins, RoboMME, **LogLook** (실행 로그 + 변화 감지 프레임: 같은 성공, 토큰 −43%), Embo-Harness (캐시) |
+| **M2 태스크 상태** | 코어 | 단계 장부(done-check 포함), 물체 레지스트리 / 씬그래프, 팔별 파지 상태 | LLM이 제안 → 하네스가 검증 후 반영 | **필수** (admit / defer / correct / reject) | Gamma, Reins, BATON, uni, Auriga (행동 전 태스크 믿음 제출 의무, 장부 ≤3행, 단독 효과는 미측정) |
 | **M3 태스크 메모리** | 플러그인 (시연 / 첫 성공 필요) | 단계, 팔, 종료 상태. 좌표 없음 | 시연이나 첫 성공에서 LLM이 작성 | 결과로 확인된 것만 | SimplEvo |
 | **M4 교훈 메모리** | 플러그인 (태스크별 연습 필요, 공정성 보고) | 크기 제한 문서, 결과 신호와 함께 전체 재작성, 가설로 주입 | LLM | 결과 신호 + 근거 인용 | SimplEvo, EmbodiedEvo, AMP1 (노트) |
 | **M5 스킬 라이브러리** (선택) | 플러그인 | 실행 가능한 코드 / 절차 + 적용 조건 | LLM | verifier 재현, 실패 시 강등 | ASPIRE, HexaShell, AMP1, EmbodiedEvo |

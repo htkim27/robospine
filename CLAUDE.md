@@ -25,6 +25,13 @@ The target is **frontier API models (GPT-6 Astra and later: Sol, Opus 5.x, Gemin
 - **Fairness**: separate zero-shot results from per-task practice/adaptation (e.g., memory built on training layouts) and report the practice budget.
 See `survey/` for the survey archive and `README.md` for the project roadmap.
 
+## Survey Writing Focus
+
+Every survey entry (`survey/harnesses/`) is about **how the harness is built** for a frontier model using a robot, in as much detail as the sources allow.
+- Primary: which harness choices were made (per axis, down to tools, arguments, units, prompts, limits), which problem each choice targets, and what it achieved on benchmarks.
+- Isolate the harness effect: separate gains from harness components vs. model, practice budget, or protocol; grade each comparison by how well it is controlled.
+- Other paper insights: only the essentials, a few lines.
+
 ## Working Rules
 
 - Verify numbers and claims against primary sources (arXiv full text, official repos) and tag verification status (`found` / `abs` / `abs+` / `full*` / `full`; definitions in `survey/README.md`).

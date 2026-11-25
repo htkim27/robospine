@@ -5,9 +5,11 @@
 GPT-6 Astra 공개(2026-09, 날짜 1차 확인 필요) 이후 발표된 LLM/VLM 기반 robot-use 하네스를 **시간순**으로 정리한다.
 각 하네스에 대해 다음 세 가지를 기록한다.
 
-1. **무엇이었나**: 시스템, 기관, 날짜, 대상 벤치마크
-2. **아키텍처**: 하네스가 어떤 구성 요소로 어떻게 짜여 있는가
-3. **핵심 인사이트**: 저자가 주장하는 것과 그것을 뒷받침하는 실험
+1. **무엇에 베팅했나**: 하네스의 설계 선택 (축별로, 도구·인자·한도·프롬프트까지)
+2. **각 선택이 어떤 문제를 풀고, 효과가 실제로 분리되는가**: 비교마다 통제 등급 A / B / C / D
+3. **무엇을 달성했고 우리는 무엇을 가져가나**: 벤치마크 성과와 코어 / 플러그인 후보
+
+형식은 [`harnesses/_template.md`](harnesses/_template.md), 작성 절차와 톤은 `survey-write` 스킬(`.claude/skills/survey-write/SKILL.md`)을 따른다.
 
 최종 관심사는 **long-horizon task를 가능하게 하는 하네스**다. 각 항목에서 long-horizon에 대한 기여와 한계를 따로 적는다.
 
@@ -44,10 +46,13 @@ GPT-6 Astra 공개(2026-09, 날짜 1차 확인 필요) 이후 발표된 LLM/VLM 
 
 - [`candidates.md`](candidates.md): **아카이브 판단 기준**과 아카이브되지 않은 후보 (격하 / 스크리닝 / 미검증, 사유 포함)
 - [`synthesis.md`](synthesis.md): 시스템을 가로지르는 long-horizon 패턴과 프레임워크 함의
+- [`design-notes.md`](design-notes.md): 아카이브 기준 미달 출처에서 모은 **설계 메커니즘** (근거 아님, `survey-triage`가 갱신)
+- [`ecosystem.md`](ecosystem.md): GitHub / awesome 리스트 / 벤더의 **생태계 신호** (근거 아님, `survey-watch`가 갱신)
+- [`watch-log.md`](watch-log.md): `survey-watch` 실행 기록 (다음 실행의 `--since` 기준)
 - [`axis-memory.md`](axis-memory.md): 하네스 **메모리 축** 설계. 메모리 관련 연구에서 코어 / 플러그인 후보를 도출 (다른 축은 synthesis.md)
-- `systems/YYYY-MM-DD_<name>.md`: 시스템별 정리 ([`_template.md`](systems/_template.md) 사용)
+- `harnesses/YYYY-MM-DD_<name>.md`: 하네스별 정리 ([`_template.md`](harnesses/_template.md) 사용)
   - 날짜는 **arXiv v1 제출일**(논문이 없으면 공개일). 파일명만으로 시간순 정렬된다.
-  - 일(day)을 모르면 `00`으로 둔다 (예: `2026-07-00_aspire.md`). 그 달의 맨 앞에 정렬된다.
+  - 일(day)을 모르면 `00`으로 둔다 (예: `2026-07-00_<name>.md`). 그 달의 맨 앞에 정렬된다.
 - `candidate-notes/YYYY-MM-DD_<name>.md`: 본문까지 정리했지만 candidate로 격하된 시스템의 노트 (같은 형식)
 
 ## 관련 서베이 (차별화 대상)
