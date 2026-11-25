@@ -53,7 +53,7 @@
 - 논문 읽기는 `web-fetch` 에이전트에 맡긴다. arXiv HTML(`https://arxiv.org/html/<id>`)은 **약 40k자 단위로 잘리므로** 오프셋을 옮겨 가며 끝까지 읽으라고 명시한다.
 - **도구가 만든 요약은 자주 틀린다.** "섹션이 없다"고 잘못 말하는 경우가 많다. 그래서 "원문에서 본 수치만 VERIFIED, 나머지는 UNVERIFIED"로 보고하게 지시한다.
 - 여러 편을 병렬로 읽을 때는 한 메시지에 에이전트 호출을 여러 개 넣는다. 결과가 너무 짧게 오면 SendMessage로 전체 보고서를 다시 요청한다.
-- 하네스 파일은 **`survey-write` 스킬**로 쓴다 (형식은 `survey/harnesses/_template.md`, 본보기는 Reins / JustRUA / RoboProbe). 핵심: 베팅 한 문장, 하네스 카드(고정 용어), 설계 결정마다 문제 → 설계 → 증거(A/B/C/D) → 판정, 다이어그램은 Mermaid.
+- 하네스 파일은 **`survey-write` 스킬**로 쓴다 (2026-11-25 새 형식, 형식 예시는 Reins. 내용·레이아웃은 엔트리마다 새로 도출). 핵심: 1. 전체 구조(동시에 도는 객체를 행으로, 시간은 왼→오른쪽인 메인 다이어그램 + 읽는 규칙 + 한 사이클 설명) → 2. 구성 요소별 딥다이브(메인에서의 위치 그림 + 내부 구조 그림) → 3. 평가와 기여(번호 붙은 결론 소제목 + 줄글) → 부록. 다이어그램은 전부 inline Mermaid, 메인 그림과 위치 그림은 `scripts/flow_maps.py`로 스펙 하나에서 생성, `scripts/check_mermaid.py`로 페이지 폭 가독성(축소 비율 ≥ 0.72) 확인. 다른 엔트리와 `_template.md`는 아직 예전 형식이다.
 - 에이전트가 그림을 못 읽으면 이미지 URL만 가져오게 하고, 저장된 파일을 Read로 직접 본다 (Reins Fig. 1, 2를 이렇게 확인).
 - 표 칸 안의 `|`는 행을 깨뜨린다. `∣`(U+2223)로 바꾼다.
 - 아카이브를 바꾸면 함께 갱신할 곳: `README.md` 표와 insights, `candidates.md`, `synthesis.md`, (메모리 관련이면) `axis-memory.md`. 그리고 이 HANDOFF.md
