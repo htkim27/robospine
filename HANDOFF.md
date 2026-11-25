@@ -40,10 +40,12 @@
 
 ## 4. 다음 할 일 (우선순위 순)
 
+0. **survey-watch 2026-11-25 결과 처리** (`survey/watch-log.md`): `candidates.md` "전체 검토 권장" 11건을 `survey-triage`로 판단한다. 우선순위: **Embo-Harness** (2611.31201, Astra 레시피를 한 요소씩 ablation, RoboLab-120 83.3), **PyRUA-Lean** (2610.01939, 같은 Astra로 코드 셀 vs 도구 호출 700회, 토큰 −65%), **LEASH**, **Auriga** (RoboDojo SR 57.7, 공정성 확인), **LogLook** (메모리만 교체, 토큰 −43%). 그다음 ACAP (동시성), Tripwire, ForceHarness, RobotUse, 2611.09030, MIP
+   - **K1 헤드라인 변경 반영 완료**: v2에서 짝지은 60건 Astra 63.3 → 93.3 (p≈1.2×10⁻⁴). 3절 결론 4번의 근거가 더 강해짐
 1. **candidate 재검토 2건** (RAX는 2026-11-25 격상 완료)
    - **Show-Harness** (2609.10522): 시맨틱 행동 단위 + 플러그인 ablation. JustRUA의 "시맨틱은 손해"와 상충하는 부분 확인
    - **OpenRUA** (2610.02459): 최소 인터페이스(ROS 2 터미널만) 사례. 하네스 두께 패턴의 근거가 되는지 확인
-2. **안전 축 조사 → `survey/axis-safety.md`**: 근거가 가장 얇은 축이다. RAX(백엔드 검사 + 한계 이름 반환, 실물 코드 `real/franka` 브랜치), RoboProbe(실물 위험 행동으로 평가 중단), uni(`unsafe_motion`), HexaShell(샌드박스, dry-run), Astranomy(호스트 검증, 안전 정지), Inspect Robots(가드), RegenHarness(실패 시 닫히는 거부), KnowBody(바꿀 수 없는 제약 S), Unitree RobotSkills(해제 전 사람 확인, 워치독), AMP1(충돌 검사가 선택 사항) 비교
+2. **안전 축 조사 → `survey/axis-safety.md`**: 근거가 가장 얇은 축이다. **(2026-11-25 survey-watch) 새 1순위 근거: LEASH (2611.14115, 같은 플래너로 3단 게이트 유무, 6개 모델)**. 보조: SafeHarness (2609.20822), Auriga 진입 게이트, Tripwire, 거부율 연구 2건 (2610.14043, 2611.11438: 모델 거부는 안전 경계가 아님), 생태계의 실행 전 MuJoCo 검사 MCP 서버들 (`survey/ecosystem.md`). RAX(백엔드 검사 + 한계 이름 반환, 실물 코드 `real/franka` 브랜치), RoboProbe(실물 위험 행동으로 평가 중단), uni(`unsafe_motion`), HexaShell(샌드박스, dry-run), Astranomy(호스트 검증, 안전 정지), Inspect Robots(가드), RegenHarness(실패 시 닫히는 거부), KnowBody(바꿀 수 없는 제약 S), Unitree RobotSkills(해제 전 사람 확인, 워치독), AMP1(충돌 검사가 선택 사항) 비교
 3. **`full*` → `full` 보강**: HexaShell 부록 I–K, uni 부록 A–G 원문, AMP1 S7 / Table S3, RoboProbe 논문 §4 이후, Astranomy arXiv 공개 여부. HomeBody 논문 공개 여부 (candidates.md 재검토 조건)
 4. **미검증 후보 스크리닝**: Harness VLA (2607.08448), Zetta (2608.16590), RACaP (2609.29394), Agent as Policy (2609.12541), PhysEvo (2610.08995) 등
 5. **로드맵 2단계 착수 준비**: `synthesis.md`의 코어 / 플러그인 표를 바탕으로 프레임워크 스펙 초안 작성. 벤치마크는 RoboDojo 공식 프로토콜을 1순위로 두고, 설치 가능 여부와 GPU 요구 사항, 라이선스 확인 ([RoboDojo](https://github.com/robodojo-benchmark/RoboDojo), [RoboProbe](https://github.com/RoboProbe/RoboProbe), [uni-robot-agent](https://github.com/Open-RUA/uni-robot-agent)는 코드 공개됨)
