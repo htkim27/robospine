@@ -6,6 +6,10 @@ GitHub, awesome 리스트, 벤더 자료에서 본 **실무자들이 프런티�
 
 ## 트렌드
 
+- **RoboDojo 순위 규칙 강화** (2026-12): 에이전트 트랙이 태스크별 입력(스킬, 가이드, 태스크별 프로그램)을 쓴 엔트리를 규칙 밖으로 표시한다 (HexaShell v4 본문). 레포에는 채점 버그를 고친 RoboDojo Verified가 나왔다. 제출 전에 규칙 문서를 직접 확인해야 한다.
+- **"RUA (robot-use agent)"가 분야 용어로 자리 잡음** (2026-12): 논문 제목 다수가 RUA를 쓴다. 검색어에 추가할 것.
+- **실시간 / 전이중 제어로 이동** (2026-12): StreamRUA, ForceDuplex, LiveRUA, SpecRUA, 레포 duplex-robot-harness. "생각하는 동안 세계가 멈춘다"는 평가 가정이 비판받는다 (RoboLiveMem, RUABench, RoboShadow).
+- **오픈 모델로 증류** (2026-12): 프런티어 하네스 궤적으로 27B급을 학습 (HexaRUA-27B, PyRUA-Coder, RoboCoder). 우리 범위 밖이지만 하네스가 데이터 생성기로 쓰인다는 신호다.
 - **실행 전 시뮬레이션 검사 MCP 서버** (2026-11): 모든 모션을 MuJoCo 모델에서 먼저 확인한 뒤 실물로 보내는 MCP 서버가 연달아 나온다 (roarm-mcp, mjguard, spingi, robot-motion-replay). 논문 쪽 Auriga(궤적 미리 보기 게이트), SpatialHarness(동기화된 시뮬 장면)와 같은 방향이다. → safety / verify 축
 - **런타임과 하네스 제품화**: 실물 로봇용 에이전트 런타임이 스타트업과 오픈소스 제품으로 나온다 (Cerulion, quackd, ros-mcp-server 1.5k★). 대부분 ROS 브리지 + 도구 스키마 수준이고 안전 경계는 얇다.
 - **RoboDojo 포크와 변형의 확산**: 반사 환경(robodojo-mirror), 프롬프트 주입(robodojo-ipi), RAX 포크 등. 리더보드가 사실상 표준 평가가 됐다. 리더보드 페이지는 JS 렌더링이라 자동 조회가 안 된다.
@@ -14,6 +18,17 @@ GitHub, awesome 리스트, 벤더 자료에서 본 **실무자들이 프런티�
 
 ## 항목
 
+- 2026-12-28 · [google-deepmind/robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin) · skills, vendor · Antigravity 로봇 플러그인을 5개로 분리 (v0.2.0). SO-101, YAM, Franka FR3 Duo 연결 가이드와 **실물 안전 규칙 문서**, 시뮬 데몬에 요청 검증과 토큰 인증 추가 · 642★
+- 2026-12-28 · [unitreerobotics/unitree_robotskills](https://github.com/unitreerobotics/unitree_robotskills) · skills, vendor · 스킬 18개로 확대 (옷 개기, 전자레인지, 식기 정리, 회의실 정리). 접시 정리 실행 모델로 Fable 5.2 명시 · 383★
+- 2026-12-28 · [X-Square-Robot/xr-harness](https://github.com/X-Square-Robot/xr-harness) · runtime, vendor · 로봇 벤더의 하네스 공개. 논문은 candidates.md 스크리닝 (XR-Harness) · 136★
+- 2026-12-28 · [google-research/x-as-policies](https://github.com/google-research/x-as-policies) · runtime · X-Harness 공식 코드. 논문은 candidates.md 전체 검토 권장 · 152★
+- 2026-12-28 · [NVIDIA/skills](https://github.com/NVIDIA/skills) · skills, vendor · 코딩 에이전트용 NVIDIA 스킬 모음. 로봇 / 시뮬레이션 작업 포함 · 4,646★
+- 2026-12-28 · [dimensionalOS/dimos](https://github.com/dimensionalOS/dimos) · runtime · 휴머노이드, 4족, 드론을 자연어로 지휘하는 에이전트 OS · 4,903★
+- 2026-12-28 · [Robo-Harness/KnowinAgent-for-RoboDojo](https://github.com/Robo-Harness/KnowinAgent-for-RoboDojo) · eval · README가 RoboDojo 에이전트 트랙 SR 1위(83.69%)를 주장. HexaShell v4 이전 기준으로 보이며 미확인 · 15★
+- 2026-12-28 · [isanthoshgandhi/llm-robot-connector](https://github.com/isanthoshgandhi/llm-robot-connector) · safety · 모델이 덮어쓸 수 없는 한계를 둔 MCP 커넥터, 시뮬레이터에서 시험 가능 · 0★
+- 2026-12-28 · [tangyang0/quanta-codex-control](https://github.com/tangyang0/quanta-codex-control) · action, verify · Codex로 바퀴형 / 탁상형 양팔 로봇 제어, 오프라인 리허설 후 관절 제어 · 0★
+- 2026-12-28 · [jdoseph/robocoder](https://github.com/jdoseph/robocoder) · exec · 에이전트가 컨트롤러를 쓰고 MuJoCo에서 돌린 뒤 피드백으로 재시도 · 0★
+- 2026-12-28 · [robotmcp/ros-mcp-server](https://github.com/robotmcp/ros-mcp-server) · action · 1,536★ → 1,616★. 여전히 사실상 표준 ROS 브리지 · 1,616★
 - 2026-11-25 · [SamKo88927/roarm-mcp](https://github.com/SamKo88927/roarm-mcp) · safety, verify · Waveshare RoArm-M3를 MCP로 구동, 모든 모션을 MuJoCo에서 먼저 확인 · 0★
 - 2026-11-25 · [SamKo88927/mjguard](https://github.com/SamKo88927/mjguard) · safety, verify · 위의 일반화: MuJoCo 모델이 있는 임의의 팔에 대해 실행 전 검사 MCP · 0★
 - 2026-11-25 · [ceccode/spingi](https://github.com/ceccode/spingi) · safety, action · 4족용 "sim-first physical agent runtime": 스킬로 된 계획, 안전 한계, 사람 에스컬레이션, 재생 가능한 로그 · 0★

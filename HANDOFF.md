@@ -1,6 +1,6 @@
 # HANDOFF — 다음 세션 인계
 
-> 마지막 갱신: 2026-11-25
+> 마지막 갱신: 2026-12-28 (survey-watch)
 > 다음 세션은 이 문서와 `CLAUDE.md`를 먼저 읽고 시작한다.
 
 ## 1. 지금 어디까지 왔나
@@ -21,7 +21,7 @@
 
 **검증 상태**
 - `full`: ASPIRE, VIA, BATON, K1 (v2), Gamma, MeMoREval, RoboMME, EmbodiedEvo, EBench, RAX, SimplEvo, JustRUA, Reins, PyRUA-Lean, LogLook, Auriga, LEASH, Embo-Harness
-- `full*` (일부 미확인): RoboProbe L3 (논문 §4 이후 요약), Astranomy (논문 미공개, 프로젝트 페이지 끝 잘림), HexaShell (부록 I–K), uni-robot-agent (부록 요약만), AMP1 (v4 원문 전체 확인, 그림에만 있는 값과 프롬프트 소스 미확인)
+- `full*` (일부 미확인): RoboProbe L3 (논문 §4 이후 요약), Astranomy (논문 미공개, 프로젝트 페이지 끝 잘림), HexaShell (v4는 §4–5와 부록 일부만. I.1–I.3, J, L 미확인), uni-robot-agent (부록 요약만), AMP1 (v4 원문 전체 확인, 그림에만 있는 값과 프롬프트 소스 미확인)
 
 ## 2. 꼭 지킬 것 (CLAUDE.md 요약)
 
@@ -32,15 +32,24 @@
 
 ## 3. 지금까지의 핵심 결론 (한 줄씩)
 
-1. 같은 모델에서 **하네스가 상한을 정한다** (Astra RoboDojo SR 22.5 → 69.9 HexaShell, 점수 29.0 → 51.9 uni).
+1. 같은 모델에서 **하네스가 상한을 정한다** (Astra RoboDojo 공식 SR 22.5 → 57.7 Auriga, 에이전트 트랙 34개 태스크 20.4 → 74.0 HexaShell v4, 점수 29.0 → 51.9 uni).
 2. **하네스의 두께는 모델 강도에 맞춰야 한다**: 보조 도구는 강한 모델에 손해, 약한 모델에 이득 (AMP1, VIA). → 보조 도구는 모델 등급별 플러그인
 3. long-horizon의 1차 병목은 **결정 예산 × 지연 시간**이다 (추론이 실행 시간의 97%).
-4. 절대 EEF, 짧은 모션, **기하는 LLM 바깥 코드**로 계산 (카메라 파라미터만으로 31 → 55).
+4. 절대 EEF, 짧은 모션, **기하는 LLM 바깥 코드**로 계산 (카메라 파라미터만으로 31 → 55, 픽셀 → 3D 호출을 빼면 67.8 → 41.8 HexaShell v4).
 5. 실패는 **전환 지점과 확인 안 된 done**에 몰린다 → 결정론적 검증 게이트
 6. 메모리: 코어는 원본 로그 + 텍스트 전체 / 이미지 제한 + 검증된 태스크 상태. 연습 기반 메모리는 가장 큰 레버지만 태스크별이다.
 7. 비용과 지연 시간은 1급 지표다.
 
 ## 4. 다음 할 일 (우선순위 순)
+
+**A. (2026-12-28 신규, 최우선) 전체 검토 권장 15건** (`survey/candidates.md` 첫 표)을 `survey-triage`로. 먼저 볼 것:
+   - **Robo-Pi** (2612.38661), **X-Harness** (2611.34778): 하네스 두께 × 모델 등급 (공백 3)
+   - **LongRua-Mech** (2612.36158), **GroundedRUA** (2612.41331): 검증 / 진행 연속성 게이트의 같은 모델 ablation (공백 4, 6)
+   - **RUIBench** (2611.31115): 인터페이스만 교체. 아래 1번 Show-Harness와 함께 보면 JustRUA와의 상충을 풀 수 있다
+   - 재검토: **HomeBody** (논문 공개), **2AM v3** (메모리 ablation 추가, transfer)
+   - **ATHENA** (2612.27944)는 정지 검증이 도움이 안 됐다고 보고한다. 결론 5번의 반례인지 확인
+   - 안전 축(2번)에는 **RAC-Nav** (2612.28726)와 candidates.md Context의 안전 논문 6편을 추가
+   - 실험 설계: RoboDojo 에이전트 트랙은 **34개 태스크, 태스크별 입력 금지**. 우리 프로토콜을 이 기준에 맞출지 결정
 
 0. **survey-watch 2026-11-25 남은 후보**: 상위 5건(Embo-Harness, PyRUA-Lean, LEASH, Auriga, LogLook)은 같은 날 격상 완료. 남은 6건을 `survey-triage`로: **ACAP** (동시성, 실험 공백 5), **Tripwire**, ForceHarness, RobotUse, 2611.09030 (transfer 후보), MIP. 기존 스크리닝 행의 아이디어(HomeBody, Unitree RobotSkills, RegenHarness, Inspect Robots, KnowBody, COAP)를 `survey/design-notes.md`로 옮길지 결정
    - **K1 헤드라인 변경 반영 완료**: v2에서 짝지은 60건 Astra 63.3 → 93.3 (p≈1.2×10⁻⁴). 3절 결론 4번의 근거가 더 강해짐
@@ -48,7 +57,7 @@
    - **Show-Harness** (2609.10522): 시맨틱 행동 단위 + 플러그인 ablation. JustRUA의 "시맨틱은 손해"와 상충하는 부분 확인
    - **OpenRUA** (2610.02459): 최소 인터페이스(ROS 2 터미널만) 사례. 하네스 두께 패턴의 근거가 되는지 확인
 2. **안전 축 조사 → `survey/axis-safety.md`**: 근거가 가장 얇은 축이다. **(2026-11-25 survey-watch) 새 1순위 근거: LEASH (2611.14115, 같은 플래너로 3단 게이트 유무, 6개 모델)**. 보조: SafeHarness (2609.20822), Auriga 진입 게이트, Tripwire, 거부율 연구 2건 (2610.14043, 2611.11438: 모델 거부는 안전 경계가 아님), 생태계의 실행 전 MuJoCo 검사 MCP 서버들 (`survey/ecosystem.md`). RAX(백엔드 검사 + 한계 이름 반환, 실물 코드 `real/franka` 브랜치), RoboProbe(실물 위험 행동으로 평가 중단), uni(`unsafe_motion`), HexaShell(샌드박스, dry-run), Astranomy(호스트 검증, 안전 정지), Inspect Robots(가드), RegenHarness(실패 시 닫히는 거부), KnowBody(바꿀 수 없는 제약 S), Unitree RobotSkills(해제 전 사람 확인, 워치독), AMP1(충돌 검사가 선택 사항) 비교
-3. **`full*` → `full` 보강**: HexaShell 부록 I–K, uni 부록 A–G 원문, AMP1 S7 / Table S3, RoboProbe 논문 §4 이후, Astranomy arXiv 공개 여부. HomeBody 논문 공개 여부 (candidates.md 재검토 조건)
+3. **`full*` → `full` 보강**: HexaShell v4 나머지 부록, uni 부록 A–G 원문, AMP1 S7 / Table S3, RoboProbe 논문 §4 이후, Astranomy arXiv 공개 여부. HomeBody 논문 공개 여부 (candidates.md 재검토 조건)
 4. **미검증 후보 스크리닝**: Harness VLA (2607.08448), Zetta (2608.16590), RACaP (2609.29394), Agent as Policy (2609.12541), PhysEvo (2610.08995) 등
 5. **로드맵 2단계 착수 준비**: `synthesis.md`의 코어 / 플러그인 표를 바탕으로 프레임워크 스펙 초안 작성. 벤치마크는 RoboDojo 공식 프로토콜을 1순위로 두고, 설치 가능 여부와 GPU 요구 사항, 라이선스 확인 ([RoboDojo](https://github.com/robodojo-benchmark/RoboDojo), [RoboProbe](https://github.com/RoboProbe/RoboProbe), [uni-robot-agent](https://github.com/Open-RUA/uni-robot-agent)는 코드 공개됨)
 
@@ -66,7 +75,7 @@
 
 ```
 robospine 레포 작업을 이어서 하자. 먼저 CLAUDE.md와 HANDOFF.md를 읽고 현재 상태를 파악해줘.
-그다음 HANDOFF.md "4. 다음 할 일"의 1번(candidate 재검토: Show-Harness, OpenRUA)부터 survey-triage 스킬로 진행해줘.
+그다음 HANDOFF.md "4. 다음 할 일"의 A(전체 검토 권장 신규: Robo-Pi, X-Harness, LongRua-Mech, GroundedRUA, RUIBench)부터 survey-triage 스킬로 진행해줘.
 격상하면 survey-write 스킬로 harnesses/ 파일을 쓰고 README·synthesis·candidates 갱신까지 해줘.
 끝나면 2번(안전 축 조사, survey/axis-safety.md)으로 넘어가자.
 작업 단위마다 결과를 요약해서 보여주고, 커밋 전에 확인받아줘.
