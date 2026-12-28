@@ -1,0 +1,1 @@
+run,condition,task,seed,attempt,status,success,end,step,step_limit,turns,seconds,input_tokens,cached_tokens,output_tokens,thinking_tokens,model,effort,via,sam3,draft,commit,harness_commit,video,video_source,trace,note

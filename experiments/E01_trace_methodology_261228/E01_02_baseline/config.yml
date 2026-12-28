@@ -1,0 +1,15 @@
+title: "경험 없이 어느 정도 성공하는가"
+status: running            # planned, running, done (a done experiment cannot be run again)
+blocked:
+bench: "RoboCasa365 (pretrain50)"
+via: agy                   # agy, or api with api_base: https://...
+model: gemini-4-neon
+effort: low
+turns:                     # empty: HexaShell's own limit (60 replies atomic, 100 composite)
+minutes: 120               # HexaShell's own limit
+sam3_url: http://127.0.0.1:18300
+tasks: [SearingMeat, HeatKebabSandwich, StackBowlsCabinet, RinseSinkBasin]
+seeds: 10-19
+conditions:                # the first is the baseline of the paired comparison
+  none: {}
+videos: []                 # runs shown in Git; empty: chosen by `exp report`

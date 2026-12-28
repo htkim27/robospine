@@ -1,0 +1,807 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["pyyaml==6.0.3", "markdown==3.9"]
+# ///
+"""Experiments of robospine: create, run, report, check. The rules are in experiments/README.md.
+
+A study (E01_trace_methodology_261228) asks the research questions; its experiments (E01_01_agy_smoke) are the parts
+that are run. Numbers and the study's date are given by this program.
+
+    experiments/exp new-study trace_methodology "Which form of experience helps"
+    experiments/exp new E01 baseline "Baseline without experience"
+    experiments/exp run E01_02 [--condition C] [--task T] [--seed N] [--limit N] [--jobs N] [--dry-run] [--draft]
+    experiments/exp video [E01 | E01_02]    # draw the videos that are missing
+    experiments/exp trace [E01 | E01_02]    # make trace.json and trace.md again from the records
+    experiments/exp report [E01 | E01_02]   # results.csv, the result blocks of EXPERIMENTS.md, videos/, report.html
+    experiments/exp check [E01 | E01_02]    # everything is there and agrees; exits 1 if not
+"""
+
+from __future__ import annotations
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import csv
+from datetime import datetime
+import html
+import io
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import statistics
+import subprocess
+import sys
+import threading
+import time
+import urllib.request
+
+import markdown
+import yaml
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+COMMON = HERE / "common"
+RUNS = ROOT / "runs"
+HARNESS = ROOT / "harnesses" / "hexashell"
+HEXASHELL = Path(os.environ.get("HEXASHELL_HOME", Path.home() / "dev" / "HexaShell"))
+BEGIN, END = "<!-- results:begin (exp report writes this block) -->", "<!-- results:end -->"
+METHOD = ("목적", "RQ", "방법", "벤치마크", "지표")
+AFTER = ("결과", "결론", "한계")
+TODO_MARK = "(작성 전)"
+MAX_VIDEOS, MAX_VIDEO_MB, MAX_VIDEOS_MB = 10, 8, 40
+COLUMNS = ("run", "condition", "task", "seed", "attempt", "status", "success", "end", "step", "step_limit", "turns",
+           "seconds", "input_tokens", "cached_tokens", "output_tokens", "thinking_tokens", "model", "effort", "via", "sam3",
+           "draft",
+           "commit", "harness_commit", "video", "video_source", "trace", "note")
+
+
+def git(*args: str) -> str | None:
+    done = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
+    return done.stdout if done.returncode == 0 else None
+
+
+# -- experiments and runs --------------------------------------------------------------------------
+class Experiment:
+    def __init__(self, folder: Path):
+        self.folder, self.name = folder, folder.name
+        self.config = yaml.safe_load((folder / "config.yml").read_text())
+        self.doc = folder / "EXPERIMENTS.md"
+        self.id = "_".join(self.name.split("_")[:2])
+        self.study = folder.parent
+        self.runs_dir = RUNS / self.study.name / self.name
+        self.videos = folder / "videos"
+
+    def cells(self) -> list[tuple[str, str, int]]:
+        """Every (condition, task, seed) of the design. Conditions alternate, so an early stop leaves pairs."""
+        c = self.config
+        return [(cond, task, seed) for seed in seeds_of(c["seeds"]) for task in c["tasks"] for cond in c["conditions"]]
+
+    def rows(self) -> list[dict]:
+        """One row per run: this machine's run folders, and the rows of results.csv whose runs are elsewhere."""
+        rows = {r["run"]: r for r in self.saved_rows()}
+        for path in sorted(self.runs_dir.glob("*/run.json")):
+            rows[path.parent.name] = row_of(path.parent)
+        out, count = [], {}
+        for name in sorted(rows):
+            row = rows[name]
+            key = (row["condition"], row["task"], row["seed"])
+            count[key] = count.get(key, 0) + 1
+            out.append(row | {"attempt": str(count[key])})
+        return out
+
+    def saved_rows(self) -> list[dict]:
+        path = self.folder / "results.csv"
+        return list(csv.DictReader(path.open())) if path.exists() else []
+
+    @staticmethod
+    def fixed(path: Path, text: str):
+        """The part of a file that must not change once runs count."""
+        if path.suffix == ".yml":
+            return {k: v for k, v in yaml.safe_load(text).items() if k not in ("status", "videos", "blocked")}
+        return text.split("\n## 결과", 1)[0]
+
+    def method_committed(self) -> bool:
+        for path in (self.doc, self.folder / "config.yml"):
+            old = git("show", f"HEAD:{path.relative_to(ROOT)}")
+            if old is None or self.fixed(path, old) != self.fixed(path, path.read_text()):
+                return False
+        return True
+
+
+def seeds_of(value) -> list[int]:
+    """``[0, 1]`` or a range such as ``20-49`` (both ends included)."""
+    if isinstance(value, str):
+        first, last = value.split("-")
+        return list(range(int(first), int(last) + 1))
+    return [int(v) for v in value]
+
+
+def alive(pid) -> bool:
+    try:
+        os.kill(int(pid), 0)
+        return True
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def row_of(run: Path) -> dict:
+    info = json.loads((run / "run.json").read_text())
+    status = info["status"]
+    if status == "running" and not alive(info.get("pid")):
+        status = "interrupted"
+    agy = info.get("agy") or {}
+    if not agy and info.get("tokens"):  # HexaShell's count: its prompt tokens include the cached ones
+        t = info["tokens"]
+        agy = {"input_tokens": t["prompt"] - t["cached"], "cache_read_tokens": t["cached"],
+               "output_tokens": t["completion"], "thinking_tokens": t["reasoning"]}
+    video = json.loads((run / "video.json").read_text()) if (run / "video.json").exists() else None
+    row = {"run": run.name, "status": status, "input_tokens": agy.get("input_tokens"),
+           "cached_tokens": agy.get("cache_read_tokens"), "output_tokens": agy.get("output_tokens"),
+           "thinking_tokens": agy.get("thinking_tokens"), "video": "yes" if video else "no",
+           "video_source": (video or {}).get("source"), "trace": "yes" if (run / "trace.json").exists() else "no",
+           "note": info.get("exception")}
+    for name in COLUMNS:
+        if name not in row:
+            row[name] = info.get(name)
+    return {k: "" if row.get(k) is None else str(row[k]) for k in COLUMNS}
+
+
+def counted(rows: list[dict]) -> dict[tuple[str, str, str], dict]:
+    """The runs that count: for each condition, task and seed the first that ended without a system error."""
+    out: dict = {}
+    for row in rows:
+        if row["status"] == "ok" and row["draft"] != "True":
+            out.setdefault((row["condition"], row["task"], row["seed"]), row)
+    return out
+
+
+def studies() -> list[Path]:
+    return sorted(p for p in HERE.glob("E[0-9]*_*") if (p / "EXPERIMENTS.md").exists())
+
+
+def parts(study: Path) -> list[Experiment]:
+    return [Experiment(p) for p in sorted(study.glob("E[0-9]*_[0-9]*_*")) if (p / "config.yml").exists()]
+
+
+def find(name: str) -> Experiment:
+    hits = [e for s in studies() for e in parts(s) if name in (e.name, e.id)]
+    if len(hits) != 1:
+        sys.exit(f"no experiment {name}; there are: " + ", ".join(e.id for s in studies() for e in parts(s)))
+    return hits[0]
+
+
+def select(name: str | None) -> list[tuple[Path, list[Experiment]]]:
+    """The studies and experiments a command is about: all, those of a study (E01), or one experiment (E01_02)."""
+    for study in studies():
+        if name in (study.name, study.name.split("_")[0]):
+            return [(study, parts(study))]
+    if name:
+        exp = find(name)
+        return [(exp.study, [exp])]
+    return [(study, parts(study)) for study in studies()]
+
+
+# -- commands ----------------------------------------------------------------------------------------
+def fill(folder: Path, templates: dict[str, str], name: str, title: str) -> None:
+    folder.mkdir()
+    for source, target in templates.items():
+        text = (COMMON / "template" / source).read_text()
+        (folder / target).write_text(text.replace("{{NAME}}", name).replace("{{TITLE}}", title)
+                                     .replace("{{BEGIN}}", BEGIN).replace("{{END}}", END))
+
+
+def slug(text: str) -> str:
+    if not re.fullmatch(r"[a-z][a-z0-9_]*", text):
+        sys.exit("a name has lower-case letters, digits and _")
+    return text
+
+
+def new_study(args) -> None:
+    number = 1 + max([int(p.name.split("_")[0][1:]) for p in HERE.glob("E[0-9]*_*")], default=0)
+    name = f"E{number:02d}_{slug(args.name)}_{time.strftime('%y%m%d')}"
+    fill(HERE / name, {"study.md": "EXPERIMENTS.md"}, f"E{number:02d}", args.title)
+    print(f"experiments/{name}: write the questions, then `exp new E{number:02d} NAME TITLE`")
+
+
+def new(args) -> None:
+    study = [p for p in studies() if args.study in (p.name, p.name.split("_")[0])]
+    if not study:
+        sys.exit(f"no study {args.study}")
+    prefix = study[0].name.split("_")[0]
+    number = 1 + max([int(p.name.split("_")[1]) for p in study[0].glob(f"{prefix}_[0-9]*_*")], default=0)
+    name = f"{prefix}_{number:02d}_{slug(args.name)}"
+    fill(study[0] / name, {"experiment.md": "EXPERIMENTS.md", "config.yml": "config.yml"}, f"{prefix}_{number:02d}",
+         args.title)
+    print(f"{(study[0] / name).relative_to(ROOT)}: write the method and config.yml, commit them, then "
+          f"`exp run {prefix}_{number:02d}`")
+
+
+def in_harness(command: list[str], log: Path, bench: bool = False) -> int:
+    """Run a command with HexaShell's settings; ``bench``: in the simulator's Python instead of the policy's."""
+    python = "$HEXASHELL_ROBOCASA_PYTHON -W ignore" if bench else "$HEXASHELL_PYTHON"
+    line = f"source config/env.sh && {'source $HEXASHELL_ROBOCASA_ENV && ' if bench else ''}exec {python} "
+    env = os.environ | {"PYTHONPATH": str(HEXASHELL), "HEXASHELL_ENV": ""}
+    env.pop("VIRTUAL_ENV", None)
+    with log.open("ab") as out:
+        return subprocess.run(["bash", "-c", line + shlex.join(command)], cwd=HEXASHELL, env=env, stdout=out,
+                              stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL).returncode
+
+
+def make_video(run: Path) -> str:
+    """Draw the run's video. A run without recorded states is replayed from its cells first, and the video says so."""
+    info = json.loads((run / "run.json").read_text())
+    label, source = info["condition"], "recorded"
+    states = run / "sim" / "states.bin"
+    if not states.exists():
+        cells = sorted((run / "record").glob("*/cells/*.py"))
+        if not cells:
+            return "no recorded states and no cells"
+        script, replay = run / "cells_script.py", run / "replay"
+        script.write_text("".join(f"# %% {c.stem}\n{c.read_text().rstrip()}\n" for c in cells))
+        if not (replay / "sim" / "states.bin").exists():
+            if replay.exists():
+                return f"{replay} is there but has no states; look at it and remove it"
+            command = [str(COMMON / "run_episode.py"), "--run-dir", str(replay), "--task", info["task"], "--seed",
+                       str(info["seed"]), "--model", info["model"], "--script", str(script)]
+            in_harness(command, run / "replay.log")
+        again = json.loads((replay / "run.json").read_text())
+        if (again.get("step"), again.get("success")) != (info.get("step"), info.get("success")):
+            return f"the replay differs: step {again.get('step')}, success {again.get('success')}"
+        label, source = f"{label} (replay)", "replay"
+        for name in ("sim",):
+            shutil.copytree(replay / name, run / name)
+    code = in_harness([str(COMMON / "render_video.py"), str(run), "--label", label], run / "video.log", bench=True)
+    if code != 0 or not (run / "video.json").exists():
+        return f"drawing failed, see {run / 'video.log'}"
+    facts = json.loads((run / "video.json").read_text()) | {"source": source}
+    (run / "video.json").write_text(json.dumps(facts, indent=1) + "\n")
+    return ""
+
+
+def make_trace(run: Path) -> str:
+    """trace.json and trace.md: everything about the run in the one format all experiments read."""
+    code = in_harness([str(COMMON / "make_trace.py"), str(run)], run / "trace.log")
+    return "" if code == 0 else f"no trace, see {run / 'trace.log'}"
+
+
+def answers(url: str) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=10) as reply:
+            return reply.status == 200
+    except OSError:
+        return False
+
+
+def agy_quota() -> dict[str, tuple[float, float]]:
+    """What is left of agy's Gemini limits: {"weekly" / "5h": (fraction, seconds until it refills)}."""
+    done = subprocess.run(["agy", "usage", "--json"], capture_output=True, text=True, timeout=120)
+    out = {}
+    for group in json.loads(done.stdout)["command"]["data"]["groups"]:
+        for bucket in group["buckets"] if group["name"].startswith("Gemini") else []:
+            reset = bucket.get("reset_time")
+            wait = datetime.fromisoformat(reset).timestamp() - time.time() if reset else 0.0
+            out[bucket["window"]] = (bucket["remaining_fraction"], max(0.0, wait))
+    return out
+
+
+def wait_for_quota(jobs: int, say) -> str:
+    """Before an episode: waits for the 5-hour limit to refill; returns a reason to stop when the weekly one is used
+    up. An episode must not start that the limit would cut off."""
+    while True:
+        try:
+            left = agy_quota()
+        except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as exc:
+            say(f"agy's limits could not be read ({type(exc).__name__}); going on")
+            return ""
+        if left["weekly"][0] < 0.02 * jobs:
+            return f"agy's weekly limit is at {left['weekly'][0]:.1%}; it refills in {left['weekly'][1] / 3600:.0f} h"
+        if left["5h"][0] >= 0.05 * jobs:
+            return ""
+        say(f"agy's 5-hour limit is at {left['5h'][0]:.1%}: waiting {left['5h'][1] / 60:.0f} min")
+        time.sleep(min(1800.0, left["5h"][1] + 60))
+
+
+def harness_commit() -> str:
+    done = subprocess.run(["git", "-C", str(HEXASHELL), "rev-parse", "HEAD"], capture_output=True, text=True)
+    return done.stdout.strip()
+
+
+def run(args) -> None:
+    exp = find(args.name)
+    c = exp.config
+    if c["status"] == "done":
+        sys.exit(f"{exp.name} is done; a changed or repeated condition gets a new experiment number")
+    draft = args.draft
+    if c.get("blocked") and not args.dry_run:
+        sys.exit(f"{exp.name} cannot run yet: {c['blocked']}")
+    if not draft and not args.dry_run and not exp.method_committed():
+        sys.exit("commit the method (EXPERIMENTS.md up to 결과, config.yml) before running, or use --draft for a trial "
+                 "that does not count")
+    if not args.dry_run and subprocess.run([str(HARNESS / "setup.sh"), "--check"]).returncode != 0:
+        sys.exit("the harness is not in its locked state")
+    if c.get("sam3_url") and not args.dry_run and not answers(c["sam3_url"] + "/health"):
+        sys.exit(f"no SAM 3 service on {c['sam3_url']}: start it with HexaShell's scripts/sam3_service.sh")
+    done = counted(exp.rows())
+    todo = [(cond, task, seed) for cond, task, seed in exp.cells()
+            if (args.condition in (None, cond)) and (args.task in (None, task)) and (args.seed in (None, seed))
+            and (draft or (cond, task, str(seed)) not in done)][: args.limit]
+    print(f"{exp.name}: {len(todo)} runs to do, {len(done)} of {len(exp.cells())} done", flush=True)
+    if args.dry_run:
+        for item in todo:
+            print("  ", *item)
+        return
+    commit = (git("rev-parse", "HEAD") or "").strip()
+    stop, failures, lock, gate, halted = threading.Event(), [0], threading.Lock(), threading.Lock(), []
+
+    def one(item: tuple[str, str, int]) -> None:
+        cond, task, seed = item
+        if c["via"] == "agy" and not stop.is_set():
+            with gate:  # one at a time asks and waits
+                reason = "" if stop.is_set() else wait_for_quota(args.jobs, lambda text: print(text, flush=True))
+                if reason:
+                    halted.append(reason)
+                    stop.set()
+        if stop.is_set():
+            return
+        folder = exp.runs_dir / f"{time.strftime('%Y%m%d_%H%M%S')}_{cond}_{task}_s{seed}"
+        exp.runs_dir.mkdir(parents=True, exist_ok=True)
+        meta = {"experiment": exp.name, "condition": cond, "draft": draft, "commit": commit,
+                "harness_commit": harness_commit()}
+        command = [str(COMMON / "run_episode.py"), "--run-dir", str(folder), "--meta", json.dumps(meta), "--task", task,
+                   "--seed", str(seed), "--via", c["via"], "--model", c["model"], "--effort", c["effort"], "--minutes",
+                   str(c["minutes"])]
+        if c["via"] == "api":
+            command += ["--api-base", c["api_base"]]
+        if c.get("turns"):
+            command += ["--turns", str(c["turns"])]
+        if c.get("sam3_url"):
+            command += ["--sam3-url", c["sam3_url"]]
+        for name, value in ((c["conditions"][cond] or {}).get("set") or {}).items():
+            command += ["--set", f"{name}={value}"]
+        log = exp.runs_dir / f"{folder.name}.log"
+        in_harness(command, log)
+        if folder.exists():
+            log.rename(folder / "run.log")
+        problem = f"did not start, see {log}"
+        if (folder / "run.json").exists():
+            problem = " ".join(p for p in (make_trace(folder), make_video(folder)) if p)
+        row = row_of(folder) if (folder / "run.json").exists() else {}
+        with lock:
+            failures[0] = 0 if row.get("status") == "ok" else failures[0] + 1
+            if failures[0] >= 3:
+                stop.set()
+        print(f"{folder.name}: {row.get('status', 'error')} success={row.get('success')} step={row.get('step')} "
+              f"{row.get('seconds')} s {problem}", flush=True)
+
+    with ThreadPoolExecutor(args.jobs) as pool:
+        list(pool.map(one, todo))
+    if stop.is_set():
+        print("stopped: " + (halted[0] if halted else "3 runs in a row ended in a system error"))
+    report_one(exp)
+    report_study(exp.study)
+    if stop.is_set():
+        sys.exit(1)
+
+
+def video(args) -> None:
+    bad = 0
+    for exp in [e for _, exps in select(args.name) for e in exps]:
+        for path in sorted(exp.runs_dir.glob("*/run.json")):
+            if (path.parent / "video.json").exists() or row_of(path.parent)["status"] == "running":
+                continue
+            problem = make_video(path.parent)
+            bad += bool(problem)
+            print(f"{path.parent.name}: {problem or 'video.mp4'}")
+    sys.exit(1 if bad else 0)
+
+
+def trace(args) -> None:
+    """Again for every run: the traces are made from the record, so a better converter can be applied to old runs."""
+    todo = [p.parent for _, exps in select(args.name) for e in exps for p in sorted(e.runs_dir.glob("*/run.json"))]
+    todo = [run for run in todo if row_of(run)["status"] != "running"]
+    with ThreadPoolExecutor(4) as pool:
+        found = [p for p in pool.map(make_trace, todo) if p]
+    print(f"{len(todo) - len(found)} traces", *found, sep="\n")
+    sys.exit(1 if found else 0)
+
+
+# -- results -------------------------------------------------------------------------------------------
+def csv_text(rows: list[dict]) -> str:
+    out = io.StringIO()
+    writer = csv.DictWriter(out, COLUMNS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return out.getvalue()
+
+
+def wilson(k: int, n: int) -> tuple[float, float]:
+    z = 1.959964
+    p, d = k / n, 1 + z * z / n
+    mid, half = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def mcnemar(b: int, c: int) -> float:
+    """Exact two-sided p for b and c pairs that only one side solved."""
+    n = b + c
+    return min(1.0, 2 * sum(math.comb(n, k) for k in range(min(b, c) + 1)) / 2 ** n) if n else 1.0
+
+
+def number(row: dict, name: str) -> float:
+    return float(row[name] or 0)
+
+
+def summary(exp: Experiment, rows: list[dict]) -> str:
+    """The result tables, in Markdown, from the rows of results.csv only."""
+    runs = counted(rows)
+    conditions = list(exp.config["conditions"])
+    out = [f"반영된 실행 {len(runs)}/{len(exp.cells())}개, 전체 시도 {len(rows)}개 (시스템 오류·중단 "
+           f"{sum(r['status'] in ('error', 'interrupted') for r in rows)}개, 예비 "
+           f"{sum(r['draft'] == 'True' for r in rows)}개).", ""]
+    if not runs:
+        return "\n".join(out).strip()
+    out += ["| 조건 | 성공 | 성공률 (95% CI) | 스텝 중앙값 | 셀 중앙값 | 시간 중앙값 (초) | 새 입력 토큰 평균 | 캐시 토큰 평균 | 출력 토큰 평균 |",
+            "|---|---|---|---|---|---|---|---|---|"]
+    for cond in conditions:
+        mine = [r for (c, _, _), r in runs.items() if c == cond]
+        if not mine:
+            out.append(f"| {cond} | 0/0 | | | | | | | |")
+            continue
+        k, n = sum(r["success"] == "True" for r in mine), len(mine)
+        low, high = wilson(k, n)
+        mid = [statistics.median(number(r, name) for r in mine) for name in ("step", "turns", "seconds")]
+        mean = [statistics.fmean(number(r, name) for r in mine)
+                for name in ("input_tokens", "cached_tokens", "output_tokens")]
+        out.append(f"| {cond} | {k}/{n} | {100 * k / n:.1f}% ({100 * low:.0f}–{100 * high:.0f}) | {mid[0]:.0f} | "
+                   f"{mid[1]:.0f} | {mid[2]:.0f} | " + " | ".join(f"{v:,.0f}" for v in mean) + " |")
+    if len(conditions) > 1:
+        first = conditions[0]
+        out += ["", f"같은 태스크·시드끼리 `{first}`와 비교 (정확 McNemar):", "",
+                "| 조건 | 짝 | 이 조건만 성공 | 기준만 성공 | 차이 (pp) | p |", "|---|---|---|---|---|---|"]
+        for cond in conditions[1:]:
+            pairs = [(r["success"] == "True", runs[(first, t, s)]["success"] == "True")
+                     for (c, t, s), r in runs.items() if c == cond and (first, t, s) in runs]
+            b, c = sum(x and not y for x, y in pairs), sum(y and not x for x, y in pairs)
+            gap = f"{100 * (b - c) / len(pairs):+.1f}" if pairs else ""
+            out.append(f"| {cond} | {len(pairs)} | {b} | {c} | {gap} | {mcnemar(b, c):.3g} |")
+    if len(exp.config["tasks"]) > 1:
+        out += ["", "| 태스크 | " + " | ".join(conditions) + " |", "|---|" + "---|" * len(conditions)]
+        for task in exp.config["tasks"]:
+            marks = []
+            for cond in conditions:
+                mine = [r["success"] == "True" for (c, t, _), r in runs.items() if (c, t) == (cond, task)]
+                marks.append(f"{sum(mine)}/{len(mine)}")
+            out.append(f"| {task} | " + " | ".join(marks) + " |")
+    return "\n".join(out)
+
+
+def with_block(text: str, block: str) -> str:
+    if BEGIN not in text or END not in text:
+        sys.exit("EXPERIMENTS.md has lost its result markers")
+    head, rest = text.split(BEGIN, 1)
+    return f"{head}{BEGIN}\n{block}\n{END}{rest.split(END, 1)[1]}"
+
+
+def pick_videos(exp: Experiment, rows: list[dict]) -> list[dict]:
+    """The runs shown in Git: those named in config.yml, else whole groups of the same task and seed, first the
+    groups in which the conditions differ, then a new task before a second seed."""
+    ready = {r["run"]: r for r in rows if r["video"] == "yes" and r["status"] == "ok" and r["draft"] != "True"}
+    named = exp.config.get("videos") or []
+    if named:
+        return [ready[name] for name in named if name in ready][:MAX_VIDEOS]
+    groups: dict = {}
+    for (_, task, seed), row in counted(rows).items():
+        if row["run"] in ready:
+            groups.setdefault((task, seed), []).append(row)
+    picked, tasks = [], {}
+    order = sorted(groups, key=lambda g: (len({r["success"] for r in groups[g]}) < 2, -len(groups[g]), int(g[1]), g[0]))
+    while order:
+        order.sort(key=lambda g: tasks.get(g[0], 0))
+        group = order.pop(0)
+        tasks[group[0]] = tasks.get(group[0], 0) + 1
+        if len(picked) + len(groups[group]) <= MAX_VIDEOS:
+            picked += groups[group]
+    return picked
+
+
+def copy_videos(exp: Experiment, rows: list[dict]) -> None:
+    picked = {r["run"]: r for r in pick_videos(exp, rows)}
+    exp.videos.mkdir(exist_ok=True)
+    have = {p.stem for p in exp.videos.glob("*.mp4")}
+    for name in have - set(picked):  # copies: the originals stay in runs/
+        if (exp.runs_dir / name / "video.mp4").exists():
+            for suffix in (".mp4", ".jpg", ".json"):
+                (exp.videos / f"{name}{suffix}").unlink(missing_ok=True)
+    for name, row in picked.items():
+        source = exp.runs_dir / name
+        if not (source / "video.mp4").exists():
+            continue
+        cells = [{"cell": cell["cell"], "from": cell["step_before"], "to": cell["step_after"],
+                  "thinking": turn["thinking"] or "", "text": turn["text"], "code": cell["code"],
+                  "output": (cell["output"] or "")[:2000], "error": (cell["error"] or "")[:1000]}
+                 for turn in json.loads((source / "trace.json").read_text())["turns"] for cell in turn["cells"]]
+        facts = json.loads((source / "video.json").read_text())
+        shutil.copyfile(source / "video.mp4", exp.videos / f"{name}.mp4")
+        shutil.copyfile(source / "thumb.jpg", exp.videos / f"{name}.jpg")
+        (exp.videos / f"{name}.json").write_text(json.dumps(
+            {"run": name, "fps": facts["fps"], "source": facts["source"], "cells": cells}, indent=1,
+            ensure_ascii=False) + "\n")
+
+
+STYLE = """
+:root{--bg:#fbfbfa;--ink:#1d2127;--dim:#666f7a;--line:#dfe2e6;--card:#fff;--good:#1b7f45;--bad:#b3402a;--link:#1f5fb4}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e6e9ed;--dim:#98a1ad;--line:#2c323a;--card:#1b1f25;
+--good:#5cc98a;--bad:#ef8a72;--link:#8ab8f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 "Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 80px}h1{font-size:28px;line-height:1.3;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:16px;margin:24px 0 8px}
+a{color:var(--link)}.dim{color:var(--dim)}.wide{overflow-x:auto}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc td{white-space:normal}code{font-size:.9em}pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;
+padding:10px;overflow-x:auto;font-size:12px;line-height:1.5;margin:6px 0}.pair{display:grid;gap:16px;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}figure{margin:0;background:var(--card);
+border:1px solid var(--line);border-radius:6px;overflow:hidden}video{display:block;width:100%;background:#000}
+figcaption{padding:10px 12px;font-size:14px}.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+details{font-size:14px}summary{cursor:pointer;padding:4px 0}.said{margin:6px 0}.cell{border-top:1px solid var(--line);padding:6px 0}
+button{font:inherit;font-size:13px;color:var(--link);background:none;border:1px solid var(--line);border-radius:4px;
+padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:2px solid var(--link)}
+"""
+SCRIPT = """
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;
+const v=b.closest('figure').querySelector('video');v.currentTime=+b.dataset.t;v.play();v.scrollIntoView({block:'nearest'})})
+"""
+
+
+def outcome(row: dict) -> str:
+    if row["status"] != "ok":
+        return f'<span class="dim">{html.escape(row["status"])}</span>'
+    return '<span class="good">성공</span>' if row["success"] == "True" else '<span class="bad">실패</span>'
+
+
+def figure(exp: Experiment, row: dict, base: str = "") -> str:
+    esc, name = html.escape, row["run"]
+    facts = json.loads((exp.videos / f"{name}.json").read_text())
+    cells = []
+    for cell in facts["cells"]:
+        moved = f"스텝 {cell['from']}→{cell['to']}" if cell["to"] != cell["from"] else "움직임 없음"
+        result = f"<pre>{esc(cell['output'])}</pre>" if cell["output"] else ""
+        error = f'<pre class="bad">{esc(cell["error"])}</pre>' if cell["error"] else ""
+        said = "".join(f'<p class="said"><span class="dim">{label}</span> {esc(cell[key])}</p>'
+                       for key, label in (("thinking", "생각"), ("text", "글")) if cell.get(key))
+        cells.append(f'<div class="cell"><button data-t="{cell["from"] / facts["fps"]:.2f}">셀 {cell["cell"]}</button> '
+                     f'<span class="dim">{moved}</span>{said}<pre>{esc(cell["code"])}</pre>{result}{error}</div>')
+    replay = " · 저장된 코드를 다시 실행해 만든 영상" if facts["source"] == "replay" else ""
+    return (f'<figure><video controls preload="none" muted playsinline poster="{base}videos/{esc(name)}.jpg" '
+            f'src="{base}videos/{esc(name)}.mp4"></video><figcaption><b>{esc(row["condition"])}</b> · {outcome(row)} · '
+            f'{esc(row["step"])}스텝 · 셀 {esc(row["turns"])}개 · {number(row, "seconds"):.0f}초'
+            f'<span class="dim">{replay}</span><details><summary>모델의 생각, 코드, 출력</summary>{"".join(cells)}'
+            f'</details></figcaption></figure>')
+
+
+STATUS = {"planned": "계획", "running": "진행 중", "done": "완료"}
+
+
+def to_html(doc: str) -> str:
+    return markdown.markdown(re.sub(r"^# .*\n", "", doc, count=1), extensions=["tables", "fenced_code", "sane_lists"])
+
+
+def page(title: str, line: str, body: str) -> str:
+    return f"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title)}</title><style>{STYLE}</style></head><body><main>
+<h1>{html.escape(title)}</h1><p class="dim">{line}</p>
+{body}
+</main><script>{SCRIPT}</script></body></html>
+"""
+
+
+def video_groups(exp: Experiment, rows: list[dict], base: str = "", limit: int | None = None) -> str:
+    """The example videos, side by side for the same task and seed."""
+    by_run = {r["run"]: r for r in rows}
+    groups: dict = {}
+    for path in sorted(exp.videos.glob("*.mp4")):
+        if path.stem in by_run:
+            row = by_run[path.stem]
+            groups.setdefault((row["task"], int(row["seed"])), []).append(row)
+    order, out = list(exp.config["conditions"]), []
+    for (task, seed), group in sorted(groups.items())[:limit]:
+        group.sort(key=lambda r: order.index(r["condition"]) if r["condition"] in order else 99)
+        out.append(f"<h3>{html.escape(task)} · 시드 {seed}</h3><div class=\"pair\">"
+                   + "".join(figure(exp, r, base) for r in group) + "</div>")
+    return "".join(out)
+
+
+VIDEO_NOTE = ('<p class="dim">왼쪽 카메라, 오른쪽 카메라, 손목 카메라. 로봇의 실제 속도이며 모델이 생각한 시간은 빠져 있다.</p>')
+
+
+def report_html(exp: Experiment, rows: list[dict], doc: str) -> str:
+    esc = html.escape
+    keys = ("condition", "task", "seed", "attempt", "step", "turns", "seconds", "end")
+    runs = f"../../../runs/{exp.study.name}/{exp.name}"
+    table = "".join(
+        "<tr>" + "".join(f"<td>{esc(r[k])}</td>" for k in keys) + f"<td>{outcome(r)}</td><td>"
+        + (f'<a href="{runs}/{esc(r["run"])}/video.mp4">영상</a>' if r["video"] == "yes" else "없음")
+        + f"</td><td>{esc(r['note'])}</td></tr>" for r in rows)
+    line = (f'<a href="../report.html">{esc(exp.study.name)}</a> · {STATUS[exp.config["status"]]} · 모델 '
+            f'{esc(exp.config["model"])}, effort {esc(exp.config["effort"])}, {esc(exp.config["via"])} · {esc(exp.config["bench"])}')
+    return page(f"{exp.id}. {exp.config['title']}", line, f"""<h2>예시 영상</h2>{VIDEO_NOTE}
+{video_groups(exp, rows) or "<p>아직 없음</p>"}
+<div class="doc wide">{to_html(doc)}</div>
+<h2>모든 실행</h2><p class="dim">이 표의 영상 링크는 실행한 컴퓨터의 runs/ 폴더를 가리킨다.</p>
+<div class="wide"><table><tr><th>조건</th><th>태스크</th><th>시드</th><th>시도</th><th>스텝</th><th>셀</th><th>초</th><th>종료</th>
+<th>결과</th><th>영상</th><th>비고</th></tr>{table}</table></div>""")
+
+
+def study_outputs(study: Path) -> dict[Path, str]:
+    """The study's list of experiments and its page, which gathers their results and example videos."""
+    lines = ["| 하위 실험 | 상태 | 반영된 실행 | 조건별 성공 |", "|---|---|---|---|"]
+    sections = []
+    for exp in parts(study):
+        rows = exp.rows()
+        runs = counted(rows)
+        marks = []
+        for cond in exp.config["conditions"]:
+            mine = [r["success"] == "True" for (c, _, _), r in runs.items() if c == cond]
+            marks.append(f"{cond} {sum(mine)}/{len(mine)}")
+        lines.append(f"| [{exp.id} {exp.config['title']}]({exp.name}/EXPERIMENTS.md) | {STATUS[exp.config['status']]} | "
+                     f"{len(runs)}/{len(exp.cells())} | {', '.join(marks)} |")
+        sections.append(f'<h2><a href="{exp.name}/report.html">{exp.id}. {html.escape(exp.config["title"])}</a></h2>'
+                        f'<div class="wide">{to_html(summary(exp, rows))}</div>'
+                        + video_groups(exp, rows, f"{exp.name}/", 3))
+    doc = with_block((study / "EXPERIMENTS.md").read_text(), "\n".join(lines))
+    title = doc.splitlines()[0].lstrip("# ")
+    links = to_html(doc).replace("/EXPERIMENTS.md\"", "/report.html\"")
+    return {study / "EXPERIMENTS.md": doc, study / "report.html": page(
+        title, html.escape(study.name), f'<div class="doc wide">{links}</div><h2>하위 실험의 결과와 영상</h2>{VIDEO_NOTE}'
+        + "".join(sections))}
+
+
+def report_study(study: Path) -> None:
+    for path, text in study_outputs(study).items():
+        path.write_text(text)
+    print((study / "report.html").relative_to(ROOT))
+
+
+def outputs(exp: Experiment) -> dict[Path, str]:
+    """The generated files, from the runs and the copied videos."""
+    rows = exp.rows()
+    doc = with_block(exp.doc.read_text(), summary(exp, rows))
+    return {exp.folder / "results.csv": csv_text(rows), exp.doc: doc,
+            exp.folder / "report.html": report_html(exp, rows, doc)}
+
+
+def report_one(exp: Experiment) -> None:
+    copy_videos(exp, exp.rows())
+    for path, text in outputs(exp).items():
+        path.write_text(text)
+    print(f"{(exp.folder / 'report.html').relative_to(ROOT)}: {len(exp.rows())} runs, "
+          f"{len(list(exp.videos.glob('*.mp4')))} videos")
+
+
+def report(args) -> None:
+    for study, exps in select(args.name):
+        for exp in exps:
+            report_one(exp)
+        report_study(study)
+
+
+# -- check -------------------------------------------------------------------------------------------------
+def frames(path: Path) -> int:
+    done = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=nb_frames",
+                           "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    return int(done.stdout.strip() or 0) if done.returncode == 0 else 0
+
+
+def sections_of(doc: Path) -> dict[str, str]:
+    sections = {}
+    for part in re.split(r"^## ", re.sub(r"<!--.*?-->", "", doc.read_text(), flags=re.S), flags=re.M)[1:]:
+        head, _, body = part.partition("\n")
+        sections[head.split(" ")[0].strip()] = body.strip()
+    return sections
+
+
+def study_problems(study: Path) -> list[str]:
+    sections = sections_of(study / "EXPERIMENTS.md")
+    out = [f"EXPERIMENTS.md: section {n} is missing or not written" for n in METHOD
+           if not sections.get(n) or TODO_MARK in sections[n]]
+    out += [f"EXPERIMENTS.md: no section {n}" for n in AFTER if n not in sections]
+    return out + [f"{path.name} is out of date: run `exp report {study.name.split('_')[0]}`"
+                  for path, wanted in study_outputs(study).items() if not path.exists() or path.read_text() != wanted]
+
+
+def problems(exp: Experiment) -> list[str]:
+    out, sections = [], sections_of(exp.doc)
+    status = exp.config.get("status")
+    if status not in ("planned", "running", "done"):
+        out.append(f"config.yml: status {status!r}")
+    need = METHOD + AFTER if status == "done" else METHOD
+    for name in METHOD + AFTER:
+        if name not in sections:
+            out.append(f"EXPERIMENTS.md: no section {name}")
+        elif name in need and status != "planned" and (not sections[name] or TODO_MARK in sections[name]):
+            out.append(f"EXPERIMENTS.md: section {name} is not written")
+    for path, wanted in outputs(exp).items():
+        if not path.exists() or path.read_text() != wanted:
+            out.append(f"{path.name} is out of date: run `exp report {exp.id}`")
+    rows = exp.rows()
+    if status == "done":
+        missing = [c for c in exp.cells() if (c[0], c[1], str(c[2])) not in counted(rows)]
+        if missing:
+            out.append(f"{len(missing)} runs of the design are missing, e.g. {missing[0]}")
+    for row in rows:
+        if row["status"] == "ok" and row["video"] != "yes":
+            out.append(f"{row['run']}: no video (`exp video`)")
+        if row["status"] == "ok" and row["trace"] != "yes":
+            out.append(f"{row['run']}: no trace (`exp trace`)")
+        path = exp.runs_dir / row["run"] / "video.mp4"
+        if row["video"] == "yes" and path.parent.exists():
+            if not path.exists():
+                out.append(f"{row['run']}: video.mp4 is gone")
+            else:
+                facts = json.loads(path.with_suffix(".json").read_text())
+                if frames(path) != facts["frames"] or (row["status"] == "ok" and str(facts["steps"]) != row["step"]):
+                    out.append(f"{row['run']}: the video does not cover the run's {row['step']} steps")
+    sizes = {p.name: p.stat().st_size / 1e6 for p in exp.videos.glob("*.mp4")}
+    out += [f"videos/{n} is {mb:.1f} MB (limit {MAX_VIDEO_MB})" for n, mb in sizes.items() if mb > MAX_VIDEO_MB]
+    if sum(sizes.values()) > MAX_VIDEOS_MB:
+        out.append(f"videos/ is {sum(sizes.values()):.0f} MB (limit {MAX_VIDEOS_MB})")
+    if any(r["video"] == "yes" for r in counted(rows).values()) and not sizes:
+        out.append("videos/ has no example")
+    return out
+
+
+def check(args) -> None:
+    bad = 0
+    for study, exps in select(args.name):
+        for name, found in [(study.name, study_problems(study)), *((f"  {e.name}", problems(e)) for e in exps)]:
+            bad += len(found)
+            print(f"{'ok  ' if not found else 'FAIL'} {name}")
+            for text in found:
+                print("       -", text)
+    if not (HERE / "TODO.md").exists():
+        bad += 1
+        print("FAIL TODO.md is missing")
+    if not args.no_harness:
+        bad += subprocess.run([str(HARNESS / "setup.sh"), "--check"]).returncode != 0
+    sys.exit(1 if bad else 0)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(required=True)
+    p = sub.add_parser("new-study")
+    p.add_argument("name")
+    p.add_argument("title")
+    p.set_defaults(do=new_study)
+    p = sub.add_parser("new")
+    p.add_argument("study")
+    p.add_argument("name")
+    p.add_argument("title")
+    p.set_defaults(do=new)
+    p = sub.add_parser("run")
+    p.add_argument("name")
+    p.add_argument("--condition")
+    p.add_argument("--task")
+    p.add_argument("--seed", type=int)
+    p.add_argument("--limit", type=int)
+    p.add_argument("--jobs", type=int, default=1, help="episodes at the same time")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--draft", action="store_true", help="a trial before the method is fixed; kept, never counted")
+    p.set_defaults(do=run)
+    for name, do in (("video", video), ("trace", trace), ("report", report), ("check", check)):
+        p = sub.add_parser(name)
+        p.add_argument("name", nargs="?")
+        p.set_defaults(do=do)
+        if do is check:
+            p.add_argument("--no-harness", action="store_true", help="skip the comparison of HexaShell with its lock")
+    args = ap.parse_args()
+    args.do(args)
+
+
+if __name__ == "__main__":
+    main()

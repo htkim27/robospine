@@ -1,0 +1,19 @@
+title: "원본 검색과 NexusSum 요약의 본 비교"
+status: planned            # planned, running, done (a done experiment cannot be run again)
+blocked: "E01_04 판정"
+bench: "RoboCasa365 (pretrain50)"
+via: agy                   # agy, or api with api_base: https://...
+model: gemini-4-neon
+effort: low
+turns:                     # empty: HexaShell's own limit (60 replies atomic, 100 composite)
+minutes: 120               # HexaShell's own limit
+sam3_url: http://127.0.0.1:18300
+tasks: [KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw, WaffleReheat, WashLettuce, LoadDishwasher, GetToastedBread, ArrangeTea]
+seeds: 20-49
+conditions:                # the first is the baseline of the paired comparison
+  A_none: {}               # B, C and D get their settings when the note builder is written
+  B_raw: {}
+  C_nexussum: {}
+  D_oracle: {}
+  E_simple: {}
+videos: []                 # runs shown in Git; empty: chosen by `exp report`

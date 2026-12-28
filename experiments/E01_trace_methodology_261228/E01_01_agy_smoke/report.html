@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E01_01. agy로 HexaShell을 끝까지 돌릴 수 있는가</title><style>
+:root{--bg:#fbfbfa;--ink:#1d2127;--dim:#666f7a;--line:#dfe2e6;--card:#fff;--good:#1b7f45;--bad:#b3402a;--link:#1f5fb4}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e6e9ed;--dim:#98a1ad;--line:#2c323a;--card:#1b1f25;
+--good:#5cc98a;--bad:#ef8a72;--link:#8ab8f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 "Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 80px}h1{font-size:28px;line-height:1.3;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:16px;margin:24px 0 8px}
+a{color:var(--link)}.dim{color:var(--dim)}.wide{overflow-x:auto}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc td{white-space:normal}code{font-size:.9em}pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;
+padding:10px;overflow-x:auto;font-size:12px;line-height:1.5;margin:6px 0}.pair{display:grid;gap:16px;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}figure{margin:0;background:var(--card);
+border:1px solid var(--line);border-radius:6px;overflow:hidden}video{display:block;width:100%;background:#000}
+figcaption{padding:10px 12px;font-size:14px}.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+details{font-size:14px}summary{cursor:pointer;padding:4px 0}.said{margin:6px 0}.cell{border-top:1px solid var(--line);padding:6px 0}
+button{font:inherit;font-size:13px;color:var(--link);background:none;border:1px solid var(--line);border-radius:4px;
+padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:2px solid var(--link)}
+</style></head><body><main>
+<h1>E01_01. agy로 HexaShell을 끝까지 돌릴 수 있는가</h1><p class="dim"><a href="../report.html">E01_trace_methodology_261228</a> · 완료 · 모델 gemini-4-neon, effort low, agy · RoboCasa365 (pretrain50)</p>
+<h2>예시 영상</h2><p class="dim">왼쪽 카메라, 오른쪽 카메라, 손목 카메라. 로봇의 실제 속도이며 모델이 생각한 시간은 빠져 있다.</p>
+<h3>KettleBoiling · 시드 0</h3><div class="pair"><figure><video controls preload="none" muted playsinline poster="videos/20261228_234027_none_KettleBoiling_s0.jpg" src="videos/20261228_234027_none_KettleBoiling_s0.mp4"></video><figcaption><b>none</b> · <span class="good">성공</span> · 526스텝 · 셀 13개 · 263초<span class="dim"> · 저장된 코드를 다시 실행해 만든 영상</span><details><summary>모델의 생각, 코드, 출력</summary><div class="cell"><button data-t="0.00">셀 1</button> <span class="dim">스텝 0→28</span><p class="said"><span class="dim">생각</span> Visual assessment of the initial scene identifies a teal kettle positioned on the counter adjacent to a four-burner stove. Directing focus toward formulating the manipulation sequence: grasping the kettle handle and moving it onto a targeted burner before activating the heating element.</p><pre>print(robot.drive(0, 0.35, 0))
+print(robot.state())
+robot.look(&#x27;left&#x27;, grid=True)
+robot.look(&#x27;right&#x27;, grid=True)
+</pre><pre>Drive: base at (0.000, 0.358) heading -0  28 steps  [1472 steps left]
+step 28 of 1500 (1472 left)
+arm: grasp point (0.250, 0.357, 1.312) pitch 71 yaw 13 roll 8  gripper open 0.50  (home)
+base: (0.000, 0.358) heading -0
+[picture attached: right (grid)]
+</pre></div><div class="cell"><button data-t="1.40">셀 2</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Both views isolate the kettle&#x27;s wooden handle, mapping coordinates around roughly (172, 266) and (83, 242) respectively. Pinpointing the front-left burner next to align the spatial references across frames.</p><pre># Kettle handle center
+h_mid = robot.to_world(&#x27;left&#x27;, (172, 266), pair=(&#x27;right&#x27;, (83, 242)))
+print(&quot;handle mid:&quot;, h_mid)
+# Kettle handle left end and right end
+h_l = robot.to_world(&#x27;left&#x27;, (160, 263), pair=(&#x27;right&#x27;, (75, 238)))
+h_r = robot.to_world(&#x27;left&#x27;, (183, 268), pair=(&#x27;right&#x27;, (90, 246)))
+print(&quot;handle left:&quot;, h_l)
+print(&quot;handle right:&quot;, h_r)
+
+# Front-left burner center
+b_fl = robot.to_world(&#x27;left&#x27;, (332, 307), pair=(&#x27;right&#x27;, (224, 312)))
+print(&quot;burner FL:&quot;, b_fl)
+
+# Compute yaw so fingers close ACROSS the handle
+# Pointing straight down (pitch=90), yaw=0 closes fingers along y, yaw=90 closes along x.
+# Wait: &quot;at yaw 0 they close along y, at yaw 90 along x; in general across the heading yaw.&quot;
+# So if the handle runs along direction `d`, we want `yaw` to be along `d` so fingers close ACROSS `d`!
+d = np.array(h_r.xyz) - np.array(h_l.xyz)
+handle_yaw = math.degrees(math.atan2(d[1], d[0]))
+print(f&quot;handle vec: {d}, handle_yaw: {handle_yaw:.1f}&quot;)
+
+# Check reachability for pre-grasp, grasp, lift, and place
+hx, hy, hz = h_mid.xyz
+bx, by, bz = b_fl.xyz
+print(&quot;dry pre-grasp:&quot;, robot.goto((hx, hy, hz + 0.12), pitch=90, yaw=handle_yaw, dry_run=True))
+print(&quot;dry grasp:&quot;, robot.goto((hx, hy, hz), pitch=90, yaw=handle_yaw, dry_run=True))
+print(&quot;dry over burner:&quot;, robot.goto((bx, by, hz + 0.15), pitch=90, yaw=handle_yaw, dry_run=True))
+print(&quot;dry on burner:&quot;, robot.goto((bx, by, bz + 0.18), pitch=90, yaw=handle_yaw, dry_run=True))
+</pre><pre>handle mid: Spot (0.466, 0.718, 1.112) from left (172, 266) on two views (left + right)  rays 4.7 mm apart, 31° between them  (~5.9 mm per pixel)
+handle left: Spot (0.476, 0.747, 1.117) from left (160, 263) on two views (left + right)  rays 6.3 mm apart, 30° between them  (~6.1 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point
+handle right: Spot (0.455, 0.691, 1.109) from left (183, 268) on two views (left + right)  rays 6.0 mm apart, 32° between them  (~5.8 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point
+burner FL: Spot (0.402, 0.293, 0.968) from left (332, 307) on two views (left + right)  rays 1.6 mm apart, 33° between them  (~5.3 mm per pixel)
+handle vec: [-0.0202 -0.0565 -0.0088], handle_yaw: -109.7
+dry pre-grasp: Move (dry run): reachable  target (0.466, 0.718, 1.232) pitch 90 yaw -110 roll 0
+  note: the arm is near a joint limit there
+dry grasp: Move (dry run): reachable  target (0.466, 0.718, 1.112) pitch 90 yaw -110 roll 0
+  note: the arm is near a joint limit there
+dry over burner: Move (dry run): reachable  target (0.402, 0.293, 1.262) pitch 90 yaw -110 roll 0
+dry on burner: Move (dry run): reachable  target (0.402, 0.293, 1.148) pitch 90 yaw -110 roll 0
+</pre></div><div class="cell"><button data-t="1.40">셀 3</button> <span class="dim">스텝 28→70</span><p class="said"><span class="dim">생각</span> Gripper reachability verified from the current vantage point. Exploiting symmetry yields an alternative yaw angle of 70.3 degrees, avoiding potential joint limits. Simulating the pre-grasp pose slightly above the handle with an open configuration to capture wrist camera imagery for grasp refinement.</p><pre>hx, hy, hz = h_mid.xyz
+bx, by, bz = b_fl.xyz
+yaw_pick = handle_yaw + 180.0
+print(&quot;dry pre-grasp yaw+180:&quot;, robot.goto((hx, hy, hz + 0.12), pitch=90, yaw=yaw_pick, dry_run=True))
+m = robot.goto((hx, hy, hz + 0.12), pitch=90, yaw=yaw_pick, grip=&#x27;open&#x27;)
+print(m)
+robot.look(&#x27;wrist&#x27;, grid=True)
+</pre><pre>dry pre-grasp yaw+180: Move (dry run): reachable  target (0.466, 0.718, 1.232) pitch 90 yaw 70 roll 0
+Move: BLOCKED - at (0.358, 0.580, 1.231) pitch 83 yaw 49 roll 0, 175 mm / 22° from (0.466, 0.718, 1.232) pitch 90 yaw 70 roll 0  42 steps  [1430 steps left]
+  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent
+[picture attached: wrist (grid)]
+</pre></div><div class="cell"><button data-t="3.50">셀 4</button> <span class="dim">스텝 70→117</span><p class="said"><span class="dim">생각</span> Visual data from the wrist camera confirms close proximity to the kettle, though previous reach attempts likely failed due to workspace boundary collisions. Shifting the base laterally by 0.25 meters aligns the chassis directly with the target coordinates. Executing the positional translation to clear the vertical obstruction and enable a direct grasp vector.
+
+Initial elevation calculations suggest potential clearance issues with upper cabinets, but vertical limits remain safely above the current trajectory. Visual feedback confirms finger orientation aligns perpendicularly across the wooden handle for a secure closure. Proceeding with lateral translation followed by a top-down approach vector to initiate the grasp sequence.</p><pre>print(robot.drive(0, 0.25, 0))
+m1 = robot.goto((hx, hy, hz + 0.08), pitch=90, yaw=yaw_pick, grip=&#x27;open&#x27;)
+print(&quot;pre-grasp:&quot;, m1)
+if m1.ok:
+    m2 = robot.goto((hx, hy, hz - 0.005), pitch=90, yaw=yaw_pick)
+    print(&quot;grasp:&quot;, m2)
+    g = robot.gripper(&#x27;close&#x27;)
+    print(&quot;grip:&quot;, g)
+    if g.holding:
+        m3 = robot.goto(by=(0, 0, 0.12))
+        print(&quot;lift:&quot;, m3)
+robot.look(&#x27;left&#x27;)
+robot.look(&#x27;wrist&#x27;)
+</pre><pre>Drive: base at (0.000, 0.615) heading -0  23 steps  [1407 steps left]
+pre-grasp: Move: short of target - at (0.440, 0.746, 1.198) pitch 85 yaw 70 roll 0, 38 mm / 5° from (0.466, 0.718, 1.192) pitch 90 yaw 70 roll 0  24 steps  [1383 steps left]
+  note: the hand stopped 38 mm and 5 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+[picture attached: wrist]
+</pre></div><div class="cell"><button data-t="5.85">셀 5</button> <span class="dim">스텝 117→155</span><p class="said"><span class="dim">생각</span> Visual evidence from frames indicates a collision between the manipulator elbow and the bottom of the upper cabinet. The handle sits squarely between the fingers, yet elevating to the calculated height with a vertical pitch forces the wrist joint upward into the overhead structure.</p><pre>m2 = robot.goto((hx, hy, hz - 0.005), pitch=80, yaw=yaw_pick)
+print(&quot;grasp:&quot;, m2)
+g = robot.gripper(&#x27;close&#x27;)
+print(&quot;grip:&quot;, g)
+if g.holding:
+    m3 = robot.goto(by=(0, 0, 0.06))
+    print(&quot;lift:&quot;, m3)
+robot.look(&#x27;left&#x27;)
+</pre><pre>grasp: Move: at (0.459, 0.726, 1.111) pitch 80 yaw 61 roll -10  ±12 mm 2°  19 steps  [1364 steps left]
+grip: Grip: closed on something ~2.0 cm wide (holding)  10 steps  [1354 steps left]
+lift: Move: BLOCKED - at (0.451, 0.723, 1.109) pitch 80 yaw 70 roll 0, 59 mm / 1° from (0.462, 0.723, 1.167) pitch 80 yaw 70 roll 0  9 steps  [1345 steps left]
+  note: the hand stopped behind its plan: it is pressing on something - look before going on
+[picture attached: left]
+</pre></div><div class="cell"><button data-t="7.75">셀 6</button> <span class="dim">스텝 155→295</span><p class="said"><span class="dim">생각</span> Visual inspection confirms a successful grasp on the kettle handle, though the wrist joint sits perilously close beneath the upper cabinet edge. Initial instinct suggests a direct upward lift, but spatial clearance requires a compound trajectory. Shifting the arm backward and rightward while simultaneously elevating clears the obstruction hazard.</p><pre># Pull out from under the upper cabinet (back -x, right -y, slightly up +z)
+m_out = robot.goto(by=(-0.10, -0.15, 0.04))
+print(&quot;pull out:&quot;, m_out)
+# Lift higher now that we are clear of the cabinet
+m_up = robot.goto(by=(0, 0, 0.12))
+print(&quot;lift:&quot;, m_up)
+# Drive right to face the front-left burner (by = 0.293)
+d = robot.drive(0, -0.35, 0)
+print(&quot;drive:&quot;, d)
+# Move over the front-left burner
+m_over = robot.goto((bx, by, 1.28), pitch=85, yaw=yaw_pick)
+print(&quot;over burner:&quot;, m_over)
+# Lower onto the burner (grate is at bz=0.968, handle is ~0.19m above bottom -&gt; ~1.16m)
+m_down = robot.goto((bx, by, 1.16), pitch=85, yaw=yaw_pick, speed=0.08)
+print(&quot;down on burner:&quot;, m_down)
+g_open = robot.gripper(&#x27;open&#x27;)
+print(&quot;open:&quot;, g_open)
+# Lift clear
+m_clear = robot.goto(by=(0, 0, 0.12))
+print(&quot;clear:&quot;, m_clear)
+robot.look(&#x27;left&#x27;, grid=True)
+robot.look(&#x27;right&#x27;, grid=True)
+</pre><pre>pull out: Move: at (0.352, 0.581, 1.147) pitch 80 yaw 67 roll -4  ±8 mm 1°  20 steps  [1325 steps left]
+lift: Move: at (0.352, 0.581, 1.260) pitch 80 yaw 70 roll 0  ±6 mm 0°  15 steps  [1310 steps left]
+drive: Drive: base at (0.001, 0.259) heading 0  28 steps  [1282 steps left]
+over burner: Move: at (0.400, 0.289, 1.278) pitch 85 yaw 70 roll 0  ±5 mm 0°  13 steps  [1269 steps left]
+down on burner: Move: at (0.402, 0.292, 1.162) pitch 85 yaw 70 roll 0  ±2 mm 0°  35 steps  [1234 steps left]
+open: Grip: open 1.00 (gap ~7.7 cm)  14 steps  [1220 steps left]
+clear: Move: at (0.403, 0.293, 1.274) pitch 85 yaw 70 roll 0  ±5 mm 0°  15 steps  [1205 steps left]
+[picture attached: right (grid)]
+</pre></div><div class="cell"><button data-t="14.75">셀 7</button> <span class="dim">스텝 295→357</span><p class="said"><span class="dim">생각</span> Kettle placement confirmed on the front-left burner. Visual mapping across stove panel images identifies the correct control interface, though knob assignments require verification against physical layout constraints to prevent misfire.
+
+Initial pixel crop reveals partial obstruction from the manipulator arm near the control panel. Repositioning the base backward and resetting the manipulator posture clears the field of view for high-resolution target verification.</p><pre>robot.look(&#x27;left&#x27;, crop=(220, 370, 340, 440), zoom=4)
+print(robot.home())
+print(robot.drive(-0.20, 0, 0))
+robot.look(&#x27;left&#x27;, grid=True)
+robot.look(&#x27;right&#x27;, grid=True)
+</pre><pre>Home: arm home  42 steps  [1163 steps left]
+Drive: base at (-0.206, 0.258) heading 0  20 steps  [1143 steps left]
+[picture attached: right (grid)]
+</pre></div><div class="cell"><button data-t="17.85">셀 8</button> <span class="dim">스텝 357→381</span><p class="said"><span class="dim">생각</span> Far-left knob markings indicate the burner icon with the bottom-left dot filled, confirming control over the front-left burner. Dial orientation requires a counter-clockwise rotation from the top off-position, corresponding to a negative roll angle adjustment.</p><pre>knob = robot.to_world(&#x27;left&#x27;, (240, 344), pair=(&#x27;right&#x27;, (144, 329)))
+print(&quot;knob:&quot;, knob)
+kx, ky, kz = knob.xyz
+print(&quot;dry approach:&quot;, robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))
+print(&quot;dry grasp:&quot;, robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))
+print(&quot;dry turn:&quot;, robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=-90, dry_run=True))
+
+# Execute if reachable
+m1 = robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, grip=0.6)
+print(&quot;approach:&quot;, m1)
+if m1.ok:
+    m2 = robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=0, speed=0.1)
+    print(&quot;onto knob:&quot;, m2)
+    g = robot.gripper(&#x27;close&#x27;)
+    print(&quot;grip knob:&quot;, g)
+    if g.holding:
+        m3 = robot.goto(roll=-90, speed=0.1)
+        print(&quot;turn -90:&quot;, m3)
+        robot.gripper(&#x27;open&#x27;)
+        robot.goto(by=(-0.10, 0, 0))
+robot.look(&#x27;left&#x27;)
+</pre><pre>knob: Spot (0.210, 0.454, 0.855) from left (240, 344) on two views (left + right)  rays 6.1 mm apart, 30° between them  (~6.3 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point
+dry approach: Move (dry run): reachable  target (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0
+  note: the arm is near a joint limit there
+dry grasp: Move (dry run): reachable  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0
+  note: the arm is near a joint limit there
+dry turn: Move (dry run): reachable  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll -90
+  note: the arm is near a joint limit there
+approach: Move: BLOCKED - at (0.076, 0.368, 1.144) pitch 38 yaw 3 roll 0, 303 mm / 38° from (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0  24 steps  [1119 steps left]
+  note: the arm is near a joint limit there
+  note: the arm stopped with joint 4 (the elbow) fully bent: the target is too close in for the arm: move the base back, or the target out
+[picture attached: left]
+</pre></div><div class="cell"><button data-t="19.05">셀 9</button> <span class="dim">스텝 381→407</span><p class="said"><span class="dim">생각</span> Elbow joint limit error indicates the target lies too close to the base along the x-axis. Initial plan to shift the base position backward and adjust lateral coordinates places the target at an optimal distance for the end-effector pitch configuration.</p><pre>print(robot.drive(-0.25, 0.18, 0))
+print(&quot;dry approach:&quot;, robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))
+print(&quot;dry grasp:&quot;, robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))
+m1 = robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, grip=0.6)
+print(&quot;approach:&quot;, m1)
+robot.look(&#x27;wrist&#x27;, grid=True)
+</pre><pre>Drive: base at (-0.464, 0.441) heading 0  26 steps  [1093 steps left]
+dry approach: Move (dry run): NOT reachable: the hand gets within 8.7 cm and 38 deg of it with the base where it is  target (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+dry grasp: Move (dry run): NOT reachable: the hand gets within 9.1 cm and 30 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+</pre><pre class="bad">Traceback (cell lines):
+  line 4:  m1 = robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, grip=0.6)
+NotExecuted: Move: NOT executed - the hand gets within 8.7 cm and 38 deg of it with the base where it is; target (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height</pre></div><div class="cell"><button data-t="20.35">셀 10</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Target distance requires a steeper descent angle than a level hand affords. Testing varying pitch increments from the current position before attempting lateral adjustments.</p><pre>for p in [0, 15, 25, 35]:
+    print(f&quot;pitch={p}:&quot;, robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=0, dry_run=True))
+</pre><pre>pitch=0: Move (dry run): NOT reachable: the hand gets within 9.1 cm and 30 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+pitch=15: Move (dry run): NOT reachable: the hand gets within 10.6 cm and 31 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 15 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+pitch=25: Move (dry run): NOT reachable: the hand gets within 5.5 cm and 16 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 25 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+pitch=35: Move (dry run): reachable  target (0.215, 0.454, 0.855) pitch 35 yaw 0 roll 0
+  note: the arm is near a joint limit there
+</pre></div><div class="cell"><button data-t="20.35">셀 11</button> <span class="dim">스텝 407→425</span><pre>print(robot.drive(0.15, 0, 0))
+best_p = None
+for p in [0, 10, 15, 20, 25]:
+    r = robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=0, dry_run=True)
+    print(f&quot;pitch={p}:&quot;, r)
+    if r.reached and best_p is None:
+        best_p = p
+if best_p is not None:
+    print(&quot;Using pitch =&quot;, best_p)
+    m1 = robot.goto((kx - 0.08, ky, kz + 0.02), pitch=best_p, yaw=0, roll=0, grip=0.6)
+    print(&quot;approach:&quot;, m1)
+robot.look(&#x27;wrist&#x27;, grid=True)
+</pre><pre>Drive: base at (-0.307, 0.442) heading 0  18 steps  [1075 steps left]
+pitch=0: Move (dry run): NOT reachable: the hand gets within 7.7 cm and 38 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+pitch=10: Move (dry run): NOT reachable: the hand gets within 11.0 cm and 38 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 10 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+pitch=15: Move (dry run): NOT reachable: the hand gets within 10.4 cm and 33 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 15 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+pitch=20: Move (dry run): NOT reachable: the hand gets within 9.3 cm and 29 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 20 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+pitch=25: Move (dry run): NOT reachable: the hand gets within 8.1 cm and 25 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 25 yaw 0 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+[picture attached: wrist (grid)]
+</pre></div><div class="cell"><button data-t="21.25">셀 12</button> <span class="dim">스텝 425→455</span><p class="said"><span class="dim">생각</span> Initial range constraints failed due to low coordinate positioning, but higher angle orientations yield successful reachability. Testing expanded pitch parameters to verify robust grasp validation against the vertical panel structure.</p><pre>best_p = None
+for p in [30, 35, 40, 45, 50]:
+    r1 = robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=0, dry_run=True)
+    r2 = robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=-90, dry_run=True)
+    print(f&quot;pitch={p}: r0={r1.reached}, r-90={r2.reached}&quot;)
+    if r1.reached and r2.reached and best_p is None:
+        best_p = p
+if best_p is not None:
+    print(&quot;Using pitch =&quot;, best_p)
+    m1 = robot.goto((kx - 0.06, ky, kz + 0.05), pitch=best_p, yaw=0, roll=0, grip=0.6)
+    print(&quot;approach:&quot;, m1)
+robot.look(&#x27;wrist&#x27;, grid=True)
+</pre><pre>pitch=30: r0=False, r-90=False
+pitch=35: r0=False, r-90=False
+pitch=40: r0=False, r-90=False
+pitch=45: r0=True, r-90=True
+pitch=50: r0=True, r-90=True
+Using pitch = 45
+approach: Move: at (0.142, 0.457, 0.904) pitch 45 yaw 0 roll 0  ±8 mm 0°  30 steps  [1045 steps left]
+  note: the arm is near a joint limit there
+[picture attached: wrist (grid)]
+</pre></div><div class="cell"><button data-t="22.75">셀 13</button> <span class="dim">스텝 455→526</span><p class="said"><span class="dim">생각</span> Visual inspection places the knob horizontally centered between the gripper fingers with a slight rightward offset. Alignment analysis of the dial iconography confirms that a counter-clockwise rotation brings the pointer to the target setting. Trajectory planning must adjust the coordinates slightly to correct the spatial offset prior to engagement.</p><pre>m2 = robot.goto((kx + 0.005, ky - 0.010, kz - 0.005), pitch=45, yaw=0, roll=0, speed=0.08)
+print(&quot;onto knob:&quot;, m2)
+g = robot.gripper(&#x27;close&#x27;)
+print(&quot;grip knob:&quot;, g)
+if g.holding:
+    m3 = robot.goto(roll=-90, speed=0.08)
+    print(&quot;turn -90:&quot;, m3)
+    print(&quot;open:&quot;, robot.gripper(&#x27;open&#x27;))
+    print(&quot;back off:&quot;, robot.goto(by=(-0.08, 0, 0.06)))
+robot.look(&#x27;wrist&#x27;)
+</pre><pre>onto knob: Move: BLOCKED - at (0.189, 0.446, 0.874) pitch 46 yaw -1 roll 0, 35 mm / 1° from (0.215, 0.444, 0.850) pitch 45 yaw 0 roll 0  26 steps  [1019 steps left]
+  note: the arm is near a joint limit there
+  note: the arm stopped with joint 6 (the wrist) at the end of its travel: ask for other angles: another pitch (pointing near level: more down; pointing down close to the base: less), or the roll 180 degrees off (the fingers are symmetric); or move the base
+grip knob: Grip: closed on something ~3.2 cm wide (holding)  6 steps  [1013 steps left]
+</pre><pre class="bad">EpisodeOver: the environment reports SUCCESS: the task is complete</pre></div></details></figcaption></figure></div>
+<div class="doc wide"><blockquote>
+<p>이 체계를 만들기 전에 실행한 시험을 옮겨 적은 것이다. 방법을 먼저 커밋하는 규칙은 지키지 못했고, 다음 실험부터 적용한다.</p>
+</blockquote>
+<h2>목적</h2>
+<p>API 키 없이 <code>agy</code>의 셸 기능만으로 HexaShell의 한 에피소드를 처음부터 끝까지 실행할 수 있는지 확인한다. 본 실험의 시간과 토큰을 어림할 첫 측정값도 얻는다.</p>
+<h2>RQ</h2>
+<ul>
+<li><code>gemini-4-neon</code>(effort low)이 <code>agy</code>를 거쳐 HexaShell의 로봇 도구를 쓰고 기록을 남길 수 있는가?</li>
+<li>모델이 벤치마크 코드나 이전 기록을 볼 수 없게 막을 수 있는가?</li>
+</ul>
+<h2>방법</h2>
+<ul>
+<li><strong>실행 경로</strong>: <code>agy</code>용 어댑터(지금의 <code>experiments/common/gateway_agy.py</code>)가 HexaShell의 모델 클라이언트만 바꾼다. 모델은 <code>./robot</code> 명령으로 파이썬 셀을 보내고, 사진은 파일로 받아 연다. 셀 실행, 한도, 성공 판정, 기록은 HexaShell이 그대로 한다.</li>
+<li><strong>격리</strong>: <code>agy</code>를 bubblewrap 안에서 실행해 홈 폴더와 <code>/tmp</code>를 가린다. 허용한 셸 명령은 <code>./robot</code> 하나이고, 이 규칙은 해당 세션에만 적용된다.</li>
+<li><strong>경험</strong>: 넣지 않는다. HexaShell의 태스크별 스킬도 끈다.</li>
+<li><strong>SAM 3 없음</strong>: 접근 승인 전이라 <code>robot.find</code>처럼 윤곽이 필요한 도구는 실패한다. 모델에게 이 사실과 픽셀을 3차원 점으로 바꾸는 방법을 알려 준다.</li>
+<li><strong>한도</strong>: 셀 40개, 40분, 1,500스텝.</li>
+<li><strong>규모</strong>: 1회. 성공률을 재는 실험이 아니다.</li>
+</ul>
+<h2>벤치마크</h2>
+<p>RoboCasa365의 <code>KettleBoiling</code>, 시드 0(<code>pretrain50</code>의 learn 구간). 주전자를 조리대에서 집어 버너에 올리고 불을 켜는 태스크다. HexaShell 커밋은 <code>harnesses/hexashell/lock.yml</code>에 있다.</p>
+<h2>지표</h2>
+<p>오류 없이 끝났는지, 시뮬레이터의 성공 판정, 스텝, 셀 수, 시간, <code>agy</code>가 보고한 토큰.</p>
+<h2>결과</h2>
+<!-- results:begin (exp report writes this block) -->
+<p>반영된 실행 1/1개, 전체 시도 1개 (시스템 오류·중단 0개, 예비 0개).</p>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>성공</th>
+<th>성공률 (95% CI)</th>
+<th>스텝 중앙값</th>
+<th>셀 중앙값</th>
+<th>시간 중앙값 (초)</th>
+<th>새 입력 토큰 평균</th>
+<th>캐시 토큰 평균</th>
+<th>출력 토큰 평균</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>1/1</td>
+<td>100.0% (21–100)</td>
+<td>526</td>
+<td>13</td>
+<td>263</td>
+<td>78,592</td>
+<td>779,441</td>
+<td>9,952</td>
+</tr>
+</tbody>
+</table>
+<!-- results:end -->
+
+<ul>
+<li>시스템 오류 없이 끝났고 태스크도 성공했다.</li>
+<li>모델이 쓴 도구는 <code>./robot</code>과 파일 읽기뿐이었다. 격리 안에서 HexaShell 폴더는 보이지 않았다.</li>
+<li>실행 기록에 다음 실험에서 쓸 만한 교훈이 남았다. 찬장 아래에서는 주전자를 바로 들어 올리면 막혔고, 먼저 앞으로 빼면 됐다. 손잡이(knob)는 손을 수평으로 해서는 닿지 않았고 pitch 45에서 닿았다.</li>
+<li>영상은 저장된 셀 13개를 다시 실행해 만들었다. 이 실행 때는 스텝별 상태를 저장하지 않았기 때문이다. 재생한 셀의 출력 13개가 모두 원본과 글자까지 같고, 스텝 수와 성공 판정도 같다.</li>
+</ul>
+<h2>결론</h2>
+<p><code>agy</code>로 본 실험을 진행할 수 있다. 같은 코드를 다시 실행하면 같은 결과가 나오므로, 시뮬레이터 쪽은 시드가 같으면 재현된다.</p>
+<h2>한계</h2>
+<ul>
+<li>이 실행 뒤에 어댑터를 고쳤다. 생각과 토큰을 HexaShell 기록에 넣고, 사진을 모두 열라고 안내하고, <code>agy</code>의 이전 대화 기록을 가린다. 이 실행에서는 이전 기록이 가려져 있지 않았지만, 모델이 연 파일은 사진 15장뿐이었다. 사진 17장 중 2장은 열지 않았다.</li>
+<li>1회 결과라서 이 모델의 성공률로 읽으면 안 된다.</li>
+<li>SAM 3를 쓰면 도구와 난이도가 달라진다.</li>
+<li>모델 응답은 재현되지 않는다. 재현되는 것은 저장된 코드를 다시 실행한 결과다.</li>
+</ul></div>
+<h2>모든 실행</h2><p class="dim">이 표의 영상 링크는 실행한 컴퓨터의 runs/ 폴더를 가리킨다.</p>
+<div class="wide"><table><tr><th>조건</th><th>태스크</th><th>시드</th><th>시도</th><th>스텝</th><th>셀</th><th>초</th><th>종료</th>
+<th>결과</th><th>영상</th><th>비고</th></tr><tr><td>none</td><td>KettleBoiling</td><td>0</td><td>1</td><td>526</td><td>13</td><td>262.6</td><td>episode_over</td><td><span class="good">성공</span></td><td><a href="../../../runs/E01_trace_methodology_261228/E01_01_agy_smoke/20261228_234027_none_KettleBoiling_s0/video.mp4">영상</a></td><td></td></tr></table></div>
+</main><script>
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;
+const v=b.closest('figure').querySelector('video');v.currentTime=+b.dataset.t;v.play();v.scrollIntoView({block:'nearest'})})
+</script></body></html>

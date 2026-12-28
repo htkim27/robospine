@@ -32,6 +32,19 @@ Every survey entry (`survey/harnesses/`) is about **how the harness is built** f
 - Isolate the harness effect: separate gains from harness components vs. model, practice budget, or protocol; grade each comparison by how well it is controlled.
 - Other paper insights: only the essentials, a few lines.
 
+## Experiments
+
+Read `experiments/TODO.md` before experiment work and update it whenever the state changes. Full rules: `experiments/README.md`.
+
+- A study is one set of research questions (`experiments/E01_<name>_<yymmdd>/`); its parts are `E01_01_<name>/`. Create both with `experiments/exp`, which numbers them.
+- Write and commit the method (`EXPERIMENTS.md`, `config.yml`) before running.
+- Numbers come only from `results.csv`; `exp report` writes the result tables. Never type them by hand.
+- Keep failed and interrupted runs. A run without a video and a trace is not complete.
+- Traces hold everything that can be had (thinking, text, code, results, motions, states), unselected and without our comments, in one format for `agy` and API runs.
+- Never change a finished experiment: a changed condition gets a new number.
+- Run `experiments/exp check` before saying an experiment is done.
+- Harness versions are locked in `harnesses/`; build Python environments with uv only.
+
 ## Working Rules
 
 - Verify numbers and claims against primary sources (arXiv full text, official repos) and tag verification status (`found` / `abs` / `abs+` / `full*` / `full`; definitions in `survey/README.md`).

@@ -1,0 +1,2 @@
+run,condition,task,seed,attempt,status,success,end,step,step_limit,turns,seconds,input_tokens,cached_tokens,output_tokens,thinking_tokens,model,effort,via,sam3,draft,commit,harness_commit,video,video_source,trace,note
+20261228_234027_none_KettleBoiling_s0,none,KettleBoiling,0,1,ok,True,episode_over,526,1500,13,262.6,78592,779441,9952,5461,gemini-4-neon,low,agy,False,False,,cedcc8049b850efed76bdf769a2b4375889bfb10,yes,replay,yes,
