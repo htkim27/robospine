@@ -1,6 +1,6 @@
 title: "atomic 태스크에서 실행 기록을 모은다"
-status: planned            # planned, running, done (a done experiment cannot be run again)
-blocked: "E01_02 판정"
+status: running            # planned, running, done (a done experiment cannot be run again)
+blocked:
 bench: "RoboCasa365 (pretrain50)"
 via: agy                   # agy, or api with api_base: https://...
 model: gemini-4-neon

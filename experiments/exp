@@ -508,6 +508,21 @@ def pick_videos(exp: Experiment, rows: list[dict]) -> list[dict]:
     return picked
 
 
+def fit_video(source: Path, target: Path) -> None:
+    """A copy for Git, compressed further only when the original (which stays in runs/) is over the limit."""
+    limit = MAX_VIDEO_MB * 1e6
+    if source.stat().st_size <= limit:
+        shutil.copyfile(source, target)
+        return
+    if target.exists() and target.stat().st_size <= limit and target.stat().st_mtime >= source.stat().st_mtime:
+        return
+    for crf in (28, 31, 34):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-c:v", "libx264", "-preset", "medium",
+                        "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(target)], check=True)
+        if target.stat().st_size <= limit:
+            return
+
+
 def copy_videos(exp: Experiment, rows: list[dict]) -> None:
     picked = {r["run"]: r for r in pick_videos(exp, rows)}
     exp.videos.mkdir(exist_ok=True)
@@ -525,7 +540,7 @@ def copy_videos(exp: Experiment, rows: list[dict]) -> None:
                   "output": (cell["output"] or "")[:2000], "error": (cell["error"] or "")[:1000]}
                  for turn in json.loads((source / "trace.json").read_text())["turns"] for cell in turn["cells"]]
         facts = json.loads((source / "video.json").read_text())
-        shutil.copyfile(source / "video.mp4", exp.videos / f"{name}.mp4")
+        fit_video(source / "video.mp4", exp.videos / f"{name}.mp4")
         shutil.copyfile(source / "thumb.jpg", exp.videos / f"{name}.jpg")
         (exp.videos / f"{name}.json").write_text(json.dumps(
             {"run": name, "fps": facts["fps"], "source": facts["source"], "cells": cells}, indent=1,

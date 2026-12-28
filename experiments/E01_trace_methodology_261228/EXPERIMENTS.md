@@ -77,8 +77,8 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | 하위 실험 | 상태 | 반영된 실행 | 조건별 성공 |
 |---|---|---|---|
 | [E01_01 agy로 HexaShell을 끝까지 돌릴 수 있는가](E01_01_agy_smoke/EXPERIMENTS.md) | 완료 | 1/1 | none 1/1 |
-| [E01_02 경험 없이 어느 정도 성공하는가](E01_02_baseline/EXPERIMENTS.md) | 진행 중 | 0/40 | none 0/0 |
-| [E01_03 atomic 태스크에서 실행 기록을 모은다](E01_03_collect/EXPERIMENTS.md) | 계획 | 0/90 | none 0/0 |
+| [E01_02 경험 없이 어느 정도 성공하는가](E01_02_baseline/EXPERIMENTS.md) | 완료 | 40/40 | none 15/40 |
+| [E01_03 atomic 태스크에서 실행 기록을 모은다](E01_03_collect/EXPERIMENTS.md) | 진행 중 | 0/90 | none 0/0 |
 | [E01_04 가장 좋은 기록은 도움이 되는가 (파일럿)](E01_04_pilot/EXPERIMENTS.md) | 계획 | 0/160 | A_none 0/0, B_raw 0/0, C_nexussum 0/0, D_oracle 0/0 |
 | [E01_05 원본 검색과 NexusSum 요약의 본 비교](E01_05_main/EXPERIMENTS.md) | 계획 | 0/1500 | A_none 0/0, B_raw 0/0, C_nexussum 0/0, D_oracle 0/0, E_simple 0/0 |
 <!-- results:end -->

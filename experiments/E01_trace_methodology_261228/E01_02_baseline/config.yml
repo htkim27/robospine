@@ -1,5 +1,5 @@
 title: "경험 없이 어느 정도 성공하는가"
-status: running            # planned, running, done (a done experiment cannot be run again)
+status: done               # planned, running, done (a done experiment cannot be run again)
 blocked:
 bench: "RoboCasa365 (pretrain50)"
 via: agy                   # agy, or api with api_base: https://...
