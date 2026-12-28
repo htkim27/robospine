@@ -22,10 +22,11 @@
 - **2026-11-25 격상 (survey-triage)**: Embo-Harness, PyRUA-Lean, LEASH, Auriga, LogLook (전체 검토 권장 상위 5건, 본문 full 읽음)
 - **2026-11-25 survey-watch**: 전체 검토 권장 11건 신규 (아래 표), 스크리닝 13건, Context 6건, 미검증 10건 추가. PyRUA-Lean은 미검증(리더보드 엔트리)에서 전체 검토 권장으로 이동
 - **2026-12-28 survey-watch**: 전체 검토 권장 15건 (새 표), 스크리닝 24건, Context 15건, 미검증 12건 추가. HomeBody는 논문 공개로 전체 검토 권장으로 이동. 2AM은 v3에서 메모리 ablation이 생겨 재검토 대상
+- **2026-12-28 추가 (사용자 요청)**: Harness² (전체 검토 권장), Galbot-RUA (스크리닝, 논문 / 코드 공개 대기)
 
 ## Candidate: 전체 검토 권장 (2026-12-28 추가, `abs`–`abs+`)
 
-이번 신규 15건이고, 우선순위는 이 표 안의 순서다. 아래 기존 표(ACAP 등 6건)와 별도로 센다. 초록과 본문 일부(ablation 문단)만 읽었으므로 수치는 `survey-triage`의 본문 확인 전까지 인용하지 않는다.
+이번 신규 15건에 Harness² 1건을 더했고, 우선순위는 이 표 안의 순서다 (Harness²는 순위를 매기지 않고 끝에 붙임). 아래 기존 표(ACAP 등 6건)와 별도로 센다. 초록과 본문 일부(ablation 문단)만 읽었으므로 수치는 `survey-triage`의 본문 확인 전까지 인용하지 않는다.
 
 | 우선 | 날짜 | 이름 | 출처 | 제어 모델 | 축 | 측정된 근거 / 메모 |
 |---|---|---|---|---|---|---|
@@ -44,6 +45,7 @@
 | 13 | 2026-11-25 | SOLVE | [2611.34750](https://arxiv.org/abs/2611.34750) | GPT-6 Astra, GPT-6.1 Sol | action, exec, cost | 희소한 순서 키포즈. RoboDojo 74.5, RoboLab 84.5, 에피소드당 $1.7. Sol은 노트 없이 61.5, 노트로 68.0. 주의: 헤드라인은 자기 진화 노트 포함 (연습 기반), 공식 하네스와는 전체 시스템 비교 |
 | 14 | 2026-12-06 | EVA | [2612.09399](https://arxiv.org/abs/2612.09399) | Opus 5.5 (ablation 모델 확인 필요) | exec, cost | 한 번에 여러 경유점 실행 69 → 82%, VLM 호출 10.2 → 4.2. 실험 공백 2(짧은 상한 × 체인) 관련. Guava와의 비교는 스텝 예산이 달라 혼재 |
 | 15 | 2026-12-07 | ToaSt | [2612.10533](https://arxiv.org/abs/2612.10533) | GPT-6 Astra, Fable 5.2 | percep, cost | 원시 촉각 이미지 대신 해석된 촉각 상태: 같은 Astra 73.6 → 85.3, Fable 78.9 → 96.7, 비용 −15% / −31%. ForceHarness와 함께 접촉 플러그인으로 검토 |
+| – | 2026-11-30 (v2 12-01) | Harness² | [2611.41846](https://arxiv.org/abs/2611.41846), [project](https://galaxygeneralrobotics.github.io/Harness-2/) | GPT-6 Astra (배포) + Claude Opus 5.5 (도구 제작) | subpolicy, percep, exec, cost | Tsinghua, PKU, Galbot 등. 코딩 에이전트가 시뮬에서 태스크별 도구(VLA 스킬, 키포인트 위치 측정기, 스크립트)를 학습 / 작성하고, 동결한 Astra가 호출. RoboDojo 정밀 태스크 8개 평균 69.0 (태스크별 리더보드 최고의 평균 38.5). **같은 하네스에서 도구 종류를 하나씩 제거** (시드 0, 55개 레이아웃): 위치 측정기 제거 시 plug 96.4 → 20.0, key 95.2 → 3.6, tubes 95.2 → 0.0. VLA 스킬 제거 시 plug 9.1, key 0.0. 스크립트 제거 시 key 0.0, tubes 85.5 (유의차 없음). **학습된 도구라 transfer 후보**: 하위 정책 / 인지 플러그인 근거로 검토. 주의: 태스크별 제작(3–13시간), 시뮬레이터와 CAD 모델 필요, 제작 에이전트가 채점 코드를 읽음 |
 
 ## Candidate: 전체 검토 권장 (2026-11-25 이월, `abs`–`abs+`)
 
@@ -119,6 +121,7 @@ core이면서 하네스 축에 측정된 근거가 있어 보이는 항목이다
 | 2026-12-23 | WorldRUA | [2612.38306](https://arxiv.org/abs/2612.38306) | 미확인 | percep, memory | `abs`. 세션을 넘어 유지되는 장면 모델에서 시행착오. RoboTwin 90.6 vs 85.0. HERON-WorldRUA와 다른 논문 |
 | 2026-12-24 | When Should RUAs Forget? | [2612.41181](https://arxiv.org/abs/2612.41181) | Fast-RUA, CaPtain-4B (학습된 오픈 모델) | memory, verify | `abs+`. transfer. 같은 상태에서 대화 유지 / 삭제: 놓쳤을 때 삭제 +44.3p, 잘 쥐고 있을 때 −42.0p. **물리 상태가 바뀌면 옛 대화를 버린다는 메모리 규칙의 통제 근거 → 격상 후보** |
 | 2026-12-24 | Auriga-Atom | [2612.40608](https://arxiv.org/abs/2612.40608) | Auriga + 학습된 행동 모델 | subpolicy, cost | `abs`. 아카이브된 Auriga의 후속. 16개 태스크 800회 49.5 → 52.3, 토큰 −14.1%. 학습된 하위 정책이라 transfer |
+| 2026-12-27 (등재) | Galbot-RUA | [리더보드](https://robodojo-benchmark.com/leaderboard), [롤아웃 영상](https://robodojo-benchmark.com/leaderboard/rollouts/Galbot_RUA?bench=sim) | 미공개 | 미상 | 논문, 코드 없음 (2026-12-28 검색 기준). 모델, 도구, VLA 사용 여부, 비용 모두 미공개라 축 근거가 없음. RoboDojo 에이전트 트랙 공식 평가 **점수 96.72 / SR 95.65** (34개 태스크, Open 제외)로 1위이고 규칙 위반 표시(`*`) 없음. Gen 93.83, Precision 97.50, Long 92.25, Memory 99.00. 약점: fill_egg_holder 64, pack_objects_into_box 74. Harness²와 같은 회사가 관여하지만 같은 시스템이라는 근거는 없음. **재검토 조건**: 코드 / 설정 또는 기술 보고서 공개 (규칙상 등재 후 3일, 약 2026-12-30) |
 
 ## Candidate: 미검증 (`found`)
 
