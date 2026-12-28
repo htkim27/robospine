@@ -222,10 +222,10 @@ def cmd_citations(a):
     for k in range(0, len(wids), 40):
         flt = "cites:" + "|".join(wids[k:k + 40])
         if a.since: flt += f",from_publication_date:{a.since}"
-        cursor = "*"
-        while cursor:
+        page = 1  # cursor= paging needs an API key; page= works without one up to 10,000 results
+        while page:
             try:
-                res = openalex("works", {"filter": flt, "per-page": 200, "cursor": cursor,
+                res = openalex("works", {"filter": flt, "per-page": 200, "page": page,
                                          "select": "id,doi,title,publication_date,locations,referenced_works"})
             except Exception as e:
                 errors.append(f"OpenAlex cites: {e}"); break
@@ -236,7 +236,7 @@ def cmd_citations(a):
                 if ax and ax in known: continue
                 found[w["id"]] = {"arxiv": ax, "title": w.get("title"), "date": w.get("publication_date"),
                                   "doi": w.get("doi"), "cites_ours": cited}
-            cursor = res.get("meta", {}).get("next_cursor")
+            page = page + 1 if len(res.get("results", [])) == 200 else 0
             time.sleep(1)
     rows = sorted(found.values(), key=lambda r: (len(r["cites_ours"]), r["date"] or ""), reverse=True)
     data = {"since": a.since, "seeds": len(seeds), "seeds_not_in_openalex": missing, "new_citing": rows, "errors": errors}

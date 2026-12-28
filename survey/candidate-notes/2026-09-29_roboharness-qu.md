@@ -4,7 +4,7 @@
 |---|---|
 | 제목 | RoboHarness: A Simple Harness Outperforms VLA and World Action Models |
 | 저자 / 기관 | Bince Qu, Wei Chen, Bo Zhang / Zhejiang University |
-| 날짜 | v1: 2026-09-29, v2: 2026-10-16 |
+| 날짜 | v1: 2026-09-29, v2: 2026-10-16, **v3: 2026-11-29** (사실상 새 논문 "Minimal Coding Harness, General Robot Agents". 작업 공간 계약 + 오픈 모델 RoboCoder-27B 학습. GPT-6 Astra는 BEHAVIOR 100개 태스크 q-score 45.7 한 줄뿐이고 하네스 요소 ablation 없음 → **격하 유지**. 아래 본문은 v2 기준) |
 | 링크 | arXiv: [2610.14018](https://arxiv.org/abs/2610.14018) / 프로젝트: [bincequ.github.io/RoboHarness](https://bincequ.github.io/RoboHarness) / 코드: [BinceQu/RoboHarness](https://github.com/BinceQu/RoboHarness) |
 | 구분 | harness (코딩 에이전트 플러그인) |
 | 시기 | post-Astra |

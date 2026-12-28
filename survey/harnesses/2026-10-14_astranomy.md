@@ -4,7 +4,7 @@
 |---|---|
 | 제목 | Astranomy: An empirical study of GPT-6 Astra as a native robot policy |
 | 저자 / 기관 | Jenai Xuning Yang, Ashna Khetan, Shun Zhang / NVIDIA |
-| 날짜 | 프로젝트 페이지 2026-10-14 (CoRL 2026 LBR). arXiv "coming soon" (2026-11-24 검색 0건) |
+| 날짜 | 프로젝트 페이지 2026-10-14 (CoRL 2026 LBR). arXiv "coming soon" (2026-11-24, 2026-12-28 제목 검색 0건) |
 | 링크 | 프로젝트: [research.nvidia.com/labs/srl/projects/astranomy](https://research.nvidia.com/labs/srl/projects/astranomy/) / 코드: [NVlabs/RoboLab `policies/ai_native`](https://github.com/NVlabs/RoboLab/tree/main/policies/ai_native) |
 | Tier | **core** |
 | 제어 모델 / 런타임 | **GPT-6 Astra** (기본 medium, 호출당 완성 토큰 8,192). Direct는 API 직접 호출, Agentic / Orchestrated는 Codex 세션. Orchestrated의 하위 정책 Cosmos3-Nano-Policy (DROID로 미세조정된 WAM) |

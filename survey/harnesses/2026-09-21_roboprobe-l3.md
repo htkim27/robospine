@@ -4,7 +4,7 @@
 |---|---|
 | 제목 | An Unexpected Robot Policy: Early Evaluations of GPT-6 Astra on RoboDojo and Beyond (하네스 코드: RoboProbe) |
 | 저자 / 기관 | Wenbo Zhang, Kaixuan Wang, Yutao Ouyang 외 9명 (Tianxing Chen 등). 기관은 미기재 / GitHub org "RoboProbe" |
-| 날짜 | v1: 2026-09-21 (2026-11-25 기준 v1만 있음) |
+| 날짜 | v1: 2026-09-21, v3: 2026-12-10 (v1 ↔ v3 HTML 비교: **수치 변화 없음**. 비교 대상이 2026-09-10 리더보드 스냅샷임을 명시하고, 시연 / 교란 / 실물 결론의 표현을 더 조심스럽게 바꿈) |
 | 링크 | arXiv: [2609.24170](https://arxiv.org/abs/2609.24170) / 코드: [RoboProbe/RoboProbe](https://github.com/RoboProbe/RoboProbe) (`policy/RoboDojo_Agent_L3_Inspect_EEF`, Apache-2.0, 최종 라이선스 TBD) / 공식 결과: `results/l3_inspect_eef_official_2100` |
 | Tier | **core** |
 | 제어 모델 / 런타임 | **GPT-6 Astra** (`gpt-6-astra`), reasoning effort medium. OpenAI Responses API를 직접 호출하고 function calling을 쓴다 (`parallel_tool_calls: false`). 같은 하네스로 GPT-5.5, DeepSeek-Flash도 평가 |
@@ -135,7 +135,7 @@ flowchart TB
 - Astra는 공개 정책 40개를 포함한 43개 엔트리 중 1위다.
 - 차원별 점수는 Precision(12.65)이 가장 낮고 Long-horizon(21.45)이 그다음이다.
 - 비용 (Astra, 공식 실행): 전체 API 호출 118,767회, 토큰 2.79B. 지연 시간은 공유 클러스터의 벽시계라 모델끼리 비교할 수 없다.
-- 이후 연구들이 이 수치를 "같은 Astra, 공식 하네스" 기준선으로 쓴다: HexaShell SR 69.92, uni 점수 51.90, JustRUA 50.3 (평가 세트).
+- 이후 연구들이 이 수치를 "같은 Astra, 공식 하네스" 기준선으로 쓴다: HexaShell SR 69.92 (v4에서는 34개 태스크 기준 20.4 → 74.0), uni 점수 51.90, JustRUA 50.3 (평가 세트).
 
 ## 5. 우리 하네스로 가져갈 것
 

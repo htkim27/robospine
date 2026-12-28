@@ -5,7 +5,7 @@
 | 제목 | Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness |
 | 저자 / 기관 | Xiao-Ming Wu, Kang Liao, Yuexiao Ma 외 15명 (교신 Chen Change Loy) / S-Lab NTU, ACE Robotics, SenseTime Research, Xiamen Univ., Lenovo Robotics Lab, UConn |
 | 날짜 | v1: 2026-11-23 (2026-11-25 기준 v1만 있음) |
-| 링크 | arXiv: [2611.31201](https://arxiv.org/abs/2611.31201) / 프로젝트: [dravenalg.github.io/projects/Embo-Harness](https://dravenalg.github.io/projects/Embo-Harness/) / 코드: 프로젝트 페이지가 [DravenALG/Embo-Harness](https://github.com/DravenALG/Embo-Harness)를 링크 (내용 미확인) |
+| 링크 | arXiv: [2611.31201](https://arxiv.org/abs/2611.31201) / 프로젝트: [dravenalg.github.io/projects/Embo-Harness](https://dravenalg.github.io/projects/Embo-Harness/) / 코드: 프로젝트 페이지가 [DravenALG/Embo-Harness](https://github.com/DravenALG/Embo-Harness)를 링크. 2026-12-14 공개판(지각 확장, VLA 제안 여러 개, PEAR / Fast-RUA 지원), 논문 버전은 `ori` 브랜치 (README만 확인, 코드 미확인) |
 | Tier | **core** |
 | 제어 모델 / 런타임 | **GPT-6 Astra**, 기준 설정 medium → 최종 **xhigh**. "goal mode"로 실행 (정의 없음). 런타임, temperature 미기재. VLA 정제 단계의 VLA는 이름이 없다 |
 | 평가 프로토콜 | **제로샷** (태스크별 미세조정 없음). 레시피는 RoboLab **20개 태스크 부분 집합에서 한 요소씩 바꾸며** 골랐다 (태스크당 3회 = 60 에피소드. 본문의 "33회"는 표 캡션과 모순). 최종 평가 RoboLab-120 (실행 횟수 미기재). 실물 Franka 4개 태스크 × 5회 |
