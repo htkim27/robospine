@@ -1,0 +1,107 @@
+{
+ "run": "20261229_072752_none_CloseFridge_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 33,
+   "thinking": "French-door refrigerator doors are fully ajar on both sides with the mobile unit positioned directly between them. Backing up slightly clears the door swing radius, allowing separate pushes to latch each door shut sequentially.",
+   "text": "",
+   "code": "print(robot.state())\nd = robot.drive(-0.45, 0, 0)\nprint(d)\nrobot.look('all', tile=True, grid=True)\n",
+   "output": "step 0 of 900 (900 left)\narm: grasp point (0.249, -0.011, 1.306) pitch 74 yaw 8 roll 5  gripper open 0.51  (home)\nbase: (0.000, -0.000) heading 0\nDrive: base at (-0.458, 0.000) heading 0  33 steps  [867 steps left]\n[picture attached: left, right, wrist (grid), side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 33,
+   "to": 33,
+   "thinking": "Visualizing the left door boundaries. Hinge alignment maps the left vertical frame seam near x=140 in the primary view and x=95 in the secondary view. Free edge coordinates project toward the foreground, establishing spatial depth parameters for the left boundary.\n\nClosing the left door requires a clockwise push along the negative axis from its outer face, while the right door needs a counter-clockwise trajectory. Initial coordinate projection across camera views reveals the right free edge is occluded by the arm, rendering stereo matching unreliable there. Shifting focus to the wrist perspective to capture both door bottom edges and anchoring measurements against the upper freezer drawer front plane to establish exact hinge coordinates.",
+   "text": "",
+   "code": "# Left door hinge (inner seam at shelf height)\nprint(\"left hinge:\", robot.to_world('left', (145, 100)))\nprint(\"right hinge:\", robot.to_world('right', (290, 100)))\n# Free edges of doors\nprint(\"left door edge:\", robot.to_world('left', (105, 150)))\nprint(\"right door edge:\", robot.to_world('right', (335, 120)))\n# Fridge center shelf for x reference\nprint(\"fridge shelf:\", robot.to_world('left', (220, 100)))\n",
+   "output": "left hinge: Spot left (145, 100): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nright hinge: Spot right (290, 100): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nleft door edge: Spot left (105, 150): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nright door edge: Spot right (335, 120): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nfridge shelf: Spot left (220, 100): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 33,
+   "to": 33,
+   "thinking": "Initial hypothesis assumed textureless grey fridge surfaces lacked stereo depth, suggesting stereo pair matching. Re-evaluating the image tiles reveals the wrist camera provides distinct visibility of the left door's bottom-front corner, shifting focus toward direct feature extraction from the multi-view frames.",
+   "text": "",
+   "code": "# Left door free edge (bottom inner corner)\nprint(\"L free:\", robot.to_world('left', (105, 295), pair=('wrist', (88, 120))))\n# Right door free edge (bottom inner corner)\nprint(\"R free:\", robot.to_world('right', (332, 275), pair=('wrist', (385, 142))))\n# Left hinge (left edge of upper freezer drawer top)\nprint(\"L hinge:\", robot.to_world('left', (150, 255), pair=('wrist', (105, 12))))\n# Right hinge (right edge of upper freezer drawer top)\nprint(\"R hinge:\", robot.to_world('right', (285, 245), pair=('wrist', (360, 18))))\n",
+   "output": "L free: Spot (0.493, 0.593, 0.621) from left (105, 295) on two views (left + wrist)  rays 145.1 mm apart, 24° between them  (~10.2 mm per pixel)  ⚠ the rays pass 145 mm apart: the two pixels probably do not show the same point\nR free: Spot (0.270, -0.294, 0.847) from right (332, 275) on two views (right + wrist)  rays 135.0 mm apart, 26° between them  (~7.8 mm per pixel)  ⚠ the rays pass 135 mm apart: the two pixels probably do not show the same point\nL hinge: Spot (0.671, 0.454, 0.745) from left (150, 255) on two views (left + wrist)  rays 1.8 mm apart, 21° between them  (~12.1 mm per pixel)\nR hinge: Spot (0.433, -0.167, 0.914) from right (285, 245) on two views (right + wrist)  rays 20.3 mm apart, 19° between them  (~11.3 mm per pixel)  ⚠ the rays pass 20 mm apart: the two pixels probably do not show the same point\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 33,
+   "to": 33,
+   "thinking": "Left hinge localization confirms fridge front coordinates. Assuming symmetry, right hinge position maps to opposite spatial offsets. Projecting coordinates into camera frame to verify handle and edge accessibility.",
+   "text": "",
+   "code": "marks = [\n    ('world', (0.67, 0.45, 1.1), 'Lh'),\n    ('world', (0.67, -0.45, 1.1), 'Rh'),\n    ('world', (0.25, 0.55, 1.1), 'Lout'),\n    ('world', (0.25, -0.55, 1.1), 'Rout'),\n    ('world', (0.25, 0.40, 1.1), 'Lin'),\n    ('world', (0.25, -0.40, 1.1), 'Rin'),\n]\nrobot.look(['left', 'right'], tile=True, marks=marks)\n",
+   "output": "[picture attached: left, right (marks), side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 33,
+   "to": 184,
+   "thinking": "Visual projection confirms coordinate alignment: `Lh` accurately targets the left hinge, while `Lout` maps just outside the outer face. However, `Rh` lands too far right on the counter view, indicating the refrigerator is slightly offset left or narrower than the assumed 0.9-meter width, evidenced by the pixel discrepancy between left and right camera frames.\n\nRevising right hinge coordinates to account for the width discrepancy. Repositioning the base near the left door edge allows reaching the outer face for a smooth arc push to close the left door completely.",
+   "text": "",
+   "code": "d = robot.drive(to=(-0.15, 0.45), heading=0)\nprint(d)\nm = robot.goto((0.25, 0.62, 1.10), pitch=0, yaw=-60, grip='close')\nprint(m)\nif m.ok:\n    p = robot.push_arc(center=(0.67, 0.45, 1.10), angle=-95, axis='z', press=0.04)\n    print(p)\nrobot.look(['left', 'right'], tile=True)\n",
+   "output": "Drive: base at (-0.145, 0.456) heading -0  38 steps  [829 steps left]\nMove: at (0.247, 0.618, 1.101) pitch 1 yaw -58 roll -2  ±3 mm 3°  37 steps  [792 steps left]\nPush: the hand went 0 of -95 deg around the hinge (touched nothing) - at (0.293, 0.733, 1.094) pitch 1 yaw -58 roll -2  76 steps  [716 steps left]\n  note: the hand went 12 cm along the push without meeting anything: look where the part is, and start nearer it\n[picture attached: left, right, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 184,
+   "to": 282,
+   "thinking": "Initial motion failed because the hand moved outward instead of inward during the push. Re-evaluating the tangent vector relative to the hinge center reveals that a negative angle computation produced an incorrect directional trajectory away from the door handle. Adjusting the rotational offset calculation to align properly with the intended inward arc.",
+   "text": "",
+   "code": "m = robot.goto((0.30, 0.58, 1.10), pitch=0, yaw=-60)\nprint(m)\np = robot.push_arc(center=(0.67, 0.45, 1.10), angle=105, axis='z', press=0.04)\nprint(p)\nrobot.look(['left', 'right'], tile=True)\n",
+   "output": "Move: at (0.298, 0.583, 1.099) pitch 0 yaw -59 roll -2  ±4 mm 1°  18 steps  [698 steps left]\nPush: the hand went 25 of 105 deg around the hinge (the hand slid off) - at (0.359, 0.426, 1.139) pitch 4 yaw -42 roll -11  80 steps  [618 steps left]\n  note: after 25 deg the hand came 3 cm nearer to the hinge, as a hand that slid off the part (or touched nothing) does (on the part it keeps its distance): look where the hand is and whether the part turned\n  note: the hand's track turns about a line 15 cm from the center given\n  note: the arm stopped with joint 7 (the hand's twist) at the end of its travel: ask for other angles: the fingers are symmetric, so the same grip with the roll (pointing down: the yaw) 180 degrees off turns the hand the other way; or move the base\n[picture attached: left, right, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 282,
+   "to": 316,
+   "thinking": "Arc trajectories introduce unnecessary overhead when direct linear movement achieves greater angular displacement on the door. Hand positioning already aligns with the outer panel surface, making direct spatial translation significantly faster and more reliable than complex rotational paths. Executing a straight directional push leverages current positioning to complete the closure efficiently.",
+   "text": "",
+   "code": "m = robot.goto((0.50, 0.22, 1.10), pitch=0, yaw=-30)\nprint(m)\nrobot.look(['left', 'right'], tile=True)\n",
+   "output": "Move: BLOCKED - at (0.456, 0.287, 1.152) pitch 5 yaw -34 roll -21, 95 mm / 12° from (0.500, 0.220, 1.100) pitch 0 yaw -30 roll -11  34 steps  [584 steps left]\n  note: the arm is near a joint limit there\n  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent\n[picture attached: left, right, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 316,
+   "to": 385,
+   "thinking": "Initial motion stopped just short of fully closing the door because the arm extension stretched the base too far outward. Repositioning requires retracting the arm slightly to prevent clearance collisions during transit, followed by a targeted drive closer to the hinge point for final leverage.",
+   "text": "",
+   "code": "print(robot.goto(by=(-0.15, 0, 0)))\nprint(robot.drive(to=(0.05, 0.15), heading=0))\nprint(robot.goto((0.62, 0.15, 1.10), pitch=0, yaw=0, roll=0))\nrobot.look(['left', 'right'], tile=True)\n",
+   "output": "Move: at (0.309, 0.289, 1.161) pitch 1 yaw -30 roll -13  ±10 mm 2°  27 steps  [557 steps left]\n  note: the arm is near a joint limit there\nDrive: base at (0.054, 0.143) heading -0  29 steps  [528 steps left]\nMove: BLOCKED - at (0.559, 0.031, 1.159) pitch 7 yaw -13 roll -15, 146 mm / 20° from (0.620, 0.150, 1.100) pitch 0 yaw 0 roll 0  13 steps  [515 steps left]\n  note: the arm is near a joint limit there\n  note: the arm stopped with joint 7 (the hand's twist) at the end of its travel: ask for other angles: the fingers are symmetric, so the same grip with the roll (pointing down: the yaw) 180 degrees off turns the hand the other way; or move the base\n[picture attached: left, right, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 385,
+   "to": 550,
+   "thinking": "Initial hypothesis assumes closing the right door requires clearing the workspace first. Retracting the arm to a home position prevents unintended collisions with the hinge located at the positive coordinate offset before approaching the free edge.",
+   "text": "",
+   "code": "print(robot.home())\nprint(robot.drive(to=(-0.15, -0.50), heading=0))\nm1 = robot.goto((0.25, -0.55, 1.10), pitch=0, yaw=45, roll=0, grip='close')\nprint(m1)\nif m1.ok:\n    m2 = robot.goto((0.48, -0.20, 1.10), pitch=0, yaw=30, roll=0)\n    print(m2)\nrobot.look(['left', 'right'], tile=True)\n",
+   "output": "Home: arm home  79 steps  [436 steps left]\nDrive: base at (-0.152, -0.509) heading -0  44 steps  [392 steps left]\nMove: at (0.248, -0.549, 1.091) pitch -1 yaw 45 roll 0  ±9 mm 1°  42 steps  [350 steps left]\n",
+   "error": "Traceback (cell lines):\n  line 6:  m2 = robot.goto((0.48, -0.20, 1.10), pitch=0, yaw=30, roll=0)\nNotExecuted: Move: NOT executed - the hand gets within 0.3 cm and 5 deg of it with the base where it is; target (0.480, -0.200, 1.100) pitch 0 yaw 30 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 10,
+   "from": 550,
+   "to": 645,
+   "thinking": "",
+   "text": "",
+   "code": "print(robot.goto((0.42, -0.25, 1.10), pitch=0, yaw=35, roll=0))\nprint(robot.goto(by=(-0.15, 0, 0)))\nprint(robot.drive(to=(0.05, -0.15), heading=0))\nprint(robot.goto((0.62, -0.15, 1.10), pitch=0, yaw=0, roll=0))\nrobot.look(['left', 'right'], tile=True)\n",
+   "output": "Move: short of target - at (0.401, -0.242, 1.100) pitch 0 yaw 35 roll 0, 20 mm / 0° from (0.420, -0.250, 1.100) pitch 0 yaw 35 roll 0  41 steps  [309 steps left]\n  note: the hand ended 2.0 cm from the target, though relative to the base it got within 0.9 cm: the base was pushed during the move (the hand or the arm pressed on something) - look\nMove: at (0.257, -0.249, 1.103) pitch 1 yaw 36 roll -1  ±10 mm 2°  23 steps  [286 steps left]\n  note: the arm is near a joint limit there\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

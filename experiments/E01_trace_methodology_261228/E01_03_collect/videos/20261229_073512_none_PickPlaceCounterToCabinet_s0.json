@@ -1,0 +1,57 @@
+{
+ "run": "20261229_073512_none_PickPlaceCounterToCabinet_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "Visual verification across all camera views confirms the ladle lies exposed on the counter directly beneath an already open upper cabinet. Initial assumptions about cabinet accessibility require adjustment given the shelf internals are fully visible, showing a black bottle on the left and open space on the right. Dimension estimation for both objects is necessary before planning the placement trajectory.",
+   "text": "",
+   "code": "ladle = robot.measure('white ladle')\nprint(ladle)\nrobot.look('left', grid=True, masks=ladle.masks[:1] if ladle.masks else None)\nrobot.look('right', grid=True)\n",
+   "output": "Thing#1 'white ladle'  center (0.467, -0.183, 0.946)  top 0.963  size 0.047×0.020×0.033  grip_yaw 74°  on z 0.930  2 views (right, wrist)\n  note: its depth readings span only 42% of its outline across (right): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=\n",
+   "error": "Traceback (cell lines):\n  line 3:  robot.look('left', grid=True, masks=ladle.masks[:1] if ladle.masks else None)\nTypeError: unhashable type: 'slice'"
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "Inspecting `ladle.masks` structure confirms dictionary indexing by camera name. Depth readings span only 42% of the outline in the right view, requiring spatial triangulation across left, right, and wrist perspectives to accurately resolve the ladle handle and cabinet shelf coordinates.",
+   "text": "",
+   "code": "print(\"masks:\", ladle.masks)\nrobot.look('left', grid=True)\nrobot.look('right', grid=True)\nrobot.look('wrist', grid=True)\n",
+   "output": "masks: {'right': Mask#1 right 'white ladle' score 0.88  centroid (266, 321)  box (247, 298)-(279, 363)  489 px, 'wrist': Mask#2 wrist 'white ladle' score 0.83  centroid (399, 261)  box (383, 203)-(424, 368)  2234 px}\n[picture attached: wrist (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 0,
+   "thinking": "Triangulating the ladle handle coordinates across views yields specific midpoints: around (374, 320) in the left perspective and (259, 334) in the right frame. The wrist perspective reveals a near-vertical orientation starting from (398, establishing consistent spatial anchors for tracking.\n\nWrist depth span from (398, 225) to (389, 368) confirms a forward-aligned handle orientation, matching a perpendicular grip closure at yaw zero. Triangulating the cabinet shelf corners maps the front-left boundary to approximately (310, 148) left and (163, 149) right, while back-right coordinates project near (440, 100) and (398, 115). Evaluating vertical clearance to determine if an overhead grasp successfully transfers into the interior shelving space without collisions.",
+   "text": "",
+   "code": "# Triangulate ladle bowl and handle tip\nbowl = robot.to_world('left', (362, 294), pair=('right', (270, 307)))\ntip = robot.to_world('left', (386, 345), pair=('right', (248, 362)))\nmid = robot.to_world('left', (374, 320), pair=('right', (259, 334)))\nprint(\"bowl:\", bowl)\nprint(\"tip:\", tip)\nprint(\"mid:\", mid)\n\n# Also check counter height near ladle\nc_pt = robot.to_world('right', (259, 334))\nprint(\"counter/ladle depth:\", c_pt)\n\n# Triangulate cabinet shelf front-left and front-right, and back-left\nfl = robot.to_world('left', (310, 148), pair=('right', (163, 149)))\nfr = robot.to_world('left', (505, 138), pair=('right', (398, 153)))\nbl = robot.to_world('left', (320, 115), pair=('right', (212, 102)))\nprint(\"shelf fl:\", fl)\nprint(\"shelf fr:\", fr)\nprint(\"shelf bl:\", bl)\n",
+   "output": "bowl: Spot (0.463, -0.182, 0.953) from left (362, 294) on two views (left + right)  rays 4.3 mm apart, 31° between them  (~6.0 mm per pixel)\ntip: Spot (0.259, -0.163, 0.941) from left (386, 345) on two views (left + right)  rays 1.6 mm apart, 34° between them  (~4.9 mm per pixel)\nmid: Spot (0.354, -0.172, 0.947) from left (374, 320) on two views (left + right)  rays 5.4 mm apart, 33° between them  (~5.4 mm per pixel)  ⚠ the rays pass 5 mm apart: the two pixels probably do not show the same point\ncounter/ladle depth: Spot (0.372, -0.169, 0.933) from right (259, 334) on the depth picture  (~2.7 mm per pixel)\nshelf fl: Spot (0.384, 0.043, 1.431) from left (310, 148) on two views (left + right)  rays 6.7 mm apart, 41° between them  (~3.5 mm per pixel)  ⚠ the rays pass 7 mm apart: the two pixels probably do not show the same point\nshelf fr: Spot (0.408, -0.453, 1.431) from left (505, 138) on two views (left + right)  rays 14.6 mm apart, 34° between them  (~5.1 mm per pixel)  ⚠ the rays pass 15 mm apart: the two pixels probably do not show the same point\nshelf bl: Spot (0.535, -0.026, 1.479) from left (320, 115) on two views (left + right)  rays 31.5 mm apart, 36° between them  (~4.3 mm per pixel)  ⚠ the rays pass 31 mm apart: the two pixels probably do not show the same point\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 0,
+   "to": 82,
+   "thinking": "Spatial coordinates locate the ladle span between the specified tip and bowl origins, indicating a nearly horizontal orientation angled slightly downward along the x-axis. Comparing the object midpoint height against the underlying counter surface yields a tight vertical clearance, while adjacent cabinet shelf levels require mapping to confirm proper placement constraints.\n\nCabinet shelf boundary mapping places the target resting zone above the lower surface at the derived coordinate. Grasping the handle vertically requires evaluating clearance limits to determine whether an upright or level orientation prevents collision during interior placement. Testing reachability profiles for both grip angles will verify kinematics before execution.",
+   "text": "",
+   "code": "# Check dry runs for pick and place\npick_xy = (0.361, -0.172)\nprint(\"dry above:\", robot.goto((*pick_xy, 1.05), pitch=90, yaw=-5, dry_run=True))\nprint(\"dry grasp:\", robot.goto((*pick_xy, 0.933), pitch=90, yaw=-5, dry_run=True))\nfor p in [90, 70, 45]:\n    print(f\"dry cab pitch={p}:\", robot.goto((0.50, -0.20, 1.48), pitch=p, yaw=-5, dry_run=True))\n\n# Execute pick\nm1 = robot.goto((*pick_xy, 1.05), pitch=90, yaw=-5, grip=0.6)\nprint(\"m1:\", m1)\nm2 = robot.goto((*pick_xy, 0.933), pitch=90, yaw=-5)\nprint(\"m2:\", m2)\ng = robot.gripper('close')\nprint(\"grip:\", g)\nif g.holding:\n    m3 = robot.goto((*pick_xy, 1.15), pitch=90, yaw=-5)\n    print(\"m3:\", m3)\nelse:\n    print(\"Missed grasp, lifting slightly to inspect\")\n    robot.goto((*pick_xy, 1.02), pitch=90, yaw=-5)\nrobot.look('all', tile=True)\n",
+   "output": "dry above: Move (dry run): reachable  target (0.361, -0.172, 1.050) pitch 90 yaw -5 roll 0\ndry grasp: Move (dry run): reachable  target (0.361, -0.172, 0.933) pitch 90 yaw -5 roll 0\ndry cab pitch=90: Move (dry run): NOT reachable: the hand gets within 6.6 cm and 2 deg of it with the base where it is  target (0.500, -0.200, 1.480) pitch 90 yaw -5 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\ndry cab pitch=70: Move (dry run): NOT reachable: there the arm would be stretched almost straight (the elbow straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is  target (0.500, -0.200, 1.480) pitch 70 yaw -5 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\ndry cab pitch=45: Move (dry run): reachable  target (0.500, -0.200, 1.480) pitch 45 yaw -5 roll 0\nm1: Move: at (0.359, -0.169, 1.056) pitch 90 yaw -5 roll 0  ±7 mm 0°  32 steps  [718 steps left]\nm2: Move: at (0.359, -0.171, 0.938) pitch 90 yaw -5 roll 0  ±6 mm 0°  15 steps  [703 steps left]\ngrip: Grip: closed on something ~1.1 cm wide (holding)  7 steps  [696 steps left]\nm3: Move: short of target - at (0.356, -0.170, 1.133) pitch 90 yaw -5 roll 0, 18 mm / 0° from (0.361, -0.172, 1.150) pitch 90 yaw -5 roll 0  28 steps  [668 steps left]\n  note: the hand stopped 18 mm and 0 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n  note: the gap between the fingers changed from 1.1 to 0.4 cm: what they hold turned or slid in them (it may have hit something) - look\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 82,
+   "to": 223,
+   "thinking": "Initial grasp stability confirmed via central handle grip, though spatial clearance failed due to a wrist collision with the cabinet underside 18 millimeters short of the target. Verified coordinates for cabinet entry are reachable from the current base position, but trajectory adjustments are necessary to prevent upper arm collisions during placement.",
+   "text": "",
+   "code": "# Check waypoints\nwps = [\n    (\"back\", (0.25, -0.20, 1.15), 90),\n    (\"up\", (0.25, -0.20, 1.55), 45),\n    (\"in\", (0.50, -0.20, 1.53), 45),\n    (\"down\", (0.50, -0.20, 1.46), 45),\n]\nfor name, xyz, p in wps:\n    print(name, robot.goto(xyz, pitch=p, yaw=-5, dry_run=True))\n\n# Execute placement\nfor name, xyz, p in wps:\n    m = robot.goto(xyz, pitch=p, yaw=-5)\n    print(name, \"->\", m)\n    if not m.ok:\n        print(f\"Stopped at {name}\")\n        break\nelse:\n    print(\"open:\", robot.gripper('open'))\n    print(\"retreat:\", robot.goto((0.25, -0.20, 1.53), pitch=45, yaw=-5))\n    print(\"home:\", robot.home())\n\nrobot.look('all', tile=True)\n",
+   "output": "back Move (dry run): reachable  target (0.250, -0.200, 1.150) pitch 90 yaw -5 roll 0\nup Move (dry run): reachable  target (0.250, -0.200, 1.550) pitch 45 yaw -5 roll 0\nin Move (dry run): reachable  target (0.500, -0.200, 1.530) pitch 45 yaw -5 roll 0\ndown Move (dry run): reachable  target (0.500, -0.200, 1.460) pitch 45 yaw -5 roll 0\nback -> Move: at (0.254, -0.197, 1.147) pitch 89 yaw -5 roll 0  ±6 mm 1°  14 steps  [654 steps left]\nup -> Move: at (0.250, -0.200, 1.544) pitch 47 yaw -5 roll 0  ±6 mm 2°  38 steps  [616 steps left]\nin -> Move: at (0.496, -0.200, 1.531) pitch 45 yaw -5 roll 0  ±4 mm 0°  37 steps  [579 steps left]\ndown -> Move: at (0.499, -0.201, 1.469) pitch 46 yaw -5 roll 0  ±9 mm 1°  16 steps  [563 steps left]\nopen: Grip: open 1.00 (gap ~7.7 cm)  14 steps  [549 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

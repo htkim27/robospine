@@ -31,7 +31,32 @@ RoboCasa365의 atomic seen 태스크 18개 전체, `pretrain50`의 learn 시드 
 ## 결과
 
 <!-- results:begin (exp report writes this block) -->
-반영된 실행 0/90개, 전체 시도 0개 (시스템 오류·중단 0개, 예비 0개).
+반영된 실행 12/90개, 전체 시도 15개 (시스템 오류·중단 3개, 예비 0개).
+
+| 조건 | 성공 | 성공률 (95% CI) | 스텝 중앙값 | 셀 중앙값 | 시간 중앙값 (초) | 새 입력 토큰 평균 | 캐시 토큰 평균 | 출력 토큰 평균 |
+|---|---|---|---|---|---|---|---|---|
+| none | 9/12 | 75.0% (47–91) | 340 | 10 | 152 | 63,012 | 488,120 | 6,355 |
+
+| 태스크 | none |
+|---|---|
+| CloseBlenderLid | 1/1 |
+| CloseFridge | 1/1 |
+| CloseToasterOvenDoor | 0/1 |
+| CoffeeSetupMug | 0/1 |
+| NavigateKitchen | 0/1 |
+| OpenCabinet | 1/1 |
+| OpenDrawer | 1/1 |
+| OpenStandMixerHead | 1/1 |
+| PickPlaceCounterToCabinet | 1/1 |
+| PickPlaceCounterToStove | 1/1 |
+| PickPlaceDrawerToCounter | 1/1 |
+| PickPlaceSinkToCounter | 1/1 |
+| PickPlaceToasterToCounter | 0/0 |
+| SlideDishwasherRack | 0/0 |
+| TurnOffStove | 0/0 |
+| TurnOnElectricKettle | 0/0 |
+| TurnOnMicrowave | 0/0 |
+| TurnOnSinkFaucet | 0/0 |
 <!-- results:end -->
 
 (작성 전)

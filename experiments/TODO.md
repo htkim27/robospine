@@ -4,7 +4,7 @@
 
 ## 지금
 
-[E01 실행 기록을 어떤 형태로 줄 것인가](E01_trace_methodology_261228/EXPERIMENTS.md). E01_02는 15/40(37.5%)으로 기준 안에 들어와 끝났고, 같은 설정으로 E01_03(기록 수집, 90회)을 실행하고 있다. 멈췄으면 아래 명령으로 이어서 한다.
+[E01 실행 기록을 어떤 형태로 줄 것인가](E01_trace_methodology_261228/EXPERIMENTS.md). E01_02는 15/40(37.5%)으로 기준 안에 들어와 끝났고, 같은 설정으로 E01_03(기록 수집, 90회)을 시작했다. 2026-12-29 07:40에 사용자의 요청으로 멈췄다. 12회가 끝났고, 돌던 3회는 `error`로 남아 다시 실행할 때 새로 돈다. SAM 3 서비스도 껐다. 아래 명령으로 이어서 한다.
 
 ```bash
 cd ~/dev/HexaShell && source config/env.sh && bash scripts/sam3_service.sh start 0 18300   # 꺼져 있을 때
@@ -13,7 +13,7 @@ experiments/exp run E01_03 --jobs 3
 
 ## 다음
 
-- [ ] E01_03 기록 수집 (90회): 실행 중 → 끝나면 묶음과 해시, 토큰 예산
+- [ ] E01_03 기록 수집 (12/90): 이어서 실행 → 끝나면 `experiments/common/bundle_traces.py <E01_03 폴더>`로 묶고 해시와 길이를 문서에 적는다
 - [ ] 경험을 태스크 카드의 "Notes for this task"에 넣는 코드
 - [ ] 검색, NexusSum, 단순 요약 코드
 - [ ] E01_04 파일럿 (160회) → 진행 여부 판정
