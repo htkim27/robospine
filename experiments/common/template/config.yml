@@ -2,7 +2,7 @@ title: "{{TITLE}}"
 status: planned            # planned, running, done (a done experiment cannot be run again)
 blocked:                   # what is missing before it can run; `exp run` refuses while this is filled in
 bench: "RoboCasa365 (pretrain50)"
-via: agy                   # agy, or api with api_base: https://... (key: ~/.config/hexashell/api-key)
+via: agy                   # agy, claude (claude -p), or api with api_base: https://... (key: ~/.config/hexashell/api-key)
 model: gemini-4-neon
 effort: low
 turns:                     # empty: HexaShell's own limit (60 replies atomic, 100 composite)

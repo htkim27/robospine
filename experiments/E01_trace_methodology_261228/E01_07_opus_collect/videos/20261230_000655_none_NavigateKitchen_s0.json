@@ -1,0 +1,117 @@
+{
+ "run": "20261230_000655_none_NavigateKitchen_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 62,
+   "thinking": "I need shelves, and I'm facing an island, so I have to turn to look around. A full 90-degree turn costs about 45 steps. Backing up a little first seems wise since the rear swings, and the room behind is probably the main kitchen. I'll back up 0.3 and then turn the base; the wrist camera could scan too, but that costs more.",
+   "text": "",
+   "code": "print(robot.drive(-0.2,0,0));print(robot.drive(turn=-90));robot.look('all',tile=True)",
+   "output": "Drive: base at (-0.208, 0.000) heading 0  20 steps  [430 steps left]\nDrive: base at (-0.207, 0.000) heading -90  42 steps  [388 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 62,
+   "to": 77,
+   "thinking": "I need to turn 70 more, with the cabinet now behind me to the west.",
+   "text": "",
+   "code": "print(robot.drive(turn=-75));robot.look('all',tile=True)",
+   "output": "Drive: BLOCKED - base at (-0.227, 0.015) heading -109, 24 mm / 56° from (-0.207, 0.000) heading -165  15 steps  [373 steps left]\n  note: the base was held off its path and stopped (2 cm to the right, turned 8 degrees left of where it should have been): it touches something (a counter, an open door) - look before going on\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 77,
+   "to": 141,
+   "thinking": "The rear is blocked by the island, so I'll step back along the world -x axis by 0.4. Then I'm lining up the microwave cabinet, fridge, and counter along the west wall, moving and turning each one into place.",
+   "text": "",
+   "code": "print(robot.drive(to=(-0.6,0.0)));print(robot.drive(turn=-71));robot.look('all',tile=True)",
+   "output": "Drive: base at (-0.609, -0.000) heading -110  29 steps  [344 steps left]\nDrive: base at (-0.609, -0.001) heading 179  35 steps  [309 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 141,
+   "to": 171,
+   "thinking": "I'm checking for shelves along the wall further north, then turning right and adjusting the heading so the rear swings toward the island without hitting it. At the planned heading the rear end should clear the island edge.",
+   "text": "",
+   "code": "print(robot.drive(turn=-55));robot.look('all',tile=True)",
+   "output": "Drive: base at (-0.610, -0.002) heading 124  30 steps  [279 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 171,
+   "to": 199,
+   "thinking": "I'm placing the north wall first, with the window and sink on it, and guessing shelves sit to the right of the window. The next move is a right turn toward the north-east, with heading 90 and y increasing. Before that I want the corner base counter's position, so I'm estimating the north counter's y at around 2. I'll turn to heading 70 first and move forward from there.",
+   "text": "",
+   "code": "print(robot.drive(to=(-0.55,0.35),heading=75));robot.look('all',tile=True)\nfor c in [('left','sink'),('left','shelf'),('right','shelf'),('right','sink')]:\n    print(c,robot.find(*c))\nprint(robot.measure('sink'))",
+   "output": "Drive: base at (-0.549, 0.358) heading 75  28 steps  [251 steps left]\n('left', 'sink') Mask#1 left 'sink' score 0.89  centroid (55, 162)  box (0, 141)-(120, 186)  3587 px\nMask#2 left 'sink' score 0.88  centroid (44, 129)  box (0, 114)-(96, 144)  1754 px\n('left', 'shelf') Mask#3 left 'shelf' score 0.45  centroid (351, 11)  box (339, 7)-(364, 14)  180 px\nMask#4 left 'shelf' score 0.40  centroid (347, 37)  box (336, 34)-(360, 40)  120 px\nMask#5 left 'shelf' score 0.40  centroid (350, 26)  box (337, 14)-(363, 39)  592 px\nMask#6 left 'shelf' score 0.38  centroid (354, 4)  box (340, 0)-(370, 9)  247 px\nMask#7 left 'shelf' score 0.27  centroid (353, 21)  box (336, 0)-(370, 42)  1298 px\n('right', 'shelf') Mask#8 right 'shelf' score 0.50  centroid (444, 11)  box (429, 4)-(462, 15)  313 px\nMask#9 right 'shelf' score 0.48  centroid (437, 41)  box (424, 32)-(455, 46)  334 px\nMask#10 right 'shelf' score 0.38  centroid (448, 23)  box (424, 0)-(473, 46)  1922 px\nMask#11 right 'shelf' score 0.33  centroid (443, 30)  box (424, 16)-(464, 45)  961 px\n('right', 'sink') Mask#12 right 'sink' score 0.69  centroid (75, 143)  box (17, 129)-(180, 163)  1414 px\nMask#13 right 'sink' score 0.49  centroid (115, 116)  box (59, 104)-(187, 126)  1328 px\nMask#14 right 'sink' score 0.32  centroid (132, 138)  box (98, 128)-(180, 147)  296 px\nThing#1 'sink'  center (-0.673, 2.559, 0.913)  top 0.922  size 0.209×0.037×0.017  grip_yaw -83°  on z 0.905  2 views (left, right)\n  note: 'sink' is also outlined where there is no depth, not measured (another one, or a part of this one that camera sees and the depth does not): left (39, 129) score 0.88; right (62, 141) score 0.70; right (102, 116) score 0.49; wrist (498, 21) score 0.31; place one with robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=\n  note: its depth readings span only 14% of its outline across (left): its size and centre come from that part (stereo has none on plain or shi",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 199,
+   "to": 199,
+   "thinking": "I'm placing the robot base in front of the open shelving unit to the right of the window cabinet, aiming for a heading of 90 and a position centered on the shelves. The peninsula limits how far along x I can go. I still need to work out the exact shelf x value and how far the target sits perpendicular from the fixture front, which is what compute_robot_base_placement_pose will determine.\n\nI'm using the fixture's reference point to set the base position: x lines up with the shelves, and y sits about 0.20 m in front of the fixture edge. I'll check whether the task's starting pose, which is placed the same way in front of a fixture, gives me a usable offset.\n\nI've located the shelves at the right end of the wall cabinet, beside the window. Next I'm measuring their exact position and how much space there is to park square in front of them.",
+   "text": "",
+   "code": "robot.look('left',crop=(190,0,390,80),zoom=4)\nrobot.look('right',crop=(270,0,490,80),zoom=4)\nrobot.look('left',crop=(150,130,350,230),zoom=4)\nrobot.look('right',crop=(200,130,400,230),zoom=4)\ndef p(a,b):\n    print(a,b,robot.to_world('left',a,pair=('right',b)))\np((368,40),(464,46))   # cabinet lower right front corner\np((232,49),(289,49))\np((268,157),(318,161)) # inner counter corner\nprint(robot.camera('left'));print(robot.state())",
+   "output": "(368, 40) (464, 46) Spot (0.904, 2.269, 1.418) from left (368, 40) on two views (left + right)  rays 10.5 mm apart, 13° between them  (~29.9 mm per pixel)  ⚠ the rays pass 11 mm apart: the two pixels probably do not show the same point\n(232, 49) (289, 49) Spot (-0.035, 2.158, 1.433) from left (232, 49) on two views (left + right)  rays 0.7 mm apart, 17° between them  (~19.1 mm per pixel)\n(268, 157) (318, 161) Spot (0.121, 2.041, 0.894) from left (268, 157) on two views (left + right)  rays 2.4 mm apart, 16° between them  (~20.4 mm per pixel)\nCamera left: 512x512, focal 443.4 px, at (-1.018, -0.033, 1.750), looking (0.387, 0.750, -0.537)\nstep 199 of 450 (251 left)\narm: grasp point (-0.474, 0.594, 1.306) pitch 73 yaw 83 roll 7  gripper open 0.50  (1 cm / 1° from home)\nbase: (-0.549, 0.358) heading 75\n",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 199,
+   "to": 281,
+   "thinking": "I'm working out where the shelf corner sits, around x 0.8 with its front face at y 2.16, and noting that the peninsula counter runs underneath it from about x 0.12. That suggests the robot can't stand straight in front of the shelf, so I'm wondering whether the target should be approached from the peninsula side instead.\n\nI'm reading through the code that picks the ground fixture nearest the robot and places the base in front of it, aligned with the reference object along that fixture's x-axis. If the ground fixture is the peninsula counter, the shelf's y position would put the target inside the north counter's area, so I'm checking whether the north counter section is the one that actually gets used.\n\nI'm checking whether another shelf unit could be the target, and recalling that the open-cabinet fixture is the one described as \"shelves,\" so this end shelf is likely that fixture. The peninsula's right edge is far off to the east, and since the start island also had stools and ended around y -0.6, the counter I'm seeing may be that same island, now with its left edge near x≈0.\n\nI'm reading a code fragment that covers how the base gets placed in front of a ground fixture, and I'm checking whether the edge near x≈0.12–0.2 matches the start position I had earlier. If the nearest fixture is the north counter under the shelf, the target would land inside the peninsula, so I'm considering whether the shelf might be reached some other way.\n\nWorking out whether the corner is reachable at all: the full loop around the island would be far too long for the step budget, so I'm settling on the corner itself. I'll try a spot near the shelf corner facing 90 degrees, then slide as far right as the counter edge allows and turn to heading 0, since the success tolerance is about 11 degrees.\n\nI'm settling on the corner position itself, around x ≈ -0.08 and y up to 1.75. Before committing, I'm weighing whether a quick look from there is worth it, since the drive is about 1.5 m, or roughly 100 steps. I'm keeping the hand's reach in mind relative to the upper cabinets, and I'm planning to turn to heading 90 and drive over in one motion.\n\nThe shelves overhang the corner where the side counter meets the window wall, so the base won't fit under them. I'm driving to the nearest open floor there, facing the shelves' wall.",
+   "text": "",
+   "code": "print(robot.drive(to=(-0.2,1.75),heading=90))\nrobot.look('left');robot.look('right')\nprint(robot.state())",
+   "output": "Drive: base at (-0.197, 1.758) heading 90  82 steps  [169 steps left]\nstep 281 of 450 (169 left)\narm: grasp point (-0.179, 2.005, 1.307) pitch 73 yaw 99 roll 7  gripper open 0.50  (home)\nbase: (-0.197, 1.758) heading 90\n",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 281,
+   "to": 338,
+   "thinking": "The first attempt didn't work, so I'm shifting right until close, then moving forward and turning to heading 0. The right image corner sits at (318,365) at the top, and I'm checking whether that puts me at the left. My known position is (0.12, 2.04), so I'm aiming for x -0.15 and y 1.85 before setting heading 0. If the target is a peninsula facing heading 0, the base counter is probably under its end, so I'll try a heading 90 nudge of about 12 steps first, then heading 0 for about 45, which needs rear clearance.\n\nI'm checking whether the rear side is clear by swinging the turn to the west, and if it is, I can slide along the y axis.",
+   "text": "",
+   "code": "print(robot.drive(to=(-0.13,1.84),heading=90))\nprint(robot.drive(to=(-0.16,1.72),heading=0))\nprint(robot.state())\nrobot.look('all',tile=True)",
+   "output": "Drive: base at (-0.127, 1.843) heading 90  15 steps  [154 steps left]\nDrive: base at (-0.160, 1.719) heading -0  42 steps  [112 steps left]\nstep 338 of 450 (112 left)\narm: grasp point (0.083, 1.718, 1.306) pitch 72 yaw 8 roll 7  gripper open 0.50  (2 cm / 1° from home)\nbase: (-0.160, 1.719) heading -0\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 338,
+   "to": 355,
+   "thinking": "I'm still working out the kettle section and the dishwasher. I'm testing extremes for the x and y values, and I think the start x offset may be near 0, so the target x for heading 0 is around there. Right now I'm at -0.16.\n\nI'm checking whether there are any other open shelves on the other walls, like between the window and the coffee cabinet, and going through the cabinets near the fridge and the window. From what I can see, the only open shelf is the one I'm already working on, so I'll move on into the corner.",
+   "text": "Facing the window wall in that corner didn't complete the task, and neither has facing the side counter so far. I'm still a bit back from the counter, so I'll move in tight under the shelves next.",
+   "code": "print(robot.to_world('left',(383,355),z=0.92), robot.to_world('left',(193,382),z=0.92))\nprint(robot.drive(to=(-0.03,1.76),heading=0))\nprint(robot.state())\nrobot.look('left',grid=True);robot.look('right',grid=True)",
+   "output": "Spot (0.084, 1.566, 0.920) from left (383, 355) on plane z 0.920  (~4.1 mm per pixel) Spot (0.089, 2.056, 0.920) from left (193, 382) on plane z 0.920  (~3.4 mm per pixel)\nDrive: base at (-0.024, 1.763) heading 0  17 steps  [95 steps left]\nstep 355 of 450 (95 left)\narm: grasp point (0.222, 1.745, 1.306) pitch 73 yaw 8 roll 8  gripper open 0.50  (home)\nbase: (-0.024, 1.763) heading 0\n[picture attached: right (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 10,
+   "from": 355,
+   "to": 406,
+   "thinking": "I'm weighing whether to slide right along y toward the corner cabinet segment or aim at the center of a ground fixture instead. I'm also considering a closer heading of 90, but the counter edge and the base front seem to overlap under the overhang, and the cabinet face is around 0.12, so I need to check the clearance before settling on a target near y≈1.\n\nI'm checking the reachable x range for heading 90, which seems to cover targets up to about x≈0 but not x=0.7. For heading 0, I'm looking at whether a target near y≈2.0 can be reached by pushing y to about 1.85 and still leaves the peninsula options open.\n\nI'm considering a different end point for the heading 90 approach, a target around x=-0.13, y=1.95, which still clears the counter overhang. Turning left should be fine since the rear stays clear, but I'll need to back up toward x=-0.2 during the turn, so the maneuver will cost around 50 of my remaining 95 budget.",
+   "text": "Still running with the base right up against the side counter. I have 95 steps left, so I'll push as far toward the shelves as the corner allows, then square up tight to the window-side counter.",
+   "code": "print(robot.drive(to=(-0.02,1.88),heading=0))\nprint(robot.drive(to=(-0.17,1.78),heading=90))\nprint(robot.drive(to=(-0.12,1.96),heading=90))\nprint(robot.state())",
+   "output": "Drive: BLOCKED - base at (-0.020, 1.859) heading -0, 21 mm / 0° from (-0.020, 1.880) heading 0  22 steps  [73 steps left]\n  note: the base stopped short: it is pushing against something (a counter, an open door) - look before going on\nDrive: BLOCKED - base at (-0.076, 1.784) heading 30, 94 mm / 60° from (-0.170, 1.780) heading 90  16 steps  [57 steps left]\n  note: the base was held off its path and stopped (3 cm behind and 4 cm to the right, turned 1 degrees right of where it should have been): it touches something (a counter, an open door) - look before going on\nDrive: BLOCKED - base at (-0.124, 1.830) heading 51, 130 mm / 39° from (-0.120, 1.960) heading 90  13 steps  [44 steps left]\n  note: the base was held off its path and stopped (4 cm behind and 1 cm to the left, turned 1 degrees right of where it should have been): it touches something (a counter, an open door) - look before going on\nstep 406 of 450 (44 left)\narm: grasp point (0.066, 1.982, 1.306) pitch 72 yaw 59 roll 9  gripper open 0.50  (3 cm / 3° from home)\nbase: (-0.124, 1.830) heading 51\n",
+   "error": ""
+  },
+  {
+   "cell": 11,
+   "from": 406,
+   "to": 450,
+   "thinking": "I need to back off to about (-0.2, 1.72) and turn 90 degrees, then move forward to 1.96 and turn right.",
+   "text": "",
+   "code": "print(robot.drive(to=(-0.24,1.77),heading=90))\nprint(robot.drive(to=(-0.13,1.95),heading=90))\nprint(robot.state())",
+   "output": "Drive: base at (-0.240, 1.768) heading 90  24 steps  [20 steps left]\n",
+   "error": "EpisodeOver: the step budget is used up (450 of 450); the episode is over"
+  }
+ ]
+}

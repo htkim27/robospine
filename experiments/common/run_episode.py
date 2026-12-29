@@ -1,7 +1,8 @@
 """Play one HexaShell benchmark episode and keep everything about it in one folder.
 
-``--via agy``: an ``agy`` session answers (gateway_agy.py). ``--via api``: an OpenAI-compatible endpoint answers
-(gateway_api.py). HexaShell and the record are the same for both; make_trace.py turns the record into ``trace.json``.
+``--via agy``: an ``agy`` session answers (gateway_agy.py). ``--via claude``: a ``claude -p`` session answers
+(gateway_claude.py). ``--via api``: an OpenAI-compatible endpoint answers (gateway_api.py). HexaShell and the record are
+the same for all; make_trace.py turns the record into ``trace.json``.
 
     experiments/exp run E01_02         # the usual way: it calls this file with the experiment's settings
 """
@@ -21,6 +22,7 @@ from hexashell.runtime import episode as hexa_episode
 
 from gateway_agy import NO_SAM3, AgyGateway
 from gateway_api import ApiGateway
+from gateway_claude import ClaudeGateway
 
 
 class NoOutlines(BaseHTTPRequestHandler):
@@ -72,7 +74,7 @@ def main() -> None:
     ap.add_argument("--meta", default="{}", help="JSON that goes into run.json (experiment, condition, commits)")
     ap.add_argument("--task", required=True)
     ap.add_argument("--seed", type=int, required=True)
-    ap.add_argument("--via", choices=("agy", "api"), default="agy")
+    ap.add_argument("--via", choices=("agy", "claude", "api"), default="agy")
     ap.add_argument("--model", required=True, help="without the effort: gemini-4-neon")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--api-base", default=None, help="for --via api")
@@ -101,7 +103,7 @@ def main() -> None:
     os.environ["RUA_BENCH_PYTHON"] = os.environ["HEXASHELL_ROBOCASA_PYTHON"]
     os.environ["RUA_SIM_RECORD"] = str(run_dir / "sim")
     sets = {"budget_s": args.minutes * 60, "model": args.model, "reasoning_effort": args.effort}
-    if args.via == "agy":  # agy keeps its own context: HexaShell must not drop pictures or sum it up
+    if args.via in ("agy", "claude"):  # the session keeps its own context: HexaShell must not drop pictures or sum it up
         sets |= {"context_window": 0, "images_max": 0}
     if args.turns:
         sets["max_turns"] = args.turns
@@ -111,18 +113,21 @@ def main() -> None:
         stub = ThreadingHTTPServer(("127.0.0.1", 0), NoOutlines)
         threading.Thread(target=stub.serve_forever, daemon=True).start()
         sets["sam3_url"] = f"http://127.0.0.1:{stub.server_port}"
-        AgyGateway.extra = ApiGateway.extra = NO_SAM3
+        AgyGateway.extra = ApiGateway.extra = ClaudeGateway.extra = NO_SAM3
     if args.script:
         sets["script"] = args.script.resolve()
     elif args.via == "agy":
         AgyGateway.model, AgyGateway.run_dir = f"{args.model}-{args.effort}", run_dir
         hexa_episode.Gateway = AgyGateway
+    elif args.via == "claude":
+        ClaudeGateway.model, ClaudeGateway.effort, ClaudeGateway.run_dir = args.model, args.effort, run_dir
+        hexa_episode.Gateway = ClaudeGateway
     else:
         if not args.api_base:
             ap.error("--via api needs --api-base")
         sets |= {"api": "openai", "api_base": args.api_base, "stream": "false"}
         hexa_episode.Gateway = ApiGateway
-    if args.via == "agy" or args.script:  # HexaShell asks for a key before the client; none is used
+    if args.via != "api" or args.script:  # HexaShell asks for a key before the client; none is used
         os.environ["OPENAI_API_KEY"] = "unused"
     argv = ["--bench", "robocasa", "--task", args.task, "--seed", str(args.seed), "--out", str(run_dir / "record"),
             "--python", str(Path(__file__).resolve().parent / "sim_python")]
@@ -141,6 +146,9 @@ def main() -> None:
     if AgyGateway.last is not None:
         info["agy"] = AgyGateway.last.usage()
         info["agy_version"] = AgyGateway.last.version
+    if ClaudeGateway.last is not None:
+        info["claude"] = ClaudeGateway.last.usage()
+        info["claude_version"] = ClaudeGateway.last.version
     info["ended"] = now()
     save()
     print(json.dumps(info, ensure_ascii=False))

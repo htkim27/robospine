@@ -1,0 +1,117 @@
+{
+ "run": "20261230_000528_none_CloseToasterOvenDoor_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "",
+   "text": "Triangulate door corners first.",
+   "code": "def t(a,b):\n    try: print(a,b,robot.to_world('left',a,pair=('right',b)))\n    except Exception as e: print(e)\nt((398,346),(233,360)) # front right corner\nt((355,298),(256,309)) # hinge right\nt((390,356),(226,372))\nt((245,308),(140,296))\nt((280,372),(115,358))\nfor p in [(300,330),(270,335),(330,320)]: \n    try: print(robot.to_world('left',p))\n    except Exception as e: print(e)\nfor p in [(180,325),(220,325),(150,320)]: \n    try: print(robot.to_world('right',p))\n    except Exception as e: print(e)\nrobot.look('all',grid=True)",
+   "output": "(398, 346) (233, 360) Spot (0.187, -0.146, 1.013) from left (398, 346) on two views (left + right)  rays 7.3 mm apart, 38° between them  (~4.1 mm per pixel)  ⚠ the rays pass 7 mm apart: the two pixels probably do not show the same point\n(355, 298) (256, 309) Spot (0.435, -0.147, 0.963) from left (355, 298) on two views (left + right)  rays 3.2 mm apart, 32° between them  (~5.7 mm per pixel)\n(390, 356) (226, 372) Spot (0.182, -0.130, 0.982) from left (390, 356) on two views (left + right)  rays 0.9 mm apart, 37° between them  (~4.2 mm per pixel)\n(245, 308) (140, 296) Spot (0.409, 0.180, 0.990) from left (245, 308) on two views (left + right)  rays 8.8 mm apart, 32° between them  (~5.5 mm per pixel)  ⚠ the rays pass 9 mm apart: the two pixels probably do not show the same point\n(280, 372) (115, 358) Spot (0.178, 0.142, 0.983) from left (280, 372) on two views (left + right)  rays 7.3 mm apart, 37° between them  (~4.2 mm per pixel)  ⚠ the rays pass 7 mm apart: the two pixels probably do not show the same point\nSpot left (300, 330): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot left (270, 335): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot left (330, 320): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot right (180, 325): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot right (220, 325): NONE — no stereo depth th",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 33,
+   "thinking": "I'm checking the door's geometry: the hinge sits near x≈0.43 and the front edge near x≈0.19, with the handle around z≈0.985. The gap under the door is only a few centimetres, and the front edge is very close to the base, so I need a backing base before the hand can reach underneath.\n\nI'm working out how the hand gets under the door's front edge, since the counter edge sits around x≈0.13 and the hand's width could clash with it. A level, low approach with the fingers sliding under the handle seems most promising, though I'm still weighing whether a sideways grip or a hook-and-lift would clear the counter better.\n\nI'm checking whether the counter edge near x≈0.13 leaves room for a palm-thickness hand to slide under the handle. Keeping the wrist roll at zero, with both fingers under the handle, lifting it at about a 20° pitch looks workable, with the handle around z≈0.98 and the counter near z≈0.92. After that I'd close the fingers under the door and push it shut. Then I'd back off about 0.45 to the home pose and measure the counter and hinge.",
+   "text": "",
+   "code": "for p in [(320,320),(350,350),(290,380),(260,370),(240,395)]:\n    try: print(robot.to_world('right',p))\n    except Exception as e: print(e)\nprint(robot.drive(-0.45,0,0))\nfor x,z,p in [(0.10,0.955,0),(0.10,0.955,20),(0.22,0.955,10),(0.25,1.15,30),(0.38,1.22,30)]:\n    print(robot.goto((x,0,z),pitch=p,yaw=0,roll=0,dry_run=True))\nrobot.look('all',grid=True)\nrobot.look('left',crop=(200,150,456,406),zoom=3)\nrobot.look('right',crop=(50,150,306,406),zoom=3)",
+   "output": "Spot right (320, 320): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot right (350, 350): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot (0.241, -0.271, 0.921) from right (290, 380) on the depth picture  (~2.4 mm per pixel)\nSpot right (260, 370): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot (0.176, -0.162, 0.918) from right (240, 395) on the depth picture  (~2.3 mm per pixel)\nDrive: base at (-0.458, 0.000) heading 0  33 steps  [417 steps left]\nMove (dry run): NOT reachable: the hand gets within 9.3 cm and 38 deg of it with the base where it is  target (0.100, 0.000, 0.955) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\nMove (dry run): NOT reachable: the hand gets within 4.8 cm and 17 deg of it with the base where it is  target (0.100, 0.000, 0.955) pitch 20 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\nMove (dry run): NOT reachable: the hand gets within 6.9 cm and 25 deg of it with the base where it is  target (0.220, 0.000, 0.955) pitch 10 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\nMove (dry run): reachable  target (0.250, 0.000, 1.150) pitch 30 yaw 0 roll 0\nMove (dry run): reachable  target (0.380, 0.000, 1.220) pitch 30 yaw 0 roll 0\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 33,
+   "to": 33,
+   "thinking": "I'm working out where the handle sits relative to the door: it's lower than the door's top edge, hanging off the door face. Now I'm triangulating corner points from the left and right crops, matching the handle ends and the front-right door corner to their positions in each view.\n\nI'm checking whether the arm can reach the target from the current base position, and I'm considering shifting the base forward by an offset to see if that makes it feasible.",
+   "text": "",
+   "code": "t((327,256),(262.7,264.7));t((242.3,265),(179.3,256));t((332,249),(268.7,256.7))\nt((214.5,295),(149,278.5))\nfor z in (0.95,1.0):\n  for p in (0,15,30,45):\n    r=[]\n    for x in np.arange(-0.15,0.5,0.05):\n        m=robot.goto((x,0,z),pitch=p,yaw=0,roll=0,dry_run=True); r.append(int(m.ok or ('NOT' not in str(m))))\n    print(z,p,r)\nprint(robot.state())",
+   "output": "(327, 256) (262.7, 264.7) Spot (0.172, -0.129, 0.984) from left (327, 256) on two views (left + right)  rays 2.0 mm apart, 28° between them  (~6.8 mm per pixel)\n(242.3, 265) (179.3, 256) Spot (0.177, 0.147, 0.980) from left (242, 265) on two views (left + right)  rays 0.6 mm apart, 28° between them  (~6.9 mm per pixel)\n(332, 249) (268.7, 256.7) Spot (0.181, -0.146, 1.007) from left (332, 249) on two views (left + right)  rays 3.9 mm apart, 29° between them  (~6.8 mm per pixel)\n(214.5, 295) (149, 278.5) Spot (0.131, 0.243, 0.911) from left (214, 295) on two views (left + right)  rays 0.8 mm apart, 28° between them  (~7.2 mm per pixel)\n0.95 0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n0.95 15 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]\n0.95 30 [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0]\n0.95 45 [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]\n1.0 0 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n1.0 15 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0]\n1.0 30 [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0]\n1.0 45 [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0]\nstep 33 of 450 (417 left)\narm: grasp point (-0.216, -0.003, 1.290) pitch 75 yaw 20 roll 16  gripper open 0.50  (home)\nbase: (-0.458, 0.000) heading 0\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 33,
+   "to": 130,
+   "thinking": "I'm checking whether the hand can reach under the handle: at x 0.165 the fingertips sit about 5 cm short. Pushing at pitch 30 clears the handle only from x 0.20, so the target around 0.19 would need the drive pulled back slightly, or a steeper pitch of 45 to get the fingertips under the handle.\n\nI'm planning a pitch of 35 with the gripper closed, pulling the drive back 0.1 to base -0.56, and approaching from the front at about z 0.945. The fingertip should clear the counter edge and slide under the bar, then I'll lift through an arc around the hinge and push forward toward x 0.19.\n\nI'm working out the waypoints for the handle's arc around the hinge, using a radius of about 0.26 and an outer offset near 0.03, with the hand pitch rising from 35 toward about 50. I'll run the motion through goto points at angles 25, 50, 75, and 92, then push past the handle at the end.",
+   "text": "",
+   "code": "print(robot.drive(-0.1,0,0))\nP=35\nprint(robot.goto((0.07,0.0,1.03),pitch=P,yaw=0,roll=0,grip='close'))\nprint(robot.goto((0.09,0.0,0.948)))\nm=robot.goto((0.185,0.0,0.948),speed=0.12);print(m)\nrobot.look('all')\nrobot.look('right',crop=(80,130,300,350),zoom=3)",
+   "output": "Drive: base at (-0.563, 0.000) heading 0  15 steps  [402 steps left]\nMove: at (0.065, 0.007, 1.026) pitch 34 yaw -1 roll 0  ±9 mm 1°  48 steps  [354 steps left]\nMove: at (0.088, 0.002, 0.951) pitch 35 yaw 0 roll 0  ±4 mm 0°  12 steps  [342 steps left]\nMove: at (0.182, -0.001, 0.948) pitch 35 yaw 0 roll 0  ±3 mm 0°  22 steps  [320 steps left]\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 130,
+   "to": 194,
+   "thinking": "I'm planning to slide my fingers under the handle and lift. Once the door reaches about a 50-degree angle, I'll let the door face touch my hand, with a fingertip hooked behind the handle.",
+   "text": "",
+   "code": "def wp(a,r=0.255,o=0.03):\n    a=math.radians(a); return (0.435-r*math.cos(a)-o*math.sin(a),0,0.98+r*math.sin(a)-o*math.cos(a))\nfor a in (20,40,58):\n    m=robot.goto(wp(a),pitch=35,yaw=0,roll=0);print(a,m)\n    if not m.ok: break\nrobot.look('all',tile=True)",
+   "output": "20 Move: at (0.183, -0.001, 1.030) pitch 35 yaw 0 roll 0  ±10 mm 0°  24 steps  [296 steps left]\n40 Move: at (0.219, -0.001, 1.111) pitch 35 yaw 0 roll 0  ±10 mm 0°  27 steps  [269 steps left]\n58 Move: at (0.270, -0.001, 1.176) pitch 35 yaw 0 roll 0  ±6 mm 0°  13 steps  [256 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 194,
+   "to": 194,
+   "thinking": "",
+   "text": "Door is lifting well. Continue over and push shut.",
+   "code": "for q in [wp(72),(0.385,0,1.19),(0.42,0,1.19)]:\n    m=robot.goto(q,pitch=35,yaw=0,roll=0);print(q,m)\n    if m.blocked: break\nrobot.look('all',tile=True)",
+   "output": "",
+   "error": "Traceback (cell lines):\n  line 2:  m=robot.goto(q,pitch=35,yaw=0,roll=0);print(q,m)\nNotExecuted: Move: NOT executed - there the arm would be stretched almost straight (the elbow 18 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is; target (0.328, 0.000, 1.213) pitch 35 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 7,
+   "from": 194,
+   "to": 210,
+   "thinking": "I'm checking whether driving forward pushes the door, which it seems to at around 58. A 0.06 drive would move the hand to about x 0.33, z 1.176, and I need to see if that works. The handle circle sits at x 0.33, so I'd have the fingertip slide along the face. Alternatively, I could push the door directly with a 0.12 drive.",
+   "text": "",
+   "code": "print(robot.drive(0.12,0,0)); print(robot.state())\nrobot.look('all',tile=True)",
+   "output": "Drive: base at (-0.438, -0.000) heading -0  16 steps  [240 steps left]\nstep 210 of 450 (240 left)\narm: grasp point (0.401, -0.000, 1.179) pitch 35 yaw 0 roll 0  gripper closing (0.1 cm)  (60 cm / 41° from home)\nbase: (-0.438, -0.000) heading -0\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 210,
+   "to": 210,
+   "thinking": "I'm working out why the door fell: the hand tip rose over the edge and slipped off the handle, probably because of the face standoff. Rechecking the hand pose at 58, I'm not sure the wrist was seeing the door edge or the handle. I'm also weighing whether to move the base closer to around -0.50, since the current -0.438 leaves the low reach borderline.\n\nI'm testing whether a base at about -0.50 gives enough reach, since the current setup sits right at the edge of what the arm can do. Lifting the hand higher or driving it forward past the handle runs into a clearance conflict with the bar, so I'm looking at hooking the tip under the handle and keeping it there.\n\nI'm checking the door geometry again: the finger would have to slide toward the hinge under the handle bar, and at this pitch the bar center would collide with it. The strip in the wrist view might be the door's top edge or the handle, and I can't tell which from the picture.\n\nI'm checking whether the door really was where I thought: the tip at x .27 looks like it sits just outside the edge at 58°, so a forward push should have rotated the door, not lifted the tip over it. But the final hand position lands right at the door's closed-plane offset, which would only make sense if the door dropped under the arm rather than being pushed past it.\n\nI'm now checking the door edge measurement: the edge sits about 25 cm from the hinge, and the handle is close to that same radius, so the bar and the fingertip would have been nearly at the same distance from the pivot. That leaves the question of whether the door angle was actually lower than I estimated, or whether the fingertip only slipped past the bar in the last stretch of the arc.\n\nI'm still checking whether the finger passes through the handle bar at this angle, or whether the bar just gets pushed to the side. The wrist view is ambiguous, with a strip that could be either the door edge or the handle, and the counter showing through below it.\n\nI'm trying to tell whether the strip in the wrist view is the door's edge or the handle bar, since the counter showing below it argues against a raised door panel. The window could be transparent, which would change what the strip is, so I want to check crops at each step before deciding.\n\nI'm going to look at the door's appearance at this pose more carefully, since the wrist view is ambiguous. I'll pull up the current picture and check the door's position directly, and I'm weighing whether re-running the approach is worth the time.\n\nI'm planning to project the door rim and the handle bar into the wrist camera's view, shifting the points by the hand's movement between the two poses so they line up with the current picture.",
+   "text": "",
+   "code": "H=np.array(robot.state().at)\ndef pt(a,r,o):\n    a=math.radians(a); return np.array([0.435-r*math.cos(a)-o*math.sin(a),0,0.985+r*math.sin(a)-o*math.cos(a)])\nfor a in (0,20,30,40,50,58,65,75):\n    out=[]\n    for r,o in ((.255,-.02),(.255,0),(.263,.005),(.263,-.0),(0,0)):\n        out.append(robot.to_pixel(tuple(pt(a,r,o)+H-np.array([.270,-.001,1.176])),'wrist'))\n    print(a,[None if q is None else round(q[1]) for q in out])\nprint(robot.camera('wrist'))\nrobot.look('left',crop=(190,110,350,270),zoom=4)\nrobot.look('right',crop=(170,110,330,270),zoom=4)",
+   "output": "0 [None, None, None, None, 365]\n20 [None, None, None, None, 365]\n30 [None, None, None, None, 365]\n40 [None, None, None, None, 365]\n50 [343, 416, 443, 422, 365]\n58 [238, 294, 302, 286, 365]\n65 [172, 212, 210, 198, 365]\n75 [114, 137, 126, 120, 365]\nCamera wrist: 512x512, focal 333.6 px, at (0.350, -0.000, 1.276), looking (0.820, 0.001, -0.573)\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 210,
+   "to": 308,
+   "thinking": "I'm checking the pose at 58 degrees, where the door had already fallen by row 365, so it must have slipped earlier around 20 to 40 degrees. At 20 degrees the hand's x position works out to about .183, and the handle lands near x .178, z 1.047. The tip only reaches about .19, so I'm comparing that reach against the handle position.\n\nI'm checking whether the grasp can go deeper: the tip could reach x .21 and z .935 before the door underside stops it, and a lower pitch of 25 might help. I'm also weighing a pinch grip on the bar itself, with the hand's palm center landing clear of the counter, though the fingers would have to fit between the bar and the door rim, which looks too tight.\n\nI'm working out how to raise the hand along the arc while keeping the fingertip deeper under the door, shifting the radius in by about 2.5 cm. Once the finger angle reaches 35 degrees it lines up with the door, and past that it starts pressing against the face below the bar, which should hold the hook.\n\nI'm checking the hook's reach at 60 degrees, where the hand ends up around x .32 and z 1.17, still inside what the arm can manage. The tip offset drops from about 4.5 cm at 15 degrees to roughly 1 cm at 60 degrees, since the finger presses against the door face once it tilts past 35 degrees. I'm also working out the base position: starting around -.438 puts the relative reach at .648, which I still need to confirm falls within the workable range.\n\nI'm moving the base back to -.50 for a safer reach, then pulling the hand up and out of the oven opening before I drive back and descend toward the deeper grasp point.",
+   "text": "",
+   "code": "print(robot.drive(-0.062,0,0))\nkw=dict(pitch=33,yaw=0,roll=0)\nprint(robot.goto((0.10,0,1.06),**kw))\nprint(robot.goto((0.095,0,0.945),**kw))\nm=robot.goto((0.212,0,0.937),speed=0.15,**kw);print(m)\ndef wp(a,r,o):\n    a=math.radians(a); return (0.435-r*math.cos(a)-o*math.sin(a),0,0.985+r*math.sin(a)-o*math.cos(a))\nm=robot.goto(wp(15,.225,.045),speed=.15,**kw);print(m)\nrobot.look('all',tile=True)",
+   "output": "Drive: base at (-0.504, -0.000) heading -0  12 steps  [228 steps left]\nMove: at (0.105, 0.001, 1.061) pitch 33 yaw 0 roll 0  ±5 mm 0°  27 steps  [201 steps left]\nMove: at (0.096, 0.002, 0.950) pitch 33 yaw 0 roll 0  ±5 mm 0°  15 steps  [186 steps left]\n  note: the arm is near a joint limit there\nMove: at (0.203, 0.000, 0.932) pitch 33 yaw 0 roll 0  ±10 mm 0°  21 steps  [165 steps left]\nMove: at (0.203, 0.000, 0.990) pitch 33 yaw 0 roll 0  ±10 mm 0°  23 steps  [142 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 10,
+   "from": 308,
+   "to": 360,
+   "thinking": "I'm noting that the hook engagement went well, so I'll keep going in finer steps with about a 1cm lag, trying angles of 30, 45, and 60 degrees.",
+   "text": "",
+   "code": "for a,o in ((30,.035),(46,.022)):\n    m=robot.goto(wp(a,.225,o),speed=.2,**kw);print(m)\nrobot.look('left',crop=(190,110,350,270),zoom=3)\nrobot.look('wrist')",
+   "output": "Move: at (0.221, 0.000, 1.058) pitch 33 yaw 0 roll 0  ±10 mm 0°  23 steps  [119 steps left]\nMove: at (0.262, -0.000, 1.122) pitch 33 yaw 0 roll 0  ±10 mm 0°  29 steps  [90 steps left]\n[picture attached: wrist]\n",
+   "error": ""
+  },
+  {
+   "cell": 11,
+   "from": 360,
+   "to": 400,
+   "thinking": "The door is raised to about 45, which is where I want it. Next I'll set a 62, then drive forward 0.1 and push, with the speed looking fine.",
+   "text": "",
+   "code": "m=robot.goto(wp(63,.22,.005),speed=.2,**kw);print(m)\nprint(robot.drive(0.12,0,0))\nrobot.look('left',crop=(190,110,350,270),zoom=3)\nrobot.look('wrist')",
+   "output": "Move: short of target - at (0.330, -0.000, 1.167) pitch 33 yaw 0 roll 0, 11 mm / 0° from (0.331, 0.000, 1.179) pitch 33 yaw 0 roll 0  27 steps  [63 steps left]\n  note: the hand stopped 11 mm and 0 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

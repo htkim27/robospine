@@ -6,6 +6,7 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 from pathlib import Path
+import subprocess
 import sys
 import threading
 import time
@@ -14,6 +15,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gateway_agy as G  # noqa: E402
+import gateway_claude as C  # noqa: E402
 from gateway_api import ApiGateway  # noqa: E402
 
 TOOLS = [{"type": "function", "function": {"name": "python", "parameters": {}}}]
@@ -124,3 +126,79 @@ def test_agy_steps_belong_to_their_reply(tmp_path, monkeypatch):
     threading.Timer(0.3, write, [step(7, "late", "I grasp now.", code="b = 2")]).start()
     second = gateway._said("b = 2")
     assert (second["reasoning"], second["text"]) == ("for the next reply\n\nlate", "I grasp now.")
+
+
+# -- claude ----------------------------------------------------------------------------------------
+def claude_output(*messages):
+    """What claude prints for these messages: (id, blocks, counts)."""
+    out = []
+    for ident, blocks, (new, cached, output, thinking) in messages:
+        out.append({"type": "stream_event", "event": {"type": "message_start", "message": {"id": ident}}})
+        out += [{"type": "assistant", "message": {"id": ident, "content": [b], "usage": {"output_tokens": 1}}}
+                for b in blocks]
+        out.append({"type": "stream_event", "event": {"type": "message_delta", "usage": {
+            "input_tokens": 2, "cache_creation_input_tokens": new - 2, "cache_read_input_tokens": cached,
+            "output_tokens": output, "output_tokens_details": {"thinking_tokens": thinking}}}})
+    return "".join(json.dumps(e) + "\n" for e in out)
+
+
+def cell(code):
+    return {"type": "tool_use", "name": "mcp__robot__python", "input": {"code": code}}
+
+
+@pytest.fixture
+def claude(tmp_path, monkeypatch):
+    monkeypatch.setattr(C.ClaudeGateway, "run_dir", tmp_path, raising=False)
+    log = []
+    gateway = C.ClaudeGateway(log=log.append)
+    gateway.logged = log
+    return gateway
+
+
+def test_claude_steps_go_to_the_reply_that_made_the_call(claude):
+    claude.out.write_text(claude_output(
+        ("m1", [{"type": "thinking", "thinking": "I look."}, {"type": "text", "text": "Go."}, cell("a"), cell("b")],
+         (100, 50, 30, 10)), ("m2", [cell("a")], (20, 150, 5, 0))))
+    first, second, third = (claude._new_steps(code, "python") for code in "aba")
+    assert (first["reasoning"], first["text"]) == ("I look.", "Go.")
+    assert first["usage"] == {"prompt": 150, "completion": 30, "cached": 50, "reasoning": 10}
+    assert second["usage"]["prompt"] == 0 and second["reasoning"] is None  # the same message, counted once
+    assert third["usage"]["prompt"] == 170
+    assert claude.usage()["input_tokens"] == 120 and claude.usage()["cache_read_tokens"] == 200
+
+
+def test_claude_server_passes_calls_and_pictures(tmp_path):
+    (tmp_path / ".box").mkdir()
+    (tmp_path / "server.py").write_text(C.SERVER)
+    (tmp_path / ".box" / "tools.json").write_text(json.dumps([{"name": "python", "inputSchema": {"type": "object"}}]))
+    proc = subprocess.Popen([sys.executable, "-I", str(tmp_path / "server.py")], stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, text=True)
+
+    def send(ident, method, **params):
+        proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": ident, "method": method, "params": params}) + "\n")
+        proc.stdin.flush()
+
+    send(1, "initialize", protocolVersion="2025-06-18")
+    assert json.loads(proc.stdout.readline())["result"]["serverInfo"]["name"] == "robot"
+    send(2, "tools/list")
+    assert json.loads(proc.stdout.readline())["result"]["tools"][0]["name"] == "python"
+    send(3, "tools/call", name="python", arguments={"code": "x"})
+    until = time.monotonic() + 5
+    while not (found := list((tmp_path / ".box").glob("*.request"))) and time.monotonic() < until:
+        time.sleep(0.02)
+    assert json.loads(found[0].read_text()) == {"name": "python", "arguments": {"code": "x"}}
+    content = C.blocks_of([{"type": "text", "text": "ok"},
+                           {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,QUJD"}}], "mcp")
+    found[0].with_suffix(".answer").write_text(json.dumps(content))
+    assert json.loads(proc.stdout.readline())["result"]["content"] == [
+        {"type": "text", "text": "ok"}, {"type": "image", "data": "QUJD", "mimeType": "image/jpeg"}]
+    proc.stdin.close()
+    proc.wait(timeout=5)
+
+
+def test_claude_does_not_start_when_the_sign_in_runs_out(claude, tmp_path, monkeypatch):
+    sign_in = tmp_path / "sign_in.json"
+    sign_in.write_text(json.dumps({"claudeAiOauth": {"expiresAt": (time.time() + 600) * 1000}}))
+    monkeypatch.setattr(C, "SIGN_IN", sign_in)
+    with pytest.raises(C.GatewayError, match="renewed"):
+        ask(claude, [{"role": "system", "content": "m"}, {"role": "user", "content": "go"}])
