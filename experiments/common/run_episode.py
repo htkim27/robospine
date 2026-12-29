@@ -121,7 +121,6 @@ def main() -> None:
         hexa_episode.Gateway = AgyGateway
     elif args.via == "claude":
         ClaudeGateway.model, ClaudeGateway.effort, ClaudeGateway.run_dir = args.model, args.effort, run_dir
-        ClaudeGateway.minutes = args.minutes
         hexa_episode.Gateway = ClaudeGateway
     else:
         if not args.api_base:

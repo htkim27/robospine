@@ -308,6 +308,9 @@ def wait_for_quota(jobs: int, say) -> str:
 def wait_for_claude(say) -> str:
     """The same for a Claude plan, which the user also works with: 20% of both limits stay free. The limits are those
     that the last session reported; one that has been reset since counts as unused."""
+    sign_in = json.loads((Path.home() / ".claude" / ".credentials.json").read_text())["claudeAiOauth"]["expiresAt"]
+    if sign_in / 1000 - time.time() < 35 * 60:  # gateway_claude.py starts no session in the last 30 minutes
+        return "the sign-in of Claude Code is about to be renewed: use `claude` after that, then run this again"
     logs = sorted(RUNS.glob("*/*/*/claude.jsonl"), key=lambda p: p.stat().st_mtime)
     for path in reversed(logs):
         found = [json.loads(line)["rate_limit_info"] for line in path.read_text().splitlines()

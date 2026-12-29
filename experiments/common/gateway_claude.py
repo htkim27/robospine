@@ -11,8 +11,8 @@ from the session's own output.
 
 The session runs inside bubblewrap with an empty home folder, and has neither a shell nor a file tool: it cannot read
 HexaShell, the benchmark's code or earlier runs. Of the Claude Code state only the sign-in is there, read-only. A
-session that renewed the sign-in could not save it, which would sign the user out; so none starts unless the sign-in
-outlasts the episode.
+session that renewed the sign-in could not save it, which would sign the user out; so none starts shortly before the
+renewal is due, and one that is still running then is stopped (the run counts as a system error and is repeated).
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from hexashell.runtime.llm import GatewayError, Reply
 
 HOME = Path.home()
 SIGN_IN = HOME / ".claude" / ".credentials.json"
+START_LEFT, STOP_LEFT = 30 * 60, 10 * 60  # seconds before the sign-in ends: no new session; stop a running one
 OVER = "The episode is over. Stop here; no further call will run."
 NAMES = {"python": "mcp__robot__python", "finish": "mcp__robot__finish"}
 
@@ -78,6 +79,11 @@ for line in sys.stdin:
     else:
         send(ident, error={"code": -32601, "message": "not supported"})
 '''.replace('"OVER"', json.dumps(OVER))
+
+
+def sign_in_left() -> float:
+    """Seconds until Claude Code's sign-in must be renewed (a session outside does that by itself when it is used)."""
+    return json.loads(SIGN_IN.read_text())["claudeAiOauth"]["expiresAt"] / 1000 - time.time()
 
 
 def blocks_of(content, kind: str) -> list[dict]:
@@ -145,7 +151,6 @@ class ClaudeGateway:
 
     model = "claude-opus-5-6"
     effort = "low"
-    minutes = 120.0
     run_dir: Path
     extra = ""
     last: "ClaudeGateway | None" = None
@@ -193,12 +198,13 @@ class ClaudeGateway:
 
     def _start(self, messages: list[dict], tools: list[dict]) -> None:
         try:
-            left = json.loads(SIGN_IN.read_text())["claudeAiOauth"]["expiresAt"] / 1000 - time.time()
+            left = sign_in_left()
         except (OSError, KeyError, ValueError) as exc:
             raise GatewayError(f"no sign-in of Claude Code ({type(exc).__name__}): run `claude` once", "failing") from exc
-        if left < self.minutes * 60:
-            raise GatewayError(f"the sign-in of Claude Code must be renewed in {left / 60:.0f} min, which could happen "
-                               "during the episode: use `claude` outside once it has been renewed", "failing")
+        if left < START_LEFT:
+            raise GatewayError(f"the sign-in of Claude Code must be renewed in {left / 60:.0f} min: too late to start",
+                               "failing")
+        self.sign_in_until = time.monotonic() + left - STOP_LEFT
         system = "\n\n".join(b["text"] for m in messages if m["role"] == "system" for b in blocks_of(m["content"], "api"))
         (self.ws / "system.md").write_text(system + "\n" + NOTE + self.extra)
         (self.run_dir / "before_system.md").write_text(NOTE + self.extra)
@@ -265,6 +271,9 @@ class ClaudeGateway:
                 raise GatewayError("the episode is over", "stopped")
             if time.monotonic() >= deadline:
                 raise GatewayError("out of time", "time")
+            if time.monotonic() >= self.sign_in_until:
+                self.proc.kill()
+                raise GatewayError("stopped before the sign-in of Claude Code is renewed", "failing")
             results = [e for e in read_events(self.out) if e.get("type") == "result"]
             if len(results) > self.results:
                 self.results = len(results)
