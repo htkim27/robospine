@@ -18,6 +18,7 @@ import re
 import sys
 
 FORMAT = 1
+STEPS = ("agy_steps", "claude_steps", "raw_reply", "request")  # what the adapters log of a reply
 CAPTION = re.compile(r"\[picture (\d+): (.*?)\]\s*$", re.S)
 
 
@@ -116,7 +117,7 @@ def build(run: Path) -> dict:
                        "model_steps": [], "events": []}
             current["model_steps"] = pending_steps(other)
             turns.append(current)
-        elif current is None or kind in ("agy_steps", "raw_reply", "request"):
+        elif current is None or kind in STEPS:
             other.append(event)
         else:
             current["events"].append(event)
@@ -138,7 +139,7 @@ def build(run: Path) -> dict:
     unopened = [p["number"] for p in start + [p for t in turns for p in t["pictures"]] if p.get("opened") is False]
     if unopened:
         missing.append(f"pictures the model did not open: {unopened}")
-    how = sorted(run.glob("agy_1_prompt.md"))
+    how = [p for p in (run / "agy_1_prompt.md", run / "before_system.md") if p.exists()]
     return {"format": FORMAT, "run": {k: v for k, v in info.items() if k != "pid"} | {"name": run.name},
             "result": result, "thinking_is": "the provider's summary of the model's thinking",
             "system": system, "before_system": how[0].read_text().split("\n=== MANUAL ===", 1)[0] if how else None,
@@ -149,7 +150,7 @@ def build(run: Path) -> dict:
 
 def pending_steps(other: list[dict]) -> list[dict]:
     """Take the adapter's raw steps of the reply that was just read out of the unplaced events."""
-    raw = [e for e in other if e.get("kind") in ("agy_steps", "raw_reply", "request")]
+    raw = [e for e in other if e.get("kind") in STEPS]
     other[:] = [e for e in other if e not in raw]
     return raw
 
@@ -182,7 +183,9 @@ def fill_from_transcript(run: Path, turns: list[dict]) -> None:
 
 
 def after_the_end(run: Path, turns: list[dict]) -> dict | None:
-    """What an agy session wrote after its last command (the episode was over)."""
+    """What the session wrote after its last command (the episode was over)."""
+    if (run / "closing.json").exists():
+        return json.loads((run / "closing.json").read_text())
     from gateway_agy import joined, steps_after
 
     done = {s["step_index"] for t in turns for e in t["model_steps"] for s in e.get("steps") or []}

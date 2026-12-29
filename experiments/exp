@@ -133,7 +133,7 @@ def row_of(run: Path) -> dict:
     status = info["status"]
     if status == "running" and not alive(info.get("pid")):
         status = "interrupted"
-    agy = info.get("agy") or {}
+    agy = info.get("agy") or info.get("claude") or {}
     if not agy and info.get("tokens"):  # HexaShell's count: its prompt tokens include the cached ones
         t = info["tokens"]
         agy = {"input_tokens": t["prompt"] - t["cached"], "cache_read_tokens": t["cached"],
@@ -305,6 +305,27 @@ def wait_for_quota(jobs: int, say) -> str:
         time.sleep(min(1800.0, left["5h"][1] + 60))
 
 
+def wait_for_claude(say) -> str:
+    """The same for a Claude plan, which the user also works with: 20% of both limits stay free. The limits are those
+    that the last session reported; one that has been reset since counts as unused."""
+    logs = sorted(RUNS.glob("*/*/*/claude.jsonl"), key=lambda p: p.stat().st_mtime)
+    for path in reversed(logs):
+        found = [json.loads(line)["rate_limit_info"] for line in path.read_text().splitlines()
+                 if '"rate_limit_event"' in line]
+        if not found:
+            continue
+        for name, window in (found[-1].get("unifiedWindows") or {}).items():
+            wait = window["resetsAt"] - time.time()
+            if window["utilization"] < 0.8 or wait <= 0:
+                continue
+            if name != "five_hour":
+                return f"Claude's {name} limit is used to {window['utilization']:.0%}; it resets in {wait / 3600:.0f} h"
+            say(f"Claude's 5-hour limit is used to {window['utilization']:.0%}: waiting {wait / 60:.0f} min")
+            time.sleep(wait + 60)
+        break
+    return ""
+
+
 def harness_commit() -> str:
     done = subprocess.run(["git", "-C", str(HEXASHELL), "rev-parse", "HEAD"], capture_output=True, text=True)
     return done.stdout.strip()
@@ -339,9 +360,11 @@ def run(args) -> None:
 
     def one(item: tuple[str, str, int]) -> None:
         cond, task, seed = item
-        if c["via"] == "agy" and not stop.is_set():
+        if c["via"] in ("agy", "claude") and not stop.is_set():
             with gate:  # one at a time asks and waits
-                reason = "" if stop.is_set() else wait_for_quota(args.jobs, lambda text: print(text, flush=True))
+                say = lambda text: print(text, flush=True)  # noqa: E731
+                reason = "" if stop.is_set() else (wait_for_quota(args.jobs, say) if c["via"] == "agy" else
+                                                   wait_for_claude(say))
                 if reason:
                     halted.append(reason)
                     stop.set()
