@@ -73,3 +73,11 @@ Details and evidence: [`survey/synthesis.md`](survey/synthesis.md) (cross-axis p
 3. **Experiment 1: Simulation Diagnosis & Core Ablation** — Run frontier APIs in simulation (no real hardware) to analyze model behavior patterns, measure each core harness element's contribution via controlled ablations, and identify bottlenecks blocking long-horizon tasks.
 4. **Experiment 2: Plugin & Harness Extension** — Implement and evaluate plugins (swappable modules) or new harness mechanisms targeting the bottlenecks identified in Experiment 1.
 5. **Experiment 3: Real-Hardware Validation** — Deploy the simulation-validated core and plugin harness on real robots to verify sim-to-real transfer, real-time latency, deterministic safety boundaries, and long-horizon stability.
+
+## License
+
+- **Code and everything not listed below**: [Apache License 2.0](LICENSE)
+- **Survey texts** ([`survey/`](survey/)): [CC BY 4.0](survey/LICENSE)
+- **Third-party material** keeps its own terms. This covers passages and figures quoted from the archived papers and
+  repositories, and the kitchens and objects seen in the experiment videos, which are
+  [RoboCasa](https://github.com/robocasa/robocasa) assets (CC BY 4.0).
