@@ -1,5 +1,5 @@
 title: "Opus 5.6으로 atomic 태스크의 실행 기록을 모은다"
-status: running            # planned, running, done (a done experiment cannot be run again)
+status: done               # planned, running, done (a done experiment cannot be run again)
 blocked:
 bench: "RoboCasa365 (pretrain50)"
 via: claude                # agy, claude (claude -p), or api with api_base: https://...

@@ -1,0 +1,107 @@
+{
+ "run": "20261230_001148_none_PickPlaceCounterToCabinet_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "",
+   "text": "",
+   "code": "t=robot.measure('white ladle');print(t)\nfor n,l,r in [('shelf front left',(318,147),(165,150)),]:\n    print(robot.to_world('left',l,pair=('right',r)))\nprint(robot.measure('black bottle'))\nfor p in [(200,140),(300,155),(390,163),(300,125),(250,112),(380,115)]:\n    try: print(p,robot.to_world('right',p))\n    except Exception as e: print(p,e)\nrobot.look('right',grid=True,masks=t.masks if hasattr(t,'masks') else None);robot.look('left',grid=True)",
+   "output": "Thing#1 'white ladle'  center (0.467, -0.183, 0.946)  top 0.963  size 0.047×0.020×0.033  grip_yaw 74°  on z 0.930  2 views (right, wrist)\n  note: its depth readings span only 42% of its outline across (right): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=\nSpot (0.367, 0.031, 1.437) from left (318, 147) on two views (left + right)  rays 9.6 mm apart, 42° between them  (~3.4 mm per pixel)  ⚠ the rays pass 10 mm apart: the two pixels probably do not show the same point\nThing#2 'black bottle'  center (0.626, -0.062, 1.522)  top 1.599  size 0.048×0.014×0.155  grip_yaw -48°  on z 1.445  2 views (left, right)\n(200, 140) Spot right (200, 140): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(300, 155) Spot right (300, 155): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(390, 163) Spot right (390, 163): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(300, 125) Spot right (300, 125): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(250, 112) Spot (0.638, -0.097, 1.448) from right (250, 112) on the depth picture  (~2.6 mm per pixel)\n(380, 115) Spot right (380, 115): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n[pi",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "I'm working out where the cabinet's shelf floor sits, taking its front edge height from the right-hand picture at about z=1.448. There also seems to be a panel hanging at the right side near px 440, which I'm trying to tell apart from a door or the cabinet's side wall. Now I'm turning to the ladle and its head.\n\nI'm working out the ladle's handle end, matching it up with the head.",
+   "text": "",
+   "code": "P=lambda l,r:print(robot.to_world('left',l,pair=('right',r)))\nP((362,293),(271,308));P((385,344),(249,361));P((374,320),(260,336))\nfor p in [(172,140),(300,149),(400,156),(210,108),(400,114)]: print(p,robot.to_world('right',p,z=1.448))\nprint(robot.to_world('wrist',(390,362),z=.935),robot.to_world('wrist',(397,290),z=.935))\nfor x in (.45,.5,.55,.6):\n  for pt in (0,20,45):\n    print(x,pt,robot.goto((x,-.15,1.55),pitch=pt,yaw=0,dry_run=True))\nrobot.look('right',crop=(230,280,300,380),zoom=6);robot.look('left',crop=(340,270,400,360),zoom=6)",
+   "output": "Spot (0.466, -0.184, 0.950) from left (362, 293) on two views (left + right)  rays 1.1 mm apart, 31° between them  (~6.0 mm per pixel)\nSpot (0.265, -0.164, 0.938) from left (385, 344) on two views (left + right)  rays 1.4 mm apart, 34° between them  (~4.9 mm per pixel)\nSpot (0.356, -0.174, 0.941) from left (374, 320) on two views (left + right)  rays 0.6 mm apart, 32° between them  (~5.4 mm per pixel)\n(172, 140) Spot (0.387, 0.022, 1.448) from right (172, 140) on plane z 1.448  (~7.6 mm per pixel)\n(300, 149) Spot (0.375, -0.258, 1.448) from right (300, 149) on plane z 1.448  (~6.5 mm per pixel)\n(400, 156) Spot (0.366, -0.453, 1.448) from right (400, 156) on plane z 1.448  (~6.4 mm per pixel)\n(210, 108) Spot (0.661, 0.018, 1.448) from right (210, 108) on plane z 1.448  (~11.8 mm per pixel)\n(400, 114) Spot (0.676, -0.473, 1.448) from right (400, 114) on plane z 1.448  (~11.1 mm per pixel)\nSpot (0.270, -0.166, 0.935) from wrist (390, 362) on plane z 0.935  (~1.6 mm per pixel) Spot (0.369, -0.177, 0.935) from wrist (397, 290) on plane z 0.935  (~1.7 mm per pixel)\n0.45 0 Move (dry run): reachable  target (0.450, -0.150, 1.550) pitch 0 yaw 0 roll 0\n0.45 20 Move (dry run): reachable  target (0.450, -0.150, 1.550) pitch 20 yaw 0 roll 0\n0.45 45 Move (dry run): reachable  target (0.450, -0.150, 1.550) pitch 45 yaw 0 roll 0\n0.5 0 Move (dry run): reachable  target (0.500, -0.150, 1.550) pitch 0 yaw 0 roll 0\n0.5 20 Move (dry run): reachable  target (0.500, -0.150, 1.550) pitch 20 yaw 0 roll 0\n0.5 45 Move (dry run): reachable  target (0.500, -0.150, 1.550) pitch 45 yaw 0 roll 0\n0.55 0 Move (dry run): reachable  target (0.550, -0.150, 1.550) pitch 0 yaw 0 roll 0\n0.55 20 Move (dry run): reachable  target (0.550, -0.150, 1.550) pitch 20 yaw 0 roll 0\n0.55 45 Move (dry run): NOT reachable: there the arm would be stretched almost straight (the elbow 23 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is  tar",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 0,
+   "thinking": "I'm working out the ladle's grip: it's about 22 cm long, with a slight yaw, and I'd grab the handle near x=0.31 with the hand tilted forward. Whether the ladle ends up level or tilted depends on the hand pitch, since pitch 90 keeps it vertical and pitch 45 would tip it up. So I'll hold the pitch at 45 and place the ladle level, 10 cm from its near end, with the head pointing forward.\n\nI'm checking whether a pitch of 45 lets the hand reach the grasp point at x 0.46, with the head still clear of the shelf. The handle sits around 0.935 in height, so I'll aim for that at a pitch of 50, though I still need to confirm the reach at x 0.31. Lifting the ladle out means the head would clip the shelf's front edge unless the hand stays back near x 0.17, so I'll probably have to drive the base back first.",
+   "text": "",
+   "code": "for pt in (45,55,65):\n  for x in (.29,.32): print(pt,robot.goto((x,-.169,.938),pitch=pt,yaw=-6,dry_run=True))\nr=robot.goto((.29,-.167,1.03),pitch=50,yaw=-6,grip=.5);print(r)\nprint(robot.to_pixel((.31,-.169,.938),'wrist'))\nrobot.look('all',tile=True)\nrobot.look('wrist')",
+   "output": "45 Move (dry run): reachable  target (0.290, -0.169, 0.938) pitch 45 yaw -6 roll 0\n  note: the arm is near a joint limit there\n45 Move (dry run): reachable  target (0.320, -0.169, 0.938) pitch 45 yaw -6 roll 0\n  note: the arm is near a joint limit there\n55 Move (dry run): NOT reachable: the hand gets within 1.5 cm and 1 deg of it with the base where it is  target (0.290, -0.169, 0.938) pitch 55 yaw -6 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n55 Move (dry run): reachable  target (0.320, -0.169, 0.938) pitch 55 yaw -6 roll 0\n  note: the arm is near a joint limit there\n65 Move (dry run): reachable  target (0.290, -0.169, 0.938) pitch 65 yaw -6 roll 0\n  note: the arm is near a joint limit there\n65 Move (dry run): reachable  target (0.320, -0.169, 0.938) pitch 65 yaw -6 roll 0\n  note: the arm is near a joint limit there\n",
+   "error": "Traceback (cell lines):\n  line 3:  r=robot.goto((.29,-.167,1.03),pitch=50,yaw=-6,grip=.5);print(r)\nNotExecuted: Move: NOT executed - the hand gets within 1.4 cm and 1 deg of it with the base where it is; target (0.290, -0.167, 1.030) pitch 50 yaw -6 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 4,
+   "from": 0,
+   "to": 60,
+   "thinking": "The base is too close, so I'll back it off by 0.15, and I'll do that before the lift since it helps there too.",
+   "text": "",
+   "code": "print(robot.drive(-.2,0,0))\nfor p in [(.29,-.167,1.03),(.31,-.169,.938),(.14,-.15,1.2),(.14,-.15,1.55)]:\n    print(robot.goto(p,pitch=50,yaw=-6,dry_run=True))\nr=robot.goto((.29,-.167,1.03),pitch=50,yaw=-6,grip=.5);print(r)\nprint(robot.to_pixel((.31,-.169,.938),'wrist'))\nrobot.look('all',tile=True)",
+   "output": "Drive: base at (-0.208, 0.000) heading 0  20 steps  [730 steps left]\nMove (dry run): reachable  target (0.290, -0.167, 1.030) pitch 50 yaw -6 roll 0\nMove (dry run): reachable  target (0.310, -0.169, 0.938) pitch 50 yaw -6 roll 0\nMove (dry run): reachable  target (0.140, -0.150, 1.200) pitch 50 yaw -6 roll 0\nMove (dry run): reachable  target (0.140, -0.150, 1.550) pitch 50 yaw -6 roll 0\nMove: at (0.282, -0.163, 1.025) pitch 49 yaw -6 roll 0  ±10 mm 1°  40 steps  [690 steps left]\n(260.6, 413.5)\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 60,
+   "to": 123,
+   "thinking": "The alignment looks good, so I'll go ahead and descend. The predicted pixel is at (260,413), and the handle sits around 257, which is close enough to confirm the position is right.",
+   "text": "",
+   "code": "r=robot.goto((.31,-.168,.934),pitch=50,yaw=-6,speed=.12);print(r)\ng=robot.gripper('close');print(g)\nif g.holding:\n    print(robot.goto(by=(0,0,.09),speed=.1)); print(robot.state())\nrobot.look('all',tile=True)",
+   "output": "Move: at (0.313, -0.165, 0.942) pitch 51 yaw -6 roll 0  ±10 mm 1°  22 steps  [668 steps left]\nGrip: closed on something ~1.7 cm wide (holding)  5 steps  [663 steps left]\nMove: at (0.304, -0.159, 1.013) pitch 49 yaw -7 roll -1  ±9 mm 1°  36 steps  [627 steps left]\n  note: the gap between the fingers changed from 1.7 to 0.5 cm: what they hold turned or slid in them (it may have hit something) - look\nstep 123 of 750 (627 left)\narm: grasp point (0.304, -0.159, 1.013) pitch 49 yaw -7 roll -1  gripper closed, holding (0.5 cm; 1.7 cm when it closed)  (42 cm / 27° from home)\nbase: (-0.208, 0.000) heading 0\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 123,
+   "to": 206,
+   "thinking": "The gripper is holding the handle, now turned flat at 5mm, which looks good. Next I'll move the head sideways to the left by about 3cm. After that I'll pull back to x=0.13, lift, and go forward, checking that the right door is open past y<-0.45.\n\nThe ladle is firmly gripped despite the handle rolling, and I'm now pulling it clear of the shelf edge and moving it into the open cabinet beside the bottle.",
+   "text": "",
+   "code": "for p in [(.13,-.16,1.15),(.13,-.18,1.58)]:\n    r=robot.goto(p,pitch=50,yaw=-6);print(r)\n    if not r.ok: break\nprint(robot.state())\nfor x in (.42,.46,.5):\n  for pt in (30,40,50): print(x,pt,robot.goto((x,-.22,1.5),pitch=pt,yaw=-6,dry_run=True))\nrobot.look('all',tile=True)",
+   "output": "Move: at (0.134, -0.158, 1.143) pitch 50 yaw -6 roll 0  ±8 mm 0°  23 steps  [604 steps left]\nMove: at (0.130, -0.179, 1.578) pitch 50 yaw -6 roll 0  ±2 mm 0°  60 steps  [544 steps left]\nstep 206 of 750 (544 left)\narm: grasp point (0.130, -0.179, 1.578) pitch 50 yaw -6 roll 0  gripper closed, holding (0.5 cm; 1.7 cm when it closed)  (35 cm / 26° from home)\nbase: (-0.208, 0.000) heading 0\n0.42 30 Move (dry run): reachable  target (0.420, -0.220, 1.500) pitch 30 yaw -6 roll 0\n0.42 40 Move (dry run): NOT reachable: there the arm would be stretched almost straight (the elbow 26 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is  target (0.420, -0.220, 1.500) pitch 40 yaw -6 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.42 50 Move (dry run): NOT reachable: the hand gets within 1.7 cm and 0 deg of it with the base where it is  target (0.420, -0.220, 1.500) pitch 50 yaw -6 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.46 30 Move (dry run): NOT reachable: there the arm would be stretched almost straight (the elbow 31 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is  target (0.460, -0.220, 1.500) pitch 30 yaw -6 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.46 40 Move (dry run): NOT reachable: there the arm would be stretched almost straight (the elbow straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is  target (0.460, -0.220, 1.500) pitch 40 yaw -6 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.46 50 Move (dry run): NOT reachable: the hand ge",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 206,
+   "to": 246,
+   "thinking": "I'm nudging the hand forward to about 0.33 over the shelf and keeping the y offset slightly right so it clears the bottle. Next I'll move to the target point and lower it, and I'm weighing pitch 50, which keeps the ladle level, against 45. I also want to confirm the hand has enough clearance under the ceiling.\n\nI'm checking whether the hand clears the ceiling: the bottle is about 1.6 and the hand rises roughly 0.2 above that, so around 1.7 or higher. I'm guessing the cabinets are about 0.9 tall, and I'll check the views once the move is done.",
+   "text": "",
+   "code": "print(robot.drive(.2,0,0))\nfor x in (.44,.47,.5):\n  for pt in (35,42,50):\n    m=robot.goto((x,-.25,1.47),pitch=pt,yaw=-6,dry_run=True); print(x,pt,str(m)[:110])\nprint(robot.goto((.33,-.25,1.57),pitch=50,yaw=-6))\nrobot.look('all',tile=True)",
+   "output": "Drive: base at (0.000, 0.000) heading 0  20 steps  [524 steps left]\n0.44 35 Move (dry run): reachable  target (0.440, -0.250, 1.470) pitch 35 yaw -6 roll 0\n0.44 42 Move (dry run): reachable  target (0.440, -0.250, 1.470) pitch 42 yaw -6 roll 0\n0.44 50 Move (dry run): reachable  target (0.440, -0.250, 1.470) pitch 50 yaw -6 roll 0\n0.47 35 Move (dry run): reachable  target (0.470, -0.250, 1.470) pitch 35 yaw -6 roll 0\n0.47 42 Move (dry run): reachable  target (0.470, -0.250, 1.470) pitch 42 yaw -6 roll 0\n0.47 50 Move (dry run): reachable  target (0.470, -0.250, 1.470) pitch 50 yaw -6 roll 0\n0.5 35 Move (dry run): reachable  target (0.500, -0.250, 1.470) pitch 35 yaw -6 roll 0\n0.5 42 Move (dry run): reachable  target (0.500, -0.250, 1.470) pitch 42 yaw -6 roll 0\n0.5 50 Move (dry run): reachable  target (0.500, -0.250, 1.470) pitch 50 yaw -6 roll 0\nMove: at (0.330, -0.247, 1.569) pitch 50 yaw -6 roll 0  ±3 mm 0°  20 steps  [504 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 246,
+   "to": 246,
+   "thinking": "I'm checking the numbers now: the shelf back sits around 0.66 or a bit past it, and the head's front edge is at +0.18, which puts its furthest x at about 0.47. The handle tail is at roughly ±0.05, the shelf front is at 0.37, and the grasp point is at x 0.455.",
+   "text": "",
+   "code": "r=robot.goto((.455,-.26,1.55),pitch=50,yaw=-6,speed=.15);print(r)\nif r.ok:\n    r=robot.goto((.455,-.26,1.468),pitch=50,yaw=-6,speed=.08);print(r)\nrobot.look('all',tile=True)",
+   "output": "",
+   "error": "Traceback (cell lines):\n  line 1:  r=robot.goto((.455,-.26,1.55),pitch=50,yaw=-6,speed=.15);print(r)\nNotExecuted: Move: NOT executed - there the arm would be stretched almost straight (the elbow 22 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is; target (0.455, -0.260, 1.550) pitch 50 yaw -6 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 9,
+   "from": 246,
+   "to": 307,
+   "thinking": "I'm checking whether lowering the hand to z 1.50 clears the shelf edge and the bowl's hanging part, and I'm also weighing whether driving the base forward by 0.08 m would be the better move.\n\nI'm unsure whether the counter edge sits near 0.2 m, so I'm considering a 40-degree diagonal approach.",
+   "text": "",
+   "code": "c=None\nfor z in (1.53,1.515,1.5):\n  for pt in (50,43,36):\n    m=robot.goto((.455,-.26,z),pitch=pt,yaw=-6,dry_run=True)\n    if m.reached or m.ok: c=(z,pt);break\n  if c:break\nprint(c)\nif c:\n    r=robot.goto((.455,-.26,c[0]),pitch=c[1],yaw=-6,speed=.15);print(r)\n    if r.ok:\n        r=robot.goto((.455,-.26,1.468),pitch=c[1],yaw=-6,speed=.08);print(r)\nrobot.look('all',tile=True)",
+   "output": "(1.53, 43)\nMove: at (0.453, -0.260, 1.529) pitch 43 yaw -6 roll 0  ±2 mm 0°  39 steps  [465 steps left]\nMove: at (0.455, -0.260, 1.468) pitch 43 yaw -6 roll 0  ±0 mm 0°  22 steps  [443 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 10,
+   "from": 307,
+   "to": 345,
+   "thinking": "I'm placing the tail about 5 cm behind the target at .405, inside the spot. Then I'll release and open my fingers, retreating up and back along the approach path.",
+   "text": "The ladle is fully inside the cabinet, just above the shelf. I'll release it and back the hand out.",
+   "code": "print(robot.gripper(.6))\nprint(robot.goto(by=(-.04,0,.05),speed=.15))\nprint(robot.goto((.2,-.22,1.56)))\nprint(robot.home())\nrobot.look('all',tile=True)",
+   "output": "Grip: open 0.60 (gap ~4.5 cm)  10 steps  [433 steps left]\nMove: at (0.417, -0.259, 1.513) pitch 43 yaw -6 roll 0  ±4 mm 0°  14 steps  [419 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

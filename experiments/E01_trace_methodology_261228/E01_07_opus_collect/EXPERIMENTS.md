@@ -33,14 +33,69 @@ RoboCasa365의 atomic seen 태스크 18개 전체, `pretrain50`의 learn 시드 
 ## 결과
 
 <!-- results:begin (exp report writes this block) -->
+반영된 실행 90/90개, 전체 시도 90개 (시스템 오류·중단 0개, 예비 0개).
+
+| 조건 | 성공 | 성공률 (95% CI) | 스텝 중앙값 | 셀 중앙값 | 시간 중앙값 (초) | 새 입력 토큰 평균 | 캐시 토큰 평균 | 출력 토큰 평균 |
+|---|---|---|---|---|---|---|---|---|
+| none | 79/90 | 87.8% (79–93) | 355 | 11 | 90 | 25,784 | 352,853 | 6,607 |
+
+| 태스크 | none |
+|---|---|
+| CloseBlenderLid | 5/5 |
+| CloseFridge | 5/5 |
+| CloseToasterOvenDoor | 4/5 |
+| CoffeeSetupMug | 5/5 |
+| NavigateKitchen | 4/5 |
+| OpenCabinet | 5/5 |
+| OpenDrawer | 5/5 |
+| OpenStandMixerHead | 2/5 |
+| PickPlaceCounterToCabinet | 5/5 |
+| PickPlaceCounterToStove | 5/5 |
+| PickPlaceDrawerToCounter | 5/5 |
+| PickPlaceSinkToCounter | 5/5 |
+| PickPlaceToasterToCounter | 5/5 |
+| SlideDishwasherRack | 5/5 |
+| TurnOffStove | 4/5 |
+| TurnOnElectricKettle | 5/5 |
+| TurnOnMicrowave | 5/5 |
+| TurnOnSinkFaucet | 0/5 |
 <!-- results:end -->
 
-(작성 전)
+**태스크 18개 중 17개에서 성공 기록이 나왔고, 16개는 성공 기록이 4개 이상이다.** TurnOnSinkFaucet만 0/5다. OpenStandMixerHead는 2/5다.
+
+**실패 11회는 모두 스텝 한도의 85% 이상을 쓴 뒤 끝났다.** TurnOnSinkFaucet에서는 다섯 번 모두 손잡이를 움직였지만 물이 켜지지 않았다. 마지막 보고에 따르면 어느 쪽으로 얼마나 돌려야 하는지 알아내지 못했고, 일부는 벽 쪽이 켜는 방향이라고 짐작했다. E01_03에서 이 태스크를 유일하게 성공한 실행(시드 1)은 손잡이를 로봇 쪽으로 당겨 돌렸다.
+
+**같은 태스크와 시드의 E01_03(Neon)과 비교** (90쌍)
+
+| | Opus 성공 | Opus 실패 |
+|---|---|---|
+| **Neon 성공** | 50 | 3 |
+| **Neon 실패** | 29 | 8 |
+
+성공률은 Opus 87.8%, Neon 58.9%로 28.9%p 차이다 (95% CI 18–40, McNemar 정확 검정 p = 0.000003). Neon만 성공한 3쌍은 OpenStandMixerHead 시드 0, 1과 TurnOnSinkFaucet 시드 1이다. 가장 크게 갈린 태스크는 TurnOnMicrowave(5/5 대 0/5), CoffeeSetupMug(5/5 대 1/5), OpenCabinet(5/5 대 1/5)이다.
+
+**기록의 길이** (`trace.md`, o200k_base 토큰 수. Claude의 토큰 수와는 다르다)
+
+| 기록 | 개수 | 중앙값 | 최댓값 | 합계 | Neon의 중앙값 |
+|---|---|---|---|---|---|
+| 성공 | 79 | 6,567 | 27,343 | 582,906 | 3,412 |
+| 실패 | 11 | 12,001 | 18,348 | 138,367 | 7,241 |
+| 전체 | 90 | 6,926 | 27,343 | 721,273 | 4,602 |
+
+**생각이 빠진 답변**: 답변 1,065개 가운데 154개(14%)는 생각이 오지 않았다. 그중 69개는 첫 답변이다.
+
+**비용**: Claude Code가 표시한 정가로 90회에 $36.8이다(실제로는 구독으로 실행했다). 에피소드 시간의 합은 2.5시간이고, 5시간 한도를 기다린 162분을 포함해 전체로는 약 4시간 10분이 걸렸다. 그동안 주간 한도 사용률은 6%에서 14%로 늘었다. 같은 구독으로 한 다른 작업도 여기에 들어 있다.
+
+**고정한 묶음**: `traces.tar.gz` (90개, 6.8 MB), sha256 `08e972554d279bc40cbeadcd6e4153847ccbb119b0b85453879a56e038b0cbe7`. 기록마다의 길이와 해시는 `traces.csv`에 있다.
 
 ## 결론
 
-(작성 전)
+- 성공 기록은 79개로 Neon의 53개보다 많다. Neon에 없던 TurnOnMicrowave의 성공 기록이 5개 생겼지만, TurnOnSinkFaucet의 성공 기록은 하나도 없다. 이 묶음만 쓰면 TurnOnSinkFaucet과 짝지은 테스트 태스크(E01_04의 RinseSinkBasin, E01_05의 PreSoakPan, WashLettuce)의 조건 D에는 수도꼭지의 성공 기록을 넣을 수 없다.
+- 이 설정(Opus 5.6, `claude -p`)은 Neon(`agy`)보다 성공률이 높다. 모델의 차이인지 연결 방법의 차이인지는 이 실험으로 나눌 수 없다.
+- 기록은 Neon보다 길다. 성공 기록의 중앙값이 약 1.9배라, 같은 토큰 예산에 들어가는 기록의 수가 줄어든다.
 
 ## 한계
 
-(작성 전)
+- 두 모델 모두 effort low 하나로만 돌렸고, 시드마다 한 번씩만 실행했다.
+- McNemar 검정은 90쌍을 서로 독립으로 본다. 같은 태스크의 시드 5개는 비슷하게 움직이므로 실제 불확실성은 위의 신뢰구간보다 크다.
+- 실패 원인은 스텝 수와 모델의 마지막 보고로 나눈 것이다. 보고가 실제와 다를 수 있다.
