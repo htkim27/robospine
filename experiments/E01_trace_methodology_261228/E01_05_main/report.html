@@ -33,7 +33,7 @@ padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outlin
 <h2>방법</h2>
 <ul>
 <li><strong>설정</strong>: 모델은 <code>gemini-4-neon</code>(effort low)이고 <code>agy</code>로 실행한다. 한도는 HexaShell 기본값이다(composite는 답변 100번, atomic은 60번, 120분). HexaShell의 태스크별 스킬은 끄고 SAM 3는 켠다. 모델, 토큰 예산, 검색, 요약 방법은 E01_04에서 고정한 것을 바꾸지 않고 쓴다.</li>
-<li><strong>규모</strong>: 태스크 10개 × 시드 30개 × 조건 5개 = 1,500회.</li>
+<li><strong>규모</strong>: 태스크 10개 × 시드 5개 × 조건 5개 = 250회. 처음에는 시드 30개(1,500회)로 계획했다가 실행 전에 비용 때문에 줄였다 (2026-12-30).</li>
 <li><strong>조건</strong>: A–D는 E01_04와 같고, E_simple은 같은 기록을 같은 지시문으로 한 번에 요약해 같은 길이로 만든 것이다.</li>
 </ul>
 <p>조건 D의 짝:</p>
@@ -93,16 +93,16 @@ padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outlin
 <li><strong>후속</strong>: 관련 없는 기록을 넣는 대조, 기록 수(6 → 12 → 18개 태스크), F(NexusSum + 원본), composite 기록에서 composite로의 전이는 이 결과를 본 뒤 별도 하위 실험으로 만든다.</li>
 </ul>
 <h2>벤치마크</h2>
-<p>RoboCasa365 composite 태스크 10개(seen 8개, unseen 2개), <code>pretrain50</code>의 test 시드 20–49. 이 시드는 앞선 하위 실험에서 한 번도 쓰지 않는다.</p>
+<p>RoboCasa365 composite 태스크 10개(seen 8개, unseen 2개), <code>pretrain50</code>의 test 시드 20–24. 이 시드는 앞선 하위 실험에서 한 번도 쓰지 않는다.</p>
 <h2>지표</h2>
 <ul>
-<li><strong>주 지표</strong>: 짝지은 성공률 차이. 비교마다 300쌍이며, 불일치 비율이 25%이면 약 8pp 차이를 찾을 수 있다.</li>
+<li><strong>주 지표</strong>: 짝지은 성공률 차이. 비교마다 50쌍이다. 불일치 비율이 25%일 때 20pp 차이는 약 80%의 확률로, 10pp 차이는 약 20%의 확률로만 찾는다 (McNemar 정확 검정, 유의수준 5%, 모의실험). 유의하지 않은 결과를 "차이가 없다"로 해석하지 않고, 차이의 크기와 신뢰구간을 보고한다.</li>
 <li><strong>비용</strong>: 에피소드의 토큰과 시간, 여기에 기록 수집과 요약 생성 비용을 더한 합계.</li>
 <li><strong>부작용</strong>: 기록 속 좌표를 새 장면에서 그대로 쓴 횟수, 경험을 넣은 뒤 오히려 실패한 짝의 수.</li>
 </ul>
 <h2>결과</h2>
 <!-- results:begin (exp report writes this block) -->
-<p>반영된 실행 0/1500개, 전체 시도 0개 (시스템 오류·중단 0개, 예비 0개).</p>
+<p>반영된 실행 0/250개, 전체 시도 0개 (시스템 오류·중단 0개, 예비 0개).</p>
 <!-- results:end -->
 
 <p>(작성 전)</p>

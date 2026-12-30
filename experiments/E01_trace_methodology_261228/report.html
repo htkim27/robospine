@@ -39,7 +39,7 @@ padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outlin
 <ul>
 <li>경험: atomic 태스크 18개 × learn 시드 5개 = 90회</li>
 <li>파일럿: composite 4개(SearingMeat, HeatKebabSandwich, StackBowlsCabinet, RinseSinkBasin) × validation 시드 10개 × 조건 A–D = 160회</li>
-<li>본 실험: composite 10개(KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw, WaffleReheat, WashLettuce, LoadDishwasher, GetToastedBread, ArrangeTea) × test 시드 30개 × 조건 A–E = 1,500회</li>
+<li>본 실험: composite 10개(KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw, WaffleReheat, WashLettuce, LoadDishwasher, GetToastedBread, ArrangeTea) × test 시드 5개 × 조건 A–E = 250회</li>
 </ul>
 <h3>실행 기록(trace)의 내용</h3>
 <p>우리가 골라내거나 해설을 붙이지 않는다. 얻을 수 있는 것을 원문 그대로 모두 담는다.</p>
@@ -103,7 +103,7 @@ padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outlin
 <p>RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 <code>pretrain50</code>이고 시드 0–9는 learn, 10–19는 validation, 20–49는 test다. 가장 좋은 조건 2–3개는 나중에 RoboDojo에서 다시 확인한다.</p>
 <h2>지표</h2>
 <ul>
-<li><strong>주 지표</strong>: 같은 태스크와 시드끼리 짝지은 성공률 차이 (McNemar, 태스크 단위 bootstrap). 짝 300개면 불일치 비율이 25%일 때 약 8pp 차이를 찾을 수 있다.</li>
+<li><strong>주 지표</strong>: 같은 태스크와 시드끼리 짝지은 성공률 차이 (McNemar, 태스크 단위 bootstrap). 본 실험의 짝은 비교마다 50개라, 불일치 비율이 25%일 때 20pp보다 작은 차이는 놓치기 쉽다.</li>
 <li><strong>비용</strong>: 토큰, 시간. 요약을 만드는 비용도 포함한다.</li>
 <li><strong>부작용</strong>: 기록 속 좌표를 새 장면에서 그대로 쓴 횟수.</li>
 <li><strong>NexusSum의 기여</strong>: C가 E보다 높을 때만 인정한다.</li>
@@ -147,7 +147,7 @@ padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outlin
 <tr>
 <td><a href="E01_05_main/report.html">E01_05 원본 검색과 NexusSum 요약의 본 비교</a></td>
 <td>계획</td>
-<td>0/1500</td>
+<td>0/250</td>
 <td>A_none 0/0, B_raw 0/0, C_nexussum 0/0, D_oracle 0/0, E_simple 0/0</td>
 </tr>
 <tr>
@@ -2342,7 +2342,7 @@ what the hand held slipped out on the way, so the cell stops here</pre></div><di
 </pre><pre class="bad">Traceback (cell lines):
   line 1:  print(robot.goto(by=(0.15, 0, 0)))
 NotExecuted: Move: NOT executed - the hand gets within 1.8 cm and 0 deg of it with the base where it is; target (0.456, 0.025, 1.189) pitch 96 yaw 22 roll 113
-  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height</pre></div></details></figcaption></figure></div><h2><a href="E01_04_pilot/report.html">E01_04. 가장 좋은 기록은 도움이 되는가 (파일럿)</a></h2><div class="wide"><p>반영된 실행 0/160개, 전체 시도 0개 (시스템 오류·중단 0개, 예비 0개).</p></div><h2><a href="E01_05_main/report.html">E01_05. 원본 검색과 NexusSum 요약의 본 비교</a></h2><div class="wide"><p>반영된 실행 0/1500개, 전체 시도 0개 (시스템 오류·중단 0개, 예비 0개).</p></div><h2><a href="E01_06_opus_smoke/report.html">E01_06. claude -p로 Opus 5.6을 돌릴 수 있는가</a></h2><div class="wide"><p>반영된 실행 3/3개, 전체 시도 3개 (시스템 오류·중단 0개, 예비 0개).</p>
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height</pre></div></details></figcaption></figure></div><h2><a href="E01_04_pilot/report.html">E01_04. 가장 좋은 기록은 도움이 되는가 (파일럿)</a></h2><div class="wide"><p>반영된 실행 0/160개, 전체 시도 0개 (시스템 오류·중단 0개, 예비 0개).</p></div><h2><a href="E01_05_main/report.html">E01_05. 원본 검색과 NexusSum 요약의 본 비교</a></h2><div class="wide"><p>반영된 실행 0/250개, 전체 시도 0개 (시스템 오류·중단 0개, 예비 0개).</p></div><h2><a href="E01_06_opus_smoke/report.html">E01_06. claude -p로 Opus 5.6을 돌릴 수 있는가</a></h2><div class="wide"><p>반영된 실행 3/3개, 전체 시도 3개 (시스템 오류·중단 0개, 예비 0개).</p>
 <table>
 <thead>
 <tr>

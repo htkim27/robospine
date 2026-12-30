@@ -9,7 +9,7 @@ turns:                     # empty: HexaShell's own limit (60 replies atomic, 10
 minutes: 120               # HexaShell's own limit
 sam3_url: http://127.0.0.1:18300
 tasks: [KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw, WaffleReheat, WashLettuce, LoadDishwasher, GetToastedBread, ArrangeTea]
-seeds: 20-49
+seeds: 20-24
 conditions:                # the first is the baseline of the paired comparison
   A_none: {}               # B, C and D get their settings when the note builder is written
   B_raw: {}
