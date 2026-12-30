@@ -1,0 +1,46 @@
+{
+ "run": "20261229_234505_none_CloseToasterOvenDoor_s3",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "trace_sha256": "b759893a8bc1bb6db45adf9377fe4151e35cd34b773bdf647d9146d9ec40f425",
+ "last_motion": "The hand, at pitch 45, was 9 steps into the 'shut1' move from about (0.326, -0.015, 1.113) toward (0.42, -0.01, 1.15), pushing the door forward and up toward closed.",
+ "intended": true,
+ "explanation": "none",
+ "evidence": "Reply 5 plans an upward arc push from beneath the door's front edge around the hinge. Reply 7 runs the waypoints pre, under, up1, up2, shut1, shut2. 'exec up2' ended with 243 steps left (step 207), and EpisodeOver came at step 216, before any 'exec shut1' line was printed, so it ended during shut1. The closing report says only \"The toaster oven door has been closed and the episode is over\", naming no motion or reason.",
+ "sure": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 7874,
+  "cache_read_input_tokens": 582,
+  "output_tokens": 432,
+  "output_tokens_details": {
+   "thinking_tokens": 60
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 7874,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 432,
+    "cache_read_input_tokens": 582,
+    "cache_creation_input_tokens": 7874,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 7874
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.0717564
+}
