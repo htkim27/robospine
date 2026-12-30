@@ -18,19 +18,16 @@ from concurrent.futures import ThreadPoolExecutor
 import csv
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
-import subprocess
 import sys
-import tempfile
-import threading
 
 import tiktoken
 
+from ask_claude import EFFORT, MODEL, ask, form
+
 ROOT = Path(__file__).resolve().parents[2]
-MODEL, EFFORT, TRIES = "claude-opus-5-6", "medium", 3
-LIMIT, full = 0.85, threading.Event()  # the plan is shared with the user's own work
+TRIES = 3
 SYSTEM = ("You turn records of robot episodes into short cards that another robot agent will use in other kitchens. "
           "Write in English. State only what the record shows. Answer in the given JSON form.")
 ASK = """Below is the record of one robot episode that ended in success: the model's thinking, its code, the results, and its
@@ -60,35 +57,10 @@ Be brief: every word costs the reader. Do not name the model, the seed or the re
 <record>
 {record}
 </record>"""
-STEP = {"type": "object", "additionalProperties": False,
-        "required": ["what", "before", "code", "after", "step_after", "why"],
-        "properties": {"what": {"type": "string"}, "before": {"type": "string"},
-                       "code": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 5},
-                       "after": {"type": "string"}, "step_after": {"type": "integer"}, "why": {"type": "string"}}}
-FORM = {"type": "object", "additionalProperties": False, "required": ["scene", "key", "steps"],
-        "properties": {"scene": {"type": "string"}, "key": {"type": "string"},
-                       "steps": {"type": "array", "items": STEP, "minItems": 1, "maxItems": 8}}}
-
-
-def ask(prompt: str) -> dict:
-    """One answer of ``claude -p`` in the form, and what it cost. Raises ValueError when there is none."""
-    env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE")}
-    with tempfile.TemporaryDirectory() as empty:
-        done = subprocess.run(
-            ["claude", "-p", "--model", MODEL, "--effort", EFFORT, "--tools", "", "--setting-sources", "",
-             "--strict-mcp-config", "--no-session-persistence", "--system-prompt", SYSTEM, "--output-format",
-             "stream-json", "--verbose", "--json-schema", json.dumps(FORM)],
-            input=prompt, capture_output=True, text=True, cwd=empty, env=env, timeout=900)
-    try:
-        lines = [json.loads(line) for line in done.stdout.splitlines() if line.strip()]
-        for line in lines:
-            window = (line.get("rate_limit_info", {}).get("unifiedWindows") or {}).get("five_hour", {})
-            if window.get("utilization", 0) >= LIMIT:
-                full.set()
-        reply = next(line for line in lines if line.get("type") == "result")
-        return {"card": reply["structured_output"], "usage": reply.get("usage"), "usd": reply.get("total_cost_usd")}
-    except (ValueError, KeyError, StopIteration) as exc:
-        raise ValueError((done.stdout or done.stderr)[-300:]) from exc
+TEXT = {"type": "string"}
+STEP = form(what=TEXT, before=TEXT, code={"type": "array", "items": TEXT, "minItems": 1, "maxItems": 5}, after=TEXT,
+            step_after={"type": "integer"}, why=TEXT)
+FORM = form(scene=TEXT, key=TEXT, steps={"type": "array", "items": STEP, "minItems": 1, "maxItems": 8})
 
 
 def wrong(card: dict, record: str) -> list[str]:
@@ -127,26 +99,24 @@ def make(pool: Path, item: dict) -> str:
     record = (ROOT / "runs" / pool.parent.name / item["experiment"] / item["run"] / "trace.md").read_text()
     again, spent, faults = "", 0.0, []
     for attempt in range(1, TRIES + 1):
-        if full.is_set():
-            return "FAILED: not started, the 5-hour limit is nearly used up"
         try:
-            reply = ask(ASK.format(record=record, again=again))
+            reply = ask(SYSTEM, ASK.format(record=record, again=again), FORM)
         except ValueError as exc:
             return f"FAILED: {exc}"
         spent += reply["usd"] or 0
-        faults = wrong(reply["card"], record)
+        faults = wrong(reply["answer"], record)
         if not faults:
             break
         again = "\nAn earlier card for this record was wrong here; avoid it:\n- " + "\n- ".join(faults) + "\n"
     else:
         return f"FAILED: still wrong after {TRIES} tries: {faults}"
-    text = markdown(item, reply["card"])
+    text = markdown(item, reply["answer"])
     tokens = len(tiktoken.get_encoding("o200k_base").encode(text))
     target.parent.mkdir(exist_ok=True)
     target.with_suffix(".md").write_text(text)
     target.write_text(json.dumps({"run": item["run"], "task": item["task"], "seed": item["seed"], "model": MODEL,
                                   "effort": EFFORT, "tries": attempt, "tokens": tokens, "list_price_usd": spent,
-                                  "trace_sha256": hashlib.sha256(record.encode()).hexdigest(), "card": reply["card"]},
+                                  "trace_sha256": hashlib.sha256(record.encode()).hexdigest(), "card": reply["answer"]},
                                  indent=1, ensure_ascii=False) + "\n")
     return f"{tokens} tokens, {attempt} tries, ${spent:.2f}"
 
