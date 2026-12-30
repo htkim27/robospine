@@ -1,0 +1,155 @@
+{
+ "source_sha256": "9f87d06c36589df2152399393b648778f891793b15069af6601e67647e0fcdec",
+ "source_tokens": 5851,
+ "target": 2925,
+ "tokens": 2639,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.2734028,
+ "cards": [
+  {
+   "title": "CloseBlenderLid: lid and jar both in reach, rim centre measured first",
+   "tasks": [
+    "CloseBlenderLid"
+   ],
+   "scene": "3 kitchens. The lid lay on the counter, knob up, 24-28 cm to one side of the open jar (left or right), with the rim 33-40 cm above the knob top. No base drive was needed. The kitchens differed in how the rim centre was measured and how the lid was brought over the jar.",
+   "key": "Hold the lid by its knob from straight above, centre it over the measured rim centre, lower slowly until the hand stops at the height of a seated lid, and release. Success does not come at release: it came 17-18 steps later or while the open hand was moving clear. So always move the hand away after placing.",
+   "decided": "Seen in 2 kitchens: where the lid was centred over the jar. Certain in one (5.5 cm too far forward failed), most likely but not certain in the other (1.5-2 cm off was too much). Measure the rim itself before grasping, from two views: left and right cameras, or two straight-down wrist views a few cm apart. Do not use the base plus a guessed depth, a single side-camera pixel, or a pair flagged with rays 17 mm apart. If the hand is BLOCKED about 1.5-2 cm higher than a seated lid should be, do not release, nudge by 1 cm, press, or count on flattening a tilted lid later: lift with the lid held, measure the rim again and re-centre.",
+   "evidence": "Kitchen 1: success lowered at (0.347, 0.067) and came to rest at z 1.388; the failure lowered at (0.403, 0.059) and (0.390, 0.073), BLOCKED at 1.407 both times, and a later press was BLOCKED at 1.420. Kitchen 2: success released unblocked at (0.304, 0.178, 1.389) for a rim centre of (0.3045, 0.1758); the failure released blocked at (0.319, 0.182, 1.404) with nearly the same grip. There home() was blocked after release in both, and may also have tilted the failure's lid.",
+   "steps": [
+    {
+     "what": "Go above the knob, descend slowly and close on it.",
+     "before": "Hand open, pointing down. kx, ky: knob centre from its wrist-camera pixel projected onto the knob-top height (0.970). 1.0: 3 cm above the knob top; 0.956: 1.4 cm below it.",
+     "code": [
+      "    print(robot.goto((kx,ky,1.0),pitch=90,yaw=0,speed=.15))",
+      "    m=robot.goto((kx,ky,0.956),pitch=90,yaw=0,speed=.08);print(m)",
+      "    g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding, grip 5.4-6.4 cm wide. In one kitchen the hand stopped 13 mm short, but the grip still held.",
+     "why": "Aiming 1-1.5 cm below the knob top worked in all three. If the direct move to the knob is blocked near the pitcher, first move the hand 12 cm away from it sideways and 5 cm up."
+    },
+    {
+     "what": "Lift the lid beside the jar to 7-12 cm above the rim, before moving over it.",
+     "before": "Lid held at the counter, rim at z 1.365. x 0.18-0.2: about 15 cm nearer the base than the jar centre (0.347, 0.067); z 1.45-1.47: 8-10 cm above the rim.",
+     "code": [
+      "        print(robot.goto(by=(0,0,0.12),speed=0.12))",
+      "    for p in [(0.2,-0.18,1.2),(0.18,-0.17,1.46),(0.2,0.067,1.47),(0.347,0.067,1.445)]:",
+      "        m=robot.goto(p,speed=0.2);print(m)"
+     ],
+     "after": "Lid held level above the jar.",
+     "why": "One kitchen lifted straight up and crossed level without pulling back. In another, z 1.50 over the jar was out of reach (dry run) but 1.45 was reachable."
+    },
+    {
+     "what": "Correct the remaining position error above the rim.",
+     "before": "Lid above the jar. rim: rim centre fitted to edge pixels in the left and right cameras; 1.445: about 8 cm above the rim. servo: a helper that repeats goto, adding the measured error, until within 3 mm.",
+     "code": [
+      "    T=(rim[0]-.001,rim[1])",
+      "    servo((*T,1.445),n=3)"
+     ],
+     "after": "Hand within 2 mm of the rim centre in x and y.",
+     "why": "The first move stopped 5 mm low; the second corrected it. The yaw was also set to the rim's fitted yaw (1 degree)."
+    },
+    {
+     "what": "Lower slowly in 1 cm steps until the hand stops following.",
+     "before": "Lid over the rim centre at z 1.428, rim at 1.365. z: hand heights from 4.5 cm above the rim to about rim height; stop when the hand stays over 6 mm above its target.",
+     "code": [
+      "    for z in (1.41,1.40,1.39,1.38,1.37):",
+      "        m=robot.goto((0.347,0.067,z),speed=0.04);print(m)",
+      "        if not m.ok or m.at[2]-z>0.006: break"
+     ],
+     "after": "Hand at rest at z 1.388, 2.3 cm above the rim.",
+     "why": "The other kitchens used a slow move (0.04-0.05) to 2.4-3 cm above the rim and ended 2.1 and 4.4 cm above it."
+    },
+    {
+     "what": "Open the gripper and rise straight up off the knob.",
+     "before": "Lid on the rim, hand on the knob. 0.05: metres upward.",
+     "code": [
+      "    print(robot.gripper('open'))",
+      "    print(robot.goto(by=(0,0,0.05),speed=.1))"
+     ],
+     "after": "Hand empty, episode still running after a 5-7 cm rise in two kitchens. In the third, success came during a rise of about 12 cm, with no sideways move.",
+     "why": ""
+    },
+    {
+     "what": "Move the empty hand back and sideways away from the jar.",
+     "before": "Hand open near the jar. d: offsets toward the robot (-x) and away from the jar (here -y); the first reachable one is used.",
+     "code": [
+      "    for d in [(-.08,-.12,0.0),(-.05,-.1,0),(0,-.15,0),(-.08,0,0.0)]:",
+      "        m=robot.goto(by=d,dry_run=True);print(d,m)",
+      "        if m.ok:",
+      "            print(robot.goto(by=d));break"
+     ],
+     "after": "SUCCESS reported during this move. Another kitchen went about 16 cm back and 17 cm sideways, about 7 cm above the release height, with the same result.",
+     "why": "home() from straight above the jar pressed on something and stopped beside the blender, with the episode still running."
+    }
+   ]
+  },
+  {
+   "title": "CloseBlenderLid: lid about 0.4 m left of the blender, base driven first, lid lined up by pictures",
+   "tasks": [
+    "CloseBlenderLid"
+   ],
+   "scene": "2 kitchens. The lid lay on the counter, knob up, about 0.4 m to the left (+y) of the blender. From the start pose the lid could not be measured well (no depth, or not properly in the right camera). The blender centre came from one-sided views and was off by 3-5 cm.",
+   "key": "Drive sideways until lid and blender are both in reach, find the knob in the wrist picture from above, and correct the lid's position over the blender from pictures before lowering. Lower until the hand is blocked, then release. Success came neither at release nor during the 5-12 cm rise, but 18-22 steps into robot.home().",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Drive the base sideways towards the lid.",
+     "before": "Base at (0, 0), heading 0, hand empty. 0.35: sideways shift in metres to between the blender (y 0.13) and the lid (y 0.55).",
+     "code": [
+      "    d = robot.drive(0, 0.35, 0)"
+     ],
+     "after": "Lid and blender both reachable with no further driving. 0.20 was enough in the other kitchen (blender y 0.08).",
+     "why": ""
+    },
+    {
+     "what": "Hover 10-14 cm above the lid and locate the knob in the wrist picture.",
+     "before": "cx, cy: measured lid centre; 1.10: about 14 cm above the lid top. (202, 282): the knob's pixel in the wrist picture taken there; z=0.963: measured lid top.",
+     "code": [
+      "    m = robot.goto((cx, cy, 1.10), pitch=90, yaw=0, grip='open')",
+      "    knob = robot.to_world('wrist', (202, 282), z=0.963)",
+      "    kx, ky, kz = knob.xyz"
+     ],
+     "after": "Knob found 3 cm off the measured lid centre in both x and y; in the other kitchen 1.5 cm off the first two-view estimate.",
+     "why": "The first estimates did not match the knob seen from above."
+    },
+    {
+     "what": "Descend onto the knob, close, and lift straight up.",
+     "before": "kx, ky: knob; 1.05: about 9 cm above the lid top; 0.948: 1.5 cm below the lid top; 1.40: about 11 cm above the blender top (1.288).",
+     "code": [
+      "    m1 = robot.goto((kx, ky, 1.05), pitch=90, yaw=0, grip='open')",
+      "    m2 = robot.goto((kx, ky, 0.948), pitch=90, yaw=0)",
+      "    g = robot.gripper('close')",
+      "    m3 = robot.goto((kx, ky, 1.40), pitch=90, yaw=0)"
+     ],
+     "after": "Holding, grip 4.9-6.1 cm wide, though the hand stopped about 1 cm short in both kitchens.",
+     "why": ""
+    },
+    {
+     "what": "Go over the blender, look at the pictures, shift the lid into line, then lower.",
+     "before": "Lid 11 cm above the measured blender top (1.212), at (0.29, 0.06). (0.315, 0.022): position corrected by eye, 2.5 cm in +x and about 4 cm in -y; 1.245: about 3 cm above the blender top.",
+     "code": [
+      "    m1 = robot.goto((0.315, 0.022, 1.32), pitch=90, yaw=0)",
+      "    m2 = robot.goto((0.315, 0.022, 1.245), pitch=90, yaw=0)"
+     ],
+     "after": "Hand at z 1.253. The other kitchen shifted 3 cm in +x, lowered at speed 0.08 and was BLOCKED 8 cm above the measured top; releasing there succeeded.",
+     "why": "At the measured centre the pictures showed the lid off the rim."
+    },
+    {
+     "what": "Press lightly to check contact, open, rise straight up and go home.",
+     "before": "Hand at z 1.253, lid at the rim. 1.225: 2 cm below the last target, to press; 0.12: metres straight up.",
+     "code": [
+      "    m1 = robot.goto((0.320, 0.027, 1.225), pitch=90, yaw=0, speed=0.05)",
+      "    g = robot.gripper('open')",
+      "    m2 = robot.goto(by=(0, 0, 0.12))",
+      "    h = robot.home()"
+     ],
+     "after": "Press BLOCKED at z 1.252 without moving: the lid was already bearing on the blender. Success during home().",
+     "why": "The other kitchen did not press."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "source_sha256": "65dc94b82a10c562c05912b3fa5b2873be2a5941c9b8eaeda96f9bfabb8f4224",
+ "source_tokens": 5057,
+ "target": 2528,
+ "tokens": 2621,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.13730919999999996,
+ "cards": [
+  {
+   "title": "SlideDishwasherRack: pull the top rack out (grip the front rail, or hook it if the grip slips)",
+   "tasks": [
+    "SlideDishwasherRack"
+   ],
+   "scene": "Three kitchens, robot facing +x, rack sliding out towards -x. A: door open, front edge at x 0.31, z 0.60. B: door part-way down (free edge x 0.0, z 0.64), rail at x 0.31, z 0.645, reachable above the door. C: front top wire at x 0.36, z 0.72, overhung by the counter edge (x 0.35, z 0.91), reachable from the start pose.",
+   "key": "Measure the rail in two camera views, close the gripper on it near its middle (0.8-1.5 cm wide, holding) and pull slowly (speed 0.15-0.2) straight back at constant height with the base still. This was enough in A and B. In C the wire slipped after about 8 cm; closed fingers hooked behind it finished the job. In B, pushing the door down first moved it only 2° and cost 120 steps.",
+   "decided": "Not certain, one kitchen each. B: measure the rail's x and z by matching it in two views and pull only once the grip reports holding; do not guess depth and height or hook with an unclosed hand, since a hand that travels back does not show that the rack came along. The base position also differed (left of the door against left in front of it). C: most likely the hook's placement: measure the wire from its end corners in two views, again after any slip, and pull only if the hook point is reached unblocked. Do not take depth from the smallest ray gap along a horizontal wire (it is near zero anywhere), and do not repeat a BLOCKED pull: lift off and re-measure.",
+   "evidence": "B: success with rail measured at (0.31, 0.645), hand at x 0.310, z 0.648, grip 1.5 cm; failure with grip closed empty at x 0.379, z 0.695, then hook pulls at z about 0.60 and 0.62 without effect. C: success with wire re-measured at x 0.28, hook at (0.312, -0.459, 0.689), done in 7 steps; failure with wire put at x 0.319, z 0.740, hooks at x 0.251 and 0.345, pulls blocked at x 0.074 and 0.179.",
+   "steps": [
+    {
+     "what": "Place the base if needed: A centred on the rack, B left of the half-open door, C stay at the start.",
+     "before": "Base at (0, 0); back off first (0.35 m in A, 0.45 m in B). First line (A): 0.69 m in front of the edge, y at the rack's middle. Second (B): behind the door's free edge, 30 cm left of its left edge.",
+     "code": [
+      "print(robot.drive(to=(-0.38, -0.50), heading=0))",
+      "print(robot.drive(to=(-0.15,0.18),heading=0))"
+     ],
+     "after": "Base in place, heading 0, rail reachable.",
+     "why": ""
+    },
+    {
+     "what": "Way 1, tilted grasp (B): approach diagonally with one finger above and behind the rail, the other below and in front, then close.",
+     "before": "Rail at x 0.31, z 0.645. First point: 6 cm nearer the robot and 6 cm higher, so the hand goes in along its 45° pitch; second: the rail itself.",
+     "code": [
+      "m=robot.goto((.25,-.36,.71),pitch=45,yaw=0,roll=90,grip=0.55);print(m)",
+      "m=robot.goto((.314,-.36,.645),pitch=45,yaw=0,roll=90);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Hand at (0.310, -0.360, 0.648), holding 1.5 cm.",
+     "why": "In C the same kind of pinch at pitch 30, roll 90, from 12 cm short to 1.2 cm past the wire, held 1.3 cm but slipped in the second 10 cm pull."
+    },
+    {
+     "what": "Way 2, grasp from above (A, nothing overhanging): open hand over the edge, lower, close.",
+     "before": "Edge at (0.309, -0.500, 0.599). The move to 6 cm above it at pitch 90 stopped 29 mm short at x 0.280, pitch 85; that reached pose is used. z 0.57: 3 cm below the edge.",
+     "code": [
+      "m1 = robot.goto((0.280, -0.500, 0.57), pitch=85, yaw=90)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Hand at (0.295, -0.497, 0.588), holding about 0.8 cm.",
+     "why": "x 0.309 was not reached at pitch 90."
+    },
+    {
+     "what": "Pull straight towards the robot, only if holding.",
+     "before": "Rail held, base still. -0.35: 35 cm outward (A). B pulled 23 cm at speed 0.2.",
+     "code": [
+      "if g.holding:",
+      "    m2 = robot.goto(by=(-0.35, 0, 0), speed=0.15)"
+     ],
+     "after": "Success during the pull in A and B.",
+     "why": ""
+    },
+    {
+     "what": "If the grip slips (C): lift clear, close the fingers, re-measure the wire, then lower the hook behind it.",
+     "before": "Rack partly out, wire now at x 0.28, z 0.717, clear of the counter edge. First point: 2 cm behind and 5 cm above the wire; second: 3 cm behind and 3 cm below.",
+     "code": [
+      "print(robot.goto((.298,-.46,.77),pitch=78,yaw=0,roll=0))",
+      "m=robot.goto((.312,-.46,.685),speed=.15);print(m)"
+     ],
+     "after": "Hand at (0.312, -0.459, 0.689), not blocked.",
+     "why": "A hook does not depend on the grip that slipped."
+    },
+    {
+     "what": "Pull back with the hook.",
+     "before": "Closed fingers behind the wire. -.15: 15 cm outward per stage.",
+     "code": [
+      "for i in range(3):",
+      "  m=robot.goto(by=(-.15,0,0),speed=.15);print(m)",
+      "  if not m.ok: break"
+     ],
+     "after": "Success in the first stage.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "SlideDishwasherRack: push the pulled-out top rack in with closed fingers",
+   "tasks": [
+    "SlideDishwasherRack"
+   ],
+   "scene": "Two kitchens, robot facing +x, rack standing out towards the robot. D: door half open (top edge x 0.035, z 0.66), rack rim at x 0.2, z 0.60-0.65, with a 16 cm gap between them. E: door open, rack front at x 0.23, z 0.56.",
+   "key": "Put the closed hand in front of the rack at rim height and near mid-width, then push straight in (+x), well past the first stop. D: base drives with the arm pose held, hand to beyond x 0.429 (0.31 m from its start). E: arm push, tilting from pitch 90 to 45 after the straight-down push was blocked.",
+   "decided": "One kitchen (D), not certain which part mattered most (entry point, hand height or arm push): back the base off until the hand can go down in front of the rim, about 0.73 m ahead of the base at pitch 50, then push only by driving the base at rim height. If that spot is not reachable, back off; do not move the target onto the rim and push by stretching the arm.",
+   "evidence": "D: success from base x -0.617, hand down at x 0.114, drives kept it at z 0.633-0.636 to x 0.429 with no block; failure from base x -0.305, hand down at x 0.236, arm push blocked at z 0.650, a later push reached x 0.462 at z 0.657 without success.",
+   "steps": [
+    {
+     "what": "Way 1 (D, narrow gap behind a half-open door): back off, centred on the rack.",
+     "before": "Base first at (-0.45, 0), then sideways to y -0.42, the rack's middle. x -0.61: 0.73 m behind the point where the fingers go down.",
+     "code": [
+      "print(robot.drive(to=(-0.61,-0.42),heading=0))"
+     ],
+     "after": "Base at (-0.617, -0.420).",
+     "why": "At pitch 50 and rim height the hand must be 0.66-0.78 m ahead of the base; from x -0.42 the gap was unreachable."
+    },
+    {
+     "what": "Lower the closed fingers into the gap.",
+     "before": "x .11-.115: 8 cm past the door edge, 9 cm before the rim. z .85: 19 cm above the door edge; z .635: rim height.",
+     "code": [
+      "print(robot.goto((.11,-.42,.85),pitch=50,yaw=0,roll=0,grip='close'))",
+      "m=robot.goto((.115,-.42,.635),speed=.12);print(m)"
+     ],
+     "after": "Hand at (0.114, -0.420, 0.637).",
+     "why": ""
+    },
+    {
+     "what": "Push by driving forward, then go on in 4 cm drives until the episode ends.",
+     "before": "Arm pose held. f: metres forward, 0.26 in total; then the same loop with (.04,.04,.04).",
+     "code": [
+      "for f in (.12,.08,.06):",
+      "  d=robot.drive(forward=f);print(d,robot.state().at)",
+      "  if not d.reached: break"
+     ],
+     "after": "Hand at x 0.389 after 0.26 m, not yet done; success in the second 4 cm drive.",
+     "why": "The arm cannot hold low pitches close in, so the base pushes."
+    },
+    {
+     "what": "Way 2 (E, open door): from a nearer base, put the closed hand pointing down in front of the rack and push with the arm.",
+     "before": "Base at (-0.255, -0.356). x 0.16: 7 cm before the rack front; z 0.55: rim height; y -0.40: rack middle. x 0.45: deepest tested point reachable at pitch 90.",
+     "code": [
+      "m1 = robot.goto((0.16, -0.40, 0.55), pitch=90, yaw=0, roll=0, grip='close')",
+      "m2 = robot.goto((0.45, -0.40, 0.55), pitch=90, yaw=0, roll=0)"
+     ],
+     "after": "Blocked at x 0.348, not yet done.",
+     "why": "From this base the start point was unreachable at pitch 0-60, reachable at 75 and 90."
+    },
+    {
+     "what": "Back off 9 cm, then push deeper while tilting to pitch 45 in one move.",
+     "before": "Hand pressing at x 0.348. x 0.50: 27 cm past the starting rack front.",
+     "code": [
+      "m0 = robot.goto((0.26, -0.40, 0.55), pitch=90, yaw=0, roll=0)",
+      "m = robot.goto((0.50, -0.40, 0.55), pitch=45, yaw=0, roll=0)"
+     ],
+     "after": "Success during the second move.",
+     "why": "Pitch 90 cannot reach x 0.50; pitch 45 reaches 0.50 but not 0.35, so do not stop on the way."
+    }
+   ]
+  }
+ ]
+}

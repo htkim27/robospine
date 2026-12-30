@@ -1,0 +1,218 @@
+{
+ "source_sha256": "945db77a742b7d42c883c388df375ae49ee51da0577832ed87eb1274b91d4b79",
+ "source_tokens": 5638,
+ "target": 2819,
+ "tokens": 3203,
+ "tries": 3,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.5230716,
+ "cards": [
+  {
+   "title": "SlideDishwasherRack: pull the top rack out by its front rail",
+   "tasks": [
+    "SlideDishwasherRack"
+   ],
+   "scene": "Three kitchens, robot facing +x, rack slides out towards -x. A: door open, nothing above the edge. B: door part-way down, rail reachable above it. C: counter edge overhangs the wire.",
+   "key": "Measure the rail in two camera views, grip it near its middle (0.8-1.5 cm, holding), pull slowly straight back at constant height, base still. If the grip slips (C, after 8 cm), hook closed fingers behind the wire.",
+   "decided": "Not certain, one kitchen each. B: match the rail's x and z in two views and pull only when the grip reports holding; a hand that travels back does not show that the rack came along. C: measure the wire from its end corners in two views, again after a slip; pull only if the hook point is reached unblocked. Do not take depth from the smallest ray gap along a horizontal wire; do not repeat a BLOCKED pull, re-measure.",
+   "evidence": "B: success with the hand within 3 mm of the rail; failure with the grip closed empty 7 cm deeper and 5 cm higher, then hook pulls without effect. C: success with the wire re-measured at x 0.28, z 0.717; failure with it put at x 0.319, z 0.740, pulls blocked.",
+   "steps": [
+    {
+     "what": "B: grasp tilted, one finger above and behind the rail, the other below and in front.",
+     "before": "Base 0.46 m before the rail. Rail at x .31, z .645; first point 6 cm nearer and 6 cm higher, along the 45° pitch.",
+     "code": [
+      "m=robot.goto((.25,-.36,.71),pitch=45,yaw=0,roll=90,grip=0.55);print(m)",
+      "m=robot.goto((.314,-.36,.645),pitch=45,yaw=0,roll=90);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding 1.5 cm.",
+     "why": "Pushing the door down first gained only 2° for 120 steps."
+    },
+    {
+     "what": "A: grasp from above.",
+     "before": "Base 0.69 m before the edge (x 0.309, z 0.599), open hand above it. z 0.57: 3 cm below the edge.",
+     "code": [
+      "m1 = robot.goto((0.280, -0.500, 0.57), pitch=85, yaw=90)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Holding 0.8 cm.",
+     "why": "x 0.309 was not reached at pitch 90."
+    },
+    {
+     "what": "Pull towards the robot.",
+     "before": "Rail held. -0.35: 35 cm outward (B: 23 cm at speed 0.2).",
+     "code": [
+      "if g.holding:",
+      "    m2 = robot.goto(by=(-0.35, 0, 0), speed=0.15)"
+     ],
+     "after": "Success during the pull in A and B.",
+     "why": ""
+    },
+    {
+     "what": "After a slip (C): lift clear, close the fingers, re-measure, lower the hook behind the wire, pull in 15 cm stages.",
+     "before": "Wire at x .28, z .717. First point 2 cm behind and 5 cm above it; second 3 cm behind and 3 cm below.",
+     "code": [
+      "print(robot.goto((.298,-.46,.77),pitch=78,yaw=0,roll=0))",
+      "m=robot.goto((.312,-.46,.685),speed=.15);print(m)",
+      "  m=robot.goto(by=(-.15,0,0),speed=.15);print(m)"
+     ],
+     "after": "Success in the first stage.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "SlideDishwasherRack: push the pulled-out top rack in",
+   "tasks": [
+    "SlideDishwasherRack"
+   ],
+   "scene": "Two kitchens, robot facing +x. D: door half open, 16 cm gap between its top edge and the rack rim. E: door open.",
+   "key": "Put closed fingers in front of the rack at rim height near mid-width and push straight in (+x), well past the first stop (27 cm in E). D: push by driving. E: push with the arm.",
+   "decided": "D only, not certain which part mattered: back off until the hand can go down in front of the rim, about 0.73 m ahead of the base at pitch 50, then push only by driving. Do not move the target onto the rim and push by stretching the arm.",
+   "evidence": "D: success from base x -0.617, hand down at x 0.114, driven to beyond x 0.429 at z 0.633-0.636 unblocked; failure from base x -0.305, hand down at x 0.236, arm push blocked at z 0.650.",
+   "steps": [
+    {
+     "what": "D: back off, lower the fingers into the gap.",
+     "before": "Base 0.73 m behind the entry point. Rim at x 0.2; x .115: 9 cm before it; z .85: 19 cm above the door edge; z .635: rim height.",
+     "code": [
+      "print(robot.goto((.11,-.42,.85),pitch=50,yaw=0,roll=0,grip='close'))",
+      "m=robot.goto((.115,-.42,.635),speed=.12);print(m)"
+     ],
+     "after": "Hand before the rim.",
+     "why": "At this pitch and height the hand must be 0.66-0.78 m ahead of the base."
+    },
+    {
+     "what": "D: drive forward, then on in 4 cm drives until the episode ends.",
+     "before": "Arm pose held. f: metres forward.",
+     "code": [
+      "for f in (.12,.08,.06):",
+      "  d=robot.drive(forward=f);print(d,robot.state().at)",
+      "  if not d.reached: break"
+     ],
+     "after": "Success in the second 4 cm drive.",
+     "why": "The arm cannot hold low pitches close in."
+    },
+    {
+     "what": "E: push with the hand pointing down; when blocked, back off 9 cm and push deeper while tilting to pitch 45 in one move.",
+     "before": "Base 0.49 m behind the rack front (x 0.23). x 0.16: 7 cm before it; z 0.55: rim height. The pitch 90 push was blocked at x 0.348.",
+     "code": [
+      "m1 = robot.goto((0.16, -0.40, 0.55), pitch=90, yaw=0, roll=0, grip='close')",
+      "m2 = robot.goto((0.45, -0.40, 0.55), pitch=90, yaw=0, roll=0)",
+      "m0 = robot.goto((0.26, -0.40, 0.55), pitch=90, yaw=0, roll=0)",
+      "m = robot.goto((0.50, -0.40, 0.55), pitch=45, yaw=0, roll=0)"
+     ],
+     "after": "Success during the last move.",
+     "why": "Pitch 90 cannot reach x 0.50; pitch 45 cannot reach 0.35, so do not stop on the way."
+    }
+   ]
+  },
+  {
+   "title": "TurnOffStove: front knobs by roll, knobs reached from above by yaw",
+   "tasks": [
+    "TurnOffStove"
+   ],
+   "scene": "Five kitchens. Three with knobs on a front panel: level hand at z 0.84-0.85 (two), pitch 40 at z 0.815 (one). Two with knobs reachable from above at z about 0.92.",
+   "key": "Point the hand at the knob, grip it and turn in place: front knobs by increasing the roll from a low start, knobs from above by lowering the yaw (clockwise) to 0 or just past. Success came during the turn, before release.",
+   "decided": "Front knobs: pick the knob by the burner icon beside it, not by which one sits sideways. Grip with the hand level, base placed so that this is reachable; do not settle for pitch 10-55 or push with closed fingers. (One kitchen; not certain that pitch caused the jams, as base and grip also differed; at z 0.815 pitch 40 succeeded.)",
+   "evidence": "Same knob: at pitch 0 the roll went from 35 past 132 unblocked; at pitch 10-20 it stopped after 9-22° per grip. The failure at pitch 47-55 was on the wrong knob. In a second kitchen pitch 60 was blocked after 10°, then the level hand succeeded.",
+   "steps": [
+    {
+     "what": "Front, level: set the base 0.47-0.57 m from the knob, approach with the roll low, grip.",
+     "before": "y, z: knob centre; 0.145: 7 cm before the face, 0.215: the face; roll 35: the knob's angle in the wrist picture.",
+     "code": [
+      "m1 = robot.goto((0.145, y, z), pitch=0, yaw=0, roll=35, grip=0.5)",
+      "m2 = robot.goto((0.215, y, z), pitch=0, yaw=0, roll=35)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Holding 3.7 cm.",
+     "why": "A low start leaves room before the joint limit. Bases at 0.33 and 0.39 m were too close."
+    },
+    {
+     "what": "Increase the roll in stages.",
+     "before": "Knob held at roll 35.",
+     "code": [
+      "for r in [90, 135, 175]:",
+      "    m = robot.goto(roll=r)"
+     ],
+     "after": "Success between 132 and 175. The other kitchen, from roll 90, was blocked at 126 but succeeded on the next move, to 180.",
+     "why": ""
+    },
+    {
+     "what": "Front, if only a tilted hand reaches: base 0.65 m back, grip at pitch 40, roll -20, turn to 35. If not done, open, return to pre, regrip and turn again.",
+     "before": "x, y, z: knob centre. pre: 4.6 cm before and 3.9 cm above it.",
+     "code": [
+      "pre = (x - 0.046, y, z + 0.039)",
+      "print(\"pre:\", robot.goto(pre, pitch=40, yaw=0, roll=-20, grip='open'))",
+      "m1 = robot.goto((x - 0.01, y, z), pitch=40, yaw=0, roll=-20)",
+      "m2 = robot.goto(roll=35)"
+     ],
+     "after": "Close before the turn (4.0 cm). Success in the second turn.",
+     "why": "Bases at 0.23-0.55 m were too close; grips at roll 0 blocked after 6-8°."
+    },
+    {
+     "what": "From above: match the yaw to the knob's angle from off, descend, close.",
+     "before": "Knob centre from pairing two views. z 0.935: 1 cm above the knob point; yaw 77: its angle from off (35 in the other kitchen).",
+     "code": [
+      "m=robot.goto((0.253,0.212,0.935),pitch=90,yaw=77,roll=0,grip=0.5,speed=0.12);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding 2.1-3.8 cm.",
+     "why": "The fingers close across the bar."
+    },
+    {
+     "what": "Lower the yaw to off or just past, position fixed.",
+     "before": "Knob held at yaw 35; -5 is 5° past off. From 77: stages 50, 25, 0.",
+     "code": [
+      "m2 = robot.goto(yaw=-5)"
+     ],
+     "after": "Success during the turn.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "TurnOnElectricKettle: press the lever down from the side or diagonally",
+   "tasks": [
+    "TurnOnElectricKettle"
+   ],
+   "scene": "Five kitchens. Small lever low on the kettle, 2-5 cm above the counter, mostly on the right (-y), often with the handle 3-6 cm above it. Side approach (yaw 90) in three, diagonal in two.",
+   "key": "Closed gripper goes in under the handle to 1-3 cm above the lever, then slowly straight down to a target 1.5-4 cm below it. Success came during the press. Choose the angle by dry runs: yaw 0 was unreachable or near a joint limit. Worked: yaw 90 with pitch 40-45, or pitch 0 where the handle was 3-4 cm above the lever and stuck out past it; pitch 30 yaw 45; pitch 45 yaw 60.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Side way: start outside the lever in the pressing orientation, move in, press.",
+     "before": "lx, ly, lz: lever point from two views; y -0.22: 10 cm outside it. With pitch 40-45: start 10-15 cm outside and 11-15 cm above.",
+     "code": [
+      "m1 = robot.goto((lx, -0.22, lz + 0.012), pitch=0, yaw=90, grip='close')",
+      "m2 = robot.goto((lx, ly - 0.008, lz + 0.012), pitch=0, yaw=90, speed=0.1)",
+      "m3 = robot.goto((lx, ly - 0.008, lz - 0.030), pitch=0, yaw=90, speed=0.1)"
+     ],
+     "after": "Success during the descent.",
+     "why": ""
+    },
+    {
+     "what": "Diagonal way: the same from in front of and above the lever.",
+     "before": "lx, ly, lz: lever tip. With pitch 45 yaw 60: start 2 cm back in x, 5 cm to -y, 5 cm up.",
+     "code": [
+      "m1 = robot.goto((lx - 0.04, ly - 0.04, lz + 0.03), pitch=30, yaw=45, grip='close')",
+      "m2 = robot.goto((lx - 0.006, ly - 0.006, lz + 0.015), pitch=30, yaw=45, speed=0.1)",
+      "m3 = robot.goto((lx - 0.006, ly - 0.006, lz - 0.025), pitch=30, yaw=45, speed=0.05)"
+     ],
+     "after": "Success during the press; 15 mm off above the lever did no harm.",
+     "why": ""
+    },
+    {
+     "what": "If the hand stops and the episode still runs, push again lower.",
+     "before": "Lever at z 0.970; a press to 0.95 stopped at 0.960. New target 4 cm below the lever.",
+     "code": [
+      "robot.goto((0.345,-0.067,0.93),speed=0.1)"
+     ],
+     "after": "Success during this move.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

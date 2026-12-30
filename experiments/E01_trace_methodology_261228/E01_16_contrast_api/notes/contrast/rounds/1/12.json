@@ -1,0 +1,211 @@
+{
+ "source_sha256": "71f3097977d2cb4f0e2887f8265a731e224b4930ecc97c967a732055bb6a5277",
+ "source_tokens": 5182,
+ "target": 2591,
+ "tokens": 2595,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.267912,
+ "cards": [
+  {
+   "title": "PickPlaceCounterToStove: small food on a plate beside the pan, both reachable from one base position",
+   "tasks": [
+    "PickPlaceCounterToStove"
+   ],
+   "scene": "Three kitchens: a thin stick (11 × 1 × 2 cm) left of the pan, a mushroom (6 cm long, 3 cm high) and a carrot to its right; plate and pan about 0.4-0.55 m apart. From the start pose the food had no depth readings. They differed in how the food's position was refined and, for the carrot, in the arm being blocked around the pan.",
+   "key": "Drive sideways first so the food can be measured, grip lightly across its narrow side and release low over the pan's centre. Success did not come at the release or after a straight lift of 14-17 cm, but only as the hand withdrew: 11 steps into the home move (stick, mushroom), or while the base backed away when the arm was blocked (carrot).",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Drive the base sideways towards the food, then measure food and pan.",
+     "before": "Base at start, heading 0, hand empty. -0.35: metres sideways, negative is right (mushroom, carrot); for the stick on the left it was +0.45, to a y between plate and pan.",
+     "code": [
+      "d = robot.drive(0, -0.35, 0)",
+      "mush = robot.measure('mushroom')",
+      "pan = robot.measure('silver frying pan')"
+     ],
+     "after": "Food and pan measured; both reached without driving again.",
+     "why": "From the start pose, measuring the food failed for lack of depth."
+    },
+    {
+     "what": "Hover open above the food, pointing down; if its centre is doubtful, correct it from the wrist picture.",
+     "before": "mx, my: measured food centre; 0.12: 12 cm above its top (10 cm also worked); grip_yaw: measured grasp angle; z=mush.center[2]: the food's mid-height.",
+     "code": [
+      "m1 = robot.goto((mx, my, mush.top + 0.12), pitch=90, yaw=mush.grip_yaw, grip=0.8)",
+      "ms = robot.find('wrist', 'mushroom')",
+      "m = ms[0]",
+      "spot = robot.to_world('wrist', m.centroid, z=mush.center[2])"
+     ],
+     "after": "Mushroom spot moved about 1.3 cm. Stick and carrot were gripped at the measured centre without correction.",
+     "why": "The mushroom's measurement came from one view with a warning that its centre could be off, and measuring again from the hover had no depth."
+    },
+    {
+     "what": "Go straight down and close lightly.",
+     "before": "Hand open above the food. sx, sy: corrected centre; on_z: height of the surface under the food; yaw 36: its grip_yaw.",
+     "code": [
+      "m_down = robot.goto((sx, sy, mush.on_z), pitch=90, yaw=36)",
+      "g = robot.gripper('light')"
+     ],
+     "after": "Hand 5 mm above that surface, holding. For the stick, a target 3 mm above the surface at speed 0.12 worked.",
+     "why": ""
+    },
+    {
+     "what": "Lift straight up, then carry level to above the pan centre.",
+     "before": "Food held at the plate. px, py: pan centre; 1.12: about 15 cm above the pan top. Lifts of 15-17 cm also worked.",
+     "code": [
+      "m_up = robot.goto((sx, sy, 1.12), pitch=90, yaw=36)",
+      "m_over = robot.goto((px, py, 1.12), pitch=90, yaw=36)"
+     ],
+     "after": "Hand over the pan. The carrot's carry was blocked 7.5 cm short, yet the next, lower move got through.",
+     "why": "The stick's pan had depth on only a small part and its measured centre shifted between views, so the centre came from its pixel in two pictures with to_world."
+    },
+    {
+     "what": "Lower over the pan centre and open the gripper.",
+     "before": "Food held above the pan. pan.top + 0.04: 4 cm above the pan's top; carrot.grip_yaw: the grasp yaw, kept. The mushroom was released 4 cm above the surface the pan stands on, the stick at about rim height.",
+     "code": [
+      "m5 = robot.goto((px, py, pan.top + 0.04), pitch=90, yaw=carrot.grip_yaw)",
+      "g2 = robot.gripper('open')"
+     ],
+     "after": "Food released, episode still running.",
+     "why": ""
+    },
+    {
+     "what": "Arm free: rise straight up, then send the arm home.",
+     "before": "Empty open hand in the pan. 0.17: lift in metres.",
+     "code": [
+      "print(robot.goto(by=(0,0,0.17)))",
+      "print(robot.home())"
+     ],
+     "after": "Success 11 steps into the home move.",
+     "why": "Release and lift alone had not ended the episode."
+    },
+    {
+     "what": "Arm blocked: drive the base straight back instead.",
+     "before": "Food released, gripper open, arm blocked 416 mm from home. -0.25: metres backwards.",
+     "code": [
+      "d = robot.drive(-0.25, 0, 0)"
+     ],
+     "after": "Success during this drive, 130 steps after the release.",
+     "why": "Lifting 12 cm, homing twice and pulling the hand back 25 cm were all blocked and cost 120 steps. Backing away appears to have been the deciding move."
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceCounterToStove: wide round food without depth readings",
+   "tasks": [
+    "PickPlaceCounterToStove"
+   ],
+   "scene": "One kitchen: a tomato about 7.5 cm across, nearly as wide as the 8 cm gripper opening, on a plate left of a black frying pan. Both were in reach without moving the base. Depth gave nothing on the tomato and covered only part of the pan.",
+   "key": "Centre the fully open hand from close wrist views and close across the narrowest width; release low over the pan's centre. Success came 12 steps into the home move, not at the release or the 18 cm lift.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Hover above the tomato, turned to its narrowest side, then come lower and re-centre.",
+     "before": "x, y: tomato centre from its pixel in two views (left + wrist), then corrected from the wrist picture. z: 14 cm, then 7 cm above its assumed mid-height (0.95). yaw 40: closes across the narrowest width in the wrist picture.",
+     "code": [
+      "m=robot.goto((0.322,0.4085,1.09),pitch=90,yaw=40,grip='open');print(m)",
+      "m=robot.goto((0.323,0.404,1.02),pitch=90,yaw=40,grip='open',speed=.1);print(m)"
+     ],
+     "after": "Hand about 2 mm from the tomato's centre.",
+     "why": "The gripper leaves only millimetres to spare."
+    },
+    {
+     "what": "Go straight down slowly, close, then lift.",
+     "before": "Open hand 7 cm above mid-height. z 0.952: about mid-height; .10: 10 cm up (5 cm more followed).",
+     "code": [
+      "m=robot.goto((0.324,0.4045,0.952),pitch=90,yaw=40,grip='open',speed=.08);print(m)",
+      "g=robot.gripper('close');print(g)",
+      "print(robot.goto(by=(0,0,.10),speed=.12)); print(robot.state())"
+     ],
+     "after": "The descent stopped 2 cm high and 1 cm sideways; closing there still held, 6.6 cm between the fingers.",
+     "why": ""
+    },
+    {
+     "what": "Carry over the pan's centre, lower and open.",
+     "before": "Tomato held. x, y: pan centre from the same point in two views (right + wrist). z: 19, 6 and 4.5 cm above the pan surface (0.934).",
+     "code": [
+      "m=robot.goto((0.605,-0.273,1.12),pitch=90,yaw=0,speed=.18);print(m)",
+      "print(robot.goto((0.605,-0.273,0.995),speed=.1))",
+      "print(robot.goto((0.604,-0.273,0.978),speed=.06))",
+      "print(robot.gripper('open'))"
+     ],
+     "after": "Tomato released, episode still running.",
+     "why": "measure() covered only 40% of the pan's outline and put its centre about 8 cm off, so the pixel pair was used."
+    },
+    {
+     "what": "Lift straight up, then send the arm home.",
+     "before": "Open, empty hand over the pan. .18: lift in metres.",
+     "code": [
+      "print(robot.goto(by=(0,0,.18),speed=.15))",
+      "print(robot.home())"
+     ],
+     "after": "Success 12 steps into the home move.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceCounterToStove: pan far from the plate and too far for a vertical gripper",
+   "tasks": [
+    "PickPlaceCounterToStove"
+   ],
+   "scene": "One kitchen: garlic (about 4.5 cm) on a plate about 0.6 m left of the pan and nearer the robot (x 0.43); pan at x 0.77 with the base at x 0.",
+   "key": "Drive in front of the plate, then in front of the pan, and tilt the gripper to pitch 60 to reach the pan without driving forward. Success came 12 steps into the home move, not at the release or the 15 cm lift.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Drive sideways to the plate, hover above the garlic and measure it again.",
+     "before": "Base at start, pan already measured. 0.6: metres left, roughly the plate's sideways offset. gx, gy: garlic centre, measured after the drive; 0.10: 10 cm above its top.",
+     "code": [
+      "d = robot.drive(0, 0.6, 0)",
+      "m1 = robot.goto((gx, gy, garlic.top + 0.10), pitch=90, yaw=0, grip='open')",
+      "g2 = robot.measure(garlic)",
+      "gx, gy, gz = g2.center"
+     ],
+     "after": "Garlic centre refined by a few millimetres.",
+     "why": "From the start pose the garlic had no depth."
+    },
+    {
+     "what": "Descend, grip lightly and lift.",
+     "before": "Open hand above the garlic. grasp_z: the lower of 2.2 cm below its top and 1.5 cm above the surface under it.",
+     "code": [
+      "grasp_z = min(g2.top - 0.022, g2.on_z + 0.015)",
+      "m2 = robot.goto((gx, gy, grasp_z), pitch=90, yaw=0)",
+      "g = robot.gripper('light')",
+      "m3 = robot.goto(by=(0, 0, 0.15))"
+     ],
+     "after": "Garlic held, 15 cm up.",
+     "why": ""
+    },
+    {
+     "what": "Drive in front of the pan, move over it tilted, then lower.",
+     "before": "Garlic held. 0.10: the pan's y; px, py: pan centre; 0.12 and 0.04: metres above its top; chosen_pitch: 60, the first of 60, 45, 30 for which dry runs reached both points.",
+     "code": [
+      "d = robot.drive(to=(0.0, 0.10), heading=0)",
+      "above_pan = (px, py, pan.top + 0.12)",
+      "drop_pan = (px, py, pan.top + 0.04)",
+      "print(\"Move above:\", robot.goto(above_pan, pitch=chosen_pitch, yaw=0))",
+      "print(\"Move drop:\", robot.goto(drop_pan, pitch=chosen_pitch, yaw=0))"
+     ],
+     "after": "Garlic about 4 cm above the pan's top at its centre.",
+     "why": "At pitch 90 dry runs found both points unreachable: the arm would be nearly straight."
+    },
+    {
+     "what": "Open the gripper, lift, and send the arm home.",
+     "before": "Garlic held over the pan centre. 0.15: lift in metres.",
+     "code": [
+      "print(\"Open:\", robot.gripper('open'))",
+      "print(\"Lift:\", robot.goto(by=(0, 0, 0.15)))",
+      "print(\"Home:\", robot.home())"
+     ],
+     "after": "Success during the home move.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

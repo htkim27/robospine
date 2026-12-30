@@ -1,0 +1,197 @@
+{
+ "source_sha256": "bf319ae05123c7a10b690a11b07050f10486281562a1a039fe59d6cd7c9e4741",
+ "source_tokens": 5572,
+ "target": 2786,
+ "tokens": 2799,
+ "tries": 2,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.3239184,
+ "cards": [
+  {
+   "title": "PickPlaceDrawerToCounter: long object partly under the counter edge",
+   "tasks": [
+    "PickPlaceDrawerToCounter"
+   ],
+   "scene": "Four kitchens, drawer already open, counter top z 0.905 to 0.92. Spoon, rolling pin: middle under the counter, so the drawer was pulled 16 to 23 cm further out. Tongs: hinge end free, head under the counter; only the base moved. Whisk: blocked at x 0.374, reachable once a slipped grasp had left it 11 cm nearer.",
+   "key": "Grasp near-vertically (pitch 82 to 90, fingers across the long axis) where the descent is clear of the counter edge, with the base backed or squared up to it. Success came only while the empty hand moved away or home, not at release or after a 10 to 17 cm rise.",
+   "decided": "Seen in 2 kitchens (spoon, pin): get the object's middle out from under the edge first (drawer out, base back 0.3 to 0.38 m), measure again, grip the middle, lift straight up. Do not grip the exposed end or descend steeply beyond the edge. A \"reachable\" dry run does not foresee the counter, nor \"holding\" a slip.\nNot certain (pin): pull early, from inside the front panel; if the position after the pull equals the old one, check another view.\nNot certain (tongs): if the descent is blocked, move the base at once; do not close 2 to 4 cm high; pull the object out from under the counter before lifting; keep about 40 steps for the retreat after release.",
+   "evidence": "Spoon: success with base x -0.383, grip at x 0.18; with base 0, grips at x 0.272 to 0.284 slipped and x 0.315 to 0.351 was blocked. Pin: success with drawer out and pin re-measured at x 0.275 by step 371; failure with drawer out only at step 567 and x 0.387 from one pixel, blocked. Tongs: success released at 558, ended 17 steps into the retreat; failure lost its grip in a straight lift, released at 727, 3 steps left.",
+   "steps": [
+    {
+     "what": "Middle under the counter, way A (spoon): lower the hand into the drawer and back the base with it inside.",
+     "before": "Base (0, 0), hand empty. z 0.80: 11 cm above the drawer floor; -0.25: metres back.",
+     "code": [
+      "print(robot.goto((0.265,0.236,0.80)))",
+      "print(robot.drive(-0.25,0.0,0))"
+     ],
+     "after": "Hand lifted out, base backed 0.12 more: drawer about 16 cm further open.",
+     "why": "The drawer's opening was not planned; the drive was to give the arm room."
+    },
+    {
+     "what": "Way B (pin; failed grasps had pushed the drawer in): back the base 0.3 m, put closed fingers behind the front panel, drag slowly.",
+     "before": "x .262: 5 cm beyond the panel's inner edge; y -.13: near the handle's y; z .722: below the panel top (about 0.77); x .12: pull target; .785: height where the descent stopped.",
+     "code": [
+      "print(robot.goto((.262,-.13,.90),pitch=88,yaw=0,roll=0,grip='close'))",
+      "m=robot.goto((.262,-.13,.722),speed=.15);print(m)",
+      "m=robot.goto(xyz=(.12,-.13,.785),speed=.12);print(m)"
+     ],
+     "after": "Blocked at z 0.789, deep enough to pull about 23 cm in all. Move 3.5 cm off the panel, lift clear, measure again.",
+     "why": "Reaching under the edge at pitch 52 or 68 was blocked and pushed the drawer in."
+    },
+    {
+     "what": "A graspable part is free or nearer: raise the hand out and drive in line with it (tongs, whisk).",
+     "before": "Tongs: x -0.33: 0.6 m behind the grasp; y -0.42: the grasp's y.",
+     "code": [
+      "print(robot.drive(to=(-0.33,-0.42),heading=0))"
+     ],
+     "after": "Base squared up. Whisk: 42 cm ahead, measured again.",
+     "why": "From the old base the descent stopped 3 to 6 cm high (tongs) or the arm hit wrist limits (whisk)."
+    },
+    {
+     "what": "From 7 to 20 cm above, descend slowly to the drawer floor, close, lift.",
+     "before": "Open hand. g: the object's middle; yaw: its direction; 0.76: 7 cm above; 0.692: drawer-floor height (tongs, whisk: 5 mm above it; pin: mid-height).",
+     "code": [
+      "print(robot.goto((g[0],g[1],0.76),pitch=88,yaw=yaw,roll=0))",
+      "print(robot.goto((g[0],g[1],0.692),speed=0.12))",
+      "G=robot.gripper('close');print(G)",
+      "if G.holding: print(robot.goto(by=(0,0,0.1)))"
+     ],
+     "after": "Holding 1.5 to 4.8 cm.",
+     "why": ""
+    },
+    {
+     "what": "If part is still under the counter (tongs), pull back while rising instead of lifting straight.",
+     "before": "Tongs held 2 cm from the hinge end, head 12 cm under the counter. -.09: metres back; .03: up.",
+     "code": [
+      "print(robot.goto(by=(-.09,0,.03),speed=0.12))"
+     ],
+     "after": "After 14 cm back in total, lifted 20 cm, still holding.",
+     "why": ""
+    },
+    {
+     "what": "Carry 10 to 15 cm above the counter to a free spot 11 to 13 cm behind its edge (drive forward if out of reach), lower to 1 to 3 cm, open, rise, retreat.",
+     "before": "Object low over the counter. 0.12: metres up.",
+     "code": [
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(0,0,0.12)))",
+      "print(robot.home())"
+     ],
+     "after": "Success during the move home; for the tongs, while backing 20 cm and rising 8 cm.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceDrawerToCounter: measuring cup gripped by its handle",
+   "tasks": [
+    "PickPlaceDrawerToCounter"
+   ],
+   "scene": "One kitchen, drawer open, cup close to the counter edge (top z 0.92), handle towards the robot. Base and drawer not moved.",
+   "key": "Grip the handle, 13 cm nearer the robot than the cup's centre, where a vertical descent is clear of the counter. Success came during the move home.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "View the handle from the near part of the drawer, locate it by wrist pixel, descend, close.",
+     "before": "Open hand at counter height, 10 cm nearer than the cup centre (above the centre there was no depth). (295, 360): handle's pixel; 0.765: its estimated height; 0.755: 1 cm below.",
+     "code": [
+      "h = robot.to_world('wrist', (295, 360), z=0.765)",
+      "hx, hy, hz = h.xyz",
+      "m1 = robot.goto((hx, hy, 0.85), pitch=90, yaw=0)",
+      "m2 = robot.goto((hx, hy, 0.755), pitch=90, yaw=0)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Stopped 28 mm short, yet held 3.2 cm.",
+     "why": ""
+    },
+    {
+     "what": "Pull towards the robot, then lift.",
+     "before": "Handle held. -0.12: metres towards the robot; 1.05: 13 cm above the counter.",
+     "code": [
+      "m3 = robot.goto(by=(-0.12, 0, 0.02))",
+      "m4 = robot.goto((hx - 0.12, hy, 1.05), pitch=90, yaw=0)"
+     ],
+     "after": "Cup at z 1.041. Carry at z 1.08, open 7 cm above the counter (the cup hangs below the hand), rise 12 cm, home().",
+     "why": "To clear the counter edge."
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceSinkToCounter: food or carton from sink to plate",
+   "tasks": [
+    "PickPlaceSinkToCounter"
+   ],
+   "scene": "Five kitchens, plate on the counter to the side. Low food (orange, steak, mango, broccoli) 0.46 to 0.7 m ahead; only the broccoli's plate was in reach without driving. A milk carton (6.3×4.4×15 cm) stood upright. The plate often gave no stereo depth.",
+   "key": "Top-down grip (pitch 90): low food lightly at its measured grip_yaw, fingers down at the surface under it; the carton near its top with the hand turned 45° from grip_yaw. Release just above the plate, rise 11 to 16 cm, then home(): success came 6 to 18 steps into it, not at release or during the rise.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Low food: hover open 10 cm above its top, measure again, descend, close lightly.",
+     "before": "mx2, my2, gyaw2: newest centre and grip yaw; grasp_z: surface under the food (on_z), up to 1 cm higher for orange and broccoli.",
+     "code": [
+      "m2 = robot.goto((mx2, my2, grasp_z), pitch=90, yaw=gyaw2)",
+      "g = robot.gripper('light')"
+     ],
+     "after": "Hand stopped 5 to 16 mm above the surface, holding 5 to 7 cm.",
+     "why": "The thin steak (0.7 cm) gave no depth from above; values measured from home worked."
+    },
+    {
+     "what": "Carton: hover 13 cm above its top turned 45°, centre by wrist pixel, descend, close.",
+     "before": "yaw -3: grip_yaw (-48) + 45; (230, 355): carton's pixel; 0.82: its top; 0.76: 6 cm below.",
+     "code": [
+      "spot = robot.to_world('wrist', (230, 355), z=0.82)",
+      "tx, ty, _ = spot.xyz",
+      "m2 = robot.goto((tx, ty, 0.76), pitch=90, yaw=-3)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Blocked 1.7 cm below the top, but held.",
+     "why": "At grip_yaw the hand was blocked 6 cm above the top and closed empty."
+    },
+    {
+     "what": "Lift straight up to 10 to 18 cm above the counter; if BLOCKED, rise with the hand pulled back.",
+     "before": "Steak's straight lift stopped at z 0.84. 0.58: 8 cm nearer the base than the hand; -0.172: current y; 1.06: 14 cm above the counter; -61: grip yaw.",
+     "code": [
+      "m_lift = robot.goto((0.58, -0.172, 1.06), pitch=90, yaw=-61)"
+     ],
+     "after": "Clear of the sink, held. The carton was lifted 27 cm, then drawn 13 cm closer and 7 cm higher.",
+     "why": ""
+    },
+    {
+     "what": "Plate out of reach: drive sideways with the object held high.",
+     "before": "dy: plate y minus base y; stopping 0.10 to 0.31 m short also worked.",
+     "code": [
+      "dy = py - robot.state().base[1]",
+      "dr = robot.drive(0, dy, 0)"
+     ],
+     "after": "Plate 0.32 to 0.48 m ahead; the orange's plate could now be measured.",
+     "why": ""
+    },
+    {
+     "what": "Plate without good depth: project its mask or outline centre onto a known height.",
+     "before": "cx, cy: mask centroid; 0.953: counter height by the plate's edge plus 1 cm.",
+     "code": [
+      "plate_spot = robot.to_world('right', (cx, cy), z=0.953)",
+      "px, py, pz = plate_spot.xyz"
+     ],
+     "after": "Good enough to place on.",
+     "why": "With depth on 44% of the outline, measure('plate') was about 10 cm off this centre (carton)."
+    },
+    {
+     "what": "Move over the plate, lower, open, rise, go home.",
+     "before": "px, py, pz: plate spot; release 2.5 to 5 cm above plate or counter for low food. Carton: 14 cm above (grasp to base is 13.4 cm), speed 0.10.",
+     "code": [
+      "print('Move over plate:', robot.goto((px, py, pz + 0.12), pitch=90))",
+      "print('Lower:', robot.goto((px, py, pz + 0.03), pitch=90))",
+      "print('Open:', robot.gripper('open'))",
+      "print('Lift:', robot.goto((px, py, pz + 0.15), pitch=90))",
+      "print('Home:', robot.home())"
+     ],
+     "after": "Success during home().",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

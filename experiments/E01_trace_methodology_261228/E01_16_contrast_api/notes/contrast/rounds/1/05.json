@@ -1,0 +1,187 @@
+{
+ "source_sha256": "3432983514e4b369acd50bb8af4e76d8adf23560dff55c8460c3987f50dfb3d5",
+ "source_tokens": 5354,
+ "target": 2677,
+ "tokens": 2983,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.163512,
+ "cards": [
+  {
+   "title": "CoffeeSetupMug: pinch the rim wall with a 60° tilted hand, carry over the tray, release",
+   "tasks": [
+    "CoffeeSetupMug"
+   ],
+   "scene": "Two kitchens. Upright mug, open at the top, on the counter just in front of the coffee machine. Tray about 4-5 cm above the counter in one, about 2 cm and under an overhanging head in the other, where the mug's handle pointed right.",
+   "key": "Hold the left rim wall (opposite the handle, if it points right) at pitch 60, yaw 0. Shift the hand by the mug-to-tray offset, lower, open partly. Success came not at release but 2-3 steps into the final homing move, with the hand well clear.",
+   "decided": "Back the base off first and grasp with the hand already tilted 60°: a straight-down hand hits the machine before the mug is over the tray, and carrying 7.5 cm lower did not help. A reachable dry run at the tray does not prove clearance. After a missed grasp, raise the hand clear of the mug before driving. Not certain (other kitchen): the block may also have come from a 6.5 instead of 7 cm lift or the base distance; after BLOCKED, keep the grip, look and back out, never run on to the release.",
+   "evidence": "Seen in 2 kitchens. Overhang: pitch 60 passed unblocked, pitch 90 stopped twice about 10 cm short despite a \"reachable\" dry run; later 45° grasps closed empty. Other: pitch 60 arrived; the failure (pitch 81) stopped 108 mm short, was blocked again 178 mm from the place pose, and opened there.",
+   "steps": [
+    {
+     "what": "Back the base off, with a small sideways shift.",
+     "before": "Mug centre only 0.19-0.28 m ahead. -0.28: metres back (-0.32 in the other kitchen); 0.1: metres left, roughly in line with the mug (other: -0.05, between mug and tray); 0: no turn.",
+     "code": [
+      "print(robot.drive(-0.28,0.1,0))"
+     ],
+     "after": "Mug about 0.5-0.6 m ahead; dry runs at mug and tray reachable at pitch 60.",
+     "why": "In one kitchen every dry run at the mug was unreachable from the start pose."
+    },
+    {
+     "what": "Put the half-open hand above the left wall, go down slowly over it, close.",
+     "before": "Rim centre (0.194, -0.023, 1.014), left edge y 0.014, measured from two views. x: rim centre + 0.5 cm; y: left edge; z: rim + 6 cm, then 1.4 cm below the rim (1.2 in the other). Roll 0 closes the fingers across the wall.",
+     "code": [
+      "mv = robot.goto((0.199, 0.014, 1.074), pitch=60, yaw=0, roll=0, grip=0.5)",
+      "mv = robot.goto((0.199, 0.014, 1.000), pitch=60, yaw=0, roll=0, speed=0.1)",
+      "    g = robot.gripper('close')"
+     ],
+     "after": "Holding, closed on about 0.8 cm (the wall).",
+     "why": ""
+    },
+    {
+     "what": "Lift straight up 5-7 cm, then carry level over the tray.",
+     "before": "Mug held. z: grasp + 7 cm. Second x, y: tray centre (0.269, -0.114) plus the hand's offset from the mug centre (about 4 cm left). Under the overhang: 5 cm lift, a waypoint, last stretch at speed 0.08.",
+     "code": [
+      "        mv2 = robot.goto((0.199, 0.014, 1.070), speed=0.1)",
+      "            mv3 = robot.goto((0.280, -0.073, 1.070), speed=0.1)"
+     ],
+     "after": "Within about 7 mm of the target, still holding, mug above the tray.",
+     "why": ""
+    },
+    {
+     "what": "Lower slowly and open partly.",
+     "before": "Same x, y. z: grasp height + the tray's height above the counter (4.5 cm here, 2.5 cm in the other). 0.4: partial opening.",
+     "code": [
+      "print(robot.goto((0.280, -0.073, 1.045), speed=0.05))",
+      "print(robot.gripper(0.4))"
+     ],
+     "after": "Finger gap about 2.8 cm; episode still running.",
+     "why": ""
+    },
+    {
+     "what": "Draw the hand off along its tilt, then back and up, then home.",
+     "before": "Fingers still around the wall. First: 7 cm back along the 60° hand direction; second: 15 cm back and 8 cm up.",
+     "code": [
+      "print(robot.goto(by=(-0.035, 0, 0.0606), speed=0.1))",
+      "print(robot.goto(by=(-0.15, 0, 0.08)))",
+      "print(robot.home())"
+     ],
+     "after": "Success reported during the homing move.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "CoffeeSetupMug: hold the mug's body and bring it in from the side, past the portafilter handle",
+   "tasks": [
+    "CoffeeSetupMug"
+   ],
+   "scene": "One kitchen. Mug about 9.5 cm tall, 13 cm from the point under the spout. The portafilter handle sticks out above the tray, in the hand's way; tray about 6 cm above the counter, spout about 16 cm above the tray.",
+   "key": "Bring the mug in with a flat, sideways hand (pitch 25, yaw -50), lower, release. Success came neither at release nor in the 12 cm retreat, but 16 steps into the move home.",
+   "decided": "Not certain: come from the side, base offset about 0.25 m sideways, yaw about -50, pitch 25; do not push in at yaw 0 under the portafilter. Do not script lowering and release after a blocked slide: check each move arrived; if not, back off with the mug held and change the angle.",
+   "evidence": "1 kitchen. Success: blocked 61 mm short at yaw -40, pitch 40, kept hold, turned to yaw -50, pitch 25 and got within about 1 cm. Failure: at yaw 0, pitch 35 blocked 100 mm short, still 76 mm short after lowering, and opened there.",
+   "steps": [
+    {
+     "what": "Drive the base back and aside, turned towards the machine.",
+     "before": "Base at (0, 0), mug (0.310, -0.096), spout (0.440, -0.099). Target: about 0.6 m from the mug in x, 0.25 m to its +y side, heading -20.",
+     "code": [
+      "print(robot.drive(to=(-0.25, 0.15), heading=-20))"
+     ],
+     "after": "Pre-grasp, grasp and place reachable at many yaw/pitch pairs.",
+     "why": "From the start base no yaw/pitch reached all three."
+    },
+    {
+     "what": "Approach along the hand's yaw, move slowly onto the mug, close, lift.",
+     "before": "mug_c: mug centre x, y; y, p: yaw -40, pitch 40; u: unit vector along the yaw; pre: 11 cm back, raised to follow the pitch, gripper open; 0.980: 1 cm above the mug's centre height; 0.075: lift, base above the tray.",
+     "code": [
+      "    pre = (*(mug_c - 0.11 * u), 0.980 + 0.11 * math.tan(math.radians(p)))",
+      "        m2 = robot.goto((*mug_c, 0.980), pitch=p, yaw=y, roll=0, speed=0.12)",
+      "    g = robot.gripper('close')",
+      "        m = robot.goto(by=(0, 0, 0.075), speed=0.12)"
+     ],
+     "after": "Holding, fingers about 6.7 cm apart.",
+     "why": ""
+    },
+    {
+     "what": "Back off with the mug, turn the hand flatter and more sideways, move in under the spout, lower.",
+     "before": "Straight move stopped at (0.383, -0.091, 1.040). First target: about 11 cm from the spout point, back along the new yaw. Second: spout x, y; z: tray height + 7 cm (grip above the mug's base). -0.015: final lowering.",
+     "code": [
+      "    m1 = robot.goto((0.34, -0.05, 1.05), pitch=25, yaw=-50, roll=0, speed=0.12)",
+      "        m2 = robot.goto((0.440, -0.105, 1.048), pitch=25, yaw=-50, roll=0, speed=0.10)",
+      "            m3 = robot.goto(by=(0, 0, -0.015), speed=0.05)"
+     ],
+     "after": "Hand at (0.431, -0.100, 1.038), mug under the spout.",
+     "why": "The wrist picture was read as the hand hitting the portafilter handle. Of pitch 15, 20 and 25, only 25 was reachable."
+    },
+    {
+     "what": "Release, back out along the yaw while rising, go home.",
+     "before": "u: unit vector along yaw -50; 12 cm back, 4 cm up.",
+     "code": [
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(-0.12 * u[0], -0.12 * u[1], 0.04), speed=0.12))",
+      "print(robot.home())"
+     ],
+     "after": "Success reported during the move home.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "CoffeeSetupMug: hold the mug by its handle with a level hand, slide it under a low spout",
+   "tasks": [
+    "CoffeeSetupMug"
+   ],
+   "scene": "One kitchen. Mug about 10 cm tall, handle pointing back toward the robot and to the right. Tray about 6 cm above the counter; the spout leaves only about 2 cm above the mug at tray height.",
+   "key": "Level hand on the handle, mug carried upright just over tray height until its centre is under the spout. Success came not at release or after a 15 cm retreat, but 7 steps into a further move back and up.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Home the arm and drive straight back.",
+     "before": "Mug centre 0.28 m ahead. -0.28: metres back.",
+     "code": [
+      "print(robot.drive(forward=-0.28,left=0,turn=0))"
+     ],
+     "after": "Level hand reaches mug and tray at yaw 20 and 40.",
+     "why": "From the start, level poses at the mug were unreachable or near a joint limit."
+    },
+    {
+     "what": "Line up behind the handle, advance slowly, close, lift.",
+     "before": "H: handle's outer bar, triangulated from two views; y: heading 35°, from handle toward mug; u: unit vector along it. Start 11 cm short and 2 cm higher, gripper 0.6 open; then 6 mm past the bar; lift 8.5 cm.",
+     "code": [
+      "    print(robot.goto(tuple(H-u*0.11+[0,0,0.02]),pitch=0,yaw=y,roll=0,grip=0.6))",
+      "    m=robot.goto(tuple(H+u*0.006),pitch=0,yaw=y,roll=0,speed=0.12);print(m)",
+      "        g=robot.gripper('close');print(g)",
+      "        if g.holding: print(robot.goto(by=(0,0,0.085),speed=0.1))"
+     ],
+     "after": "Holding about 1.8 cm, mug off the counter.",
+     "why": "An approach at yaw 52 from farther right was blocked by contact and cost 76 steps."
+    },
+    {
+     "what": "Turn to yaw 18 in front of the machine, slide in under the spout.",
+     "before": "off: mug centre minus grasp point at yaw 35; o: off rotated to yaw 18 (y2). (0.295, -0.105): mug centre before the machine; (0.418, -0.097): under the spout. 1.05: grasp height + 7 cm, so the base just clears the tray and the rim passes under the spout.",
+     "code": [
+      "    y2=18;t=math.radians(y2-35);o=np.array([off[0]*math.cos(t)-off[1]*math.sin(t),off[0]*math.sin(t)+off[1]*math.cos(t)])",
+      "    g1=(0.295-o[0],-0.105-o[1],1.052);g2=(0.418-o[0],-0.097-o[1],1.05)",
+      "    r=robot.goto(g1,pitch=0,yaw=y2,roll=0,speed=0.12);print(r)",
+      "        r=robot.goto(g2,pitch=0,yaw=y2,roll=0,speed=0.08);print(r)"
+     ],
+     "after": "Both moves arrived within 3 mm, still holding.",
+     "why": "Dry runs reached the tray at yaw 15 to 25, not at 0 to 10."
+    },
+    {
+     "what": "Lower, open partly, back straight out, then farther back and up.",
+     "before": "-0.009: slightly more than the gap to the tray; 0.45: enough to free the handle; t: hand yaw 18° in radians; 16 cm back along it, then 8 cm back and 3 cm up.",
+     "code": [
+      "print(robot.goto(by=(0,0,-0.009),speed=0.05))",
+      "print(robot.gripper(0.45))",
+      "    print(robot.goto(by=(-0.16*math.cos(t),-0.16*math.sin(t),0.0),speed=0.15))",
+      "    print(robot.goto(by=(-0.08,0,0.03)))"
+     ],
+     "after": "Success came during the last move.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

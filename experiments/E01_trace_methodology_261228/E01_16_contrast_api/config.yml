@@ -1,0 +1,19 @@
+title: "성공과 실패를 견준 NexusSum 요약 (OpenRouter API)"
+status: planned            # planned, running, done (a done experiment cannot be run again)
+blocked:
+bench: "RoboCasa365 (pretrain50)"
+via: api
+api_base: https://openrouter.ai/api/v1
+api_key_name: OPENROUTER_KEY   # the name of the line in .env; the key itself is written nowhere
+api_provider: google-vertex/global
+max_usd: 60                # no new run starts once the runs have cost this much
+model: google/gemini-4-neon
+effort: low
+turns:                     # empty: HexaShell's own limit (60 replies atomic, 100 composite)
+minutes: 120               # HexaShell's own limit
+sam3_url: http://127.0.0.1:18300
+tasks: [KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw, WaffleReheat, WashLettuce, LoadDishwasher, GetToastedBread, ArrangeTea]
+seeds: 20-24
+conditions:                # compared with the runs of E01_15 on the same tasks and seeds
+  C2_contrast: {notes: notes/contrast/round3}
+videos: []                 # runs shown in Git; empty: chosen by `exp report`

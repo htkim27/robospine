@@ -1,0 +1,290 @@
+{
+ "source_sha256": "9f29e6eb52f33f857950b058b41afac5614edc81ea96ec71dd1dab6baa87b57c",
+ "source_tokens": 5778,
+ "target": 3293,
+ "tokens": 4310,
+ "tries": 3,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.6469436,
+ "cards": [
+  {
+   "title": "OpenDrawer: grip the bar handle, or hook it from above, then back the base away",
+   "tasks": [
+    "OpenDrawer"
+   ],
+   "scene": "Five kitchens: drawer under a counter, bar handle at z 0.74-0.76, base heading 0, drawer opens towards -x. Four gripped the bar, at pitch 8 (one) or 34-45 (three). One, with only a few cm between bar and drawer face, needed closed fingers hooked behind it after three open-finger approaches failed.",
+   "key": "Grip: base in line with the handle's y, 0.70-0.74 m back, roll 90, last move at speed 0.1-0.15; close, drive straight back in stages, gripper closed to the end. Hook: closed fingers, pitch 57-58, roll 0.",
+   "decided": "One kitchen: nearly level pitch (8), base 0.74 m back. If the hand stops short, do not steepen or drive closer: back off, level at handle height, go straight in. Dry runs calling steep poses under a counter reachable are not to be trusted.\nOne kitchen, not certain: grasp depth. Come in at pitch 40-42 to within 2.5 cm of the handle. If 4 cm or more short and the width reads well above the bar's, reopen and approach shallower, even if it says holding.\nHook kitchen: fingertips must be behind the bar before pulling; start from above, not from a hand already low in front of it.",
+   "evidence": "Level: success at x 0.287 (handle 0.29); pitch 55-85 from closer bases stopped at x 0.19-0.243, grips empty.\nDepth: success 24 mm short, grip 2.3 cm; failure 43 mm short, grip 3.7 cm, slipped out.\nHook: bar x 0.222; success reached x 0.241-0.245 unblocked; failure blocked at 0.206 and 0.211, a 35 cm drive did nothing.",
+   "steps": [
+    {
+     "what": "Way A, level pose reachable: back off, level the hand, go straight in.",
+     "before": "Open hand blocked at pitch 37. Handle (0.29, 0.587, 0.742). Entries (target, pitch): 16 cm before it; same x at handle height; 7.5 cm before; at it.",
+     "code": [
+      "for q,pit in (((0.13,0.575,0.79),37),((0.13,0.587,0.745),8),((0.215,0.587,0.743),8),((0.292,0.587,0.743),8)):",
+      "    try: m=robot.goto(q,pitch=pit,yaw=0,roll=90,speed=0.15)"
+     ],
+     "after": "Hand at the bar.",
+     "why": "Descending at pitch 30 and 37 was blocked by contact."
+    },
+    {
+     "what": "Way B, level poses ruled out by dry runs or joint limits: come in tilted 35-45.",
+     "before": "Handle (0.333, 0.694, 0.742). Points: 6 cm short and 5 cm above; the handle.",
+     "code": [
+      "print(robot.goto((0.275,0.692,0.795),pitch=42,yaw=0,roll=90))",
+      "m=robot.goto((0.335,0.692,0.742),pitch=42,yaw=0,roll=90,speed=0.1);print(m)"
+     ],
+     "after": "24 mm short, close enough.",
+     "why": "Two kitchens started 10-12 cm in front at handle height instead. Home the arm first if a wrist limit stops it."
+    },
+    {
+     "what": "Close, check the hold, drive back in stages. If the base stops first, pull 10 cm more with the arm.",
+     "before": "Open fingers at the bar. d: metres back per pull.",
+     "code": [
+      "g=robot.gripper('close');print(g)",
+      "for d in(0.15,0.15,0.1):",
+      "    r=robot.drive(-d,0,0);print(r)",
+      "    if r.blocked: break",
+      "m = robot.goto(by=(-0.10, 0, 0))"
+     ],
+     "after": "Holding, 2.1-4.2 cm wide; success during a drive (three kitchens) or the arm pull (one).",
+     "why": "A first pull of 15-20 cm was not enough in two kitchens. If it closes empty, reopen before retrying."
+    },
+    {
+     "what": "Way C, hook: home the arm, base about 0.64 m from the hook point, start 16 cm in front of and 21 cm above the bar, slide down behind it.",
+     "before": "Gripper closed. .663: bar's middle in y; x .248: 2.5 cm past the bar centre, before the drawer face (0.262). pt(k): k metres back along the 58° line.",
+     "code": [
+      "P=58",
+      "def pt(k,x=.250,z=.757): return (x-k*math.cos(math.radians(P)),.663,z+k*math.sin(math.radians(P)))",
+      "print(robot.goto((0.06,.663,.97),pitch=P,yaw=0,roll=0))",
+      "a=robot.goto(pt(.10,x=.248,z=.758),pitch=P,yaw=0,roll=0);print(a)",
+      "b=robot.goto(pt(0,x=.248,z=.758),pitch=P,yaw=0,roll=0,speed=0.1);print(b)"
+     ],
+     "after": "Fingertips behind the bar, not blocked.",
+     "why": ""
+    },
+    {
+     "what": "Hook: push 4 mm in and 12 mm down, then drive back twice, arm still.",
+     "before": "Fingers hooked. Metres.",
+     "code": [
+      "print(robot.goto(by=(0.004,0,-0.012),speed=0.1))",
+      "print(robot.drive(forward=-0.15,left=0,turn=0))",
+      "print(robot.drive(forward=-0.3,left=0,turn=0))"
+     ],
+     "after": "Success during the second drive.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "OpenStandMixerHead: closed fingers under the free end, push up in an arc about the hinge",
+   "tasks": [
+    "OpenStandMixerHead"
+   ],
+   "scene": "Five kitchens: mixer side-on, nose to the left (+y), hinge right (-y), hinge line along x. Three went in under the nose from the robot's side. Two had free space left of the nose and came from there: one slid under it, one was blocked and pushed from beside it.",
+   "key": "Push 19-24 cm from the hinge; no button. From the front, 80° succeeded during the push (two), 60° needed a further push (one). From beyond the nose, 60-65° succeeded only while backing off.",
+   "decided": "Not certain, one kitchen each:\n- Fingers at least 1 cm past the front underside of the tip before pushing; a dry-run arc must end higher.\n- Ask for about 80°, not 60°; if the arc ends without success, push higher from there, do not withdraw.\n- Keep steps for a push past the hinge; a level hand 10 cm from the hinge stalled.\n- From beyond: lower the hand 8 cm beyond the tip and 5 cm below it, and run push_arc even if a goto under the nose is blocked. Do not poke between bowl and head or lift by the front knob.",
+   "evidence": "Success from x 0.291 (tip 0.278); from 0.258-0.281 it slid off at 32-53°.\nSuccess during an 80° push; failure did 61 of 60°, then moved away.\nSuccess with 102 steps left after the arc; failure had 23.\nFrom beyond: 60 of 60°; forward entries were blocked, a 25° arc at the knob left the head closed.",
+   "steps": [
+    {
+     "what": "From the front, level hand not reachable by dry run: back off 12 cm, lower in front, slide under slowly.",
+     "before": "Front lower edge (0.271, 0.14, 1.155). Points: 4.5 cm in front at its height; at its x, 2.7 cm below.",
+     "code": [
+      "print(robot.drive(-0.12,0,0))",
+      "print(robot.goto((0.225,0.14,1.15),pitch=35))",
+      "m=robot.goto((0.272,0.14,1.128),pitch=30,speed=0.12);print(m)"
+     ],
+     "after": "Hand 2 cm below the edge.",
+     "why": ""
+    },
+    {
+     "what": "From the front, level hand reachable: slide in at pitch 0.",
+     "before": "Hinge (0.456, 0.003, 1.113). under: 22 cm from it to the nose side, 1 cm below; pre: 12 cm nearer the robot.",
+     "code": [
+      "pre = (0.32, 0.22, 1.10)",
+      "under = (0.44, 0.22, 1.10)",
+      "    print('move under:', robot.goto(under, pitch=0, yaw=0))"
+     ],
+     "after": "14 mm short; the arc still worked.",
+     "why": ""
+    },
+    {
+     "what": "Push up; if it ends without success, push on past the hinge.",
+     "before": "Center: hinge, at the fingers' x, 19 cm to their right, z near the head's lower edge. 80: degrees. by: 10 cm along -y.",
+     "code": [
+      "print(robot.push_arc((0.27,-0.05,1.16),80,axis='x'))",
+      "print(robot.goto(by=(0.0, -0.10, 0.0)))"
+     ],
+     "after": "Success during the push or the extra move.",
+     "why": ""
+    },
+    {
+     "what": "From beyond the nose: slide under it at yaw -90. If blocked, move the base 25 cm back and 15 cm left and lower the hand beside the nose.",
+     "before": "m2: 2 cm past a nose at (0.37, 0.04, 1.15), 4 cm below. m1: other kitchen, 7 cm beyond and 6 cm below a tip at y 0.147, z 1.20.",
+     "code": [
+      "m2 = robot.goto((0.37, 0.02, 1.11), pitch=0, yaw=-90, roll=0)",
+      "d = robot.drive(-0.25, 0.15, 0)",
+      "m1 = robot.goto((0.340, 0.220, 1.140), pitch=30, yaw=0)"
+     ],
+     "after": "About 2 cm short; still worked.",
+     "why": ""
+    },
+    {
+     "what": "From beyond: push up, then back off.",
+     "before": "Center: hinge, 24 cm from the nose to -y, 9 cm below. 65: degrees. by: 10 cm to +y, 5 cm up.",
+     "code": [
+      "p = robot.push_arc((0.37, -0.20, 1.06), 65, axis='x')",
+      "print(robot.goto(by=(0, 0.10, 0.05)))"
+     ],
+     "after": "Success during the withdrawal.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceCounterToCabinet: small object from above, or tall bottle kept upright",
+   "tasks": [
+    "PickPlaceCounterToCabinet"
+   ],
+   "scene": "Five kitchens. Ladle, brush, banana, sponge: open shelf about 0.5 m above the counter, base not moved. Spray bottle, 25.5 cm tall: opening only about 27 cm high, so gripped at pitch 30 and the base moved.",
+   "key": "Small: grip from above, tilt the hand before the cabinet, enter 10-14 cm above the shelf. Bottle: hand height = shelf top + grasp height above its base (8 cm) + under 1 cm. Success came only while backing out.",
+   "decided": "Brush: level hand blocked about 8 cm above the shelf, free at 14 cm. Bottle: entry height within 1 cm. Sponge, not certain: a second grasp held after re-centring; yaw and depth had also changed.",
+   "evidence": "One kitchen each. Brush: blocked at z 1.56, free at 1.62. Bottle: z 1.494 went in, 1.484 and 1.566 blocked; shelf top measured 1.407, not 1.40. Sponge: yaw 11, z 0.935 slipped; yaw 34, z 0.929 held.",
+   "steps": [
+    {
+     "what": "Small: hover 10-12 cm above, measure again, go down to counter height, close, lift 12-15 cm.",
+     "before": "bx, by: measured centre; on_z: counter height; yaw -39: re-measured grip yaw.",
+     "code": [
+      "brush2 = robot.measure(brush)",
+      "m_down = robot.goto((bx, by, brush2.on_z), pitch=90, yaw=-39)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Holding.",
+     "why": "The first measurement was 2.5 cm off."
+    },
+    {
+     "what": "Small: raise 13-16 cm before the shelf edge while tilting, go straight in; if blocked, raise and re-enter.",
+     "before": "Brush held. x 0.44: where it was blocked; x 0.62: release point; z 1.62: 14 cm above the shelf.",
+     "code": [
+      "m1 = robot.goto((0.44, -0.20, 1.62), pitch=0, yaw=0, roll=90)",
+      "m2 = robot.goto((0.62, -0.20, 1.62), pitch=0, yaw=0, roll=90)"
+     ],
+     "after": "Inside.",
+     "why": "Choose the pitch by dry runs of the inside poses: ladle 45, banana 35 (steeper out of reach), sponge and brush 0."
+    },
+    {
+     "what": "Small: lower to 3-10 cm above the shelf, open, back well out.",
+     "before": "approach: 27 cm back, 10 cm above the shelf.",
+     "code": [
+      "print(\"4. Open:\", robot.gripper('open'))",
+      "print(\"5. Back out:\", robot.goto(approach, pitch=chosen_pitch, yaw=0, roll=0))"
+     ],
+     "after": "Success 22-26 steps after opening (three kitchens).",
+     "why": "Banana: 10 cm back was not enough; a second retreat (15 cm) was."
+    },
+    {
+     "what": "Bottle: base 63 cm from it, in line; open hand around the body, close, lift 5 cm.",
+     "before": "Target: 1 cm past its centre, 8 cm above the counter; p = 30.",
+     "code": [
+      "m=robot.goto((.388,-.197,1.005),pitch=p,yaw=0,roll=0,speed=.12);print(m);break",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding.",
+     "why": "Pitches 0-20 were out of reach."
+    },
+    {
+     "what": "Bottle: pull back 19 cm, raise 22 cm before the shelf edge, drive forward 0.22 m, set the exact height, slide in by short slow moves.",
+     "before": "servo (own helper) repeats a slow goto until within 3 mm and 0.8 deg. 32.5: pitch 30 corrected for a lean. x: 4 cm before the edge to 12.5 cm behind it.",
+     "code": [
+      "ok=servo(.33,1.4935,32.5);print(ok)",
+      "for x in(.365,.40,.44,.49,.53):",
+      "m=robot.goto((x,-.13,1.494),pitch=32.5,yaw=0,roll=0,speed=.07);print(m)",
+      "if not m.ok or m.blocked: break"
+     ],
+     "after": "Bottle inside.",
+     "why": "Inside poses were out of reach before the drive."
+    },
+    {
+     "what": "Bottle: lower 7 mm, open, back out along the hand axis, then to 15 cm before the edge.",
+     "before": "c, s_: cosine and sine of 32.5 deg.",
+     "code": [
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(-.03*c,0,.03*s_),speed=.08))",
+      "print(robot.goto(by=(-.09,0,.02),speed=.12))",
+      "print(robot.goto((.25,-.13,1.53)))"
+     ],
+     "after": "Success during the last retreat.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceCounterToStove: food from a plate into a pan",
+   "tasks": [
+    "PickPlaceCounterToStove"
+   ],
+   "scene": "Five kitchens (stick, mushroom, carrot, garlic, 7.5 cm tomato). They differed in whether driving gave depth on the food, in pan reach (garlic: too far) and in the arm being blocked around the pan (carrot).",
+   "key": "Grip across the narrow side, release low over the pan's centre. Success came not at the release or lift, but 11-12 steps into the home move, or while the base backed away (carrot).",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Drive sideways towards the food, measure, hover 10-12 cm above; if its centre is doubtful, correct it from the wrist picture.",
+     "before": "-0.35: metres, negative is right; stick +0.45, garlic +0.6.",
+     "code": [
+      "d = robot.drive(0, -0.35, 0)",
+      "ms = robot.find('wrist', 'mushroom')",
+      "m = ms[0]",
+      "spot = robot.to_world('wrist', m.centroid, z=mush.center[2])"
+     ],
+     "after": "Mushroom spot moved 1.3 cm.",
+     "why": "From the start pose the food had no depth."
+    },
+    {
+     "what": "Small food: straight down, close lightly, lift 15-17 cm.",
+     "before": "sx, sy: corrected centre; on_z: surface under the food; 36: its grip_yaw.",
+     "code": [
+      "m_down = robot.goto((sx, sy, mush.on_z), pitch=90, yaw=36)",
+      "g = robot.gripper('light')"
+     ],
+     "after": "Holding.",
+     "why": ""
+    },
+    {
+     "what": "Wide food without depth (tomato): locate by its pixel in two views, re-centre from the wrist picture at 14 and 7 cm, go down slowly, close.",
+     "before": "yaw 40: closes across the narrowest width; z: about mid-height.",
+     "code": [
+      "m=robot.goto((0.324,0.4045,0.952),pitch=90,yaw=40,grip='open',speed=.08);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Stopped 2 cm high; the grip held.",
+     "why": "The 8 cm opening leaves only millimetres."
+    },
+    {
+     "what": "Carry 12-15 cm above the pan's centre, lower to 4 cm, open. Pan too far for pitch 90: first drive in front of it, tilt the hand.",
+     "before": "px, py: pan centre. 0.10: the far pan's y; drop_pan: 4 cm above it; chosen_pitch 60: first of 60, 45, 30 that dry runs reached.",
+     "code": [
+      "m5 = robot.goto((px, py, pan.top + 0.04), pitch=90, yaw=carrot.grip_yaw)",
+      "d = robot.drive(to=(0.0, 0.10), heading=0)",
+      "print(\"Move drop:\", robot.goto(drop_pan, pitch=chosen_pitch, yaw=0))",
+      "g2 = robot.gripper('open')"
+     ],
+     "after": "Food released.",
+     "why": "With partial depth on the pan measure() was up to 8 cm off; use its pixel in two views."
+    },
+    {
+     "what": "Lift straight up, then home. If the arm is blocked, drive straight back instead.",
+     "before": "Hand empty. Metres.",
+     "code": [
+      "print(robot.goto(by=(0,0,0.17)))",
+      "print(robot.home())",
+      "d = robot.drive(-0.25, 0, 0)"
+     ],
+     "after": "Success during the home move or the drive.",
+     "why": "Carrot: lifting, homing twice and pulling back were blocked and cost 120 steps."
+    }
+   ]
+  }
+ ]
+}

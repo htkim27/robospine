@@ -1,0 +1,66 @@
+{
+ "source_sha256": "c3d40a9cfc3daf7673de86eabc69a7092885f7db105fbcdba4185771326728dd",
+ "source_tokens": 1103,
+ "target": 551,
+ "tokens": 620,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.0395852,
+ "cards": [
+  {
+   "title": "PickPlaceToasterToCounter: take toast from the front with a nearly level hand",
+   "tasks": [
+    "PickPlaceToasterToCounter"
+   ],
+   "scene": "Toast stuck up out of a slotted toaster under an upper cabinet that left little room for the hand. A plate (top z 0.943) lay on the same counter, nearer the robot. No base drive was commanded.",
+   "key": "Reach the protruding toast from the front at pitch 20; pitch 90 moves were blocked. Release low over the plate at pitch 75, then move the empty hand away: success came only during homing, not at the release or the 10 cm rise.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "In front of the toaster, raise and flatten the hand, then push forward around the toast.",
+     "before": "Open hand just in front of the toaster. x 0.47: current x; (0.56, 0.02, 1.20): triangulated toast (its points at z 1.205-1.218).",
+     "code": [
+      "m1 = robot.goto((0.47, 0.02, 1.20), pitch=20, yaw=0, grip=0.8)",
+      "m2 = robot.goto((0.56, 0.02, 1.20), pitch=20, yaw=0)"
+     ],
+     "after": "Open fingers around the toast.",
+     "why": "Pushing forward at z 1.17, pitch 30 stopped 54 mm short and pushed the base."
+    },
+    {
+     "what": "Close and lift straight up in two moves.",
+     "before": "Fingers around the toast. by: 6 cm, then 4 cm up.",
+     "code": [
+      "g = robot.gripper('close')",
+      "m3 = robot.goto(by=(0, 0, 0.06))",
+      "m_up = robot.goto(by=(0, 0, 0.04))"
+     ],
+     "after": "Toast held, grip about 2.5 cm wide.",
+     "why": ""
+    },
+    {
+     "what": "Carry over the plate, lower with a steeper hand, open.",
+     "before": "px, py: measured plate centre; z 1.22: 28 cm, z 1.03: 9 cm above the plate top; p: 75, first pitch whose dry run was reachable.",
+     "code": [
+      "m_over = robot.goto((px, py, 1.22), pitch=45, yaw=0)",
+      "m_down = robot.goto((px, py, 1.03), pitch=p, yaw=0)",
+      "g_open = robot.gripper('open')"
+     ],
+     "after": "Gripper open just above the plate.",
+     "why": "Pitch 45 at z 1.02 was out of reach."
+    },
+    {
+     "what": "Raise the empty hand and home.",
+     "before": "by: 12 cm up.",
+     "code": [
+      "m_lift = robot.goto(by=(0, 0, 0.12))",
+      "h = robot.home()"
+     ],
+     "after": "Success 11 steps into homing.",
+     "why": "The episode was still running after the release and the rise."
+    }
+   ]
+  }
+ ]
+}

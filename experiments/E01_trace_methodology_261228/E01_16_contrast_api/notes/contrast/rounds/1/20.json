@@ -1,0 +1,101 @@
+{
+ "source_sha256": "3a725e437aa6ec4177d278385d97a8e786039ee213e61138bc514f43b5967bdb",
+ "source_tokens": 3048,
+ "target": 1524,
+ "tokens": 1394,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.08592520000000001,
+ "cards": [
+  {
+   "title": "TurnOnElectricKettle: press the lever from its own side (yaw 90)",
+   "tasks": [
+    "TurnOnElectricKettle"
+   ],
+   "scene": "Three kitchens. Kettle on a counter, base not moved. The lever is a small tab low on the kettle's right side (-y), 3-5 cm above the counter, under the handle. In two kitchens the handle's bottom was measured only 3-6 cm above the lever; in one it also stuck out about 2.5 cm further than the lever.",
+   "key": "The closed gripper, pointing +y at the kettle, goes in under the handle to 1-3 cm above the lever, then moves slowly straight down with a target well below the lever (1.5-4 cm). Success came during the downward move. Pitch 40-45 worked in two kitchens; pitch 0 (horizontal) worked where the handle was 3-4 cm above the lever and stuck out past it.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Close the gripper and go to a point outside the lever, already in the pressing orientation.",
+     "before": "Lever point lx, ly, lz triangulated from two camera views. y -0.22: about 10 cm outside the lever; z: 1.2 cm above it. With pitch 40-45, the start was 10-15 cm outside the lever tip and 11-15 cm above it.",
+     "code": [
+      "lx, ly, lz = 0.420, -0.117, 0.984",
+      "m1 = robot.goto((lx, -0.22, lz + 0.012), pitch=0, yaw=90, grip='close')"
+     ],
+     "after": "Hand clear of the kettle, within about 1 cm of the target.",
+     "why": "In dry runs of the press in the pitch 0 kitchen, pitch 0 and 20 at yaw 90 were reachable; pitch 20 and 30 at yaw 0 were not."
+    },
+    {
+     "what": "Move in under the handle to just above the lever's outer end.",
+     "before": "Closed hand outside the lever. Target: 8 mm short of the lever point, 1.2 cm above it. With pitch 40-45: at the outer tip, 2-3 cm above the lever.",
+     "code": [
+      "m2 = robot.goto((lx, ly - 0.008, lz + 0.012), pitch=0, yaw=90, speed=0.1)"
+     ],
+     "after": "Hand 1-3 cm above the lever; errors up to 9 mm did no harm.",
+     "why": ""
+    },
+    {
+     "what": "Press slowly straight down.",
+     "before": "Closed hand just above the lever. Same x, y and angle; z target 3 cm below the lever point.",
+     "code": [
+      "m3 = robot.goto((lx, ly - 0.008, lz - 0.030), pitch=0, yaw=90, speed=0.1)"
+     ],
+     "after": "Success during the descent. At pitch 45, a target 1.5 cm below the tab was enough.",
+     "why": ""
+    },
+    {
+     "what": "If the hand stops and the episode still runs, push again with a lower target.",
+     "before": "One kitchen, pitch 40: lever at z 0.970; a press with target 0.95 stopped at 0.960. New target: 4 cm below the lever, about counter level, 3 mm closer to the kettle.",
+     "code": [
+      "robot.goto((0.345,-0.067,0.93),speed=0.1)"
+     ],
+     "after": "Success 4 steps into this move.",
+     "why": "The first press stopped 1 cm short of its target and did not end the episode."
+    }
+   ]
+  },
+  {
+   "title": "TurnOnElectricKettle: press the lever diagonally (yaw 45-60)",
+   "tasks": [
+    "TurnOnElectricKettle"
+   ],
+   "scene": "Two kitchens. Kettle within reach without driving in one of them; lever on the robot's right (-y) in that one. In one kitchen the handle's underside was about 3.5 cm above the lever tip and blocked the way from straight above; in the other the lever was about 2 cm above the counter.",
+   "key": "The closed gripper, tilted and turned diagonally (pitch 30 yaw 45, or pitch 45 yaw 60), stops just above the lever, then presses slowly down to a target 2-2.5 cm below its measured height. Success came during this press. Dry runs decided the angle: yaw 0 was unreachable or near a joint limit.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Close the gripper and go to a point diagonally in front of and above the lever.",
+     "before": "lx, ly, lz: lever tip triangulated from two views. Target: 4 cm back in x and y, 3 cm above. With pitch 45 yaw 60: 2 cm back in x, 5 cm to -y, 5 cm up.",
+     "code": [
+      "lx, ly, lz = 0.425, -0.086, 0.983",
+      "m1 = robot.goto((lx - 0.04, ly - 0.04, lz + 0.03), pitch=30, yaw=45, grip='close')"
+     ],
+     "after": "Hand clear of the handle, about 1 cm off target.",
+     "why": "Dry runs, kitchen 1: pitch 30 yaw 0 failed, pitch 30 yaw 45 reached all poses. Kitchen 2: pitch 60 yaw 0 was unreachable, pitch 70 yaw 0 and pitch 45 yaw 30 were near a joint limit, pitch 45 yaw 60 was fine."
+    },
+    {
+     "what": "Move in to just above the lever, under the handle.",
+     "before": "Target: 6 mm short of the tip in x and y, 1.5 cm above it (2.5 cm above the lever's middle in the other kitchen).",
+     "code": [
+      "m2 = robot.goto((lx - 0.006, ly - 0.006, lz + 0.015), pitch=30, yaw=45, speed=0.1)"
+     ],
+     "after": "Hand 1.4-2.7 cm above the lever; even 15 mm off target was close enough.",
+     "why": ""
+    },
+    {
+     "what": "Press slowly straight down.",
+     "before": "Closed fingertips above the lever. Same x, y and angles; z target 2.5 cm below the tip (2 cm at speed 0.08 in the other kitchen).",
+     "code": [
+      "m3 = robot.goto((lx - 0.006, ly - 0.006, lz - 0.025), pitch=30, yaw=45, speed=0.05)"
+     ],
+     "after": "Success during this move; the depth reached was not recorded.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

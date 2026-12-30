@@ -1,0 +1,136 @@
+{
+ "source_sha256": "d8e5b1cb0edfba5ba127396b71edaefca87a6a6832f1affbf00b19de9e393766",
+ "source_tokens": 5065,
+ "target": 2532,
+ "tokens": 2289,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.23474159999999997,
+ "cards": [
+  {
+   "title": "CloseFridge: sweep the door by an arc about its hinge, then finish with a straight push",
+   "tasks": [
+    "CloseFridge"
+   ],
+   "scene": "Side-by-side or French doors open about 90° toward the robot, hinge at x≈0.6-0.67, free edge at x≈0.11-0.27. In one kitchen both doors were closed this way, in one only the right (the left as in the other card); in one only the left was open and the robot started on its inner side, so it first had to back off and drive round the free edge.",
+   "key": "Put the closed hand round the free edge onto the door's outer side, sweep about the hinge as far as the arm goes (44-60°), then push straight toward the fridge. The arc alone never shut the door. The finish was a base drive in two kitchens; in the third, the base moved in front of the fridge and the hand pushed.",
+   "decided": "Not certain: once the hand is outside a door, sweep with a few goto points to about 60° and finish with a forward base drive (0.18-0.19 m). Do not rely on push_arc to close a door: it is slow (96 steps touching nothing, then 153 for 83°) and can stop short. Do not count a door as closed after a strained push; push it on with the base.",
+   "evidence": "One kitchen. From outside the right door the success needed 81 steps (67 sweep, 14 drive); the failure's push_arc did not succeed in 170. On the left door the success drove the hand on to x 0.577; the failure's stopped at x 0.496.",
+   "steps": [
+    {
+     "what": "Bring the closed hand round the free edge to the outside of the door.",
+     "before": "Left door, hinge (0.6, 0.41), free edge x 0.21. Base (-0.354, 0.262) heading -5: 0.95 m in front of the hinge, 0.15 m inward of it. First point: in front of the edge, 0.11 m outward of the hinge line; second: 4 cm past the edge, 0.12 m outward.",
+     "code": [
+      "print(robot.goto((0.08,0.52,1.1),pitch=45,yaw=-45,roll=0))",
+      "print(robot.goto((0.25,0.53,1.05),pitch=45,yaw=-60))"
+     ],
+     "after": "Hand outside the door, within 1 cm of target.",
+     "why": "At pitch 0 from other base positions the arm was blocked at 20° or could not reach 42°; pitch 45 from this base reached much further."
+    },
+    {
+     "what": "Sweep the hand on an arc about the hinge.",
+     "before": "Q(a, r, off) = (0.6 - r*cos a, 0.41 - r*sin a, 1.05) for off = 0: hinge (0.6, 0.41), r 0.33 m push radius, a closing angle (0 = open 90°). Yaw turns from -60 to 0 over 90°. For a right door mirror it: y = hinge y + r*sin a, yaw 60 - a*60/90.",
+     "code": [
+      "yw=lambda a:-60+a*60/90",
+      "for a in (12,30,45,60,75):",
+      "    q=Q(a,0.33,0.0)",
+      "    try:m=robot.goto(q,pitch=45,yaw=yw(a))",
+      "    except Exception as e: print(e);break"
+     ],
+     "after": "Hand at the 60° point (x 0.428); 75° was refused as out of reach. The mirrored sweep on the right door also reached 60° unblocked.",
+     "why": ""
+    },
+    {
+     "what": "Drive the base forward, arm held, to push the door shut.",
+     "before": "Hand on the door at the 60° point; 0.18 m is roughly the distance from the hand to the fridge front (x 0.6).",
+     "code": [
+      "print(robot.drive(forward=0.18))"
+     ],
+     "after": "Base stopped against resistance 14 mm short, hand x 0.577, door flush. On the right door, a 0.19 m drive gave success after 14 steps.",
+     "why": "The base gives the reach the arm lacks."
+    },
+    {
+     "what": "Alternative sweep: push_arc from beside the outer face.",
+     "before": "Base on the outer side, 0.36 m short of the free edge, heading -15 toward the door; closed hand 7 cm past the edge, 0.15 m outside it, pitch 0, yaw -90. hinge: x, y of the hinge, z at hand height; 65: degrees (negative for a right door).",
+     "code": [
+      "hinge = (0.61, 0.56, 1.05)",
+      "pa = robot.push_arc(hinge, 65, axis='z')"
+     ],
+     "after": "60° done, then the hand slid off with joint 7 at its limit; door not shut. In another kitchen (right door) the first call met nothing; the second, repeated from there, stopped at 44° with the elbow straight.",
+     "why": "Starting too far from the door wastes the first arc."
+    },
+    {
+     "what": "After push_arc stops short: back the hand off, go in front of the fridge and push straight.",
+     "before": "Hand backs off 8 cm. Base target: 0.66 m in front of the hinge, 0.21 m from it toward the closed side. Hand target: 6 cm before the hinge's x, about mid-door; then 6 cm on toward the fridge.",
+     "code": [
+      "print(robot.goto(by=(-0.08, 0, 0)))",
+      "print(robot.drive(to=(-0.05, 0.35), heading=0))",
+      "print(robot.goto((0.55, 0.30, 1.10), pitch=0, yaw=0))",
+      "print(robot.goto(by=(0.06, 0, 0), roll=0))"
+     ],
+     "after": "Success 7 steps into the last push. In the other kitchen the hand was held ahead of the base, which drove forward (0.45, then 0.15 m) until blocked.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "CloseFridge: hold the arm still and push the door with the base, sideways then forward",
+   "tasks": [
+    "CloseFridge"
+   ],
+   "scene": "Two doors, both open about 90° toward the robot, free edges at x≈0.25-0.32, with floor space to drive back and pass in front of them. One kitchen closed both doors this way (left, then right); another only its second, left door, after arc-pushing the right.",
+   "key": "Hold the closed hand on the door's outer side in a bent-arm pose (z 1.15-1.3) and let the base push: sideways to swing the door past halfway, then forward to shut it. Chosen in one kitchen after arm moves hit a joint limit or stretched the arm too far.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Put the closed hand outside the door.",
+     "before": "Base 0.44 m short of the free edge, 0.10 m outside the outer face (y≈0.26). Hand: 8 cm past the edge toward the hinge, 17 cm outside the face; z=1.3 (handle height), p=15, y=0 (yaw), found reachable by dry runs.",
+     "code": [
+      "print(robot.drive(to=(-0.12,0.36),heading=0))",
+      "m=robot.goto((0.40,0.43,z),pitch=p,yaw=y);print(m)"
+     ],
+     "after": "Hand within 1 cm of target. The other kitchen used base 0.25 m outside the face, hand 7 cm past the edge and 0.2 m outside, z 1.15, pitch 5, yaw -40.",
+     "why": "From a base at x -0.36, moves to z 0.92-0.95 were blocked and push_arc touched nothing."
+    },
+    {
+     "what": "Drive sideways to swing the door inward, then forward to shut it.",
+     "before": "Left door, so the base goes right. -0.30 takes the hand from 17 cm outside the open door's face to 14 cm past it. The rest: 0.18 m more sideways, to near where the free edge ends when shut, and 0.24 m forward, to the fridge front.",
+     "code": [
+      "if m.ok: print(robot.drive(0,-0.30,0))",
+      "print(robot.drive(0,-0.12,0))",
+      "print(robot.drive(0.12,-0.06,0))",
+      "print(robot.drive(0.12,0,0))"
+     ],
+     "after": "Last drive stopped 11 mm short against resistance; the door's outer edge was level with its hinge side: shut. The other kitchen used two diagonal drives (0.42 m right with 0.10 forward, then 0.25 forward with 0.08 right); success came in the second.",
+     "why": ""
+    },
+    {
+     "what": "Open the gripper, back away and pass in front of the other open door.",
+     "before": "Hand at the shut left door. -0.36: hand 9 cm short of the right door's free edge. -0.70: hand 21 cm outside its outer face (y≈-0.49). s.at[1]: hand y.",
+     "code": [
+      "print(robot.gripper(0.7))",
+      "print(robot.drive(-0.36,0,0))",
+      "s=robot.state()",
+      "print(robot.drive(0,-0.70-s.at[1],0)); print(robot.state())"
+     ],
+     "after": "Hand to the right of the right door, short of its free edge, same arm pose.",
+     "why": "The gripper might have closed on the handle and would pull the door open again."
+    },
+    {
+     "what": "Close the right door in mirror image.",
+     "before": "0.17: hand 9 cm past the free edge; -0.04: side clearance; 0.42 left: hand to 17 cm past the door's open position. Then 0.12 + 0.14 forward: a little more than the 0.2 m from the hand to the fridge front.",
+     "code": [
+      "print(robot.drive(0.17,-0.04,0)); print(robot.gripper('close'))",
+      "d=robot.drive(0,0.42,0);print(d);print(robot.state().at)",
+      "print(robot.drive(0.12,0.05,0));print(robot.state().at)",
+      "print(robot.drive(0.14,0.0,0));print(robot.state().at)"
+     ],
+     "after": "More than halfway shut after the sideways drive; success 2 steps into the last one.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}
