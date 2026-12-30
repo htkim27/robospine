@@ -1,0 +1,177 @@
+{
+ "run": "20261230_215241_trace_TurnOnSinkFaucet_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 22,
+   "thinking": "Initial observation from the left-side perspective indicates the arm obstructs the faucet. Alternative views reveal the target slightly right with a characteristic vertical lever and red dot marker, matching known patterns. Previous operational records dictate driving the base closer and adjusting laterally to align correctly.",
+   "text": "",
+   "code": "d = robot.drive(forward=0.10, left=-0.30, turn=0)\nprint('drive:', d)\nprint(robot.state())\nrobot.look('left', crop=(100, 150, 350, 350), zoom=2, grid=True)\nrobot.look('right', crop=(100, 150, 350, 350), zoom=2, grid=True)\n",
+   "output": "drive: Drive: BLOCKED - base at (0.067, -0.256) heading 0, 55 mm / 0° from (0.100, -0.300) heading -0  22 steps  [578 steps left]\n  note: the base was held off its path and stopped (3 cm behind and 3 cm to the left of where it should have been): it touches something (a counter, an open door) - look before going on\nstep 22 of 600 (578 left)\narm: grasp point (0.325, -0.265, 1.286) pitch 75 yaw 14 roll 9  gripper open 0.50  (home)\nbase: (0.067, -0.256) heading 0\n[picture attached: right (grid, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 22,
+   "to": 22,
+   "thinking": "Left and right visual data confirm clear detection of the faucet handle, red dot, and vertical lever. Initial pixel coordinates place the hub marker around x=301, y=242, while the vertical rod tip extends upward to approximately y=220, requiring precise alignment verification.\n\nRe-evaluation of the right camera frame suggests the previous vertical tip coordinate captured background reflections rather than the actual lever extension, adjusting the true rod tracking coordinates directly above the hub at x=242, y=222. Triangulating both the corrected red dot and the verified lever tip against the left coordinates to compute 3D ray intersection distance. Validating approach trajectory and reachability via simulation before executing the grasp sequence and rotational arc.",
+   "text": "",
+   "code": "dot = robot.to_world('left', (301, 242), pair=('right', (244, 244)))\nmid = robot.to_world('left', (300, 228), pair=('right', (242, 228)))\nprint('dot:', dot)\nprint('mid:', mid)\n\npx, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.045  # grasp 4.5 cm above hub center\nprint(f'grasp target: ({gx:.3f}, {gy:.3f}, {gz:.3f})')\n\nstage = (gx, gy - 0.09, gz)\ntarget = (gx, gy, gz)\nr1 = robot.goto(stage, pitch=20, yaw=90, dry_run=True)\nr2 = robot.goto(target, pitch=20, yaw=90, dry_run=True)\nprint('dry_run stage:', r1)\nprint('dry_run target:', r2)\n\nif r1.ok and r2.ok:\n    m1 = robot.goto(stage, pitch=20, yaw=90, grip='open')\n    print('m1:', m1)\n    if m1.ok:\n        m2 = robot.goto(target, pitch=20, yaw=90, speed=0.1)\n        print('m2:', m2)\n        g = robot.gripper('close')\n        print('grip:', g)\n        if g.holding:\n            a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n            print('a1:', a1)\n            a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n            print('a2:', a2)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "dot: Spot (0.756, -0.310, 1.014) from left (301, 242) on two views (left + right)  rays 4.0 mm apart, 28° between them  (~7.0 mm per pixel)\nmid: Spot (0.760, -0.304, 1.067) from left (300, 228) on two views (left + right)  rays 8.8 mm apart, 28° between them  (~6.8 mm per pixel)  ⚠ the rays pass 9 mm apart: the two pixels probably do not show the same point\ngrasp target: (0.756, -0.310, 1.059)\ndry_run stage: Move (dry run): NOT reachable: there the arm would be stretched almost straight (the elbow 30 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is  target (0.756, -0.401, 1.059) pitch 20 yaw 90 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\ndry_run target: Move (dry run): reachable  target (0.756, -0.310, 1.059) pitch 20 yaw 90 roll 0\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 22,
+   "to": 106,
+   "thinking": "",
+   "text": "",
+   "code": "d = robot.drive(forward=0.0, left=-0.15, turn=0)\nprint('drive:', d)\n\npx, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.045\nstage = (gx, gy - 0.09, gz)\ntarget = (gx, gy, gz)\nr1 = robot.goto(stage, pitch=20, yaw=90, dry_run=True)\nr2 = robot.goto(target, pitch=20, yaw=90, dry_run=True)\nprint('dry_run stage:', r1)\nprint('dry_run target:', r2)\n\nif r1.ok and r2.ok:\n    m1 = robot.goto(stage, pitch=20, yaw=90, grip='open')\n    print('m1:', m1)\n    if m1.ok:\n        m2 = robot.goto(target, pitch=20, yaw=90, speed=0.1)\n        print('m2:', m2)\n        g = robot.gripper('close')\n        print('grip:', g)\n        if g.holding:\n            a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n            print('a1:', a1)\n            a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n            print('a2:', a2)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "drive: Drive: BLOCKED - base at (0.068, -0.303) heading 0, 103 mm / 0° from (0.068, -0.406) heading 0  10 steps  [568 steps left]\n  note: the base was held off its path and stopped (4 cm to the left of where it should have been): it touches something (a counter, an open door) - look before going on\ndry_run stage: Move (dry run): reachable  target (0.756, -0.401, 1.059) pitch 20 yaw 90 roll 0\ndry_run target: Move (dry run): reachable  target (0.756, -0.310, 1.059) pitch 20 yaw 90 roll 0\nm1: Move: BLOCKED - at (0.675, -0.392, 1.069) pitch 22 yaw 86 roll 3, 82 mm / 6° from (0.756, -0.401, 1.059) pitch 20 yaw 90 roll 0  74 steps  [494 steps left]\n  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 106,
+   "to": 134,
+   "thinking": "Visual inspection reveals the gripper aligned directly with the lever. The previous blocking state likely stemmed from a spatial collision with the background partition or upper cabinetry during the swing maneuver. Current arm coordinates place the system within range to push forward marginally before executing a lateral shift.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.045\nm1 = robot.goto((gx, gy - 0.07, gz), pitch=20, yaw=90, grip='open')\nprint('m1:', m1)\nif m1.ok:\n    m2 = robot.goto((gx, gy, gz), pitch=20, yaw=90, speed=0.1)\n    print('m2:', m2)\n    g = robot.gripper('close')\n    print('grip:', g)\n    if g.holding:\n        a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n        print('a1:', a1)\n        a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n        print('a2:', a2)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m1: Move: BLOCKED - at (0.675, -0.371, 1.059) pitch 21 yaw 87 roll 0, 81 mm / 3° from (0.756, -0.381, 1.059) pitch 20 yaw 90 roll 0  28 steps  [466 steps left]\n  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 134,
+   "to": 134,
+   "thinking": "Initial interpretation assumed a secondary sink structure behind the counter, but visual evidence reveals a mirror reflection creating spatial ambiguity. Re-evaluating the reach trajectory reveals physical collision between the manipulator arm and the dark grey upper cabinet directly above the faucet.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.045\nfor pitch in [0, 10, 20]:\n    for yaw in [0, 20, 45]:\n        r1 = robot.goto((gx - 0.08, gy, gz), pitch=pitch, yaw=yaw, dry_run=True)\n        r2 = robot.goto((gx, gy, gz), pitch=pitch, yaw=yaw, dry_run=True)\n        print(f'p={pitch} y={yaw}: pre={r1.ok} target={r2.ok}')\n\n# Try approaching from the front with pitch=0, yaw=0 (hand level, forearm behind hand, clear of upper cabinet)\nm1 = robot.goto((gx - 0.08, gy, gz), pitch=0, yaw=0, grip='open')\nprint('m1:', m1)\nif m1.ok:\n    m2 = robot.goto((gx, gy, gz), pitch=0, yaw=0, speed=0.1)\n    print('m2:', m2)\n    g = robot.gripper('close')\n    print('grip:', g)\n    if g.holding:\n        a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n        print('a1:', a1)\n        a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n        print('a2:', a2)\n\nrobot.look('right')\n",
+   "output": "p=0 y=0: pre=False target=False\np=0 y=20: pre=True target=True\np=0 y=45: pre=True target=True\np=10 y=0: pre=False target=True\np=10 y=20: pre=True target=True\np=10 y=45: pre=True target=True\np=20 y=0: pre=False target=True\np=20 y=20: pre=True target=True\np=20 y=45: pre=True target=True\n",
+   "error": "Traceback (cell lines):\n  line 10:  m1 = robot.goto((gx - 0.08, gy, gz), pitch=0, yaw=0, grip='open')\nNotExecuted: Move: NOT executed - the hand gets within 0.2 cm and 9 deg of it with the base where it is; target (0.676, -0.310, 1.059) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 6,
+   "from": 134,
+   "to": 249,
+   "thinking": "",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.045\nm1 = robot.goto((gx - 0.08, gy - 0.03, gz), pitch=0, yaw=20, grip='open')\nprint('m1:', m1)\nif m1.ok:\n    m2 = robot.goto((gx, gy, gz), pitch=0, yaw=20, speed=0.1)\n    print('m2:', m2)\n    g = robot.gripper('close')\n    print('grip:', g)\n    if g.holding:\n        a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n        print('a1:', a1)\n        a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n        print('a2:', a2)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m1: Move: at (0.674, -0.332, 1.058) pitch 1 yaw 22 roll 0  ±9 mm 2°  29 steps  [437 steps left]\nm2: Move: at (0.753, -0.311, 1.059) pitch 0 yaw 20 roll 0  ±3 mm 0°  22 steps  [415 steps left]\ngrip: Grip: closed on something ~3.5 cm wide (holding)  12 steps  [403 steps left]\n",
+   "error": "Traceback (cell lines):\n  line 11:  a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\nRobotError: Move: at (0.722, -0.305, 1.041) pitch -41 yaw 27 roll -19  ±2 mm 0°  52 steps  [351 steps left]\n  note: the fingers closed fully: what they held slipped out - look where it went\nwhat the hand held slipped out on the way, so the cell stops here"
+  },
+  {
+   "cell": 7,
+   "from": 249,
+   "to": 249,
+   "thinking": "",
+   "text": "",
+   "code": "robot.look('left', crop=(150, 150, 380, 350), zoom=2)\nrobot.look('right', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 249,
+   "to": 260,
+   "thinking": "Initial visualization shows the vertical lever remaining upright because the gripper arced around the y-axis, causing the hand to pitch upward and pull laterally while failing to secure the thin rod. Re-evaluating the grasp geometry suggests the fingers slipped off the slender lever shaft rather than successfully engaging the mechanism.\n\nGrasp telemetry indicates a width discrepancy of 3.5 cm against a 0.5 cm rod, pointing to a pinch on the faucet body rather than the lever. Previous attempts failed because the fingers aligned parallel to the pull direction, causing the thin shaft to slip out. Adjusting the approach yaw to an oblique angle ensures the fingers physically trap the lever during the retraction arc.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.055  # slightly higher on the thin rod, clear of the hub\n\nbest_yaw = None\nfor yaw in [70, 60, 50, 45]:\n    r1 = robot.goto((gx - 0.05, gy - 0.06, gz), pitch=0, yaw=yaw, dry_run=True)\n    r2 = robot.goto((gx, gy, gz), pitch=0, yaw=yaw, dry_run=True)\n    print(f'p=0 y={yaw}: pre={r1.ok} target={r2.ok}')\n    if r1.ok and r2.ok and best_yaw is None:\n        best_yaw = yaw\n\nif best_yaw is not None:\n    m1 = robot.goto((gx - 0.05, gy - 0.06, gz), pitch=0, yaw=best_yaw, grip='open')\n    print('m1:', m1)\n    if m1.ok:\n        m2 = robot.goto((gx, gy, gz), pitch=0, yaw=best_yaw, speed=0.1)\n        print('m2:', m2)\n        g = robot.gripper('close')\n        print('grip:', g)\n        if g.holding:\n            a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n            print('a1:', a1)\n            a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n            print('a2:', a2)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "p=0 y=70: pre=True target=True\np=0 y=60: pre=True target=True\np=0 y=50: pre=True target=True\np=0 y=45: pre=True target=True\nm1: Move: BLOCKED - at (0.704, -0.275, 1.014) pitch -29 yaw 44 roll -23, 110 mm / 39° from (0.706, -0.370, 1.069) pitch 0 yaw 70 roll -19  11 steps  [340 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 260,
+   "to": 269,
+   "thinking": "Previous rollout retained an incorrect roll value of negative nineteen, necessitating an explicit reset to zero. Planning a retreat path eight centimeters back along the negative x-axis while zeroing orientation and opening the gripper, followed by a targeted two-stage approach to the grasp coordinates, closure, and a multi-step rotational arc around the target axis. Sufficient step budget remains for execution.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.055\n\nm0 = robot.goto((0.62, -0.37, gz), pitch=0, yaw=70, roll=0, grip='open')\nprint('m0:', m0)\nif m0.ok:\n    m1 = robot.goto((gx - 0.02, gy - 0.06, gz), pitch=0, yaw=70, roll=0)\n    print('m1:', m1)\n    if m1.ok:\n        m2 = robot.goto((gx, gy, gz), pitch=0, yaw=70, roll=0, speed=0.1)\n        print('m2:', m2)\n        g = robot.gripper('close')\n        print('grip:', g)\n        if g.holding:\n            a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n            print('a1:', a1)\n            a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n            print('a2:', a2)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m0: Move: BLOCKED - at (0.664, -0.242, 0.998) pitch -23 yaw 54 roll -16, 153 mm / 34° from (0.620, -0.370, 1.069) pitch 0 yaw 70 roll 0  9 steps  [331 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 10,
+   "from": 269,
+   "to": 355,
+   "thinking": "Initial approach to lower the wrist directly causes a collision with the counter rim due to the upward pitch. Adjusting trajectory to lift vertically first clears the obstruction before reorienting and executing the approach vector.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.055\n\nm_lift = robot.goto(by=(-0.06, 0.0, 0.08))\nprint('m_lift:', m_lift)\nm0 = robot.goto((0.62, -0.37, gz), pitch=0, yaw=70, roll=0, grip='open')\nprint('m0:', m0)\nif m0.ok:\n    m1 = robot.goto((gx - 0.02, gy - 0.06, gz), pitch=0, yaw=70, roll=0)\n    print('m1:', m1)\n    if m1.ok:\n        m2 = robot.goto((gx, gy, gz), pitch=0, yaw=70, roll=0, speed=0.1)\n        print('m2:', m2)\n        g = robot.gripper('close')\n        print('grip:', g)\n        if g.holding:\n            a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n            print('a1:', a1)\n            a2 = robot.arc(dot.xyz, -30, axis='y', speed=0.08)\n            print('a2:', a2)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m_lift: Move: at (0.606, -0.236, 1.079) pitch -1 yaw 68 roll -1  ±6 mm 2°  17 steps  [314 steps left]\nm0: Move: at (0.620, -0.365, 1.069) pitch 0 yaw 70 roll 0  ±5 mm 0°  16 steps  [298 steps left]\nm1: Move: at (0.731, -0.373, 1.068) pitch 0 yaw 71 roll 0  ±5 mm 1°  15 steps  [283 steps left]\nm2: Move: short of target - at (0.746, -0.346, 1.066) pitch 0 yaw 67 roll 0, 37 mm / 3° from (0.756, -0.310, 1.069) pitch 0 yaw 70 roll 0  24 steps  [259 steps left]\n  note: the hand stopped 37 mm and 3 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n  note: the hand ended 3.7 cm from the target, though relative to the base it got within 2.5 cm: the base was pushed during the move (the hand or the arm pressed on something) - look\ngrip: Grip: closed fully (empty - unless it is something thin: check a picture)  14 steps  [245 steps left]\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 11,
+   "from": 355,
+   "to": 416,
+   "thinking": "Visual inspection of the latest frame reveals the gripper halted two to three centimeters right of the lever, likely obstructed by a wall or cabinet collision while the fingers were open at a seventy-degree yaw. \n\nThe current gripper posture shows closed fingers positioned extremely close to the target coordinates. Testing a localized shift directly toward the lever should bridge the remaining distance without triggering spatial constraints.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.055\n\nm1 = robot.goto((gx - 0.04, gy - 0.04, gz), pitch=0, yaw=45, roll=0, grip='open')\nprint('m1:', m1)\nif m1.ok:\n    m2 = robot.goto((gx, gy, gz), pitch=0, yaw=45, roll=0, speed=0.1)\n    print('m2:', m2)\n    g = robot.gripper('close')\n    print('grip:', g)\n    # Even if closed fully (thin rod ~5mm), try pulling -x and arcing!\n    m3 = robot.goto(by=(-0.05, 0.0, -0.02), pitch=0, yaw=45, roll=0, speed=0.08)\n    print('m3 (-x):', m3)\n    a1 = robot.arc(dot.xyz, -45, axis='y', speed=0.08)\n    print('a1:', a1)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m1: Move: at (0.717, -0.346, 1.069) pitch 0 yaw 47 roll 0  ±4 mm 2°  13 steps  [232 steps left]\nm2: Move: at (0.754, -0.311, 1.069) pitch 0 yaw 45 roll 0  ±2 mm 0°  16 steps  [216 steps left]\ngrip: Grip: closed on something ~1.0 cm wide (holding)  13 steps  [203 steps left]\n",
+   "error": "Traceback (cell lines):\n  line 12:  m3 = robot.goto(by=(-0.05, 0.0, -0.02), pitch=0, yaw=45, roll=0, speed=0.08)\nRobotError: Move: at (0.707, -0.309, 1.050) pitch 0 yaw 45 roll 0  ±2 mm 0°  19 steps  [184 steps left]\n  note: the fingers closed fully: what they held slipped out - look where it went\nwhat the hand held slipped out on the way, so the cell stops here"
+  },
+  {
+   "cell": 12,
+   "from": 416,
+   "to": 416,
+   "thinking": "",
+   "text": "",
+   "code": "robot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 13,
+   "from": 416,
+   "to": 475,
+   "thinking": "Initial observation of the lever position suggested a forward pull, but visual evidence shows zero displacement along the expected axis. Re-evaluating the geometry indicates the mechanism tilts laterally rather than longitudinally, meaning rotation occurs around a perpendicular axis. Adjusting the actuation vector to match this orthogonal movement path.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.055\n\nm1 = robot.goto((gx - 0.04, gy - 0.04, gz), pitch=0, yaw=45, roll=0, grip='open')\nprint('m1:', m1)\nif m1.ok:\n    m2 = robot.goto((gx, gy, gz), pitch=0, yaw=45, roll=0, speed=0.1)\n    print('m2:', m2)\n    g = robot.gripper('close')\n    print('grip:', g)\n    if g.holding:\n        m3 = robot.goto(by=(0.0, -0.06, -0.02), pitch=0, yaw=45, roll=0, speed=0.08)\n        print('m3 (-y):', m3)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m1: Move: at (0.715, -0.347, 1.068) pitch 0 yaw 45 roll 0  ±4 mm 0°  9 steps  [175 steps left]\nm2: Move: at (0.754, -0.312, 1.069) pitch 0 yaw 45 roll 0  ±3 mm 0°  16 steps  [159 steps left]\ngrip: Grip: closed on something ~1.1 cm wide (holding)  13 steps  [146 steps left]\n",
+   "error": "Traceback (cell lines):\n  line 12:  m3 = robot.goto(by=(0.0, -0.06, -0.02), pitch=0, yaw=45, roll=0, speed=0.08)\nRobotError: Move: at (0.755, -0.366, 1.049) pitch 0 yaw 45 roll 0  ±4 mm 0°  21 steps  [125 steps left]\n  note: the fingers closed fully: what they held slipped out - look where it went\nwhat the hand held slipped out on the way, so the cell stops here"
+  },
+  {
+   "cell": 14,
+   "from": 475,
+   "to": 475,
+   "thinking": "",
+   "text": "",
+   "code": "robot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 15,
+   "from": 475,
+   "to": 519,
+   "thinking": "Grasping attempts failed because pulling along the current axis causes the lever to slip out of the angled fingers. Pushing the lever directly with a closed gripper might maintain better contact force than trying to pull with the current orientation.",
+   "text": "",
+   "code": "px, py, pz = dot.xyz\ngx, gy, gz = px, py, pz + 0.055\n\nm1 = robot.goto((gx + 0.025, gy - 0.04, gz), pitch=0, yaw=45, roll=0)\nprint('m1:', m1)\nif m1.ok:\n    m2 = robot.goto((gx + 0.025, gy + 0.005, gz), pitch=0, yaw=45, roll=0)\n    print('m2:', m2)\n    m3 = robot.goto((gx - 0.06, gy + 0.005, gz - 0.02), pitch=0, yaw=45, roll=0, speed=0.08)\n    print('m3 (push -x):', m3)\n\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m1: Move: at (0.779, -0.352, 1.067) pitch 0 yaw 45 roll 0  ±3 mm 0°  8 steps  [117 steps left]\nm2: Move: at (0.779, -0.317, 1.068) pitch 0 yaw 45 roll 0  ±12 mm 0°  9 steps  [108 steps left]\nm3 (push -x): Move: at (0.698, -0.307, 1.050) pitch 0 yaw 45 roll 0  ±3 mm 0°  27 steps  [81 steps left]\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 16,
+   "from": 519,
+   "to": 562,
+   "thinking": "Linear displacement along the negative axis failed to actuate the lever, revealing a flawed directional assumption. Motion must reverse toward positive coordinates, hypothesizing that activation requires backward displacement rather than forward pushing.",
+   "text": "",
+   "code": "m1 = robot.goto((0.72, -0.310, 1.065), pitch=0, yaw=45, roll=0)\nprint('m1:', m1)\nm2 = robot.goto((0.82, -0.310, 1.055), pitch=0, yaw=45, roll=0, speed=0.08)\nprint('m2 (push +x):', m2)\nrobot.look('left', crop=(150, 150, 380, 350), zoom=2)\n",
+   "output": "m1: Move: at (0.718, -0.309, 1.064) pitch 0 yaw 45 roll 0  ±3 mm 0°  7 steps  [74 steps left]\nm2 (push +x): Move: short of target - at (0.787, -0.311, 1.052) pitch 1 yaw 41 roll -1, 33 mm / 5° from (0.820, -0.310, 1.055) pitch 0 yaw 45 roll 0  36 steps  [38 steps left]\n  note: the hand stopped 33 mm and 5 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 17,
+   "from": 562,
+   "to": 587,
+   "thinking": "",
+   "text": "",
+   "code": "m1 = robot.goto(by=(-0.09, -0.02, -0.02), pitch=0, yaw=45, roll=0)\nprint('m1:', m1)\nm2 = robot.goto(by=(0.0, -0.08, -0.02), pitch=0, yaw=45, roll=0)\nprint('m2:', m2)\n",
+   "output": "m1: Move: at (0.701, -0.329, 1.033) pitch 0 yaw 45 roll 0  ±5 mm 0°  13 steps  [25 steps left]\nm2: Move: at (0.701, -0.405, 1.014) pitch 0 yaw 45 roll 0  ±4 mm 0°  12 steps  [13 steps left]\n",
+   "error": ""
+  }
+ ]
+}
