@@ -9,6 +9,8 @@
 - trend-cursor: 2026-12-28-am
 - 읽은 범위: arXiv 959편의 초록을 받아 **패턴으로 거름** (프런티어 모델 + 하네스 용어 111편, 모델명 없이 하네스 용어만 있는 약 150편은 제목 확인). 초록을 직접 읽은 것은 약 90편, 본문의 비교 / ablation 문단까지 본 것은 21편. **나머지는 읽고 버린 것이 아니라 읽지 않은 것**이다. 후보에 넣지 않은 것 중에는 학습된 오픈 모델 에이전트(RUA-R1, Fast-RUA, AuroRUA, η0 등)가 많다
 - 스크립트: `survey-trend` 스킬 신규 (`trend_pool.py`). `survey_watch.py`는 trend만 돌린 기록을 자기 실행으로 세지 않도록 수정. GitHub 비인증 한도에 걸려 refresh와 awesome 비교는 인증 토큰으로 다시 실행
+- trend 2차 (하네스 검색어): `live --since 2026-11-25` 529편 수집, 서베이에 없는 391편 중 **1차에서 본 적 없는 190편**. 초록을 읽은 것 86편, 본문의 비교 / ablation 문단까지 본 것 25편, 나머지 104편은 제목과 패턴 확인만. 전체 검토 권장 15건 · 스크리닝 28건 · Context 20건 추가. 실패한 소스 없음
+- 스크립트 2차: `survey-trend`의 기본 범위를 로보틱스 전체에서 하네스로 바꿈 (`--wide`로 이전 범위). 커서는 그대로
 - follow-ups: 상위(ORA, TERN, 3DWorld-Nav, RUA-RSI, ActBridge)를 `survey-triage`로. axis-safety에 RoboNCAP, 2612.45801 추가. VLMotion은 원고 미완성이라 새 버전 확인. CRANE은 모델명 확인. Awesome-Robot-Use-Agent 목록은 아직 훑지 않음
 
 ## 2026-12-28
