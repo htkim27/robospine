@@ -6,7 +6,7 @@
 """Condition C: all cards of a pool, joined and then merged and shortened again and again until they fit a budget.
 
     experiments/common/compress_cards.py experiments/E01_.../pool experiments/E01_.../E01_05_main --out notes/nexussum
-        [--budget 16000] [--chunk 6000] [--jobs 4]
+        [--budget 16000] [--chunk 6000] [--jobs 4] [--take 2 3]
 
 NexusSum (arXiv 2505.24575) for robot traces. Its first stages are make_cards.py: one card per trace. Here its compressor
 runs in rounds. A round cuts the joined cards into chunks of up to --chunk tokens without splitting a task that fits
@@ -15,7 +15,8 @@ first round mostly sees the kitchens of one task, and later rounds see several t
 within the budget, after ten rounds at most. Every code line of a round must stand in the text it was made from.
 
 Writes <out>/rounds/<round>/<chunk>.json (kept, so an interrupted run goes on), <out>/summary.md, and the same text as
-<out>/<task>.md for every task of the experiment.
+<out>/<task>.md for every task of the experiment. With --take it stops after the last round named there, whatever its
+size, and writes the text of each of these rounds to <out>/round<n>/ instead.
 """
 
 import argparse
@@ -162,8 +163,18 @@ def main() -> None:
     ap.add_argument("--budget", type=int, default=16000)
     ap.add_argument("--chunk", type=int, default=6000)
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--take", type=int, nargs="*", default=[], help="use the text after these rounds")
     args = ap.parse_args()
     out = args.experiment / args.out
+    tasks = yaml.safe_load((args.experiment / "config.yml").read_text())["tasks"]
+
+    def write(folder: Path) -> None:
+        text = f"{INTRO}\n\n{joined(cards)}"
+        folder.mkdir(parents=True, exist_ok=True)
+        for name in ("summary", *tasks):
+            (folder / f"{name}.md").write_text(text)
+        print(f"{folder}: {size(text):,} tokens", flush=True)
+
     room = args.budget - size(INTRO) - 10
     cards = first_cards(args.pool)
     print(f"round 0: {len(cards)} cards, {size(joined(cards)):,} tokens", flush=True)
@@ -183,13 +194,13 @@ def main() -> None:
         cards = [card for job in jobs for card in job.result()]
         print(f"round {number}: {len(chunks)} chunks, aim x{ratio:.2f} -> {len(cards)} cards, "
               f"{size(joined(cards)):,} tokens", flush=True)
+        if number in args.take:
+            write(out / f"round{number}")
+            if number == max(args.take):
+                return
     if size(joined(cards)) > room:
         sys.exit(f"still over the budget after {ROUNDS} rounds")
-    text = f"{INTRO}\n\n{joined(cards)}"
-    (out / "summary.md").write_text(text)
-    for task in yaml.safe_load((args.experiment / "config.yml").read_text())["tasks"]:
-        (out / f"{task}.md").write_text(text)
-    print(f"{out / 'summary.md'}: {size(text):,} tokens")
+    write(out)
 
 
 if __name__ == "__main__":

@@ -17,5 +17,6 @@ seeds: 20-24
 conditions:                # the first is the baseline of the paired comparison
   A_none: {}               # run first; the others stay blocked until their method is committed
   B_raw: {notes: notes/raw}
-  C_nexussum: {blocked: "notes/nexussum을 아직 만들지 않았다"}
+  C1_round2: {notes: notes/nexussum/round2}   # 23,825 tokens
+  C1_round3: {notes: notes/nexussum/round3}   # 17,664 tokens
 videos: []                 # runs shown in Git; empty: chosen by `exp report`

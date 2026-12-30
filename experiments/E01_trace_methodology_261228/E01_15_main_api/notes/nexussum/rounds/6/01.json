@@ -1,0 +1,353 @@
+{
+ "source_sha256": "9253b3f01f2a7620a4c27bf7a11a6e2cd3a7529cb4542a483c4dbe78352e7694",
+ "source_tokens": 4915,
+ "target": 4425,
+ "tokens": 4911,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.20511,
+ "cards": [
+  {
+   "title": "CloseBlenderLid: carry the lid by its knob, lower until it bears, release, clear the hand",
+   "tasks": [
+    "CloseBlenderLid"
+   ],
+   "scene": "Lid on the counter, knob up. In three kitchens 25-28 cm beside the jar: no driving. In two about 0.4 m left of the blender: first drive sideways (0.20-0.35 m) to between the two.",
+   "key": "Hold the lid level, centre it over the rim, lower slowly until the hand stops following, release. Success came only while the empty hand moved away, never at release.",
+   "steps": [
+    {
+     "what": "Find the knob in the wrist picture from above, grip it from straight above.",
+     "before": "Open hand 10-14 cm above the knob. kx, ky: knob pixel projected onto knob-top height (0.970); 0.956: 1.4 cm below the top.",
+     "code": [
+      "m=robot.goto((kx,ky,0.956),pitch=90,yaw=0,speed=.08);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding, grip width 4.9-6.4 cm, even if the hand stopped 12-13 mm short.",
+     "why": "After driving, first estimates were 1.5-3 cm off. The lid is too wide to grasp by its rim."
+    },
+    {
+     "what": "Lift beside the jar to 8-12 cm above the rim, cross, lower slowly over the rim centre.",
+     "before": "Rim centre (0.347, 0.067), rim z 1.365; centre from rim edge pixels or two views, hand within 1-3 mm of it.",
+     "code": [
+      "for z in (1.41,1.40,1.39,1.38,1.37):",
+      "    m=robot.goto((0.347,0.067,z),speed=0.04);print(m)",
+      "    if not m.ok or m.at[2]-z>0.006: break"
+     ],
+     "after": "Hand stopped 2-4.5 cm above the rim (4-8 cm in the kitchens with driving): the lid bears.",
+     "why": "A centre measured from one side only was up to 4 cm wrong. 13 cm above the rim was out of reach in one kitchen."
+    },
+    {
+     "what": "Open, rise 5-12 cm; if still running, move back and sideways away from the jar, or robot.home().",
+     "before": "d: offsets toward the robot (-x) and away from the jar (here -y); run those the dry run allows.",
+     "code": [
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(0,0,0.05),speed=.1))",
+      "for d in [(-.08,-.12,0.0),(-.05,-.1,0),(0,-.15,0),(-.08,0,0.0)]:",
+      "    m=robot.goto(by=d,dry_run=True);print(d,m)"
+     ],
+     "after": "Success during the rise or the move away.",
+     "why": "In one kitchen home() after only a 5 cm rise pressed on something and stopped."
+    }
+   ]
+  },
+  {
+   "title": "CloseFridge: closed hand outside the door, sweep by arm arc or by base, finish with a straight push",
+   "tasks": [
+    "CloseFridge"
+   ],
+   "scene": "Side-by-side or French doors open about 90°, free edges toward the robot, one or both open. Arm arc where the hand has room outside the door; base sweep where arm moves hit joint limits or are blocked and the floor is free.",
+   "key": "Go round the free edge to the outer side and push past halfway. The arm alone gets only 44-60°, so finish straight forward, mostly with the base. Mirror y and yaw for a right door.",
+   "steps": [
+    {
+     "what": "Arm way: closed hand round the free edge.",
+     "before": "Left hinge (0.6, 0.41), free edge x 0.21. Base 0.95 m before the hinge, 0.15 m inward, heading -5. Points: before the edge, 0.11 m outward of the hinge line; then 4 cm past it, 0.12 m outward.",
+     "code": [
+      "print(robot.goto((0.08,0.52,1.1),pitch=45,yaw=-45,roll=0))",
+      "print(robot.goto((0.25,0.53,1.05),pitch=45,yaw=-60))"
+     ],
+     "after": "Hand outside the door.",
+     "why": "Pitch 0 was blocked at 20° or fell short of 42°. From the inner side, back off 0.4 m first."
+    },
+    {
+     "what": "Sweep about the hinge with push_arc, or by goto points at radius 0.33 m, pitch 45, yaw turning from -60 to 0.",
+     "before": "Hand close outside the door near its edge (too far away it touches nothing). hinge: x, y, hand height; 65: degrees, negative for a right door.",
+     "code": [
+      "hinge = (0.61, 0.56, 1.05)",
+      "pa = robot.push_arc(hinge, 65, axis='z')"
+     ],
+     "after": "Stopped at 44-60°.",
+     "why": ""
+    },
+    {
+     "what": "Hand still on the door: drive forward, arm held.",
+     "before": "0.18: about the distance from hand to fridge front.",
+     "code": [
+      "print(robot.drive(forward=0.18))"
+     ],
+     "after": "Door flush, stopped 14 mm short.",
+     "why": "The base gives the reach the arm lacks."
+    },
+    {
+     "what": "Hand slid off or elbow straight: back off, face the fridge, push at mid-door.",
+     "before": "Left hinge (0.61, 0.56). Base goes 0.66 m before it, 0.21 m toward the closed side; hand 6 cm before the hinge's x, 0.26 m toward the free edge.",
+     "code": [
+      "print(robot.goto(by=(-0.08, 0, 0)))",
+      "print(robot.drive(to=(-0.05, 0.35), heading=0))",
+      "print(robot.goto((0.55, 0.30, 1.10), pitch=0, yaw=0))",
+      "print(robot.goto(by=(0.06, 0, 0), roll=0))"
+     ],
+     "after": "Success on the last push.",
+     "why": ""
+    },
+    {
+     "what": "Base way, left door: arm bent and still, drive sideways past halfway, then forward.",
+     "before": "Free edge x 0.32, outer face y 0.26. Base 0.44 m short of the edge, 0.10 m outside; hand 8 cm past the edge, 17 cm outside, z 1.3, pitch 15, yaw 0 (or 1.15, 5, -40). -0.30: to 14 cm past the open door's face.",
+     "code": [
+      "if m.ok: print(robot.drive(0,-0.30,0))",
+      "print(robot.drive(0,-0.12,0))",
+      "print(robot.drive(0.12,-0.06,0))",
+      "print(robot.drive(0.12,0,0))"
+     ],
+     "after": "Door shut, stopped 11 mm short.",
+     "why": ""
+    },
+    {
+     "what": "Second door open: open the gripper, back out until the hand is 9 cm short of the free edges, drive to 21 cm outside the other door, sweep back, push.",
+     "before": "Right door, same arm pose. 0.17: hand 9 cm past the edge; 0.42: to 17 cm past the door's open position; then a little more than the 0.2 m to the front.",
+     "code": [
+      "print(robot.drive(0.17,-0.04,0)); print(robot.gripper('close'))",
+      "d=robot.drive(0,0.42,0);print(d);print(robot.state().at)",
+      "print(robot.drive(0.12,0.05,0));print(robot.state().at)",
+      "print(robot.drive(0.14,0.0,0));print(robot.state().at)"
+     ],
+     "after": "Success during the last drive.",
+     "why": "A gripper closed on the handle would pull the first door open. The arm way mirrored also worked, from 0.95 m before the hinges."
+    }
+   ]
+  },
+  {
+   "title": "CloseToasterOvenDoor: push up from the front edge, or hook under the door and lift, then push shut",
+   "tasks": [
+    "CloseToasterOvenDoor"
+   ],
+   "scene": "Door open about level toward the robot, hinge about 0.2 m behind the handle. Two kitchens: pushed from the front edge. Three with a gap above the counter for closed fingers: hooked under the front edge (A, B) or, open from the right, the side edge (C).",
+   "key": "No grasp: closed gripper swings the door slowly about its hinge. The arm stalls partway: drive 10-12 cm closer, or go round and push the face.",
+   "steps": [
+    {
+     "what": "From the front: back off 0.25 m, go to the edge at handle height, pitch 45, push along an arc.",
+     "before": "Hinge x 0.449, z 0.965; handle x 0.272, z 0.956. Points end 3 cm before the hinge, 18 cm above it.",
+     "code": [
+      "('up1',   (0.26, -0.01, 1.04)),",
+      "('up2',   (0.33, -0.01, 1.12)),",
+      "('shut1', (0.42, -0.01, 1.15)),",
+      "m = robot.goto(xyz, pitch=chosen_p, yaw=0, roll=0)"
+     ],
+     "after": "Success, or blocked at about 45°.",
+     "why": "Without backing off, low points were unreachable at pitch 0-30."
+    },
+    {
+     "what": "If blocked: pull back 4 cm and 8 cm down, drive closer, repeat the arc to the hinge's x, 18 cm above it.",
+     "before": "Hand at the stalled door.",
+     "code": [
+      "d = robot.drive(forward=0.12)"
+     ],
+     "after": "Success.",
+     "why": "The elbow had been too wide open to push."
+    },
+    {
+     "what": "A: slide under the front edge, lift in steps, drive with the hand held up.",
+     "before": "Base 0.94 m before the hinge, pitch 33. x 0.212: 3 cm past the handle, 1.5 cm above the counter. wp(a,r,o): door angle a, r from the hinge, o below the door; first wp(15,.225,.045), last wp(63,.22,.005).",
+     "code": [
+      "m=robot.goto((0.212,0,0.937),speed=0.15,**kw);print(m)",
+      "for a,o in ((30,.035),(46,.022)):",
+      "    m=robot.goto(wp(a,.225,o),speed=.2,**kw);print(m)",
+      "print(robot.drive(0.12,0,0))"
+     ],
+     "after": "Success during the drive.",
+     "why": "Going less deep, or r 3 cm more (at the handle), lost the door. Flatter pitch could not reach this low."
+    },
+    {
+     "what": "B: slide under likewise, push_arc, back off, drive closer, push the upper part.",
+     "before": "Base 0.67 m before the hinge (0.36, z 0.985), pitch 42. Final push: 4 cm beyond the hinge, 16 cm above.",
+     "code": [
+      "p=robot.push_arc((0.36,0.016,0.985),85,axis='y',press=0.05)",
+      "print(robot.goto((0.20,-0.01,1.14),pitch=50))",
+      "print(robot.drive(0.1,0,0))",
+      "m=robot.goto((0.40,-0.01,1.145),pitch=50,speed=0.15);print(m)"
+     ],
+     "after": "Arc strained after 29° but the door stayed up; success on the push.",
+     "why": ""
+    },
+    {
+     "what": "C: slide under from the side, swing up.",
+     "before": "Side edge y -0.03, hinge (.43, z .97). Hand 10 cm outside the edge, then 7 cm inside. a: degrees; then 20, 20, 12 more.",
+     "code": [
+      "print(robot.goto((.28,-.13,.95),pitch=15,yaw=90,roll=0))",
+      "m=robot.goto((.275,0.045,.945)); print(m)",
+      "for a in (20,25):",
+      "    m=robot.arc((.43,0,.97),a,axis='y',speed=.12); print(m)"
+     ],
+     "after": "Blocked about 20° short of closed; door stayed up.",
+     "why": "Only 3 cm under at default speed left it flat."
+    },
+    {
+     "what": "C: hand out 13 cm sideways, round to the front, push the face just below the handle.",
+     "before": "Pushes to the hinge's x (.43), then 2.5 cm further.",
+     "code": [
+      "m=robot.goto((.27,0.0,1.065),pitch=2,yaw=28,roll=0); print(m)",
+      "print(robot.goto((.43,.07,1.065)))",
+      "print(robot.goto((.455,.075,1.065)))"
+     ],
+     "after": "Success on the last push.",
+     "why": "Yaw 0 failed: too close, elbow fully bent."
+    }
+   ]
+  },
+  {
+   "title": "CoffeeSetupMug: grip the mug by rim, body or handle and set it under the spout",
+   "tasks": [
+    "CoffeeSetupMug"
+   ],
+   "scene": "Rim pinch (two kitchens): rim reachable from above, hand fits over the tray at pitch 60. Body grip (one): portafilter handle sticks out above the tray. Handle (two), toward the robot or to its right: A, spout only 2 cm above the mug; B, mug 9 cm wide (too wide to grip), portafilter handle above the tray, steam wand on the right.",
+   "key": "Keep the hand-to-mug offset of the grasp at the tray. Success came not at release but while backing off further or homing: always retreat fully and home.",
+   "steps": [
+    {
+     "what": "Drive the base back first.",
+     "before": "Mug 0.19-0.31 m ahead. Metres back, left, turn. Rim: also -0.32, -0.05. Body: to=(-0.25, 0.15), heading=-20. Handle A: 0.28 straight back; B: 0.47 (0.33 was not enough).",
+     "code": [
+      "print(robot.drive(-0.28,0.1,0))"
+     ],
+     "after": "Mug 0.52-0.6 m ahead (B: handle 0.75 m).",
+     "why": "Too close, the needed poses were unreachable."
+    },
+    {
+     "what": "Rim: from 6 cm above, lower the half-open hand over the left (+y) wall, close, lift 5-7 cm.",
+     "before": "Rim centre (0.281, 0.133), height 1.013, radius 0.04. Target: centre x + 0.5 cm, y + 3.7 cm, 1.2-1.4 cm below the rim.",
+     "code": [
+      "mv=robot.goto((0.286,0.170,1.001),pitch=60,yaw=0,roll=0,speed=0.1);print(mv)"
+     ],
+     "after": "Closed on about 0.8 cm.",
+     "why": "At roll 0 one finger goes inside the mug, one outside."
+    },
+    {
+     "what": "Rim: carry level over the tray, lower, open partly, draw off along the hand's tilt, back away, home.",
+     "before": "x, y: tray target + hand offset; z: pick height + 2.5 cm (4.5 in the other kitchen).",
+     "code": [
+      "mv=robot.goto((0.398,0.115,1.026),speed=0.05);print(mv)",
+      "print(robot.gripper(0.4))",
+      "print(robot.goto(by=(-0.035,0,0.0606),speed=0.1))",
+      "print(robot.goto(by=(-0.15,0,0.08)))",
+      "print(robot.home())"
+     ],
+     "after": "Success 2-3 steps into homing.",
+     "why": ""
+    },
+    {
+     "what": "Body: approach with open gripper at pitch 40, yaw -40, close, lift 7.5 cm; turn flatter and more sideways, go in under the spout, lower 1.5 cm. Open, back 12 cm along the yaw and 4 cm up, home.",
+     "before": "Grasp from 11 cm back to the mug centre, 1 cm above mid-height, speed 0.12. Below: 11 cm before the spout, then spout (0.440, -0.105); 1.048: tray height + grip height above the mug's base.",
+     "code": [
+      "m1 = robot.goto((0.34, -0.05, 1.05), pitch=25, yaw=-50, roll=0, speed=0.12)",
+      "m2 = robot.goto((0.440, -0.105, 1.048), pitch=25, yaw=-50, roll=0, speed=0.10)"
+     ],
+     "after": "Success while homing.",
+     "why": "Pitch 40, yaw -40 stopped 61 mm short, apparently on the portafilter handle; pitch 15 and 20 were unreachable."
+    },
+    {
+     "what": "Handle A: advance level on the handle's outer bar, close, lift 8.5 cm; turn to yaw 18 before the machine, slide in, lower 9 mm.",
+     "before": "Start 11 cm before H, 2 cm higher, grip 0.6. H: bar from two views; y: 35°, roughly handle to mug; u: unit vector along it. g2: grasp point with the mug under the spout (first 12 cm before it), offset rotated to y2 = 18, z grasp height + 7 cm: base just clears the tray.",
+     "code": [
+      "m=robot.goto(tuple(H+u*0.006),pitch=0,yaw=y,roll=0,speed=0.12);print(m)",
+      "r=robot.goto(g2,pitch=0,yaw=y2,roll=0,speed=0.08);print(r)"
+     ],
+     "after": "Mug under the spout.",
+     "why": "Grasp yaw 52 from farther right was blocked; tray reachable at yaw 15-25, not 0-10."
+    },
+    {
+     "what": "Handle B: narrow the fingers before the bar, push on, close, lift 10 cm. Drive the base 0.13 m forward with the mug between tray and portafilter handle heights, slide in, lower 1 cm.",
+     "before": "h: bar at mid-height; d: pointing direction at pitch 30, yaw 0; start 7 cm before h. y 0.066 centres the mug on the machine; last x just short of the steam wand.",
+     "code": [
+      "print(robot.gripper(0.22))",
+      "mv=robot.goto(h+[0,-.003,0]+0.004*d,speed=0.08);print(mv)",
+      "for x in (0.487,0.52):",
+      "    mv=robot.goto((x,0.066,1.046),speed=0.08);print(mv)",
+      "    if not mv.ok: break"
+     ],
+     "after": "Grasp stopped 16 mm short but held; mug 4 cm short of the estimated spout was enough.",
+     "why": ""
+    },
+    {
+     "what": "Handle: open partly, back out along the hand's direction, then farther back and up.",
+     "before": "A: t is the yaw in radians. B: open 0.25; back 9, 13, then 8 cm with 5 cm up.",
+     "code": [
+      "print(robot.gripper(0.45))",
+      "print(robot.goto(by=(-0.16*math.cos(t),-0.16*math.sin(t),0.0),speed=0.15))",
+      "print(robot.goto(by=(-0.08,0,0.03)))"
+     ],
+     "after": "Success during the last move.",
+     "why": "The hand clearing the mug was most likely the last condition."
+    }
+   ]
+  },
+  {
+   "title": "NavigateKitchen: line up with the target, face it squarely, drive in",
+   "tasks": [
+    "NavigateKitchen"
+   ],
+   "scene": "Start (0, 0), heading 0. The target's place decides the way: coffee machine on the counter ahead, 2.1 m left; dishwasher behind; sink in the opposite counter; sink in an island 2.6 m behind, reached by the aisle on its +y side.",
+   "key": "Success always came during the last approach drive, not when level side-on or 0.64 m from the counter edge. Goals that worked: 0.47 m from the coffee machine's centre, 0.6 m from the island sink's centre, 0.2 m before the opposite counter's edge.",
+   "steps": [
+    {
+     "what": "Back off and turn left; for a target behind, turn 90 more.",
+     "before": "Metres forward, left, degrees left. Coffee machine: -0.3 and one turn.",
+     "code": [
+      "print(robot.drive(-0.5, 0, 90))",
+      "print(robot.drive(0, 0, 90))"
+     ],
+     "after": "Coffee machine and island sink can be measured from here.",
+     "why": ""
+    },
+    {
+     "what": "Same counter: drive parallel until level, then face it while closing in.",
+     "before": "Base (-0.3, 0), heading 90. y: machine's centre; x 0.0: 0.47 m short of it.",
+     "code": [
+      "print(robot.drive(to=(-0.3, y), heading=90))",
+      "print(robot.drive(to=(0.0, y), heading=0))"
+     ],
+     "after": "Success.",
+     "why": ""
+    },
+    {
+     "what": "Opposite counter: sidestep in front of the sink, locate it, drive in.",
+     "before": "Heading 180. yc: sink's middle; x -0.95: 0.2 m before the edge.",
+     "code": [
+      "print(robot.drive(to=(-0.95,yc),heading=180)); robot.look('all',tile=True)"
+     ],
+     "after": "Success.",
+     "why": ""
+    },
+    {
+     "what": "Island sink: shift into the aisle, drive until level while turning to it, go in.",
+     "before": "y 0.85: aisle line, 1.06 m from the sink's centre; x -2.65: its centre.",
+     "code": [
+      "d1 = robot.drive(to=(-0.505, 0.85), heading=-180)",
+      "d2 = robot.drive(to=(-2.65, 0.85), heading=-90)",
+      "print(robot.drive(0.45, 0, 0))"
+     ],
+     "after": "Success.",
+     "why": ""
+    },
+    {
+     "what": "Dishwasher, judged only from pictures: short drives toward it until the episode ends.",
+     "before": "Heading -180, dishwasher ahead, slightly right (negative left).",
+     "code": [
+      "print(robot.drive(forward=0.6, left=-0.1))",
+      "print(robot.drive(forward=0.25, left=-0.15))"
+     ],
+     "after": "Success in the second.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}
