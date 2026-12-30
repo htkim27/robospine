@@ -85,6 +85,8 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | [E01_07 Opus 5.6으로 atomic 태스크의 실행 기록을 모은다](E01_07_opus_collect/EXPERIMENTS.md) | 완료 | 90/90 | none 79/90 |
 | [E01_08 성공한 궤적 하나를 주면 다른 주방의 수도꼭지도 켜는가 (Neon)](E01_08_faucet_neon/EXPERIMENTS.md) | 완료 | 4/4 | trace 2/4 |
 | [E01_09 성공한 궤적 하나를 주면 다른 주방의 수도꼭지도 켜는가 (Opus 5.6)](E01_09_faucet_opus/EXPERIMENTS.md) | 완료 | 5/5 | trace 1/5 |
+| [E01_10 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Neon)](E01_10_faucet_neon_no_report/EXPERIMENTS.md) | 계획 | 0/4 | trace_no_report 0/0 |
+| [E01_11 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Opus 5.6)](E01_11_faucet_opus_no_report/EXPERIMENTS.md) | 계획 | 0/5 | trace_no_report 0/0 |
 <!-- results:end -->
 
 RQ1–RQ3은 E01_05에서 답하고, RQ4는 그 뒤에 추가할 하위 실험에서 다룬다.
