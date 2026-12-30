@@ -90,7 +90,7 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | [E01_12 성공한 기록 하나를 주면 다른 주방에서도 되는가: 세 태스크 (Neon)](E01_12_same_task_neon/EXPERIMENTS.md) | 완료 | 13/13 | trace 12/13 |
 | [E01_13 두 모델 모두 실패한 6개는 성공 기록을 주면 되는가 (Neon)](E01_13_last_six_neon/EXPERIMENTS.md) | 완료 | 6/6 | trace 4/6 |
 | [E01_14 두 모델 모두 실패한 6개는 성공 기록을 주면 되는가 (Opus 5.6)](E01_14_last_six_opus/EXPERIMENTS.md) | 완료 | 6/6 | trace 4/6 |
-| [E01_15 원본 검색과 NexusSum 요약의 본 비교 (OpenRouter API)](E01_15_main_api/EXPERIMENTS.md) | 진행 중 | 50/150 | A_none 21/50, B_raw 0/0, C_nexussum 0/0 |
+| [E01_15 원본 검색과 NexusSum 요약의 본 비교 (OpenRouter API)](E01_15_main_api/EXPERIMENTS.md) | 진행 중 | 100/150 | A_none 21/50, B_raw 27/50, C_nexussum 0/0 |
 <!-- results:end -->
 
 RQ1–RQ3은 E01_05에서 답하고, RQ4는 그 뒤에 추가할 하위 실험에서 다룬다.
