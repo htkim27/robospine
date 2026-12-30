@@ -1,0 +1,15 @@
+title: "성공한 기록 하나를 주면 다른 주방에서도 되는가: 세 태스크 (Neon)"
+status: planned            # planned, running, done (a done experiment cannot be run again)
+blocked:                   # what is missing before it can run; `exp run` refuses while this is filled in
+bench: "RoboCasa365 (pretrain50)"
+via: agy                   # agy, claude (claude -p), or api with api_base: https://... (key: ~/.config/hexashell/api-key)
+model: gemini-4-neon
+effort: low
+turns:                     # empty: HexaShell's own limit (60 replies atomic, 100 composite)
+minutes: 120               # HexaShell's own limit
+sam3_url: http://127.0.0.1:18300
+tasks: [TurnOnMicrowave, CoffeeSetupMug, OpenCabinet]
+seeds: {TurnOnMicrowave: 0-4, CoffeeSetupMug: [0, 1, 3, 4], OpenCabinet: [1, 2, 3, 4]}   # those that failed in E01_03
+conditions:
+  trace: {notes: notes/trace}   # notes/trace/<task>.md, or <task>_s<seed>.md where the seed has its own
+videos: []                 # runs shown in Git; empty: chosen by `exp report`

@@ -77,19 +77,27 @@ class Experiment:
         self.videos = folder / "videos"
 
     def cells(self) -> list[tuple[str, str, int]]:
-        """Every (condition, task, seed) of the design. Conditions alternate, so an early stop leaves pairs."""
+        """Every (condition, task, seed) of the design. Conditions alternate, so an early stop leaves pairs.
+        ``seeds`` is one list for all tasks, or a list per task: ``{TaskA: [0, 1], TaskB: 2-4}``."""
         c = self.config
-        return [(cond, task, seed) for seed in seeds_of(c["seeds"]) for task in c["tasks"] for cond in c["conditions"]]
+        per_task = c["seeds"] if isinstance(c["seeds"], dict) else dict.fromkeys(c["tasks"], c["seeds"])
+        if set(per_task) != set(c["tasks"]):
+            sys.exit(f"{self.name}: seeds are given for {sorted(per_task)}, tasks are {sorted(c['tasks'])}")
+        seeds = {task: seeds_of(value) for task, value in per_task.items()}
+        return [(cond, task, seed) for seed in sorted({s for v in seeds.values() for s in v})
+                for task in c["tasks"] if seed in seeds[task] for cond in c["conditions"]]
 
-    def notes(self, cond: str, task: str) -> Path | None:
+    def notes(self, cond: str, task: str, seed: int | str) -> Path | None:
         """The experience a condition puts into the task card: ``notes: notes/B_raw`` in config.yml means the file
-        notes/B_raw/<task>.md of the experiment's folder."""
+        notes/B_raw/<task>.md of the experiment's folder, or <task>_s<seed>.md where a seed has its own."""
         folder = (self.config["conditions"][cond] or {}).get("notes")
-        return self.folder / folder / f"{task}.md" if folder else None
+        if not folder:
+            return None
+        own = self.folder / folder / f"{task}_s{seed}.md"
+        return own if own.exists() else self.folder / folder / f"{task}.md"
 
     def notes_files(self) -> list[Path]:
-        return sorted({p for cond in self.config["conditions"] for task in self.config["tasks"]
-                       if (p := self.notes(cond, task))})
+        return sorted({p for cell in self.cells() if (p := self.notes(*cell))})
 
     def rows(self) -> list[dict]:
         """One row per run: this machine's run folders, and the rows of results.csv whose runs are elsewhere."""
@@ -400,8 +408,8 @@ def run(args) -> None:
             command += ["--sam3-url", c["sam3_url"]]
         for name, value in ((c["conditions"][cond] or {}).get("set") or {}).items():
             command += ["--set", f"{name}={value}"]
-        if exp.notes(cond, task):
-            command += ["--notes", str(exp.notes(cond, task))]
+        if exp.notes(*item):
+            command += ["--notes", str(exp.notes(*item))]
         log = exp.runs_dir / f"{folder.name}.log"
         in_harness(command, log)
         if folder.exists():
@@ -776,7 +784,7 @@ def wrong_notes(exp: Experiment, row: dict) -> str:
     if not (run / "trace.json").exists() or row["condition"] not in exp.config["conditions"] or (
             row["draft"] == "True"):
         return ""
-    path = exp.notes(row["condition"], row["task"])
+    path = exp.notes(row["condition"], row["task"], row["seed"])
     given = json.loads((run / "run.json").read_text()).get("notes") or {}
     card = json.loads((run / "trace.json").read_text())["card"] or ""
     if path is None:

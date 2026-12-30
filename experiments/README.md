@@ -58,6 +58,6 @@ experiments/exp check                      # 빠지거나 어긋난 것을 찾�
 
 ## 경험 넣기
 
-조건에 `notes: notes/<이름>`을 쓰면 하위 실험 폴더의 `notes/<이름>/<태스크>.md`가 태스크 카드의 "Notes for this task"에 그대로 들어간다. HexaShell은 고치지 않는다. 글은 실행 전에 커밋해야 하고, 실행마다 해시가 `run.json`에 남는다. `exp check`는 모델이 받은 카드에 글 전체가 들어 있는지 확인한다. 원본 기록을 넣는 글은 `common/raw_notes.py`로 고정된 묶음에서 만든다.
+조건에 `notes: notes/<이름>`을 쓰면 하위 실험 폴더의 `notes/<이름>/<태스크>.md`가 태스크 카드의 "Notes for this task"에 그대로 들어간다. 어떤 시드에만 다른 글을 주려면 `<태스크>_s<시드>.md`를 함께 둔다. 태스크마다 시드가 다르면 `seeds: {TaskA: [0, 1], TaskB: [2]}`처럼 쓴다. HexaShell은 고치지 않는다. 글은 실행 전에 커밋해야 하고, 실행마다 해시가 `run.json`에 남는다. `exp check`는 모델이 받은 카드에 글 전체가 들어 있는지 확인한다. 원본 기록을 넣는 글은 `common/raw_notes.py`로 고정된 묶음에서 만든다.
 
 `TODO.md`는 작업을 시작할 때 읽고, 상태가 바뀔 때마다 고친다. 끝난 일은 실험 문서로 옮기고 TODO에서는 지운다.
