@@ -1,0 +1,28 @@
+{
+ "run": "20261230_001944_none_CloseBlenderLid_s1",
+ "task": "CloseBlenderLid",
+ "seed": "1",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_230146_none_CloseBlenderLid_s1"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.181732,
+ "sha256": [
+  "6e70620f00b9b1a1329f05be62b0a7cbed8e6c9721c401e2ccaadefb0ce3f981",
+  "c9c0d5ca47eaa574cf2d2c2382137ee75cd8cf94247b71b463bd290b3c7df101"
+ ],
+ "failed": [
+  {
+   "did": "It guessed the jar centre as one front-base pixel plus 5.5 cm, about 2 cm too far in x, was blocked while lowering at z 1.404 and released there anyway; the lid ended up tilted, and pressing and sweeping it did not seat it but lost it from the jar, so it gave up.",
+   "quote": "lower: Move: BLOCKED - at (0.319, 0.182, 1.404) pitch 89 yaw -1 roll 0, 39 mm / 1° from (0.325, 0.184, 1.365) pitch 90 yaw 0 roll 0  29 steps  [682 steps left]"
+  }
+ ],
+ "decided": "Most likely the lid's position at release: get the jar centre from the rim itself, seen in two cameras, not from the base plus a guessed depth, since 1.5-2 cm off was too much. If lowering is BLOCKED above the expected height, do not open the gripper: lift with the lid still held, re-measure the rim and re-centre; do not count on pushing a tilted lid flat afterwards.",
+ "evidence": "The success released at (0.304, 0.178, 1.389) after an unblocked descent, for a fitted rim centre of (0.3045, 0.1758); the failure released at (0.319, 0.182, 1.404), blocked, 1.5 cm farther out and 1.5 cm higher, with nearly the same grip on the knob (x 0.328 and 0.327). Both had home() blocked after release, but the failure took no picture between release and home(), so home() may also have tilted its lid.",
+ "sure": false
+}

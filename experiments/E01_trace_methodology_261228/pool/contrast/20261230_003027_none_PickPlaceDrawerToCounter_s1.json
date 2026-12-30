@@ -1,0 +1,28 @@
+{
+ "run": "20261230_003027_none_PickPlaceDrawerToCounter_s1",
+ "task": "PickPlaceDrawerToCounter",
+ "seed": "1",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_231240_none_PickPlaceDrawerToCounter_s1"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.22687200000000002,
+ "sha256": [
+  "91250df0d964a106ed9ba234fb877b784d80548e521f713be261a46668fd2723",
+  "7a2fbd68aeecf3856889e2582e183d446e3b039f9eca5753ca37a8cde67dfe0d"
+ ],
+ "failed": [
+  {
+   "did": "It never drove the base and kept reaching into the drawer from (0, 0), so it could only pinch the spoon near its near end (x about 0.28) beside the counter edge; the spoon slipped out on each lift, later descents were blocked, and it gave up at step 688 with the spoon still in the drawer.",
+   "quote": "  note: the arm stopped with joint 4 (the elbow) fully bent: the target is too close in for the arm: move the base back, or the target out"
+  }
+ ],
+ "decided": "Get the spoon's middle out from under the counter edge before grasping: open the drawer further and back the base (here about 0.38 m in total), then grip the middle and lift straight up. Do not keep gripping the exposed end from the starting base or cap the grasp x to dodge the edge, and do not rely on \\\"holding\\\" or a \\\"reachable\\\" dry run: neither foresaw the slips or the blocked moves.",
+ "evidence": "Success: base at x -0.383, spoon spanning x 0.10 to 0.25, gripped at x 0.18, still held (1.5 cm) through the lift to z 1.043; failure: base at 0, grips at x 0.279, 0.272 and 0.284 all slipped out during or after the lift, and reaches to x 0.315-0.351 were blocked.",
+ "sure": true
+}

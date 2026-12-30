@@ -1,0 +1,28 @@
+{
+ "run": "20261230_040641_none_SlideDishwasherRack_s4",
+ "task": "SlideDishwasherRack",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_041000_none_SlideDishwasherRack_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.18968,
+ "sha256": [
+  "01798ff9fd6073a0d431282bba3b090df240d2e0a89c37cb1d731da7b77e7f60",
+  "64fc54e8c8b23452ab50a0767ba6cb4364f8f9cf935980fb21e42549ca7e4bd9"
+ ],
+ "failed": [
+  {
+   "did": "It placed the wire at x 0.319, z 0.740 by searching for the wrist pixel with the smallest ray gap, closed fully with no hold reported, then made two hook attempts without re-measuring the wire; every long pull was BLOCKED, and it kept pulling until the steps ran out.",
+   "quote": "m3: Move: BLOCKED - at (0.179, -0.374, 0.706) pitch 59 yaw 2 roll 91, 279 mm / 2° from (-0.100, -0.370, 0.690) pitch 60 yaw 0 roll 90  32 steps  [45 steps left]"
+  }
+ ],
+ "decided": "Most likely the hook's placement: measure the wire from its identifiable end corners in two views, measure it again after any slip, then lower closed fingers about 3 cm behind and 3 cm below it, and pull only if that point is reached unblocked. Do not get depth by picking the pixel with the smallest ray gap along a horizontal wire (any such line gives a near-zero gap), and do not repeat a pull that reports BLOCKED: lift off and re-measure.",
+ "evidence": "Success: corners gave x 0.359-0.368, z 0.714-0.721, the re-measured wire was at x 0.28, and the hook reached (0.312, -0.459, 0.689) and finished in 7 steps; failure: wire put at x 0.319, z 0.740, hooks at x 0.251 and at x 0.345 (24 mm short of target), with pulls blocked at x 0.074 and 0.179.",
+ "sure": false
+}

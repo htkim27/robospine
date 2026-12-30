@@ -1,0 +1,28 @@
+{
+ "run": "20261230_003229_none_SlideDishwasherRack_s1",
+ "task": "SlideDishwasherRack",
+ "seed": "1",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_231538_none_SlideDishwasherRack_s1"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.215552,
+ "sha256": [
+  "f5b9e697db006158e7b84b7aefb4e8fe7a7d93bbfa041c5e8664105aa97f661f",
+  "ad4166031bf4ba3e56347aca4aae37d2a9ccffd5d52a33cc1ce6448d89ed0c49"
+ ],
+ "failed": [
+  {
+   "did": "Without first locating the rail, it closed the gripper empty about 7 cm too deep and 5 cm too high, then twice dragged an unclosed hand back from x 0.41-0.42 as a hook; both pulls stopped near x 0.08 without success, and it gave up with 17 steps left.",
+   "quote": "grip: Grip: closed fully (empty - unless it is something thin: check a picture)  14 steps  [289 steps left]"
+  }
+ ],
+ "decided": "Measure the rail's x and z by matching it in two camera views, put the open fingers around it, and pull only once the grip reports holding. Do not guess the rail's depth and height, and do not rely on hooking behind it with an unclosed hand: a hand that travels back does not show that the rack came along. The base position also differed (parked left of the door against left in front of it), and its part is not certain.",
+ "evidence": "Success: rail measured at about (0.31, 0.645), hand at (0.310, -0.360, 0.648), grip 1.5 cm wide and holding, success during the pull; failure: grip closed empty at (0.379, -0.384, 0.695), then hook pulls from x 0.406 to 0.075 at z about 0.60 and from x 0.422 to 0.083 at z about 0.62 brought no success.",
+ "sure": false
+}

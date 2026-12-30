@@ -1,0 +1,46 @@
+{
+ "run": "20261230_230032_trace_TurnOffStove_s4",
+ "task": "TurnOffStove",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_041123_none_TurnOffStove_s4"
+  },
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_040721_none_TurnOffStove_s4"
+  },
+  {
+   "experiment": "E01_14_last_six_opus",
+   "run": "20261230_225550_trace_TurnOffStove_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.677452,
+ "sha256": [
+  "c2f5720a8fabb79dfa409d1a5ee938e57c46d80174c2d4a26b2b58b017ea6f6d",
+  "fe5852129f835400d007566af656a12a61695dcc36595252c8eb9f33deb95997",
+  "78b48a7afe00f418f002ec8ef24686fefa736030f66db97472edc9c4c6e23162",
+  "2945b2e95c707f378c8c8c9d90d4a1140ee8513c955f09959fad0dd65bc99226"
+ ],
+ "failed": [
+  {
+   "did": "It gripped the sideways knob at y 0.04 instead of the rear left burner's knob at y 0.227, with the hand pitched 47 to 55; every roll blocked within about 8 degrees, pushes stalled, and it gave up at step 700.",
+   "quote": "Turn roll=-90: Move: BLOCKED - at (0.219, 0.040, 0.834) pitch 47 yaw -1 roll -3, 2 mm / 88° from (0.219, 0.042, 0.834) pitch 47 yaw 0 roll -90  24 steps  [464 steps left]"
+  },
+  {
+   "did": "It gripped the right knob but with the hand pitched 20, then 10; the turn slipped out at roll -155, then blocked at -140, and closed-finger pushes stalled or slid off until the steps ran out.",
+   "quote": "Move: BLOCKED - at (0.208, 0.233, 0.835) pitch 8 yaw -2 roll -140, 3 mm / 25° from (0.209, 0.231, 0.835) pitch 10 yaw 0 roll -115  15 steps  [174 steps left]"
+  },
+  {
+   "did": "It gripped the right knob with the hand pitched 17 to 20; turns blocked at roll 22 and slipped out at 30, then closed-finger pushes on the ridge stalled, and it gave up at step 743.",
+   "quote": "Move: BLOCKED - at (0.218, 0.236, 0.846) pitch 17 yaw 3 roll 22, 6 mm / 69° from (0.219, 0.231, 0.843) pitch 20 yaw 0 roll 90  17 steps  [321 steps left]"
+  }
+ ],
+ "decided": "Pick the knob by the burner icon beside it, not by which knob sits sideways, then grip and turn it with the hand level (pitch 0), placing the base so that pose is reachable. Do not settle for a hand pitched 10 to 55, and do not fall back on pushing the knob with closed fingers; that pitch caused the jams is likely but not certain, as base position and grip also differed.",
+ "evidence": "At pitch 0 on the knob at y 0.227, the success rolled from 35 past 132 unblocked; on the same knob, failures at pitch 10 to 20 stopped after about 9 to 22 degrees per grip, and the one at pitch 47 to 55 was on the wrong knob (y 0.04) and rolled 8 degrees at most.",
+ "sure": false
+}

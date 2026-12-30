@@ -1,0 +1,28 @@
+{
+ "run": "20261230_000528_none_CloseToasterOvenDoor_s0",
+ "task": "CloseToasterOvenDoor",
+ "seed": "0",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_072757_none_CloseToasterOvenDoor_s0"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.17018,
+ "sha256": [
+  "21ecc41ffb8630505f04f5fa3f2328724b9198d7ff528cba5d5336a8ac6498fa",
+  "07cfb750092e2e294d143f6e012cd22adb79bb44b53b756fe573a0a39dcd717f"
+ ],
+ "failed": [
+  {
+   "did": "It tried to grip the handle instead of hooking under the door: two tries closed empty, the third held, but on the 65° arc about the hinge the arm blocked, the handle slipped out, and it gave up with 3 steps left.",
+   "quote": "RobotError: Move: BLOCKED - at (0.306, 0.025, 1.189) pitch 86 yaw -90 roll 0, 64 mm / 3° from (0.363, 0.043, 1.210) pitch 96 yaw 22 roll 113  63 steps  [3 steps left]"
+  }
+ ],
+ "decided": "Do not grip the handle and swing the hand around the hinge: the wrist has to turn with the door and the arm runs out of reach. Lift the door from below with closed fingers at a fixed hand pitch (about 33°), then push it shut by driving the base forward, keeping steps in reserve for that drive.",
+ "evidence": "Success: pitch stayed 33° up to hand z 1.167, and the drive closed the door with 63 steps left before it; failure: pitch had to go from 31° to 96°, the arm blocked 64 mm short at z 1.189 and lost the handle, with 3 steps left after empty grasps and a 141-step home move.",
+ "sure": false
+}

@@ -1,0 +1,37 @@
+{
+ "run": "20261230_225617_trace_CloseToasterOvenDoor_s1",
+ "task": "CloseToasterOvenDoor",
+ "seed": "1",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_230513_none_CloseToasterOvenDoor_s1"
+  },
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_002210_none_CloseToasterOvenDoor_s1"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.255508,
+ "sha256": [
+  "59258583730ef2423d494999ba2c4b44d8166cb24d892a216e2362adcb6344d4",
+  "12b8e65299410dabf701fbf968e8ec6793280987d7b0e069a94e671171a21978",
+  "6f5aa168604097da7ecf51d7a45b1f398cdd92f3f2bf97ae5137fc653c41929b"
+ ],
+ "failed": [
+  {
+   "did": "From base x -0.208 it tried a push arc that met nothing (96 steps), then gripped the door edge from above twice and lost it both times while lifting; a third, frontal grip had no reachable arc, and the steps ran out during a last straight move.",
+   "quote": "push_arc: Push: the hand went 0 of 85 deg around the hinge (touched nothing) - at (0.140, -0.040, 1.044) pitch 76 yaw 0 roll 0  96 steps  [283 steps left]"
+  },
+  {
+   "did": "From base x -0.408 it gripped the front edge, which slipped as it lifted; a 137-step push arc then stopped with the elbow straight, and it never drove closer; two later tries under the edge missed or were BLOCKED, and it gave up with 5 steps left.",
+   "quote": "RobotError: Push: the hand went 35 of 45 deg around the hinge (the elbow came straight) - at (0.361, 0.050, 1.177) pitch 49 yaw 39 roll 109  137 steps  [181 steps left]"
+  }
+ ],
+ "decided": "Push the door with the closed gripper from under its front edge, and once it is partly raised, drive closer (here to about 0.58 m from base to hinge) and push on forward and up over the hinge with straight moves. Do not rely on gripping the door edge and swinging it, and do not repeat pushes from a far base when the result says the elbow is straight: drive closer at once.",
+ "evidence": "Success: after BLOCKED pushes from base x about -0.28, a 0.12 m drive to -0.159 let three straight moves close the door in 31 steps; failures: edge grips slipped at 3.2, 1.3 and 1.8 cm width, and the base stayed at -0.208 and -0.408, where push arcs cost 96 and 137 steps without closing it.",
+ "sure": false
+}

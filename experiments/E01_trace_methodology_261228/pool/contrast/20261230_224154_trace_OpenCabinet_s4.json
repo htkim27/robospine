@@ -1,0 +1,28 @@
+{
+ "run": "20261230_224154_trace_OpenCabinet_s4",
+ "task": "OpenCabinet",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_040039_none_OpenCabinet_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.195408,
+ "sha256": [
+  "a8f2061568909e8129d6e34da543037f8fe98f7fb3c8c9c72610c6c81d666bf7",
+  "a95c4dfb76bc6f8a6081ce517aedb36dc445a87af183124031e27522ceb4347c"
+ ],
+ "failed": [
+  {
+   "did": "It swung the left door to about 70° with the arm only, released it, and sent the hand straight to the right handle with the base still at (0, 0); the hand was blocked, the left handle was later measured back at its closed position, and the steps ran out while it was redoing both doors.",
+   "quote": "rh approach: Move: BLOCKED - at (0.257, 0.035, 1.373) pitch 0 yaw -19 roll 0, 253 mm / 19° from (0.325, -0.098, 1.577) pitch 0 yaw 0 roll 0  38 steps  [792 steps left]"
+  }
+ ],
+ "decided": "The first door has to stay open while you do the second. After releasing it, back the base about 25 cm away, home the arm there, and only then drive to the other handle; do not sweep the hand from one open door to the other handle from a parked base, or home the arm beside an open door. Push the first door past the arm's 65-70° with a base turn about its hinge (28° here) before leaving it; whether this extra angle was also needed is not certain. After any BLOCKED, re-measure the first door's handle before going on.",
+ "evidence": "Success: 65° by arm plus a 28° base turn on the left door, then a retreat to (-0.658, 0.348) and homing with no block, and the episode ended 13 steps into the right door's base turn; failure: 70° by arm only, blocked on the way to the right handle, no success even after the right door's 45° arc plus 41° base turn, and the left handle then measured at (0.400, -0.005), its closed position.",
+ "sure": false
+}

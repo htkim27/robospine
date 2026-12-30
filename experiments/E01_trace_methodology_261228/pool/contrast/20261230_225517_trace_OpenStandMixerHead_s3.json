@@ -1,0 +1,46 @@
+{
+ "run": "20261230_225517_trace_OpenStandMixerHead_s3",
+ "task": "OpenStandMixerHead",
+ "seed": "3",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_235008_none_OpenStandMixerHead_s3"
+  },
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_034531_none_OpenStandMixerHead_s3"
+  },
+  {
+   "experiment": "E01_13_last_six_neon",
+   "run": "20261230_225757_trace_OpenStandMixerHead_s3"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.2645,
+ "sha256": [
+  "fded44bd83393c593988a80da19821fc58a1669c304c056d5173666539ef19a9",
+  "45c4270b9067d4b8b18a6fb0afd3f9cf79139695164f8b707cd586ceb98d40d0",
+  "a8337cf38dc47efbe05ab9d14e0461f5a324d66ece0b25fb84c14901238ef434",
+  "ed420fbbbacb5b772609c4b297cbccebfe97189568b5cdddc0e277fc23f0eb4a"
+ ],
+ "failed": [
+  {
+   "did": "It backed up 28 cm and got the fingers to x 0.287 under the head, but pushed with a negative angle (downward), losing 172 steps; the upward retry strained the arm at 24°, and the steps ran out during a third push.",
+   "quote": "        p = robot.push_arc(hinge, -55, axis='x')"
+  },
+  {
+   "did": "It backed up 39 cm in all, the wrist limit stopped the fingers at x 0.271 (4 cm short), and it pushed anyway; the hand slid off at 32° after 256 steps, and the deeper retries were blocked until the steps ran out.",
+   "quote": "Push: the hand went 32 of 75 deg around the hinge (the hand slid off) - at (0.263, 0.043, 1.224) pitch 13 yaw 5 roll 31  256 steps  [56 steps left]"
+  },
+  {
+   "did": "From the same base distance as the success, it pushed with the fingers only at x 0.258 and slid off at 44°; a retry from x 0.281 with the hinge set at y -0.09 slid off at 53°, leaving 16 steps, which ran out.",
+   "quote": "Move: at (0.258, 0.091, 1.159) pitch 30 yaw 0 roll 0  ±17 mm 0°  22 steps  [372 steps left]"
+  }
+ ],
+ "decided": "Make the first push count: before pushing, check the reached position and get the fingers at least 1 cm past the measured front underside of the tip (success: x 0.291 against 0.278), then push with the angle sign that raises the free end (positive here; check that a dry-run arc ends higher). Do not push from a short or blocked reach, or back up so far (28-39 cm here) that the arm strains or the wrist hits its limit; the hinge estimate (y -0.13 in the success, -0.09 to -0.10 in the pushes that slid off at 44° and 53°) may also have mattered.",
+ "evidence": "The success pushed +80° once from x 0.291 with the base 12.5 cm back and 362 steps left, while pushes from x 0.258, 0.271 and 0.281 slid off at 44°, 32° and 53°, and the one from x 0.287 was sent -55° and cost 172 steps.",
+ "sure": false
+}

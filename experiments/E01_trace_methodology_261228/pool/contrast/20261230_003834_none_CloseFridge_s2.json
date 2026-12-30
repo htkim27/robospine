@@ -1,0 +1,28 @@
+{
+ "run": "20261230_003834_none_CloseFridge_s2",
+ "task": "CloseFridge",
+ "seed": "2",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_232316_none_CloseFridge_s2"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.211616,
+ "sha256": [
+  "0a398ac2fe5d876cc8e966a1916bedc6b239669974cdd3b731e68217e8fdff55",
+  "37190c7e44addcc1840dd59f8daff003f80addb30c7a9082de26e815b8aa0886"
+ ],
+ "failed": [
+  {
+   "did": "It pushed each door with push_arc and no base drive to finish: the left push strained and stopped at 83 of 95 deg and was never pushed further, and the right push, started with 170 steps left, used up the budget without success.",
+   "quote": "push_arc: Push: the hand went 83 of 95 deg around the hinge (the arm strained) - at (0.496, 0.119, 1.244) pitch 7 yaw -17 roll -10  153 steps  [511 steps left]"
+  }
+ ],
+ "decided": "Once the hand is outside a door, sweep it with a few goto points to about 60° and finish with a forward base drive (0.18-0.19 m here). Do not rely on push_arc to close a door: it is slow (96 steps touching nothing, then 153 for 83°) and can stop short, so do not count a door as closed after a strained push; push it on with the base.",
+ "evidence": "From outside the right door, the success needed 81 of its 162 remaining steps (67 for the sweep, 14 for the drive), while the failure's push_arc did not succeed in 170; on the left door the success drove the hand on to x 0.577, while the failure's stopped at x 0.496.",
+ "sure": false
+}

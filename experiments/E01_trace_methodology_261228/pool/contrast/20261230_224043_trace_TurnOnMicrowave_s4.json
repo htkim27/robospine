@@ -1,0 +1,28 @@
+{
+ "run": "20261230_224043_trace_TurnOnMicrowave_s4",
+ "task": "TurnOnMicrowave",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_041302_none_TurnOnMicrowave_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.115368,
+ "sha256": [
+  "1c5314224c4d41f2c23061569b07d793eaef91014c89b5412eb9100224c80fdc",
+  "17dabd6a975c0017aa22389d94dfe9d06c093be086254c40f5f91869997da3a8"
+ ],
+ "failed": [
+  {
+   "did": "It pressed the same start button to the same contact point, but backed off only about 5 cm (to x 0.27-0.28) after each press, then kept re-pressing at other heights and on other buttons until the steps ran out.",
+   "quote": "m3: Move: at (0.269, -0.310, 1.232) pitch 0 yaw 0 roll 0  ±4 mm 0°  10 steps  [351 steps left]"
+  }
+ ],
+ "decided": "After one contact press on the start button, pull the hand straight back well clear, targeting about 18 cm in front of the panel, before judging the press. Do not stop 5-6 cm away, and do not take the missing success there as a missed button and re-press deeper, at other heights or on other buttons.",
+ "evidence": "The first presses stopped at nearly the same point, (0.317, -0.311, 1.229) in the success and (0.317, -0.311, 1.231) in the failure; the success then came 15 steps into a retract towards x 0.150, while the failure retracted to x 0.269 and its later retracts were only commanded to x 0.265-0.28, with no success.",
+ "sure": true
+}

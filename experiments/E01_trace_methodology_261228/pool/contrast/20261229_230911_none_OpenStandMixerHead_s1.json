@@ -1,0 +1,28 @@
+{
+ "run": "20261229_230911_none_OpenStandMixerHead_s1",
+ "task": "OpenStandMixerHead",
+ "seed": "1",
+ "failed_runs": [
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_002658_none_OpenStandMixerHead_s1"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.226724,
+ "sha256": [
+  "c5f951c5c30db925057266fa7f05e8a4a84249c64b902be27f5e6029de08bc46",
+  "866437bebaa3b95833df624af1ec2104a831cf3d8971eb45213f858312383557"
+ ],
+ "failed": [
+  {
+   "did": "It kept the base at y 0 and pushed the fingers forward (+x) from the robot's side into the gap under the head and at the front knob, was blocked repeatedly, never used push_arc, and gave up with 14 steps left and the head still closed.",
+   "quote": "Move: BLOCKED - at (0.261, 0.137, 1.142) pitch 15 yaw 0 roll 0, 90 mm / 0° from (0.350, 0.147, 1.148) pitch 15 yaw 0 roll 0  51 steps  [278 steps left]"
+  }
+ ],
+ "decided": "Bring the closed hand down outside the nose, about 8 cm beyond its tip on the side away from the hinge and about 5 cm below it, then run push_arc about the hinge from there, even if a goto under the nose is blocked. Do not poke forward from the robot's side into the gap between bowl and head, and do not try to lift by the front knob: the hand moved up there without the head following.",
+ "evidence": "Success: from (0.323, 0.229, 1.149), push_arc went 60 of 60° and the head tilted; failure: forward entries at y 0.137-0.165 were blocked, a 25° arc at the knob from (0.317, 0.158, 1.203) ran freely but left the head closed, and a last 75° arc from (0.291, 0.139, 1.118) was blocked.",
+ "sure": false
+}

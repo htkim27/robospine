@@ -1,0 +1,28 @@
+{
+ "run": "20261230_223258_trace_TurnOnMicrowave_s0",
+ "task": "TurnOnMicrowave",
+ "seed": "0",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_230017_none_TurnOnMicrowave_s0"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.107292,
+ "sha256": [
+  "47af99ab1d539180c7260599ea42ddb5d05b63344d2b2924568749f30f357e52",
+  "745bb830237e917ec0954cb712ae06b57e2f249fd86fa127c7b3dc42894d10a9"
+ ],
+ "failed": [
+  {
+   "did": "It pressed the same spot to the same depth, but backed off only 4-7 cm after each press, then pressed again at other heights, rolls and speeds; it ran down its steps and gave up right after the last press, without backing away.",
+   "quote": "Move: at (0.245, -0.301, 1.165) pitch 0 yaw 0 roll 0  ±5 mm 0°  12 steps  [367 steps left]"
+  }
+ ],
+ "decided": "After one firm press that stops at the button, pull the hand far back: command about 20 cm out from the button, not 4-8 cm. If success has not come after a short retreat, do not take the press for a miss and re-press at new heights, rolls or force; back well away first.",
+ "evidence": "Both first presses stopped at nearly the same point, (0.318, -0.301, 1.166) in the success and (0.318, -0.302, 1.164) in the failure; the success then retreated toward x 0.12 and ended 15 steps later, while the failure never went back past x 0.245 after any of its 8 presses, some of which also pushed the base.",
+ "sure": true
+}

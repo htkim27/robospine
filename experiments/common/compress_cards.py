@@ -6,7 +6,7 @@
 """Condition C: all cards of a pool, joined and then merged and shortened again and again until they fit a budget.
 
     experiments/common/compress_cards.py experiments/E01_.../pool experiments/E01_.../E01_05_main --out notes/nexussum
-        [--budget 16000] [--chunk 6000] [--jobs 4] [--take 2 3]
+        [--budget 16000] [--chunk 6000] [--jobs 4] [--take 2 3] [--contrast]
 
 NexusSum (arXiv 2505.24575) for robot traces. Its first stages are make_cards.py: one card per trace. Here its compressor
 runs in rounds. A round cuts the joined cards into chunks of up to --chunk tokens without splitting a task that fits
@@ -17,6 +17,9 @@ within the budget, after ten rounds at most. Every code line of a round must sta
 Writes <out>/rounds/<round>/<chunk>.json (kept, so an interrupted run goes on), <out>/summary.md, and the same text as
 <out>/<task>.md for every task of the experiment. With --take it stops after the last round named there, whatever its
 size, and writes the text of each of these rounds to <out>/round<n>/ instead.
+
+With --contrast the cards of scenes that also have failed runs carry two things more, from compare_cards.py: what decided
+between success and failure, and what shows it. Everything else is the same.
 """
 
 import argparse
@@ -39,6 +42,15 @@ INTRO = ("This is a summary of earlier episodes, done with the same tools in oth
          "success. Their tasks are not yours: a part of it may show how to do one part of yours. Layouts, appliances and "
          "all positions can differ. In each card, \"before\" says what the numbers of the code mean, so that you can put "
          "in your own.")
+CONTRAST_INTRO = ("This is a summary of earlier episodes, done with the same tools in other kitchens. The steps are those of "
+                  "episodes that ended in success. Where others failed in the same scene, \"Decided\" says what made the "
+                  "difference and \"Evidence\" what shows it. Their tasks are not yours: a part of it may show how to do one "
+                  "part of yours. Layouts, appliances and all positions can differ. In each card, \"before\" says what the "
+                  "numbers of the code mean, so that you can put in your own.")
+CONTRAST_ASK = """- decided, evidence: some cards say what decided between success and failure in the same kitchen, and what shows it. Keep
+  this before anything else. Merge what is the same, say in how many kitchens it was seen, and keep apart what was not
+  certain. Use empty strings if no card says it.
+"""
 SYSTEM = ("You merge short cards about robot episodes into fewer and shorter ones that another robot agent will use in "
           "other kitchens. Write in English. State only what the cards say. Answer in the given JSON form.")
 ASK = """Below are cards about robot episodes that ended in success. Each tells how a task was done in one or more kitchens:
@@ -63,6 +75,9 @@ STEP = form(what=TEXT, before=TEXT, code={"type": "array", "items": TEXT, "maxIt
 CARD = form(title=TEXT, tasks={"type": "array", "items": TEXT, "minItems": 1}, scene=TEXT, key=TEXT,
             steps={"type": "array", "items": STEP, "minItems": 1, "maxItems": 8})
 FORM = form(cards={"type": "array", "items": CARD, "minItems": 1})
+CONTRAST_CARD = form(**{k: v for k, v in CARD["properties"].items() if k != "steps"}, decided=TEXT, evidence=TEXT,
+                     steps=CARD["properties"]["steps"])
+CONTRAST_FORM = form(cards={"type": "array", "items": CONTRAST_CARD, "minItems": 1})
 
 
 def size(text: str) -> int:
@@ -71,6 +86,7 @@ def size(text: str) -> int:
 
 def markdown(card: dict) -> str:
     out = [f"### {card['title']}", f"Scene: {card['scene']}", f"Key: {card['key']}"]
+    out += [f"{name.capitalize()}: {card[name]}" for name in ("decided", "evidence") if card.get(name, "").strip()]
     for number, step in enumerate(card["steps"], 1):
         out += [f"{number}. {step['what']}", f"   before: {step['before']}"]
         lines = [line for line in "\n".join(step["code"]).splitlines() if line.strip()]
@@ -84,11 +100,16 @@ def joined(cards: list[dict]) -> str:
     return "\n".join(markdown(c) for c in cards)
 
 
-def first_cards(pool: Path) -> list[dict]:
+def first_cards(pool: Path, contrast: bool = False) -> list[dict]:
     out = []
     for item in csv.DictReader((pool / "pool.csv").open()):
         if item["chosen"] == "True":
             card = json.loads((pool / "cards" / f"{item['run']}.json").read_text())["card"]
+            if contrast:
+                path = pool / "contrast" / f"{item['run']}.json"
+                found = json.loads(path.read_text()) if path.exists() else {"decided": "", "evidence": "", "sure": True}
+                unsure = "" if found["sure"] else " (Not certain.)"
+                card |= {"decided": found["decided"] + unsure, "evidence": found["evidence"]}
             out.append({"title": item["task"], "tasks": [item["task"]], **card})
     return out
 
@@ -135,9 +156,11 @@ def shorten(chunk: list[dict], target: int, path: Path) -> list[dict]:
     if path.exists() and (old := json.loads(path.read_text()))["source_sha256"] == key:
         return old["cards"]
     names = ", ".join(dict.fromkeys(t for c in chunk for t in c["tasks"]))
-    again, spent, best = f"- tasks: the tasks a card covers, by these names: {names}.\n", 0.0, None
+    contrast = "decided" in chunk[0]
+    again, spent, best = (CONTRAST_ASK if contrast else "") + f"- tasks: the tasks a card covers, by these names: {names}.\n", 0.0, None
     for attempt in range(1, TRIES + 1):
-        reply = ask(SYSTEM, ASK.format(target=target, size=size(text), cards=text, again=again), FORM)
+        reply = ask(SYSTEM, ASK.format(target=target, size=size(text), cards=text, again=again),
+                    CONTRAST_FORM if contrast else FORM)
         cards, spent = reply["answer"]["cards"], spent + (reply["usd"] or 0)
         faults = faults_of(cards, chunk, target)
         hard = [f for f in faults if "tokens" not in f]
@@ -164,19 +187,21 @@ def main() -> None:
     ap.add_argument("--chunk", type=int, default=6000)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--take", type=int, nargs="*", default=[], help="use the text after these rounds")
+    ap.add_argument("--contrast", action="store_true")
     args = ap.parse_args()
+    intro = CONTRAST_INTRO if args.contrast else INTRO
     out = args.experiment / args.out
     tasks = yaml.safe_load((args.experiment / "config.yml").read_text())["tasks"]
 
     def write(folder: Path) -> None:
-        text = f"{INTRO}\n\n{joined(cards)}"
+        text = f"{intro}\n\n{joined(cards)}"
         folder.mkdir(parents=True, exist_ok=True)
         for name in ("summary", *tasks):
             (folder / f"{name}.md").write_text(text)
         print(f"{folder}: {size(text):,} tokens", flush=True)
 
-    room = args.budget - size(INTRO) - 10
-    cards = first_cards(args.pool)
+    room = args.budget - size(intro) - 10
+    cards = first_cards(args.pool, args.contrast)
     print(f"round 0: {len(cards)} cards, {size(joined(cards)):,} tokens", flush=True)
     for number in range(1, ROUNDS + 1):
         total = size(joined(cards))

@@ -1,10 +1,11 @@
-"""Tests of the parts of make_cards.py, retrieve_notes.py and compress_cards.py that ask no model.
+"""Tests of the parts of make_cards.py, compare_cards.py, retrieve_notes.py and compress_cards.py that ask no model.
 
     cd experiments/common && uv run --with pytest --with tiktoken --with pyyaml --with numpy pytest -q test_summaries.py
 """
 
 import json
 
+import compare_cards as D
 import compress_cards as C
 import make_cards as M
 import retrieve_notes as R
@@ -92,3 +93,24 @@ def test_bm25_prefers_the_rarer_shared_word():
     texts = ["Open the drawer.", "Open the cabinet door.", "Close the fridge door."]
     scores = R.bm25("Open the drawer.", texts)
     assert scores.index(max(scores)) == 0
+
+
+def test_a_comparison_must_quote_every_failed_record():
+    one = {"did": "d", "quote": "print(robot.goto((0.1, 0.2, 1.0), speed=0.1))"}
+    assert D.wrong({"failed": [one]}, [RECORD]) == []
+    assert "not in it" in D.wrong({"failed": [one | {"quote": "robot.goto((9, 9, 9))"}]}, [RECORD])[0]
+    assert "2 entries" in D.wrong({"failed": [one]}, [RECORD, RECORD])[0]
+
+
+def test_the_contrast_changes_only_its_two_parts(tmp_path):
+    (tmp_path / "cards").mkdir(), (tmp_path / "contrast").mkdir()
+    (tmp_path / "pool.csv").write_text("task,run,chosen\nA,r1,True\nA,r2,True\nA,r3,False\n")
+    body = {k: v for k, v in card("A").items() if k not in ("title", "tasks")}
+    for run in ("r1", "r2"):
+        (tmp_path / "cards" / f"{run}.json").write_text(json.dumps({"card": body}))
+    (tmp_path / "contrast" / "r1.json").write_text(json.dumps({"decided": "far", "evidence": "20 cm", "sure": False}))
+    plain, both = C.first_cards(tmp_path), C.first_cards(tmp_path, contrast=True)
+    text = C.markdown(both[0])
+    assert "Decided: far (Not certain.)\nEvidence: 20 cm\n" in text
+    assert text.replace("Decided: far (Not certain.)\nEvidence: 20 cm\n", "") == C.markdown(plain[0])
+    assert C.markdown(both[1]) == C.markdown(plain[1])  # no failed run in its scene

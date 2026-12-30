@@ -1,0 +1,28 @@
+{
+ "run": "20261230_033410_none_SlideDishwasherRack_s2",
+ "task": "SlideDishwasherRack",
+ "seed": "2",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_233640_none_SlideDishwasherRack_s2"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.219796,
+ "sha256": [
+  "97bf82d122198ac4d829c78dc667bb9684d6b62b057dbdaed379e5993614f885",
+  "700a2606d2ac614f9ab8adaf468ab4c1c9675818da36c81632a01bfb4dc1b11e"
+ ],
+ "failed": [
+  {
+   "did": "It parked the base at x -0.305, too close to lower the hand into the gap, so it came down at x 0.236 at the rack rim (stopped 31 mm short), then pushed by extending the arm at pitch 60; that push and the later ones were blocked or fell short, and it gave up with the rack not fully in.",
+   "quote": "push: Move: BLOCKED - at (0.373, -0.425, 0.650) pitch 58 yaw 0 roll 0, 129 mm / 2° from (0.500, -0.425, 0.627) pitch 60 yaw 0 roll 0  38 steps  [307 steps left]"
+  }
+ ],
+ "decided": "Back the base off until the hand can go down in front of the rim, about 0.73 m ahead of the base at pitch 50, then push only by driving the base with the hand held at rim height. If the spot in front of the rim is not reachable, do not move the target onto the rim and push by stretching the arm: back off instead. Which part mattered most (entry point, hand height or arm push) is not certain.",
+ "evidence": "Success: base x -0.617, hand down at x 0.114 with ±2 mm error, then base drives kept it at z 0.633-0.636 to x 0.429 with no block; failure: base x -0.305, hand down at x 0.236, arm push blocked with the hand at z 0.650, and a later push reached x 0.462 but at z 0.657 without success.",
+ "sure": false
+}

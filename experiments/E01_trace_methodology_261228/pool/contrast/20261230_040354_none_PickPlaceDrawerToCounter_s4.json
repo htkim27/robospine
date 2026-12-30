@@ -1,0 +1,28 @@
+{
+ "run": "20261230_040354_none_PickPlaceDrawerToCounter_s4",
+ "task": "PickPlaceDrawerToCounter",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_040713_none_PickPlaceDrawerToCounter_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.253108,
+ "sha256": [
+  "53bf0894b122dff8a683df54c5547b855cc3eb9c3e77fd7288c9d35074542857",
+  "7104a7d61560fda689727932e622b24f8e3e0260b914aea6d6cccedc7cee635d"
+ ],
+ "failed": [
+  {
+   "did": "It lifted straight up twice with the tongs' head still under the counter and lost them, then closed empty or on a shallow 0.6 cm grip in four more tries; it finally carried and released them over the counter, but the steps ran out just after the 17 cm rise, as the move away began.",
+   "quote": "clear: Move: at (0.479, -0.250, 1.113) pitch 85 yaw 0 roll 0  ±7 mm 0°  20 steps  [3 steps left]"
+  }
+ ],
+ "decided": "Most likely steps: failed grasps left none for moving the hand away after release, and a straight rise of 12 to 17 cm did not end the episode. Fix a blocked descent by moving the base at once, do not close when the hand stops 2 to 4 cm high, pull the object out from under the counter before lifting, and keep about 40 steps after release to rise and back away.",
+ "evidence": "The success held the tongs from step 392, pulled them back 14 cm, released at step 558 and ended 17 steps into the retreat; the failure lost a 2.3 cm grip in a straight lift from z 0.710 to 1.015, got its lasting grip only at step 635, released at step 727 and had 3 steps left for the retreat.",
+ "sure": false
+}

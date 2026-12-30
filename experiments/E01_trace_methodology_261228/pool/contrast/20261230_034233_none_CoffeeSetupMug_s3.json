@@ -1,0 +1,28 @@
+{
+ "run": "20261230_034233_none_CoffeeSetupMug_s3",
+ "task": "CoffeeSetupMug",
+ "seed": "3",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_234528_none_CoffeeSetupMug_s3"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.221328,
+ "sha256": [
+  "12c1e4d7e0c52155f27346e522d7731b5e70e2467589ef43ae6b51250eb05f81",
+  "0f7583f1b55b6380475bc0812e1f88a871d00a8be32a7747d2e1a8e8f3db41c4"
+ ],
+ "failed": [
+  {
+   "did": "It pinched the mug's near (robot-side) rim with the hand straight down (pitch 90) and was blocked twice on the way to the tray, at z 1.12 and again at 1.045; after releasing the mug short of the tray, it missed two 45° re-grasps, drove the base back 10 cm between them without first raising the hand, and gave up, reporting the mug on the floor.",
+   "quote": "slide_in: Move: BLOCKED - at (0.274, 0.061, 1.068) pitch 101 yaw 9 roll -80, 98 mm / 12° from (0.370, 0.063, 1.045) pitch 90 yaw 90 roll 0  20 steps  [467 steps left]"
+  }
+ ],
+ "decided": "Choose the grasp for the placement under the overhang: back the base off first, then pinch the rim with the hand already tilted (60° worked), because a straight-down hand hits the machine before the mug is over the tray, and carrying it 7.5 cm lower did not help. Do not trust a reachable dry run at the tray as proof of clearance, and if a grasp misses, raise the hand clear of the mug before driving the base.",
+ "evidence": "At pitch 60 the hand carried the mug unblocked to (0.396, 0.115, 1.053) and released it on the tray, while at pitch 90 it stopped at x 0.275 and 0.274, about 10 cm short of its x 0.370 target, although a pitch 90 dry run over the tray had said \"reachable\"; both later 45° grasps closed empty.",
+ "sure": true
+}

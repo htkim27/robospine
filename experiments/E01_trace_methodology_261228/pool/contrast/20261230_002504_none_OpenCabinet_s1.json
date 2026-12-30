@@ -1,0 +1,37 @@
+{
+ "run": "20261230_002504_none_OpenCabinet_s1",
+ "task": "OpenCabinet",
+ "seed": "1",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_230750_none_OpenCabinet_s1"
+  },
+  {
+   "experiment": "E01_12_same_task_neon",
+   "run": "20261230_223456_trace_OpenCabinet_s1"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.27029200000000003,
+ "sha256": [
+  "ede96c76ee64a506e43d5794b24f8d1d3de79db9b564468ac05c03462b2b3d32",
+  "5199e00fa3987d66a00fab12cb72cb097a261404e884894896744d95b950336f",
+  "4aeb6fde1e2ec4fc6c736bb9aca4a91517ecef09852685cff4aaaaddc5e41524"
+ ],
+ "failed": [
+  {
+   "did": "It swung the right door to a hand yaw of 90° by arc plus base turn, but the same base turn on the left door blocked and the handle slipped out; pushes from outside and from below did not finish it, and steps ran out as the first clean push from inside began.",
+   "quote": "RobotError: Drive: BLOCKED - base at (-0.249, 0.319) heading -37, 293 mm / 19° from (-0.248, 0.612) heading -55  41 steps  [341 steps left]"
+  },
+  {
+   "did": "It pulled the left door to about 63°, had the base turn block, called that door done and never pushed it from inside; it spent its last 480 steps on the right door and ran out.",
+   "quote": "Move: at (0.051, -0.495, 1.557) pitch 0 yaw -45 roll 0  ±5 mm 0°  14 steps  [13 steps left]"
+  }
+ ],
+ "decided": "Most likely, one door (the left) stayed short of the needed angle. After pulling each door 50-70° by its handle, let go, enter through the middle gap at handle height and push both doors outward from inside. Do not rely on a base turn about the hinge to finish the swing, and do not call a door done after a blocked turn. If a wide push on one door does not end the episode, go and push the other.",
+ "evidence": "The success pushed the left door from inside to hand y 0.509, then ended with the right-door push between y -0.234 and -0.38; one failure pushed on the right to y -0.495 without ending, its left door never pushed from inside, and the other had the right at yaw 90 but lost the left handle 19° short of the planned turn.",
+ "sure": false
+}

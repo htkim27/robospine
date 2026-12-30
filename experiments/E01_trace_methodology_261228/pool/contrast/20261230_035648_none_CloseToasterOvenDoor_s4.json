@@ -1,0 +1,28 @@
+{
+ "run": "20261230_035648_none_CloseToasterOvenDoor_s4",
+ "task": "CloseToasterOvenDoor",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_035841_none_CloseToasterOvenDoor_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.146696,
+ "sha256": [
+  "843f6b4852845d6b586026f98fb96bc5af86153b89f5fd930aa1ca358460162b",
+  "ed4fa403c981eee65e07bc76e46a521f81cf04da51032dabd0e9599bdd2d6d9d"
+ ],
+ "failed": [
+  {
+   "did": "From a base 0.31 m back it pushed the door up from under its front edge with one 95° push_arc; the elbow came straight at 57°, the arm jammed, and recovery (drives, two home() calls) used up the steps before the final push on the door's face could finish.",
+   "quote": "push_arc: Push: the hand went 57 of 95 deg around the hinge (the elbow came straight) - at (0.369, 0.120, 1.210) pitch 89 yaw 1 roll 0  172 steps  [193 steps left]"
+  }
+ ],
+ "decided": "Raise the door only part way with the elbow still bent, then take the hand out and push the door's face shut from the front, keeping about 100 steps for that. Do not rely on one long arc from under the front edge with the base 0.3 m back: it cost 172 steps and straightened the elbow; and do not drive forward with the arm stretched, which only blocked.",
+ "evidence": "Success: base at -0.156, side hook and arcs blocked at roll 75 with 178 steps left, hand freed in 16 steps, face push to x 0.423 and on, done at step 372; failure: base at -0.308, elbow straight at 57° with 193 steps left, two blocked drives, home() taking 57 and 53 steps, 21 steps left for the face push, which ran out at 450.",
+ "sure": false
+}
