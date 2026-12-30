@@ -80,6 +80,14 @@ def test_actions_take_turns_and_the_budget_holds():
     assert R.fill(Pool, {"actions": [{"tasks": []}]}, 10**6) == []
 
 
+def test_every_action_gets_a_trace_before_one_gets_two():
+    found = {"actions": [{"tasks": ["A"]}, {"tasks": ["A"]}, {"tasks": ["B"]}]}
+    taken = R.fill(Pool, found, Pool.count(R.INTRO) + 115)
+    assert [(i["task"], i["seed"]) for i in taken] == [("A", 1), ("B", 0)]
+    taken = R.fill(Pool, found, 10**6)
+    assert [(i["task"], i["seed"]) for i in taken] == [("A", 1), ("B", 0), ("A", 0)]
+
+
 def test_bm25_prefers_the_rarer_shared_word():
     texts = ["Open the drawer.", "Open the cabinet door.", "Close the fridge door."]
     scores = R.bm25("Open the drawer.", texts)

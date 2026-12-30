@@ -12,7 +12,8 @@ Per instruction (scenes with the same one share the answer):
 1. a model splits the instruction into the actions it takes, without seeing the pool;
 2. per action, BM25 and embeddings each rank the pool by its instructions; their ranks are merged and the first 20 stay;
 3. the model says which of those show the same action, the best first; it may say none;
-4. the actions take turns: each adds its best task's trace with the fewest steps that is not in yet and still fits.
+4. the actions take turns: each adds its best task's trace with the fewest steps that is not in yet and still fits. In
+   the first round an action passes if a trace of one of its tasks is in already, so that every action gets one first.
 
 Writes <out>/<task>_s<seed>.md and <out>/<task>_s<seed>.json (what was asked, found and taken). Existing files are kept.
 """
@@ -124,16 +125,19 @@ def render(items: list[dict]) -> str:
 
 
 def fill(pool: Pool, found: dict, budget: int) -> list[dict]:
-    """The actions take turns until nothing more fits. Within a task the trace with the fewest steps comes first."""
+    """The actions take turns until nothing more fits, first those that no trace shows yet. Within a task the trace with
+    the fewest steps comes first."""
     queues = []
     for action in found["actions"]:
         queues.append([item for task in action["tasks"]
                        for item in sorted((i for i in pool.items if i["task"] == task), key=lambda i: int(i["steps"]))])
     taken: list[dict] = []
-    moved = True
-    while moved:
-        moved = False
-        for queue in queues:
+    first = moved = True
+    while moved or first:
+        covering, first, moved = first, False, False
+        for action, queue in zip(found["actions"], queues):
+            if covering and any(i["task"] in action["tasks"] for i in taken):
+                continue
             while queue:
                 item = queue.pop(0)
                 if item not in taken and pool.count(render(taken + [item])) <= budget:

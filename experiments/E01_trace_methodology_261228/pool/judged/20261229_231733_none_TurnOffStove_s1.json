@@ -1,0 +1,46 @@
+{
+ "run": "20261229_231733_none_TurnOffStove_s1",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "trace_sha256": "2f452c51b32925e822af0145c4e1a7220fb7954b7893e9e4248858d0a312c568",
+ "last_motion": "The closed gripper, holding the front left knob, was turning it clockwise from about yaw 32 toward yaw -5 (the m2 goto), about 13 steps into that motion.",
+ "intended": true,
+ "explanation": "none",
+ "evidence": "Descend ended with 693 steps left. The grip reported \"closed on something ~3.8 cm wide (holding)\" with 688 left (step 62). The episode ended at step 75, and no \"turn:\" line was printed, so it ended during robot.goto(yaw=-5), commented \"Turn clockwise by 40 degrees\". The closing report only says the burner \"has been turned off\" and names no motion or reason.",
+ "sure": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3842,
+  "cache_read_input_tokens": 582,
+  "output_tokens": 453,
+  "output_tokens_details": {
+   "thinking_tokens": 121
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3842,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 453,
+    "cache_read_input_tokens": 582,
+    "cache_creation_input_tokens": 3842,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3842
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.039920399999999995
+}

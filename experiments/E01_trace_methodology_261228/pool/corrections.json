@@ -1,0 +1,18 @@
+{
+ "20261230_215637_trace_TurnOnSinkFaucet_s3": {
+  "set": {
+   "intended": false,
+   "explanation": "wrong",
+   "sure": true
+  },
+  "why": "The simulator's states show that the faucet turned on through the outward tilt of the lever (sink handle_joint 0 -> 0.42), which only happened while the hand was backing away; the report puts it down to the pull towards the robot."
+ },
+ "20261230_215252_trace_TurnOnSinkFaucet_s3": {
+  "set": {
+   "intended": true,
+   "explanation": "wrong",
+   "sure": true
+  },
+  "why": "The last motion was a planned sideways pull of the held lever by 5 cm, and it tilted the lever outward (sink handle_joint 0 -> 0.41); the report names the arc and a pull forward and down instead."
+ }
+}

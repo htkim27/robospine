@@ -1,0 +1,187 @@
+{
+ "instruction": "Grab the pan from the cabinet and place it on the rear left burner on the stove. Then place the chicken drumstick on the stove and turn the burner on.",
+ "actions": [
+  {
+   "action": "Open the cabinet.",
+   "candidates": [
+    "Open the cabinet door.",
+    "Open the cabinet doors.",
+    "Open the left drawer.",
+    "Open the right drawer.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Open the stand mixer head.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Press the start button on the microwave.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the rolling pin from the drawer and place it on the counter.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Navigate to the sink."
+   ],
+   "tasks": [
+    "OpenCabinet"
+   ]
+  },
+  {
+   "action": "Pick the pan from the cabinet and place it on the rear left burner on the stove.",
+   "candidates": [
+    "Turn off the rear left burner of the stove.",
+    "Turn off the front left burner of the stove.",
+    "Turn off the rear right burner of the stove.",
+    "Pick the carrot from the plate and place it in the pan.",
+    "Pick the garlic from the plate and place it in the pan.",
+    "Pick the mushroom from the plate and place it in the pan.",
+    "Pick the cream cheese stick from the plate and place it in the pan.",
+    "Pick the tomato from the plate and place it in the pan.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the mango from the sink and place it on the plate located on the counter."
+   ],
+   "tasks": []
+  },
+  {
+   "action": "Close the cabinet.",
+   "candidates": [
+    "Close the fridge door.",
+    "Close the fridge doors.",
+    "Close the toaster oven door.",
+    "Open the cabinet door.",
+    "Open the cabinet doors.",
+    "Close the lid blender by securely placing the lid on top.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Turn off the front left burner of the stove.",
+    "Turn off the rear right burner of the stove.",
+    "Turn off the rear left burner of the stove.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Open the left drawer.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter."
+   ],
+   "tasks": [
+    "CloseFridge",
+    "CloseToasterOvenDoor"
+   ]
+  },
+  {
+   "action": "Pick the chicken drumstick and place it in the pan on the stove.",
+   "candidates": [
+    "Pick the mushroom from the plate and place it in the pan.",
+    "Pick the carrot from the plate and place it in the pan.",
+    "Pick the garlic from the plate and place it in the pan.",
+    "Pick the cream cheese stick from the plate and place it in the pan.",
+    "Pick the tomato from the plate and place it in the pan.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Pick the orange from the sink and place it on the plate located on the counter.",
+    "Pick the rolling pin from the drawer and place it on the counter."
+   ],
+   "tasks": [
+    "PickPlaceCounterToStove"
+   ]
+  },
+  {
+   "action": "Turn on the rear left burner.",
+   "candidates": [
+    "Turn off the rear left burner of the stove.",
+    "Turn off the rear right burner of the stove.",
+    "Turn off the front left burner of the stove.",
+    "Open the left drawer.",
+    "Turn on the sink faucet.",
+    "Press down the lever to turn on the electric kettle.",
+    "Press the start button on the microwave.",
+    "Place the toasted item on a plate.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Close the lid blender by securely placing the lid on top.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Navigate to the sink.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Open the stand mixer head.",
+    "Pick the orange from the sink and place it on the plate located on the counter.",
+    "Navigate to the dishwasher.",
+    "Pick the whisk from the drawer and place it on the counter."
+   ],
+   "tasks": [
+    "TurnOffStove"
+   ]
+  }
+ ],
+ "usd": 0.0772616,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "embedder": "BAAI/bge-base-en-v1.5",
+ "budget": 16000,
+ "tokens": 14866,
+ "taken": [
+  {
+   "task": "OpenCabinet",
+   "seed": "4",
+   "run": "20261230_224154_trace_OpenCabinet_s4",
+   "steps": "545",
+   "md_tokens": "3843"
+  },
+  {
+   "task": "CloseFridge",
+   "seed": "1",
+   "run": "20261229_230243_none_CloseFridge_s1",
+   "steps": "329",
+   "md_tokens": "2628"
+  },
+  {
+   "task": "PickPlaceCounterToStove",
+   "seed": "3",
+   "run": "20261229_235309_none_PickPlaceCounterToStove_s3",
+   "steps": "205",
+   "md_tokens": "2477"
+  },
+  {
+   "task": "TurnOffStove",
+   "seed": "1",
+   "run": "20261229_231733_none_TurnOffStove_s1",
+   "steps": "75",
+   "md_tokens": "1941"
+  },
+  {
+   "task": "OpenCabinet",
+   "seed": "3",
+   "run": "20261230_223937_trace_OpenCabinet_s3",
+   "steps": "584",
+   "md_tokens": "3849"
+  }
+ ]
+}
