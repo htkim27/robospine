@@ -122,8 +122,9 @@ def inventory():
 
 def last_run_date():
     if LOG.exists():
-        m = re.search(r"^## (\d{4}-\d{2}-\d{2})", LOG.read_text(encoding="utf-8"), re.M)
-        if m: return m.group(1)
+        for m in re.finditer(r"^## (\d{4}-\d{2}-\d{2})(.*?)(?=^## |\Z)", LOG.read_text(encoding="utf-8"), re.M | re.S):
+            if not re.search(r"^- modes: trend\s*$", m.group(2), re.M):  # survey-trend alone: not our run
+                return m.group(1)
     return None
 
 

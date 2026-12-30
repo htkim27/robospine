@@ -1,6 +1,6 @@
 ---
 name: survey-watch
-description: Keep the robospine survey archive current. (1) refresh known sources — new arXiv versions, code releases, repo changes, re-review triggers; (2) screen new papers/artifacts that cite our archived sources as candidates; (3) scan GitHub and curated lists for ecosystem signals about frontier-model robot harnesses. Use whenever the user asks to update, refresh, sweep, or check for new work in the survey, find new candidates or citing papers, see what changed in archived papers/repos, or check the GitHub/ecosystem — even if they just say "anything new?" or "survey 갱신".
+description: Keep the robospine survey archive current. (1) refresh known sources — new arXiv versions, code releases, repo changes, re-review triggers; (2) screen new papers/artifacts that cite our archived sources as candidates; (3) scan GitHub and curated lists for ecosystem signals about frontier-model robot harnesses. A full survey update also runs survey-trend, a second search pool. Use whenever the user asks to update, refresh, sweep, or check for new work in the survey, find new candidates or citing papers, see what changed in archived papers/repos, or check the GitHub/ecosystem — even if they just say "anything new?" or "survey 갱신".
 ---
 
 # survey-watch
@@ -10,6 +10,10 @@ Keeps `survey/` current without lowering its evidence bar. The survey exists to 
 ## 0. Load context first
 
 Read `CLAUDE.md`, `HANDOFF.md` (§1 state, §4 next tasks, §5 working notes) and the criteria table at the top of `survey/candidates.md`. Without them you cannot tell a `core` candidate from noise.
+
+## Two search pools
+
+A survey update ("survey 갱신", "anything new?", no mode named) runs **this skill and `survey-trend`**. This one follows citations, GitHub keywords and awesome lists; `survey-trend` follows the feeds of the trend-monitor repo and finds work that does not cite us. Collect both at the same time, merge them with `trend_pool.py pool`, screen the merged list once, and write one log entry. Run this skill alone only when the user asks for a single mode (e.g. only refresh).
 
 ## 1. Collect signals (script)
 
@@ -23,7 +27,7 @@ python3 $S ecosystem    # GitHub repo search + lines newly added to awesome list
 python3 $S inventory    # what the survey already knows (debugging)
 ```
 
-Run only the modes the user asked for; default is all three. Options: `--since`, `--all` (include sources only mentioned in passing), `ecosystem --query "<q>"` / `--awesome owner/repo`. Optional env vars `GITHUB_TOKEN`, `OPENALEX_API_KEY` raise rate limits. Never send the user's email or other personal data to these services (OpenAlex suggests requesting a key by email — don't, unless the user does it themselves).
+Run only the modes the user asked for; default is all three, plus `survey-trend`. Options: `--since`, `--all` (include sources only mentioned in passing), `ecosystem --query "<q>"` / `--awesome owner/repo`. Optional env vars `GITHUB_TOKEN`, `OPENALEX_API_KEY` raise rate limits. Never send the user's email or other personal data to these services (OpenAlex suggests requesting a key by email — don't, unless the user does it themselves).
 
 The script only finds signals. Every claim you write still comes from reading the primary source (§3).
 
@@ -58,10 +62,11 @@ GitHub search is noisy; most hits are unrelated MCP servers or toys. Keep only i
 1. Prepend an entry to `survey/watch-log.md` (create with a `# Survey watch log` title if missing). The date heading is what sets the next `--since`:
    ```
    ## YYYY-MM-DD
-   - modes: refresh, citations, ecosystem
+   - modes: refresh, citations, ecosystem, trend
    - refresh: <updated entries / "no changes">
    - candidates: <added: names → section> · skipped N off-scope
    - ecosystem: <n notes added; key trend>
+   - trend, trend-cursor: <see survey-trend §3>
    - follow-ups: <full reviews recommended, re-checks>
    ```
 2. If something changes the plan (a strong new `core` candidate, a changed headline number), add it to `HANDOFF.md` §4.

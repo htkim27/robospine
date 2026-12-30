@@ -47,8 +47,8 @@ GPT-6 Astra 공개(2026-09, 날짜 1차 확인 필요) 이후 발표된 LLM/VLM 
 - [`candidates.md`](candidates.md): **아카이브 판단 기준**과 아카이브되지 않은 후보 (격하 / 스크리닝 / 미검증, 사유 포함)
 - [`synthesis.md`](synthesis.md): 시스템을 가로지르는 long-horizon 패턴과 프레임워크 함의
 - [`design-notes.md`](design-notes.md): 아카이브 기준 미달 출처에서 모은 **설계 메커니즘** (근거 아님, `survey-triage`가 갱신)
-- [`ecosystem.md`](ecosystem.md): GitHub / awesome 리스트 / 벤더의 **생태계 신호** (근거 아님, `survey-watch`가 갱신)
-- [`watch-log.md`](watch-log.md): `survey-watch` 실행 기록 (다음 실행의 `--since` 기준)
+- [`ecosystem.md`](ecosystem.md): GitHub / awesome 리스트 / 벤더의 **생태계 신호** (근거 아님, `survey-watch`와 `survey-trend`가 갱신)
+- [`watch-log.md`](watch-log.md): `survey-watch` / `survey-trend` 실행 기록 (다음 실행의 `--since`와 `trend-cursor` 기준)
 - [`axis-memory.md`](axis-memory.md): 하네스 **메모리 축** 설계. 메모리 관련 연구에서 코어 / 플러그인 후보를 도출 (다른 축은 synthesis.md)
 - `harnesses/YYYY-MM-DD_<name>.md`: 하네스별 정리 ([`_template.md`](harnesses/_template.md) 사용)
   - 날짜는 **arXiv v1 제출일**(논문이 없으면 공개일). 파일명만으로 시간순 정렬된다.

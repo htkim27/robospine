@@ -1,11 +1,13 @@
 # 생태계 신호
 
-GitHub, awesome 리스트, 벤더 자료에서 본 **실무자들이 프런티어 모델을 로봇에 연결하는 방식**을 모은다. `survey-watch` 스킬이 갱신한다.
+GitHub, awesome 리스트, 벤더 자료에서 본 **실무자들이 프런티어 모델을 로봇에 연결하는 방식**을 모은다. `survey-watch`와 `survey-trend` 스킬이 갱신한다.
 
 > 여기 있는 것은 **신호이지 근거가 아니다.** 이 파일의 수치는 `README.md`나 `synthesis.md`로 옮기지 않는다. 논문이나 실제 평가가 붙으면 [`candidates.md`](candidates.md)로 옮긴다.
 
 ## 트렌드
 
+- **장치 단위 안전 한계의 표준화** (2026-12): 벤더 규격(Model Hardware Standard)과 개인 MCP 서버(robot-mcp-server, rharness)가 같은 구조로 모인다. 모델은 요청만 하고, 한계와 인터록은 모델이 바꿀 수 없는 층에 둔다. → safety 축
+- **자기 개선(RSI)이 2026-12 논문의 주류** (2026-12): 하네스 코드와 스킬을 연습으로 고치는 논문이 이번 pool에서 가장 흔했다. 제로샷 수치와 섞여 보고되는 경우가 많아 연습 예산을 따로 확인해야 한다.
 - **RoboDojo 순위 규칙 강화** (2026-12): 에이전트 트랙이 태스크별 입력(스킬, 가이드, 태스크별 프로그램)을 쓴 엔트리를 규칙 밖으로 표시한다 (HexaShell v4 본문). 레포에는 채점 버그를 고친 RoboDojo Verified가 나왔다. 제출 전에 규칙 문서를 직접 확인해야 한다.
 - **"RUA (robot-use agent)"가 분야 용어로 자리 잡음** (2026-12): 논문 제목 다수가 RUA를 쓴다. 검색어에 추가할 것.
 - **실시간 / 전이중 제어로 이동** (2026-12): StreamRUA, ForceDuplex, LiveRUA, SpecRUA, 레포 duplex-robot-harness. "생각하는 동안 세계가 멈춘다"는 평가 가정이 비판받는다 (RoboLiveMem, RUABench, RoboShadow).
@@ -18,6 +20,14 @@ GitHub, awesome 리스트, 벤더 자료에서 본 **실무자들이 프런티�
 
 ## 항목
 
+- 2026-12-30 · [Model Hardware Standard (Anthropic, Arm)](https://www.anthropic.com/news/model-hardware-standard-arm) · action, safety, vendor · 에이전트가 장치를 한 인터페이스로 다루고 **장치마다 안전 한계를 두는** 규격 (연구 미리보기). Universal Robots가 로봇 프로그래밍에 사용했다고 밝힘, AWS Strands Agents 지원 예정
+- 2026-12-30 · [NVIDIA OpenShell + NeMo Relay](https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay) · safety, runtime, vendor · 모델이 쓴 코드를 정책으로 제한한 샌드박스에서 실행하고 모든 모델 / 도구 호출을 기록. 거부된 요청은 사람 승인 후 유지 (시뮬 장면 생성 예제)
+- 2026-12-30 · [Microduck 에이전트 제어 (NVIDIA)](https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck) · action, vendor · 학습된 스킬을 에이전트 도구로 노출하고 시뮬과 실물이 같은 API를 씀
+- 2026-12-30 · [hku-sail/Pi-RUA](https://github.com/hku-sail/Pi-RUA) · eval, runtime · YAML 하나로 Codex, Claude Code, Pi Agent 런타임을 바꿔 가며 10개 벤치마크를 평가 · 13★
+- 2026-12-30 · [HenryLiu0405/Embodied-Harness](https://github.com/HenryLiu0405/Embodied-Harness) · verify, runtime · Unitree G1용. 하네스가 계획을 검증하고 스킬을 배정하며 행동 증거를 돌려줌 (ROS 2) · 96★
+- 2026-12-30 · [jessepcc/rharness](https://github.com/jessepcc/rharness) · concur, safety, verify · 에이전트가 태스크 그래프를 만들면 하네스가 검증, 병렬 배정, 구역 인터록, 독립 결과 확인. 저자도 시연일 뿐 벤치마크가 아니라고 적음 · 0★
+- 2026-12-30 · [Ajaykola7/robot-mcp-server](https://github.com/Ajaykola7/robot-mcp-server) · safety · 모델은 스킬만 요청하고, 비상 정지와 금지 구역 등 모든 검사를 통과해야 실행되는 MCP 서버 (시뮬) · 0★
+- 2026-12-30 · [terminalworld/OpenRUA](https://github.com/terminalworld/OpenRUA) · runtime · v0.36.0: 로봇 설정, 프로그램, 실험을 코딩 프로젝트 하나로 묶는 `openrua init`
 - 2026-12-28 · [google-deepmind/robotics-antigravity-plugin](https://github.com/google-deepmind/robotics-antigravity-plugin) · skills, vendor · Antigravity 로봇 플러그인을 5개로 분리 (v0.2.0). SO-101, YAM, Franka FR3 Duo 연결 가이드와 **실물 안전 규칙 문서**, 시뮬 데몬에 요청 검증과 토큰 인증 추가 · 642★
 - 2026-12-28 · [unitreerobotics/unitree_robotskills](https://github.com/unitreerobotics/unitree_robotskills) · skills, vendor · 스킬 18개로 확대 (옷 개기, 전자레인지, 식기 정리, 회의실 정리). 접시 정리 실행 모델로 Fable 5.2 명시 · 383★
 - 2026-12-28 · [X-Square-Robot/xr-harness](https://github.com/X-Square-Robot/xr-harness) · runtime, vendor · 로봇 벤더의 하네스 공개. 논문은 candidates.md 스크리닝 (XR-Harness) · 136★
