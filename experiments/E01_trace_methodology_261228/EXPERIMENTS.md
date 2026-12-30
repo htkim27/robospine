@@ -88,6 +88,8 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | [E01_10 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Neon)](E01_10_faucet_neon_no_report/EXPERIMENTS.md) | 완료 | 4/4 | trace_no_report 0/4 |
 | [E01_11 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Opus 5.6)](E01_11_faucet_opus_no_report/EXPERIMENTS.md) | 완료 | 5/5 | trace_no_report 1/5 |
 | [E01_12 성공한 기록 하나를 주면 다른 주방에서도 되는가: 세 태스크 (Neon)](E01_12_same_task_neon/EXPERIMENTS.md) | 완료 | 13/13 | trace 12/13 |
+| [E01_13 두 모델 모두 실패한 6개는 성공 기록을 주면 되는가 (Neon)](E01_13_last_six_neon/EXPERIMENTS.md) | 계획 | 0/6 | trace 0/0 |
+| [E01_14 두 모델 모두 실패한 6개는 성공 기록을 주면 되는가 (Opus 5.6)](E01_14_last_six_opus/EXPERIMENTS.md) | 계획 | 0/6 | trace 0/0 |
 <!-- results:end -->
 
 RQ1–RQ3은 E01_05에서 답하고, RQ4는 그 뒤에 추가할 하위 실험에서 다룬다.
