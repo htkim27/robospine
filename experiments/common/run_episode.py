@@ -10,6 +10,7 @@ the same for all; make_trace.py turns the record into ``trace.json``.
 from __future__ import annotations
 
 import argparse
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
@@ -18,6 +19,7 @@ import threading
 import time
 
 from hexashell.benches import run as bench_run
+from hexashell.benches.robocasa import session as casa_session
 from hexashell.runtime import episode as hexa_episode
 
 from gateway_agy import NO_SAM3, AgyGateway
@@ -82,6 +84,8 @@ def main() -> None:
     ap.add_argument("--minutes", type=float, default=120)
     ap.add_argument("--sam3-url", default=None, help="a running SAM 3 service; without it outlines are off")
     ap.add_argument("--script", type=Path, default=None, help="replay the cells of this file instead of asking a model")
+    ap.add_argument("--notes", type=Path, default=None, help="experience: this text goes into the task card, whole and "
+                    "unchanged, under HexaShell's heading \"Notes for this task\"")
     ap.add_argument("--set", action="append", default=[], metavar="NAME=VALUE", help="a HexaShell setting")
     args = ap.parse_args()
 
@@ -94,6 +98,10 @@ def main() -> None:
                                     "pid": os.getpid()}
     if args.script:
         info["replay_of"] = args.script.name
+    notes = args.notes.read_text(encoding="utf-8").strip() if args.notes else None
+    if args.notes:
+        info["notes"] = {"file": args.notes.name, "sha256": hashlib.sha256(args.notes.read_bytes()).hexdigest(),
+                         "characters": len(notes)}
 
     def save() -> None:
         (run_dir / "run.json").write_text(json.dumps(info, indent=1, ensure_ascii=False) + "\n")
@@ -105,6 +113,9 @@ def main() -> None:
     sets = {"budget_s": args.minutes * 60, "model": args.model, "reasoning_effort": args.effort}
     if args.via in ("agy", "claude"):  # the session keeps its own context: HexaShell must not drop pictures or sum it up
         sets |= {"context_window": 0, "images_max": 0}
+    if notes:  # HexaShell reads its own task skills at this place; they are off in our experiments
+        casa_session.skill = lambda task: notes
+        sets["skills"] = "true"
     if args.turns:
         sets["max_turns"] = args.turns
     if args.sam3_url:

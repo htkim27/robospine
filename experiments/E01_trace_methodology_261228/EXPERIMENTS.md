@@ -83,6 +83,8 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | [E01_05 원본 검색과 NexusSum 요약의 본 비교](E01_05_main/EXPERIMENTS.md) | 계획 | 0/250 | A_none 0/0, B_raw 0/0, C_nexussum 0/0, D_oracle 0/0, E_simple 0/0 |
 | [E01_06 claude -p로 Opus 5.6을 돌릴 수 있는가](E01_06_opus_smoke/EXPERIMENTS.md) | 완료 | 3/3 | none 3/3 |
 | [E01_07 Opus 5.6으로 atomic 태스크의 실행 기록을 모은다](E01_07_opus_collect/EXPERIMENTS.md) | 완료 | 90/90 | none 79/90 |
+| [E01_08 성공한 궤적 하나를 주면 다른 주방의 수도꼭지도 켜는가 (Neon)](E01_08_faucet_neon/EXPERIMENTS.md) | 계획 | 0/4 | trace 0/0 |
+| [E01_09 성공한 궤적 하나를 주면 다른 주방의 수도꼭지도 켜는가 (Opus 5.6)](E01_09_faucet_opus/EXPERIMENTS.md) | 계획 | 0/5 | trace 0/0 |
 <!-- results:end -->
 
 RQ1–RQ3은 E01_05에서 답하고, RQ4는 그 뒤에 추가할 하위 실험에서 다룬다.

@@ -23,6 +23,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from datetime import datetime
+import hashlib
 import html
 import io
 import json
@@ -80,6 +81,16 @@ class Experiment:
         c = self.config
         return [(cond, task, seed) for seed in seeds_of(c["seeds"]) for task in c["tasks"] for cond in c["conditions"]]
 
+    def notes(self, cond: str, task: str) -> Path | None:
+        """The experience a condition puts into the task card: ``notes: notes/B_raw`` in config.yml means the file
+        notes/B_raw/<task>.md of the experiment's folder."""
+        folder = (self.config["conditions"][cond] or {}).get("notes")
+        return self.folder / folder / f"{task}.md" if folder else None
+
+    def notes_files(self) -> list[Path]:
+        return sorted({p for cond in self.config["conditions"] for task in self.config["tasks"]
+                       if (p := self.notes(cond, task))})
+
     def rows(self) -> list[dict]:
         """One row per run: this machine's run folders, and the rows of results.csv whose runs are elsewhere."""
         rows = {r["run"]: r for r in self.saved_rows()}
@@ -109,7 +120,8 @@ class Experiment:
             old = git("show", f"HEAD:{path.relative_to(ROOT)}")
             if old is None or self.fixed(path, old) != self.fixed(path, path.read_text()):
                 return False
-        return True
+        return all(path.exists() and git("show", f"HEAD:{path.relative_to(ROOT)}") == path.read_text()
+                   for path in self.notes_files())
 
 
 def seeds_of(value) -> list[int]:
@@ -343,7 +355,7 @@ def run(args) -> None:
     if c.get("blocked") and not args.dry_run:
         sys.exit(f"{exp.name} cannot run yet: {c['blocked']}")
     if not draft and not args.dry_run and not exp.method_committed():
-        sys.exit("commit the method (EXPERIMENTS.md up to 결과, config.yml) before running, or use --draft for a trial "
+        sys.exit("commit the method (EXPERIMENTS.md up to 결과, config.yml, notes/) before running, or use --draft for a trial "
                  "that does not count")
     if not args.dry_run and subprocess.run([str(HARNESS / "setup.sh"), "--check"]).returncode != 0:
         sys.exit("the harness is not in its locked state")
@@ -388,6 +400,8 @@ def run(args) -> None:
             command += ["--sam3-url", c["sam3_url"]]
         for name, value in ((c["conditions"][cond] or {}).get("set") or {}).items():
             command += ["--set", f"{name}={value}"]
+        if exp.notes(cond, task):
+            command += ["--notes", str(exp.notes(cond, task))]
         log = exp.runs_dir / f"{folder.name}.log"
         in_harness(command, log)
         if folder.exists():
@@ -755,6 +769,25 @@ def study_problems(study: Path) -> list[str]:
                   for path, wanted in study_outputs(study).items() if not path.exists() or path.read_text() != wanted]
 
 
+def wrong_notes(exp: Experiment, row: dict) -> str:
+    """A run must have been given exactly the experience of its condition: the file's text is in the card the model
+    got, and a condition without experience has none."""
+    run = exp.runs_dir / row["run"]
+    if not (run / "trace.json").exists() or row["condition"] not in exp.config["conditions"] or (
+            row["draft"] == "True"):
+        return ""
+    path = exp.notes(row["condition"], row["task"])
+    given = json.loads((run / "run.json").read_text()).get("notes") or {}
+    card = json.loads((run / "trace.json").read_text())["card"] or ""
+    if path is None:
+        return "has notes, though its condition has none" if given or "\n## Notes for this task\n" in card else ""
+    if not path.exists():
+        return ""
+    if given.get("sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
+        return f"was not given {path.relative_to(exp.folder)} as it is now"
+    return "" if path.read_text().strip() in card else "its notes are not whole in the task card"
+
+
 def problems(exp: Experiment) -> list[str]:
     out, sections = [], sections_of(exp.doc)
     status = exp.config.get("status")
@@ -769,7 +802,9 @@ def problems(exp: Experiment) -> list[str]:
     for path, wanted in outputs(exp).items():
         if not path.exists() or path.read_text() != wanted:
             out.append(f"{path.name} is out of date: run `exp report {exp.id}`")
+    out += [f"{p.relative_to(exp.folder)} is missing" for p in exp.notes_files() if not p.exists()]
     rows = exp.rows()
+    out += [f"{row['run']}: {text}" for row in rows if row["status"] == "ok" and (text := wrong_notes(exp, row))]
     if status == "done":
         missing = [c for c in exp.cells() if (c[0], c[1], str(c[2])) not in counted(rows)]
         if missing:
