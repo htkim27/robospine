@@ -116,7 +116,7 @@ RoboCasa365 composite 태스크 10개(seen 8개, unseen 2개), `pretrain50`의 t
 | ArrangeTea | 0/1 | 0/0 | 0/0 | 0/0 | 0/0 |
 <!-- results:end -->
 
-(작성 전)
+2026-12-31에 중단했다. A 12회만 돌렸고 B–E는 돌리지 않았다. `agy`의 주간 한도를 기다리는 대신 API로 바꿔 [E01_15](../E01_15_main_api/EXPERIMENTS.md)에서 A부터 다시 한다. 결과를 보고 멈춘 것이 아니며, 이 12회는 E01_15와 합치지 않는다.
 
 ## 결론
 

@@ -16,7 +16,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gateway_agy as G  # noqa: E402
 import gateway_claude as C  # noqa: E402
-from gateway_api import ApiGateway  # noqa: E402
+from gateway_api import ApiGateway, key_from  # noqa: E402
 
 TOOLS = [{"type": "function", "function": {"name": "python", "parameters": {}}}]
 
@@ -202,3 +202,35 @@ def test_claude_does_not_start_when_the_sign_in_runs_out(claude, tmp_path, monke
     monkeypatch.setattr(C, "SIGN_IN", sign_in)
     with pytest.raises(C.GatewayError, match="renewed"):
         ask(claude, [{"role": "system", "content": "m"}, {"role": "user", "content": "go"}])
+
+
+def test_the_key_is_read_by_name(tmp_path):
+    env = tmp_path / ".env"
+    env.write_text("OTHER=1\nexport OPENROUTER_KEY='abc=d'\n")
+    assert key_from("OPENROUTER_KEY", env) == "abc=d"
+    with pytest.raises(SystemExit) as failed:
+        key_from("MISSING", env)
+    assert "abc" not in str(failed.value)
+
+
+def test_openrouter_gets_one_provider_and_its_details_back(monkeypatch):
+    monkeypatch.setattr(ApiGateway, "key", "secret")
+    monkeypatch.setattr(ApiGateway, "provider", "google-vertex/global")
+    events = []
+    gateway = ApiGateway("https://openrouter.ai/api/v1", "unused", "m", reasoning_effort="low", stream=False,
+                         log=events.append)
+    details = [{"type": "reasoning.encrypted", "data": "S1", "id": "c1", "index": 0}]
+    reply = answer(content=None, reasoning="why", reasoning_details=details, tool_calls=[
+        {"id": "c1", "type": "function", "index": 0, "function": {"name": "python", "arguments": "{}"}}])
+    reply |= {"provider": "Google", "model": "m-1"}
+    reply["usage"]["cost"] = 0.25
+    monkeypatch.setattr("gateway_api.ChatGateway._post", lambda *a: (200, reply, None))
+    got = gateway.ask([{"role": "user", "content": "x"}], TOOLS, deadline=time.monotonic() + 9)
+    assert got.reasoning == "why" and gateway.usage() == {
+        "cost_usd": 0.25, "answered_by": ["Google"], "provider": "google-vertex/global"}
+    body = gateway.body([{"role": "assistant", "content": None, "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": "python", "arguments": "{}"}}]}], TOOLS)
+    assert body["messages"][0]["reasoning_details"] == details
+    assert body["reasoning"] == {"effort": "low"} and "reasoning_effort" not in body
+    assert body["provider"] == {"order": ["google-vertex/global"], "allow_fallbacks": False}
+    assert gateway._http.headers["Authorization"] == "Bearer secret" and "secret" not in json.dumps(events)

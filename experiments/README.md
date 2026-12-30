@@ -46,7 +46,7 @@ experiments/exp check                      # 빠지거나 어긋난 것을 찾�
 | `video.mp4` | 로봇의 실제 속도로 그린 영상 |
 | `record/`, `sim/`, `agy_state/` | HexaShell의 원본 기록, 스텝별 시뮬레이터 상태, `agy`의 대화 원본 |
 
-모델은 `config.yml`의 `via`로 고른다. `agy`는 구독 한도로, `api`는 `api_base`와 키(`~/.config/hexashell/api-key`)로 돈다. API 경로는 가짜 서버로만 시험했으므로 처음 쓸 때 `--draft`로 확인한다. 변환기를 고치면 `exp trace`로 옛 실행의 trace를 다시 만든다.
+모델은 `config.yml`의 `via`로 고른다. `agy`는 구독 한도로, `api`는 `api_base`와 `api_key_name`(저장소 맨 위 `.env`에 있는 줄의 이름)으로 돈다. 키는 요청 헤더에만 들어가고 환경 변수와 기록에는 남지 않는다. OpenRouter에서는 `api_provider`로 제공사를 하나로 고정하고, `max_usd`를 넘으면 새 실행을 시작하지 않는다. 변환기를 고치면 `exp trace`로 옛 실행의 trace를 다시 만든다.
 
 ## 규칙
 

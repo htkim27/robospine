@@ -1,6 +1,6 @@
 title: "원본 검색과 NexusSum 요약의 본 비교"
 status: running            # planned, running, done (a done experiment cannot be run again)
-blocked:
+blocked: "중단: API로 바꿔 E01_15에서 다시 한다 (2026-12-31)"
 bench: "RoboCasa365 (pretrain50)"
 via: agy                   # agy, or api with api_base: https://...
 model: gemini-4-neon

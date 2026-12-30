@@ -354,6 +354,12 @@ def harness_commit() -> str:
     return done.stdout.strip()
 
 
+def spent(exp: Experiment) -> float:
+    """What an API experiment has cost so far, trials and failed runs included, as the endpoint billed it."""
+    return sum((json.loads(p.read_text()).get("api") or {}).get("cost_usd") or 0
+               for p in exp.runs_dir.glob("*/run.json"))
+
+
 def run(args) -> None:
     exp = find(args.name)
     c = exp.config
@@ -395,6 +401,9 @@ def run(args) -> None:
                 if reason:
                     halted.append(reason)
                     stop.set()
+        if c.get("max_usd") and not stop.is_set() and (cost := spent(exp)) >= c["max_usd"]:
+            halted.append(f"the runs have cost ${cost:.2f}, the limit is ${c['max_usd']}")
+            stop.set()
         if stop.is_set():
             return
         folder = exp.runs_dir / f"{time.strftime('%Y%m%d_%H%M%S')}_{cond}_{task}_s{seed}"
@@ -406,6 +415,8 @@ def run(args) -> None:
                    str(c["minutes"])]
         if c["via"] == "api":
             command += ["--api-base", c["api_base"]]
+            command += ["--api-key-name", c["api_key_name"]] if c.get("api_key_name") else []
+            command += ["--api-provider", c["api_provider"]] if c.get("api_provider") else []
         if c.get("turns"):
             command += ["--turns", str(c["turns"])]
         if c.get("sam3_url"):

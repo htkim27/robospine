@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E01_15. 원본 검색과 NexusSum 요약의 본 비교 (OpenRouter API)</title><style>
+:root{--bg:#fbfbfa;--ink:#1d2127;--dim:#666f7a;--line:#dfe2e6;--card:#fff;--good:#1b7f45;--bad:#b3402a;--link:#1f5fb4}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e6e9ed;--dim:#98a1ad;--line:#2c323a;--card:#1b1f25;
+--good:#5cc98a;--bad:#ef8a72;--link:#8ab8f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 "Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 80px}h1{font-size:28px;line-height:1.3;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:16px;margin:24px 0 8px}
+a{color:var(--link)}.dim{color:var(--dim)}.wide{overflow-x:auto}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc td{white-space:normal}code{font-size:.9em}pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;
+padding:10px;overflow-x:auto;font-size:12px;line-height:1.5;margin:6px 0}.pair{display:grid;gap:16px;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}figure{margin:0;background:var(--card);
+border:1px solid var(--line);border-radius:6px;overflow:hidden}video{display:block;width:100%;background:#000}
+figcaption{padding:10px 12px;font-size:14px}.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+details{font-size:14px}summary{cursor:pointer;padding:4px 0}.said{margin:6px 0}.cell{border-top:1px solid var(--line);padding:6px 0}
+button{font:inherit;font-size:13px;color:var(--link);background:none;border:1px solid var(--line);border-radius:4px;
+padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:2px solid var(--link)}
+</style></head><body><main>
+<h1>E01_15. 원본 검색과 NexusSum 요약의 본 비교 (OpenRouter API)</h1><p class="dim"><a href="../report.html">E01_trace_methodology_261228</a> · 진행 중 · 모델 google/gemini-4-neon, effort low, api · RoboCasa365 (pretrain50)</p>
+<h2>예시 영상</h2><p class="dim">왼쪽 카메라, 오른쪽 카메라, 손목 카메라. 로봇의 실제 속도이며 모델이 생각한 시간은 빠져 있다.</p>
+<p>아직 없음</p>
+<div class="doc wide"><h2>목적</h2>
+<p>E01의 RQ1과 RQ2에 답한다. E01_05를 <code>agy</code> 구독 대신 API로 돌리는 것이다. <code>agy</code>의 주간 한도로는 며칠을 기다려야 해서 2026-12-31에 바꿨다. 실행 방식이 달라지면 모델이 받는 입력도 달라지므로(<code>agy</code>는 자체 시스템 프롬프트를 붙인다) E01_05의 A 12회는 쓰지 않고 A도 처음부터 다시 돌린다.</p>
+<h2>RQ</h2>
+<ul>
+<li><strong>RQ1</strong>: B와 C가 A보다 높은가?</li>
+<li><strong>RQ2</strong>: 토큰 예산이 같을 때 B와 C 중 어느 쪽이 높은가?</li>
+</ul>
+<p>단순한 요약과의 비교(RQ3)와 사람이 고른 기록은 이 결과를 본 뒤 새 번호로 만든다.</p>
+<h2>방법</h2>
+<ul>
+<li><strong>설정</strong>: 모델은 <code>google/gemini-4-neon</code>(effort low)이고 OpenRouter로 부른다. 제공사는 <code>google-vertex/global</code> 하나로 고정하고 다른 곳으로 넘기지 않는다. 한도는 HexaShell 기본값이다(답변 100번, 120분, 답변 하나에 출력 8,192토큰). HexaShell의 태스크별 스킬은 끄고 SAM 3는 켠다. 지난 대화와 사진은 빼거나 줄이지 않고 모두 보낸다.</li>
+<li><strong>규모</strong>: 태스크 10개 × 시드 5개 × 조건 3개 = 150회. 5개씩 동시에 돌린다.</li>
+<li><strong>비용</strong>: 어림한 값은 한 번에 $1.1–1.4다. 실행에 쓴 돈의 합이 <code>max_usd</code>를 넘으면 새 실행을 시작하지 않는다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>태스크 카드의 "Notes for this task"에 넣는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A_none</td>
+<td>없음</td>
+</tr>
+<tr>
+<td>B_raw</td>
+<td>지시문으로 검색한 원본 기록 (장면마다 다르다)</td>
+</tr>
+<tr>
+<td>C_nexussum</td>
+<td>성공 기록 89개 전체의 NexusSum 요약 (모든 장면에 같은 문서)</td>
+</tr>
+</tbody>
+</table>
+<h3>경험을 만드는 방법</h3>
+<ul>
+<li><strong>재료</strong>: <a href="../pool/README.md">성공 기록 89개</a>. 장면마다 Neon이나 Opus 5.6의 성공 기록 하나씩이다. 테스트 태스크의 기록은 없다. 이 재료를 모으는 데 atomic 실행 223회를 썼다.</li>
+<li><strong>토큰 예산</strong>: 넣는 글 전체가 16,000토큰(o200k) 이하다. B와 C가 같다.</li>
+<li><strong>만드는 모델</strong>: 검색의 판단과 요약은 모두 Opus 5.6(effort medium)이 한다. 에피소드를 실행하는 모델은 Neon이다.</li>
+<li><strong>앞에 붙이는 글</strong>: B와 C 모두 다른 주방에서 성공한 기록이고 태스크, 배치, 위치가 다르다고 알린다. B에는 기록 끝의 보고는 확인되지 않았고 성공한 까닭을 틀리게 적었을 수 있다고 덧붙인다.</li>
+</ul>
+<p><strong>B_raw</strong> (<a href="../../common/retrieve_notes.py">retrieve_notes.py</a>)</p>
+<ol>
+<li>모델이 지시문을 필요한 동작들로 나눈다. 이때 어떤 기록이 있는지는 보여 주지 않는다.</li>
+<li>동작마다 BM25와 임베딩(bge-base-en-v1.5)으로 기록의 지시문을 각각 줄 세우고, 두 순위를 합쳐 20개를 남긴다.</li>
+<li>모델이 그중 같은 동작을 보여 주는 태스크를 고른다. 없으면 고르지 않는다.</li>
+<li>동작들이 돌아가며 하나씩, 고른 태스크의 기록 가운데 스텝이 가장 적은 것부터 예산이 찰 때까지 넣는다. 기록은 자르지 않는다.</li>
+</ol>
+<p><strong>C_nexussum</strong> (<a href="../../common/make_cards.py">make_cards.py</a>, <a href="../../common/compress_cards.py">compress_cards.py</a>)</p>
+<ol>
+<li>기록마다 카드 하나를 영어로 쓴다. 장면, 성공의 열쇠, 단계별로 앞 상태, 코드, 뒤 상태, 까닭을 적는다. 까닭은 마지막 보고가 아니라 코드와 결과에서 찾게 한다. 코드가 기록에 있는 그대로인지, 스텝 수가 맞는지 프로그램으로 확인한다.</li>
+<li>카드 89개를 태스크 순서로 이어 붙인다.</li>
+<li>6,000토큰 이하의 덩어리로 나눠 덩어리마다 절반쯤으로 줄이기를 예산 안에 들 때까지 되풀이한다(최대 10번). 처음에는 주로 같은 태스크의 주방들이, 나중에는 여러 태스크가 한 덩어리에 들어가 합쳐진다. 코드가 입력에 있는 그대로인지, 빠진 태스크가 없는지 번마다 확인한다.</li>
+</ol>
+<p>NexusSum의 순서(글로 바꾸기 → 덩어리 요약 → 반복 압축)를 따르되 논문과 다른 점은 셋이다. 첫 요약의 단위가 장면 8개 묶음이 아니라 기록 하나이고, 글이 아니라 코드가 든 카드를 만들며, 모델이 Mistral Large가 아니라 Opus 5.6이다.</p>
+<p>성공과 실패를 견준 카드를 쓰는 NexusSum은 여기에 넣지 않고 따로 실험한다. 실패 기록까지 쓰면 재료가 달라지기 때문이다.</p>
+<ul>
+<li><strong>판정</strong>: 주 비교는 C 대 B 하나다. B 대 A와 C 대 A는 보조 비교이며 Holm 방법으로 보정한다. 태스크마다 난이도가 다르므로 태스크 단위 bootstrap 신뢰구간도 함께 보고한다.</li>
+<li><strong>순서</strong>: A를 먼저 돌리고, B와 C는 넣을 글을 만들어 커밋한 뒤 번갈아 돌린다. A의 결과를 보고 태스크나 시드를 바꾸거나 빼지 않고, 검색과 요약 방법을 이 태스크들에 맞춰 고치지 않는다. 검색은 E01_04의 태스크 4개로만 시험한다.</li>
+<li><strong>미리 적는 예상</strong> (B와 C를 돌리기 전): B가 C와 같거나 조금 높을 것이다. 코드와 숫자가 그대로 남고, 필요한 동작의 기록만 들어가기 때문이다. 확신은 낮다. 같은 동작의 atomic 기록이 있는 태스크에서는 B가, 없는 태스크에서는 C가 나을 것으로 본다.</li>
+<li><strong>중간에 멈추지 않는다</strong>: 결과를 보고 표본을 늘리거나 줄이지 않는다. 시스템 오류로 끝난 실행만 다시 한다.</li>
+</ul>
+<h2>벤치마크</h2>
+<p>RoboCasa365 composite 태스크 10개(seen 8개, unseen 2개), <code>pretrain50</code>의 test 시드 20–24. E01_05에서 A 12회(시드 20 전부와 시드 21 일부)를 이미 돌려 보았고, 그 결과를 보고 고친 것은 없다.</p>
+<h2>지표</h2>
+<ul>
+<li><strong>주 지표</strong>: 짝지은 성공률 차이. 비교마다 50쌍이다. 불일치 비율이 25%일 때 20pp 차이는 약 80%의 확률로, 10pp 차이는 약 20%의 확률로만 찾는다 (McNemar 정확 검정, 유의수준 5%, 모의실험). 유의하지 않은 결과를 "차이가 없다"로 해석하지 않고, 차이의 크기와 신뢰구간을 보고한다.</li>
+<li><strong>비용</strong>: 에피소드의 토큰과 시간, 여기에 기록 수집과 요약 생성 비용을 더한 합계.</li>
+<li><strong>부작용</strong>: 기록 속 좌표를 새 장면에서 그대로 쓴 횟수, 경험을 넣은 뒤 오히려 실패한 짝의 수.</li>
+</ul>
+<h2>결과</h2>
+<!-- results:begin (exp report writes this block) -->
+<p>반영된 실행 0/150개, 전체 시도 1개 (시스템 오류·중단 0개, 예비 1개).</p>
+<!-- results:end -->
+
+<p>(작성 전)</p>
+<h2>결론</h2>
+<p>(작성 전)</p>
+<h2>한계</h2>
+<p>(작성 전)</p></div>
+<h2>모든 실행</h2><p class="dim">이 표의 영상 링크는 실행한 컴퓨터의 runs/ 폴더를 가리킨다.</p>
+<div class="wide"><table><tr><th>조건</th><th>태스크</th><th>시드</th><th>시도</th><th>스텝</th><th>셀</th><th>초</th><th>종료</th>
+<th>결과</th><th>영상</th><th>비고</th></tr><tr><td>A_none</td><td>KettleBoiling</td><td>20</td><td>1</td><td>435</td><td>18</td><td>146.7</td><td>episode_over</td><td><span class="good">성공</span></td><td><a href="../../../runs/E01_trace_methodology_261228/E01_15_main_api/20261231_000821_A_none_KettleBoiling_s20/video.mp4">영상</a></td><td></td></tr></table></div>
+</main><script>
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;
+const v=b.closest('figure').querySelector('video');v.currentTime=+b.dataset.t;v.play();v.scrollIntoView({block:'nearest'})})
+</script></body></html>

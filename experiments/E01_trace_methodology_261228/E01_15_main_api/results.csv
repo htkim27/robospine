@@ -1,0 +1,2 @@
+run,condition,task,seed,attempt,status,success,end,step,step_limit,turns,seconds,input_tokens,cached_tokens,output_tokens,thinking_tokens,model,effort,via,sam3,draft,commit,harness_commit,video,video_source,trace,note
+20261231_000821_A_none_KettleBoiling_s20,A_none,KettleBoiling,20,1,ok,True,episode_over,435,1500,18,146.7,58688,396917,5755,3694,google/gemini-4-neon,low,api,True,True,671d3b214a75c2dd8311b12c4fcc86c1dfa38713,cedcc8049b850efed76bdf769a2b4375889bfb10,yes,recorded,yes,

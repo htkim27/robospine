@@ -23,7 +23,7 @@ from hexashell.benches.robocasa import session as casa_session
 from hexashell.runtime import episode as hexa_episode
 
 from gateway_agy import NO_SAM3, AgyGateway
-from gateway_api import ApiGateway
+from gateway_api import ApiGateway, key_from
 from gateway_claude import ClaudeGateway
 
 
@@ -80,6 +80,8 @@ def main() -> None:
     ap.add_argument("--model", required=True, help="without the effort: gemini-4-neon")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--api-base", default=None, help="for --via api")
+    ap.add_argument("--api-key-name", default=None, help="for --via api: the name of the key's line in robospine's .env")
+    ap.add_argument("--api-provider", default="", help="for OpenRouter: the only provider that may answer")
     ap.add_argument("--turns", type=int, default=None, help="cells allowed (default: HexaShell's limit)")
     ap.add_argument("--minutes", type=float, default=120)
     ap.add_argument("--sam3-url", default=None, help="a running SAM 3 service; without it outlines are off")
@@ -111,8 +113,9 @@ def main() -> None:
     os.environ["RUA_BENCH_PYTHON"] = os.environ["HEXASHELL_ROBOCASA_PYTHON"]
     os.environ["RUA_SIM_RECORD"] = str(run_dir / "sim")
     sets = {"budget_s": args.minutes * 60, "model": args.model, "reasoning_effort": args.effort}
-    if args.via in ("agy", "claude"):  # the session keeps its own context: HexaShell must not drop pictures or sum it up
-        sets |= {"context_window": 0, "images_max": 0}
+    # nothing is dropped from the context or summed up, whoever answers: agy and claude keep their own, and over the API
+    # the start of every request stays the same, so that the provider's cache holds
+    sets |= {"context_window": 0, "images_max": 0}
     if notes:  # HexaShell reads its own task skills at this place; they are off in our experiments
         casa_session.skill = lambda task: notes
         sets["skills"] = "true"
@@ -137,8 +140,9 @@ def main() -> None:
         if not args.api_base:
             ap.error("--via api needs --api-base")
         sets |= {"api": "openai", "api_base": args.api_base, "stream": "false"}
+        ApiGateway.key, ApiGateway.provider = key_from(args.api_key_name) if args.api_key_name else "", args.api_provider
         hexa_episode.Gateway = ApiGateway
-    if args.via != "api" or args.script:  # HexaShell asks for a key before the client; none is used
+    if args.via != "api" or args.script or args.api_key_name:  # HexaShell asks for a key; none, or ours, is used
         os.environ["OPENAI_API_KEY"] = "unused"
     argv = ["--bench", "robocasa", "--task", args.task, "--seed", str(args.seed), "--out", str(run_dir / "record"),
             "--python", str(Path(__file__).resolve().parent / "sim_python")]
@@ -157,6 +161,8 @@ def main() -> None:
     if AgyGateway.last is not None:
         info["agy"] = AgyGateway.last.usage()
         info["agy_version"] = AgyGateway.last.version
+    if ApiGateway.last is not None:
+        info["api"] = ApiGateway.last.usage()
     if ClaudeGateway.last is not None:
         info["claude"] = ClaudeGateway.last.usage()
         info["claude_version"] = ClaudeGateway.last.version
