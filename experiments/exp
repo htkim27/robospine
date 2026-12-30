@@ -373,6 +373,10 @@ def run(args) -> None:
     todo = [(cond, task, seed) for cond, task, seed in exp.cells()
             if (args.condition in (None, cond)) and (args.task in (None, task)) and (args.seed in (None, seed))
             and (draft or (cond, task, str(seed)) not in done)][: args.limit]
+    waiting = {cond: why for cond in dict.fromkeys(item[0] for item in todo)
+               if (why := (c["conditions"][cond] or {}).get("blocked"))}
+    if waiting and not args.dry_run:
+        sys.exit(f"{exp.name} cannot run these conditions yet: {waiting}; choose another with --condition")
     print(f"{exp.name}: {len(todo)} runs to do, {len(done)} of {len(exp.cells())} done", flush=True)
     if args.dry_run:
         for item in todo:

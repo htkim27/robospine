@@ -1,6 +1,6 @@
 title: "원본 검색과 NexusSum 요약의 본 비교"
-status: planned            # planned, running, done (a done experiment cannot be run again)
-blocked: "E01_04 판정"
+status: running            # planned, running, done (a done experiment cannot be run again)
+blocked:
 bench: "RoboCasa365 (pretrain50)"
 via: agy                   # agy, or api with api_base: https://...
 model: gemini-4-neon
@@ -11,9 +11,9 @@ sam3_url: http://127.0.0.1:18300
 tasks: [KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw, WaffleReheat, WashLettuce, LoadDishwasher, GetToastedBread, ArrangeTea]
 seeds: 20-24
 conditions:                # the first is the baseline of the paired comparison
-  A_none: {}               # B, C and D get their settings when the note builder is written
-  B_raw: {}
-  C_nexussum: {}
-  D_oracle: {}
-  E_simple: {}
+  A_none: {}               # run first; the others stay blocked until their method is committed
+  B_raw: {blocked: "검색 코드, E01_04 판정"}
+  C_nexussum: {blocked: "요약 코드, E01_04 판정"}
+  D_oracle: {blocked: "짝 표 확정, E01_04 판정"}
+  E_simple: {blocked: "요약 코드, E01_04 판정"}
 videos: []                 # runs shown in Git; empty: chosen by `exp report`
