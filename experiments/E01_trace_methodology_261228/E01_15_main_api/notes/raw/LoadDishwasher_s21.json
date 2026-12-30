@@ -1,0 +1,154 @@
+{
+ "instruction": "Pick up the cup and bowl from the counter, place them in the dishwasher, and close the dishwasher door.",
+ "actions": [
+  {
+   "action": "Open the dishwasher door.",
+   "candidates": [
+    "Open the cabinet door.",
+    "Navigate to the dishwasher.",
+    "Fully slide the top dishwasher rack in.",
+    "Open the cabinet doors.",
+    "Fully slide the top dishwasher rack out.",
+    "Close the fridge door.",
+    "Close the toaster oven door.",
+    "Open the left drawer.",
+    "Open the right drawer.",
+    "Open the stand mixer head.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Turn on the sink faucet.",
+    "Navigate to the sink.",
+    "Press the start button on the microwave.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the orange from the sink and place it on the plate located on the counter."
+   ],
+   "tasks": [
+    "OpenCabinet"
+   ]
+  },
+  {
+   "action": "Pick the cup from the counter and place it in the dishwasher.",
+   "candidates": [
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Fully slide the top dishwasher rack in.",
+    "Navigate to the dishwasher.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the mug from the counter and place it under the coffee machine dispenser.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the garlic from the plate and place it in the pan.",
+    "Pick the mushroom from the plate and place it in the pan.",
+    "Pick the tomato from the plate and place it in the pan.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the carrot from the plate and place it in the pan.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the rolling pin from the drawer and place it on the counter."
+   ],
+   "tasks": [
+    "CoffeeSetupMug"
+   ]
+  },
+  {
+   "action": "Pick the bowl from the counter and place it in the dishwasher.",
+   "candidates": [
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Navigate to the dishwasher.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Fully slide the top dishwasher rack in.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Pick the carrot from the plate and place it in the pan.",
+    "Pick the garlic from the plate and place it in the pan.",
+    "Pick the tomato from the plate and place it in the pan.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the mushroom from the plate and place it in the pan.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Pick the rolling pin from the drawer and place it on the counter."
+   ],
+   "tasks": [
+    "PickPlaceCounterToCabinet"
+   ]
+  },
+  {
+   "action": "Close the dishwasher door.",
+   "candidates": [
+    "Close the fridge door.",
+    "Close the toaster oven door.",
+    "Close the fridge doors.",
+    "Navigate to the dishwasher.",
+    "Fully slide the top dishwasher rack out.",
+    "Open the cabinet door.",
+    "Fully slide the top dishwasher rack in.",
+    "Close the lid blender by securely placing the lid on top.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Turn off the front left burner of the stove.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Turn off the rear right burner of the stove.",
+    "Navigate to the sink.",
+    "Turn off the rear left burner of the stove.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the orange from the sink and place it on the plate located on the counter."
+   ],
+   "tasks": [
+    "CloseToasterOvenDoor",
+    "CloseFridge"
+   ]
+  }
+ ],
+ "usd": 0.060337600000000005,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "embedder": "BAAI/bge-base-en-v1.5",
+ "budget": 16000,
+ "tokens": 15369,
+ "taken": [
+  {
+   "task": "OpenCabinet",
+   "seed": "4",
+   "run": "20261230_224154_trace_OpenCabinet_s4",
+   "steps": "545",
+   "md_tokens": "3843"
+  },
+  {
+   "task": "CoffeeSetupMug",
+   "seed": "0",
+   "run": "20261230_223303_trace_CoffeeSetupMug_s0",
+   "steps": "201",
+   "md_tokens": "3115"
+  },
+  {
+   "task": "PickPlaceCounterToCabinet",
+   "seed": "0",
+   "run": "20261229_073512_none_PickPlaceCounterToCabinet_s0",
+   "steps": "223",
+   "md_tokens": "3335"
+  },
+  {
+   "task": "CloseToasterOvenDoor",
+   "seed": "3",
+   "run": "20261229_234505_none_CloseToasterOvenDoor_s3",
+   "steps": "216",
+   "md_tokens": "4957"
+  }
+ ]
+}

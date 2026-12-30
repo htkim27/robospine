@@ -1,0 +1,97 @@
+{
+ "instruction": "Pick the kettle from the counter and place it on a stove burner. Then turn the burner on.",
+ "actions": [
+  {
+   "action": "Pick the kettle from the counter and place it on a stove burner.",
+   "candidates": [
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Place the toasted item on a plate.",
+    "Turn off the rear right burner of the stove.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Turn off the front left burner of the stove.",
+    "Pick the rolling pin from the drawer and place it on the counter.",
+    "Turn off the rear left burner of the stove.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Press down the lever to turn on the electric kettle.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the orange from the sink and place it on the plate located on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the mug from the counter and place it under the coffee machine dispenser."
+   ],
+   "tasks": [
+    "CoffeeSetupMug"
+   ]
+  },
+  {
+   "action": "Turn on the burner under the kettle.",
+   "candidates": [
+    "Press down the lever to turn on the electric kettle.",
+    "Turn off the front left burner of the stove.",
+    "Turn on the sink faucet.",
+    "Turn off the rear left burner of the stove.",
+    "Turn off the rear right burner of the stove.",
+    "Pick the mug from the counter and place it under the coffee machine dispenser.",
+    "Press the start button on the microwave.",
+    "Place the toasted item on a plate.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Navigate to the sink.",
+    "Pick the orange from the sink and place it on the plate located on the counter.",
+    "Close the lid blender by securely placing the lid on top.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Navigate to the dishwasher."
+   ],
+   "tasks": [
+    "TurnOffStove"
+   ]
+  }
+ ],
+ "usd": 0.0329248,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "embedder": "BAAI/bge-base-en-v1.5",
+ "budget": 16000,
+ "tokens": 14954,
+ "taken": [
+  {
+   "task": "CoffeeSetupMug",
+   "seed": "0",
+   "run": "20261230_223303_trace_CoffeeSetupMug_s0",
+   "steps": "201",
+   "md_tokens": "3115"
+  },
+  {
+   "task": "TurnOffStove",
+   "seed": "1",
+   "run": "20261229_231733_none_TurnOffStove_s1",
+   "steps": "75",
+   "md_tokens": "1941"
+  },
+  {
+   "task": "CoffeeSetupMug",
+   "seed": "3",
+   "run": "20261230_034233_none_CoffeeSetupMug_s3",
+   "steps": "248",
+   "md_tokens": "8177"
+  },
+  {
+   "task": "TurnOffStove",
+   "seed": "2",
+   "run": "20261230_033529_none_TurnOffStove_s2",
+   "steps": "102",
+   "md_tokens": "1602"
+  }
+ ]
+}

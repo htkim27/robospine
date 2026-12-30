@@ -1,0 +1,189 @@
+{
+ "instruction": "Pick the lemon from the sink and place it in the bowl. Then pick the bowl and place it in the microwave. Then close the microwave door and press the start button.",
+ "actions": [
+  {
+   "action": "Pick the lemon from the sink and place it in the bowl.",
+   "candidates": [
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the garlic from the plate and place it in the pan.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the orange from the sink and place it on the plate located on the counter.",
+    "Pick the carrot from the plate and place it in the pan.",
+    "Pick the mushroom from the plate and place it in the pan.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the tomato from the plate and place it in the pan.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the cream cheese stick from the plate and place it in the pan.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Pick the rolling pin from the drawer and place it on the counter."
+   ],
+   "tasks": [
+    "PickPlaceSinkToCounter"
+   ]
+  },
+  {
+   "action": "Open the microwave door.",
+   "candidates": [
+    "Open the cabinet door.",
+    "Press the start button on the microwave.",
+    "Close the fridge door.",
+    "Open the cabinet doors.",
+    "Close the toaster oven door.",
+    "Open the left drawer.",
+    "Open the stand mixer head.",
+    "Open the right drawer.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Close the fridge doors.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Navigate to the dishwasher."
+   ],
+   "tasks": [
+    "OpenCabinet"
+   ]
+  },
+  {
+   "action": "Pick the bowl and place it in the microwave.",
+   "candidates": [
+    "Press the start button on the microwave.",
+    "Pick the mushroom from the plate and place it in the pan.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the carrot from the plate and place it in the pan.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Pick the dish brush from the counter and place it in the cabinet.",
+    "Pick the tomato from the plate and place it in the pan.",
+    "Pick the garlic from the plate and place it in the pan.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Place the toasted item on a plate.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the cream cheese stick from the plate and place it in the pan.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the wooden spoon from the drawer and place it on the counter.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Pick the rolling pin from the drawer and place it on the counter."
+   ],
+   "tasks": [
+    "PickPlaceCounterToCabinet"
+   ]
+  },
+  {
+   "action": "Close the microwave door.",
+   "candidates": [
+    "Close the fridge door.",
+    "Close the toaster oven door.",
+    "Press the start button on the microwave.",
+    "Close the fridge doors.",
+    "Open the cabinet door.",
+    "Close the lid blender by securely placing the lid on top.",
+    "Turn off the front left burner of the stove.",
+    "Pick the ladle from the counter and place it in the cabinet.",
+    "Turn off the rear right burner of the stove.",
+    "Turn off the rear left burner of the stove.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Open the cabinet doors.",
+    "Pick the spray from the counter and place it in the cabinet.",
+    "Pick the banana from the counter and place it in the cabinet.",
+    "Navigate to the dishwasher.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Navigate to the sink."
+   ],
+   "tasks": [
+    "CloseToasterOvenDoor",
+    "CloseFridge"
+   ]
+  },
+  {
+   "action": "Press the start button on the microwave.",
+   "candidates": [
+    "Press the start button on the microwave.",
+    "Press down the lever to turn on the electric kettle.",
+    "Turn on the sink faucet.",
+    "Place the toasted item on a plate.",
+    "Pick the milk from the sink and place it on the plate located on the counter.",
+    "Pick the mango from the sink and place it on the plate located on the counter.",
+    "Pick the broccoli from the sink and place it on the plate located on the counter.",
+    "Pick the tongs from the drawer and place it on the counter.",
+    "Open the cabinet door.",
+    "Pick the sponge from the counter and place it in the cabinet.",
+    "Pick the whisk from the drawer and place it on the counter.",
+    "Open the cabinet doors.",
+    "Pick the mushroom from the plate and place it in the pan.",
+    "Pick the measuring cup from the drawer and place it on the counter.",
+    "Navigate to the dishwasher.",
+    "Pick the steak from the sink and place it on the plate located on the counter.",
+    "Turn off the rear right burner of the stove.",
+    "Pick the orange from the sink and place it on the plate located on the counter.",
+    "Close the toaster oven door.",
+    "Turn off the front left burner of the stove."
+   ],
+   "tasks": [
+    "TurnOnMicrowave"
+   ]
+  }
+ ],
+ "usd": 0.06725,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "embedder": "BAAI/bge-base-en-v1.5",
+ "budget": 16000,
+ "tokens": 15896,
+ "taken": [
+  {
+   "task": "PickPlaceSinkToCounter",
+   "seed": "0",
+   "run": "20261229_073704_none_PickPlaceSinkToCounter_s0",
+   "steps": "198",
+   "md_tokens": "2028"
+  },
+  {
+   "task": "OpenCabinet",
+   "seed": "4",
+   "run": "20261230_224154_trace_OpenCabinet_s4",
+   "steps": "545",
+   "md_tokens": "3843"
+  },
+  {
+   "task": "PickPlaceCounterToCabinet",
+   "seed": "0",
+   "run": "20261229_073512_none_PickPlaceCounterToCabinet_s0",
+   "steps": "223",
+   "md_tokens": "3335"
+  },
+  {
+   "task": "CloseToasterOvenDoor",
+   "seed": "3",
+   "run": "20261229_234505_none_CloseToasterOvenDoor_s3",
+   "steps": "216",
+   "md_tokens": "4957"
+  },
+  {
+   "task": "TurnOnMicrowave",
+   "seed": "0",
+   "run": "20261230_223258_trace_TurnOnMicrowave_s0",
+   "steps": "88",
+   "md_tokens": "1605"
+  }
+ ]
+}
