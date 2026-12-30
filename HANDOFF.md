@@ -49,6 +49,14 @@
    - **실험 설계**: **ActBridge** (2612.44558)는 규칙 준수 비용(−22.3점)과 실행 간 분산을 보고한다. 2612.32182는 IK 솔버 설정만으로 82.8 → 47.5이므로 솔버 설정도 버전 고정 대상인지 확인
    - 안전 축(2번)에 **RoboNCAP** (2612.44596), **2612.45801** 추가
 
+**A″. (2026-12-30 2차) 전체 검토 권장 15건** (`survey/candidates.md` 둘째 표). 하네스 검색어로 다시 찾은 것이다. A, A′와 같은 질문끼리 묶는다:
+   - **두께** (공백 3): **Lento** (2612.18627)의 Astra 인터페이스 비교. 최소 인터페이스와 제한 없는 코딩이 거의 같다 (ORA, Robo-Pi와 함께)
+   - **위임 단위** (공백 2): **LoopVLN** (2612.08956)의 행동 예산 4 → 48, **STAGE** (2611.35981)의 VLA 문맥 유지
+   - **실행 전 검사**: **iKUN** (2612.18240), **ARISE** (2612.24235)를 RUA-RSI와 함께
+   - **메모리 요소 분리**: **EmbodiedBrain** (2611.39655), **CaAP** (2611.40563), **RecurNav** (2611.39306, 재시도 효과 분리)를 LEAF, Uni-MemRSI와 함께
+   - 안전 축(2번)에 **PhysicalHarm** (2612.10080), **LBJ-Bench** (2611.41406), AGAC (2611.40914) 추가
+   - 실험 설계: **Grounded RSI** (2611.39595)의 검출 가능한 최소 차이 계산을 표본 크기 결정에 참고
+
 **A. (2026-12-28 신규, 최우선) 전체 검토 권장 15건** (`survey/candidates.md` 첫 표)을 `survey-triage`로. 먼저 볼 것:
    - **Robo-Pi** (2612.38661), **X-Harness** (2611.34778): 하네스 두께 × 모델 등급 (공백 3)
    - **LongRua-Mech** (2612.36158), **GroundedRUA** (2612.41331): 검증 / 진행 연속성 게이트의 같은 모델 ablation (공백 4, 6)
@@ -82,7 +90,7 @@
 
 ```
 robospine 레포 작업을 이어서 하자. 먼저 CLAUDE.md와 HANDOFF.md를 읽고 현재 상태를 파악해줘.
-그다음 HANDOFF.md "4. 다음 할 일"의 A(Robo-Pi, X-Harness, LongRua-Mech, GroundedRUA, RUIBench)와 A′(ORA, TERN, 3DWorld-Nav, RUA-RSI, ActBridge)부터 survey-triage 스킬로 진행해줘.
+그다음 HANDOFF.md "4. 다음 할 일"의 A(Robo-Pi, X-Harness, LongRua-Mech, GroundedRUA, RUIBench)와 A′(ORA, TERN, 3DWorld-Nav, RUA-RSI, ActBridge), A″(Lento, STAGE, EmbodiedBrain, iKUN, ARISE)부터 survey-triage 스킬로 진행해줘.
 격상하면 survey-write 스킬로 harnesses/ 파일을 쓰고 README·synthesis·candidates 갱신까지 해줘.
 끝나면 2번(안전 축 조사, survey/axis-safety.md)으로 넘어가자.
 작업 단위마다 결과를 요약해서 보여주고, 커밋 전에 확인받아줘.

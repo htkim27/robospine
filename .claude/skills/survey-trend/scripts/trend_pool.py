@@ -7,16 +7,18 @@
 
 Subcommands (run from the robospine repo root with `uv run`; --json for raw data):
   archive    events trend-monitor already collected and judged, not yet in survey/
-  live       run trend-monitor's own collect + prefilter now, plus an arXiv query over the
-             days since its last run (on a temporary copy; trend-monitor is never written to)
+  live       arXiv papers matching HARNESS_QUERY since the cursor, plus harness items from
+             trend-monitor's other feeds (run on a temporary copy; never written to)
   pool       merge JSON reports of survey_watch.py and this script into one list
   abstracts  print arXiv title, date and abstract for ids (primary text for screening)
 
 trend-monitor is found at $TREND_MONITOR_DIR, default ~/dev/trend-monitor.
+Both aim at robot harnesses by default; --wide restores trend-monitor's full robotics scope.
 Everything `archive` prints (headline, significance) was written by another model: a lead, not evidence.
 """
 import argparse, contextlib, datetime as dt, importlib.util, json, os, re, shutil, signal, subprocess, sys, tempfile, time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -29,6 +31,20 @@ TM = Path(os.environ.get("TREND_MONITOR_DIR", "~/dev/trend-monitor")).expanduser
 RUN_RE = re.compile(r"\d{4}-\d{2}-\d{2}-(?:am|pm)")
 CURSOR_RE = re.compile(r"^- trend-cursor: (\d{4}-\d{2}-\d{2}-(?:am|pm))", re.M)
 ROBOT_DOMAINS = ["harnesses", "embodied_models", "hardware_sdk"]
+# What a frontier-model robot harness paper says about itself. Deliberately without
+# "vision-language-action" and "long-horizon", which mostly return policy training.
+# Change it only after `query-check` shows better recall for the volume.
+HARNESS_QUERY = (
+    '(cat:cs.RO AND (abs:harness OR abs:"coding agent" OR abs:"coding agents" OR abs:"code as policy"'
+    ' OR abs:"code-as-policy" OR abs:"training-free" OR abs:"LLM agent" OR abs:"LLM agents" OR abs:"VLM agent"'
+    ' OR abs:"language model agents" OR abs:RoboDojo'
+    ' OR abs:Astra OR abs:Claude OR abs:Gemini OR abs:Codex OR abs:Opus))'
+    ' OR abs:"robot-use"'
+    ' OR ((cat:cs.RO OR abs:robot) AND (abs:"frontier model" OR abs:"frontier models" OR abs:"frontier agents"))')
+# For ordering only (one point each); nothing is dropped by it.
+HARNESS_SIGNS = [r"robot[- ]use|RUAs?\b", r"harness|scaffold", r"\bagents?\b|agentic", r"code[- ]as[- ]polic|coding agent|tool[- ]call",
+                 r"GPT|Astra|Claude|Opus|Fable|Gemini|Codex|frontier", r"training-free|zero-shot|off-the-shelf|frozen"]
+HARNESS_KEYWORDS = {"robot harness", "RoboDojo", "RoboCurve", "training-free", "Frontier Robot-Use"}
 NS = {"a": "http://www.w3.org/2005/Atom"}
 
 
@@ -67,7 +83,7 @@ def last_monitor_run():
 # ---------------------------------------------------------------- archive
 def cmd_archive(a):
     since, (kax, krp) = a.since_run or cursor(), known()
-    domains = None if "all" in (a.domain or []) else (a.domain or ROBOT_DOMAINS)
+    domains = None if "all" in (a.domain or []) else (a.domain or (ROBOT_DOMAINS if a.wide else ["harnesses"]))
     rows, n_seen, n_known = [], 0, 0
     for e in jsonl(TM / "state" / "events.jsonl"):
         if since and e["run_id"] <= since or domains and e["domain"] not in domains or e["significance"] < a.min_sig:
@@ -106,6 +122,33 @@ def load_vt(tmp):
     return vt
 
 
+def prefetch(vt, skip_arxiv):
+    """Fetch all feeds at once and let cmd_collect read the results. A blocked source (403/429)
+    fails at once and is reported: trend-monitor's own 90 s wait per source is for its nightly run."""
+    http, fetch, load = vt.http_get, vt.fetch_source, vt.load_yaml
+    vt.http_get = lambda *a, **k: http(*a, **{**k, "allow_retry": False})
+
+    def load_yaml(path):
+        d = load(path)
+        if path.name == "sources.yaml" and skip_arxiv:
+            d["sources"] = [s for s in d["sources"] if "arxiv.org" not in s["url"]]
+        return d
+    vt.load_yaml = load_yaml
+    settings, cfg = load_yaml(vt.CONFIG_DIR / "settings.yaml"), load_yaml(vt.CONFIG_DIR / "sources.yaml")
+    health = vt.load_json(vt.STATE_DIR / "source_health.json", {})
+
+    def one(src):
+        try: return fetch(vt.make_session(settings), src, health.get(src["id"], {}), settings, cfg.get("defaults") or {})
+        except Exception as e: return e
+    todo = [s for s in cfg["sources"] if s.get("status") in ("active", "standby")]
+    with ThreadPoolExecutor(8) as ex: done = dict(zip([s["id"] for s in todo], ex.map(one, todo)))
+
+    def cached(session, src, *a, **k):
+        if isinstance(done[src["id"]], Exception): raise done[src["id"]]
+        return done[src["id"]]
+    vt.fetch_source = cached
+
+
 def arxiv_entries(params):
     xml = sw.get("https://export.arxiv.org/api/query?" + urllib.parse.urlencode(params))
     out = []
@@ -117,12 +160,9 @@ def arxiv_entries(params):
     return out
 
 
-def backfill(vt, since, max_pages=10):
-    """trend-monitor's own arXiv query, over a date range: its feeds only reach back a day or so."""
-    src = next(s for s in vt.load_yaml(vt.CONFIG_DIR / "sources.yaml")["sources"] if s["id"] == "arxiv_robot_harness")
-    q = urllib.parse.parse_qs(urllib.parse.urlsplit(src["url"]).query)["search_query"][0]
-    q += f" AND submittedDate:[{since:%Y%m%d}0000 TO {dt.datetime.now(dt.timezone.utc):%Y%m%d}2359]"
-    out = []
+def search_arxiv(query, start, end, max_pages=15):
+    """All arXiv papers for a query submitted between two dates; second value: hit the page limit."""
+    q, out = f"({query}) AND submittedDate:[{start:%Y%m%d}0000 TO {end:%Y%m%d}2359]", []
     for page in range(max_pages):
         got = arxiv_entries({"search_query": q, "sortBy": "submittedDate", "sortOrder": "descending",
                              "start": page * 100, "max_results": 100})
@@ -132,51 +172,78 @@ def backfill(vt, since, max_pages=10):
     return out, True
 
 
+def feed_query(vt):
+    """trend-monitor's own arXiv query (wide)."""
+    src = next(s for s in vt.load_yaml(vt.CONFIG_DIR / "sources.yaml")["sources"] if s["id"] == "arxiv_robot_harness")
+    return urllib.parse.parse_qs(urllib.parse.urlsplit(src["url"]).query)["search_query"][0]
+
+
 def cmd_live(a):
     kax, krp = known()
-    last, errors = last_monitor_run(), []
+    last, errors, run = last_monitor_run(), [], cursor()
+    run = run or (last and last["run_id"])
     # two extra days: arXiv announces papers a day or more after submission
-    start = (dt.date.fromisoformat(last["run_id"][:10]) if last else dt.date.today() - dt.timedelta(days=7)) - dt.timedelta(days=2)
+    start = (dt.date.fromisoformat(a.since or run[:10]) if a.since or run else dt.date.today()) - dt.timedelta(days=2)
     with tempfile.TemporaryDirectory() as t:
         vt = load_vt(Path(t))
-        judged = {r["id"] for r in jsonl(vt.STATE_DIR / "seen.jsonl")}
+        prefetch(vt, skip_arxiv=not a.wide)
         with contextlib.redirect_stdout(sys.stderr):
             vt.cmd_collect(argparse.Namespace(include_standby=True, source=None))
         for sid, h in vt.load_json(vt.STATE_DIR / "source_health.json", {}).items():
             if h.get("consecutive_failures"): errors.append(f"{sid}: {h.get('last_error', '')[:120]}")
-        items = [{**r, "via": r["source_id"]} for r in jsonl(vt.STATE_DIR / "pending.jsonl")]
-        try:
-            extra, cut = backfill(vt, start)
-            if cut: errors.append("arXiv backfill hit the page limit; older papers are missing")
-        except Exception as e:
-            extra = []; errors.append(f"arXiv backfill: {e}")
+        # papers come from the dated query below, which does not depend on what the feeds still show
+        items = [{**r, "via": r["source_id"]} for r in jsonl(vt.STATE_DIR / "pending.jsonl")
+                 if a.wide or not refs([r["url"]])[0]]
         have = {i for r in items for i in refs([r["url"]])[0]}
-        for x in extra:
-            url = f"https://arxiv.org/abs/{x['id']}"
-            if x["id"] not in have and vt.url_id(url) not in judged:
-                items.append({"url": url, "title": x["title"], "summary": x["summary"], "published_at": x["published"],
-                              "via": "arxiv_backfill"})
+        try:
+            query = f"({HARNESS_QUERY}) OR ({feed_query(vt)})" if a.wide else HARNESS_QUERY
+            papers, cut = search_arxiv(query, start, dt.datetime.now(dt.timezone.utc))
+            if cut: errors.append("arXiv query hit the page limit; older papers are missing")
+        except Exception as e:
+            papers = []; errors.append(f"arXiv query: {e}")
+        items += [{"url": f"https://arxiv.org/abs/{x['id']}", "title": x["title"], "summary": x["summary"],
+                   "published_at": x["published"], "via": "arxiv_query"} for x in papers if x["id"] not in have]
         interests, kws = (vt.load_yaml(vt.CONFIG_DIR / f"{n}.yaml") for n in ("interests", "keywords"))
+        in_harness = lambda e: interests["entities"].get(e, {}).get("domain") == "harnesses"
         rows, dropped = [], 0
         for r in items:
             ax, rp = refs([r["url"]])
             if any(i in kax for i in ax) or any(x.lower() in krp for x in rp): continue
             km = vt.prefilter_item(r["title"], r["summary"], interests, kws)
             hits = sorted(set(km["keywords"]) | ({km["fixed"]} if km["fixed"] else set()) | set(km["candidates"]))
-            if not hits and not a.all: dropped += 1; continue
+            keep = r["via"] == "arxiv_query" or (hits if a.wide else [h for h in hits if h in HARNESS_KEYWORDS or in_harness(h)])
+            if not keep: dropped += 1; continue
             rows.append({"arxiv": ax, "repos": rp, "urls": [r["url"]], "title": r["title"], "detail": r["summary"],
-                         "date": (r.get("published_at") or "")[:10], "keywords": hits, "via": r["via"]})
-    rows.sort(key=lambda r: (len(r["keywords"]), r["date"]), reverse=True)
-    data = {"since": start.isoformat(), "last_run": last and last["run_id"], "collected": len(items),
-            "no_keyword": dropped, "new": rows, "errors": errors}
+                         "date": (r.get("published_at") or "")[:10], "keywords": hits, "via": r["via"],
+                         "signs": sum(bool(re.search(p, r["title"] + " " + r["summary"], re.I)) for p in HARNESS_SIGNS)})
+    rows.sort(key=lambda r: (r["signs"], r["date"]), reverse=True)
+    data = {"since": start.isoformat(), "last_run": last and last["run_id"], "wide": a.wide, "collected": len(items),
+            "off_target": dropped, "new": rows, "errors": errors}
     if a.json: return print(json.dumps(data, indent=1, ensure_ascii=False))
     print(f"# trend live (since {data['since']}, last monitor run {data['last_run']})\n")
-    print(f"Collected: {len(items)}, dropped without a keyword hit: {dropped}, new: {len(rows)}\n")
-    print("| hits | date | via | source | title |\n|---|---|---|---|---|")
+    print(f"Collected: {len(items)}, off target: {dropped}, new: {len(rows)}\n")
+    print("| signs | hits | date | via | source | title |\n|---|---|---|---|---|---|")
     for r in rows:
         src = ", ".join(r["arxiv"] + r["repos"]) or r["urls"][0]
-        print(f"| {', '.join(r['keywords'])} | {r['date']} | {r['via']} | {src} | {r['title'].replace('|', '/')[:140]} |")
+        print(f"| {r['signs']} | {', '.join(r['keywords'])} | {r['date']} | {r['via']} | {src} | {r['title'].replace('|', '/')[:140]} |")
     for e in errors: print(f"\n> error: {e}")
+
+
+# ---------------------------------------------------------------- query-check
+def cmd_query_check(a):
+    """Recall of a query on papers we already placed in candidates.md / harnesses/, against its volume."""
+    text = (sw.SURVEY / "candidates.md").read_text(encoding="utf-8")
+    sections = {h.split("\n")[0]: h for h in text.split("\n## ")[1:]}
+    pick = lambda word: {i for k, v in sections.items() if word in k for i in sw.ARXIV_LINK_RE.findall(v)}
+    full = pick("전체 검토") | {i for i, e in sw.inventory()[0].items() if e["tier"] == "archived"}
+    screened = pick("스크리닝") - full
+    papers, cut = search_arxiv(a.query or HARNESS_QUERY, dt.date.fromisoformat(a.since), dt.date.fromisoformat(a.until))
+    dates = {x["id"]: x["published"] for x in arxiv_entries({"id_list": ",".join(sorted(full | screened)), "max_results": 500})}
+    got, inside = {x["id"] for x in papers}, lambda s: {i for i in s if a.since <= dates.get(i, "") <= a.until}
+    f, s = inside(full), inside(screened)
+    print(f"{a.since}..{a.until}: {len(got)} papers{' (page limit hit)' if cut else ''}, "
+          f"full review/archived {len(got & f)}/{len(f)}, screened {len(got & s)}/{len(s)}")
+    print("missed (full review/archived):", ", ".join(sorted(f - got)) or "none")
 
 
 # ---------------------------------------------------------------- pool
@@ -236,12 +303,16 @@ def main():
     signal.signal(signal.SIGPIPE, signal.SIG_DFL)  # so `| head` ends quietly
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    s = {n: sub.add_parser(n) for n in ("archive", "live", "pool", "abstracts")}
+    s = {n: sub.add_parser(n) for n in ("archive", "live", "pool", "abstracts", "query-check")}
     for x in s.values(): x.add_argument("--json", action="store_true")
     s["archive"].add_argument("--since-run", help="only runs after this run_id; default = trend-cursor in survey/watch-log.md")
-    s["archive"].add_argument("--domain", action="append", help="repeatable, or 'all'; default = the three robot domains")
+    s["archive"].add_argument("--domain", action="append", help="repeatable, or 'all'; default = harnesses")
     s["archive"].add_argument("--min-sig", type=float, default=0.0, help="drop events below this trend-monitor significance")
-    s["live"].add_argument("--all", action="store_true", help="keep items without a keyword hit")
+    for n in ("archive", "live"): s[n].add_argument("--wide", action="store_true", help="all robotics, not only harnesses")
+    s["live"].add_argument("--since", help="YYYY-MM-DD; default = date of the trend-cursor")
+    s["query-check"].add_argument("--query", help="arXiv query to test; default = HARNESS_QUERY")
+    s["query-check"].add_argument("--since", required=True)
+    s["query-check"].add_argument("--until", required=True)
     s["pool"].add_argument("reports", nargs="+", help="JSON files from survey_watch.py citations/ecosystem and archive/live")
     s["abstracts"].add_argument("ids", nargs="*", help="arXiv ids; read from stdin when omitted")
     a = p.parse_args()
@@ -250,7 +321,8 @@ def main():
         sys.exit("--since-run must look like 2026-12-28-am")
     if a.cmd in ("archive", "live") and not (TM / "scripts" / "vt.py").exists():
         sys.exit(f"trend-monitor not found at {TM}: clone it or set TREND_MONITOR_DIR")
-    {"archive": cmd_archive, "live": cmd_live, "pool": cmd_pool, "abstracts": cmd_abstracts}[a.cmd](a)
+    {"archive": cmd_archive, "live": cmd_live, "pool": cmd_pool, "abstracts": cmd_abstracts,
+     "query-check": cmd_query_check}[a.cmd](a)
 
 
 if __name__ == "__main__":
