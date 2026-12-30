@@ -1,0 +1,235 @@
+{
+ "source_sha256": "51f2ff1a3b702165216b56c1320e8dedd5cb317d44bccfca0fe4c0c129f1a55b",
+ "source_tokens": 5526,
+ "target": 2763,
+ "tokens": 3072,
+ "tries": 2,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.507362,
+ "cards": [
+  {
+   "title": "PickPlaceToasterToCounter: straight down if free above, nearly level hand if blocked",
+   "tasks": [
+    "PickPlaceToasterToCounter"
+   ],
+   "scene": "Toast stuck out of the toaster; plate nearer the robot; no base drive. A: space above free, pitch 90. B (two kitchens, one with a cabinet above): pitch 90 blocked, pitch 20 from the front.",
+   "key": "Lift fully before moving sideways, release low over the plate, then retreat well clear: success came only 5-11 steps into the move home, not at release or during the rise.",
+   "steps": [
+    {
+     "what": "A: locate the toast top from 12 cm above, grip, lift straight up.",
+     "before": "Pixels: same toast point in both pictures. tz: toast top; grip 2.5 cm below it, lift to 12 cm above.",
+     "code": [
+      "sp = robot.to_world('right', (269, 223), pair=('wrist', (261, 223)))",
+      "m2 = robot.goto((tx, ty, tz - 0.025), pitch=90, yaw=0)",
+      "g = robot.gripper('close')",
+      "m3 = robot.goto((tx, ty, tz + 0.12), pitch=90, yaw=0)"
+     ],
+     "after": "Holding about 2.1 cm width.",
+     "why": "From home the two views disagreed by 30-41 mm, from above by 3 mm."
+    },
+    {
+     "what": "A: carry at lift height, lower, open, rise 15 cm, home.",
+     "before": "px, py: plate centre; pz: plate surface.",
+     "code": [
+      "m2 = robot.goto((px, py, pz + 0.12), pitch=90, yaw=0)",
+      "g = robot.gripper('open')",
+      "h = robot.home()"
+     ],
+     "after": "Success on the way home.",
+     "why": "Toast hangs about 10 cm below the grasp."
+    },
+    {
+     "what": "B: open hand level in front, forward around the toast, close, lift.",
+     "before": "Toast point (0.531, -0.164, 1.165), toaster top z 1.127. Start 13 cm short, end 2 cm short; lift to 12 cm above the toaster.",
+     "code": [
+      "m1 = robot.goto((0.40, -0.155, 1.18), pitch=20, yaw=0, grip='open')",
+      "m2 = robot.goto((0.51, -0.155, 1.18), pitch=20, yaw=0)",
+      "g = robot.gripper('close')",
+      "m3 = robot.goto((0.51, -0.155, 1.25), pitch=20, yaw=0)"
+     ],
+     "after": "Holding 1.9-2.5 cm width.",
+     "why": "At pitch 55 the lift stopped 53 mm short and the toast slipped out."
+    },
+    {
+     "what": "B: carry over the plate, lower with a steep hand, open, rise, home.",
+     "before": "px, py: plate centre; z 1.22 and 1.03: 28 and 9 cm above the plate (5 cm in the other kitchen). p: 75.",
+     "code": [
+      "m_over = robot.goto((px, py, 1.22), pitch=45, yaw=0)",
+      "m_down = robot.goto((px, py, 1.03), pitch=p, yaw=0)",
+      "g_open = robot.gripper('open')",
+      "m_lift = robot.goto(by=(0, 0, 0.12))",
+      "h = robot.home()"
+     ],
+     "after": "Success during homing.",
+     "why": "Pitch 45 was out of reach that low."
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceToasterToCounter: cabinet over the toaster, tilted grasp, base backed up",
+   "tasks": [
+    "PickPlaceToasterToCounter"
+   ],
+   "scene": "Pitch 90 blocked by a cabinet; toast's long side points away from the robot (yaw 0 closes across its thickness). A: toast 5 cm above the rim, pitch 60. B: only 1 cm, pitch 50, narrow gripper.",
+   "key": "Lift as far as the cabinet allows, then back out (A) or level the hand while rising (B). Turn the toast on its side, back the base up to reach low, release. Success came only as the empty hand moved on after a first 10-12 cm retreat.",
+   "steps": [
+    {
+     "what": "A: come down over the toast, close, lift, back out 20 cm.",
+     "before": "Toast x 0.56-0.68, rim z 1.105. Grip near mid-length, 2 cm above the rim.",
+     "code": [
+      "m=robot.goto((0.615,-0.140,1.122),speed=0.12);print(m)",
+      "g=robot.gripper('close');print(g)",
+      "m=robot.goto(by=(0,0,0.09),speed=0.12);print(m)",
+      "m=robot.goto((0.40,-0.14,1.27),pitch=50,yaw=0);print(m)"
+     ],
+     "after": "Toast clear of the toaster.",
+     "why": "Tilting to 45 over the toaster was blocked."
+    },
+    {
+     "what": "B: pinch the front of the top edge, lift slowly.",
+     "before": "Near top corner (0.546, 0.044, 1.121). Points: 2 cm above the top; 2.5 cm past the corner, 1.5 cm below the top.",
+     "code": [
+      "print(robot.goto((0.555,0.042,1.145),pitch=50,yaw=0,grip=0.29))",
+      "m=robot.goto((0.57,0.042,1.107),pitch=50,yaw=0,speed=0.1);print(m)",
+      "g=robot.gripper('close');print(g)",
+      "m=robot.goto(by=(0,0,0.05),speed=0.08);print(m)"
+     ],
+     "after": "Toast up 4 cm, not yet out.",
+     "why": "With grip=0.38 the hand stopped 15 mm too high."
+    },
+    {
+     "what": "B: level the hand while rising, then 4 cm higher and back 16 cm at pitch 20.",
+     "before": "Hand stuck under the cabinet at z 1.158.",
+     "code": [
+      "for z,p in ((1.165,40),(1.18,32),(1.20,24),(1.215,20)):",
+      "    m=robot.goto((0.56,0.043,z),pitch=p,yaw=0,speed=0.12);print(m)"
+     ],
+     "after": "Toast freed.",
+     "why": "At pitch 50 every rise was blocked."
+    },
+    {
+     "what": "Back the base up, turn the toast on its side, lower, open. A: turn first (pitch 41.6, yaw 48, roll 59), drive back 0.15 m, release 7 cm above the plate.",
+     "before": "B: plate top z 0.944, centre x 0.330. ok = (90, 35): roll, pitch. Points: 18 cm above the plate; 4 cm above, 2 cm short of the centre.",
+     "code": [
+      "print(robot.drive(forward=-0.2))",
+      "print(robot.goto((0.26,-0.159,1.12),pitch=ok[1],yaw=0,roll=ok[0]))",
+      "m=robot.goto((0.312,-0.158,0.988),pitch=35,yaw=0,roll=90,speed=0.12);print(m)",
+      "print(robot.gripper(0.6))"
+     ],
+     "after": "Toast released.",
+     "why": "Low poses were out of reach before. Toast sticks out ahead of the fingers, so aim short."
+    },
+    {
+     "what": "Back out, then keep moving away.",
+     "before": "by: 10 cm back, 7 cm up. A: 12 cm back, then 8 cm sideways and 12 cm up.",
+     "code": [
+      "print(robot.goto(by=(-0.10,0,0.07)))",
+      "print(robot.home())"
+     ],
+     "after": "Success 10-18 steps later.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "SlideDishwasherRack: pull the rack out by its front edge",
+   "tasks": [
+    "SlideDishwasherRack"
+   ],
+   "scene": "Front edge along y at x 0.31-0.36, z 0.60-0.72. A: door open, hand down; base centred 0.69 m before the edge. B: door part-way down, rail reachable above it, hand at 45°; base left of the door. C: counter edge overhangs the wire; no drive.",
+   "key": "Grip the edge and pull slowly, straight towards the robot at constant height, base still; success came during the pull. If the grip slips, hook closed fingers behind the wire. B: do not lower the door first (moved 2°, cost 120 steps).",
+   "steps": [
+    {
+     "what": "A: open hand down over the edge, lower, close, pull 35 cm.",
+     "before": "Edge middle (0.309, -0.500, 0.599). Points: 6 cm above; 3 cm below edge height.",
+     "code": [
+      "m2 = robot.goto((0.309, -0.500, 0.66), pitch=90, yaw=90)",
+      "m1 = robot.goto((0.280, -0.500, 0.57), pitch=85, yaw=90)",
+      "g = robot.gripper('close')",
+      "m2 = robot.goto(by=(-0.35, 0, 0), speed=0.15)"
+     ],
+     "after": "Success during the pull.",
+     "why": ""
+    },
+    {
+     "what": "B: go in diagonally, close, pull 23 cm.",
+     "before": "Rail at x 0.31, z 0.645. First point 6 cm nearer and higher.",
+     "code": [
+      "m=robot.goto((.25,-.36,.71),pitch=45,yaw=0,roll=90,grip=0.55);print(m)",
+      "m=robot.goto((.314,-.36,.645),pitch=45,yaw=0,roll=90);print(m)",
+      "g=robot.gripper('close');print(g)",
+      "print(robot.goto((.08,-.36,.65),speed=.2)); print(robot.state())"
+     ],
+     "after": "Success during the pull.",
+     "why": "Roll 90 puts one finger above and behind the rail, the other below and in front."
+    },
+    {
+     "what": "C: pinch the wire, pull in 10 cm stages.",
+     "before": "T: point near the wire's middle; d: forward and 30° down.",
+     "code": [
+      "print(robot.goto(T-d*.12,pitch=30,yaw=0,roll=90,grip=.7))",
+      "m=robot.goto(T+d*.012,speed=.12);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Slipped in stage two, but 8 cm out, clear of the counter edge.",
+     "why": ""
+    },
+    {
+     "what": "C: lift clear with closed fingers, re-measure, hook from behind, pull.",
+     "before": "Wire at x 0.28, z 0.717. Points: 2 cm behind, 5 above; 3 behind, 3 below.",
+     "code": [
+      "print(robot.goto((.298,-.46,.77),pitch=78,yaw=0,roll=0))",
+      "m=robot.goto((.312,-.46,.685),speed=.15);print(m)",
+      "m=robot.goto(by=(-.15,0,0),speed=.15);print(m)"
+     ],
+     "after": "Success 7 steps into the pull.",
+     "why": "A hook does not depend on grip."
+    }
+   ]
+  },
+  {
+   "title": "SlideDishwasherRack: push a partly extended rack in",
+   "tasks": [
+    "SlideDishwasherRack"
+   ],
+   "scene": "Rack front at x 0.20-0.23. D: door half open, 16 cm gap between its top edge and the rack; the base pushes. E: door open; the arm pushes.",
+   "key": "Push with the closed hand at about rim height near mid-width, straight in (+x), until the episode ends; the first push was not enough in either kitchen.",
+   "steps": [
+    {
+     "what": "D: face the rack middle, base 0.73 m behind the gap; closed fingers down into the gap.",
+     "before": "x .115: 8 cm past the door edge; z .85: 19 cm above it; z .635: rim height.",
+     "code": [
+      "print(robot.goto((.11,-.42,.85),pitch=50,yaw=0,roll=0,grip='close'))",
+      "m=robot.goto((.115,-.42,.635),speed=.12);print(m)"
+     ],
+     "after": "Fingers between door and rack.",
+     "why": "At rim height pitch 50 needs the hand 0.66-0.78 m ahead of the base."
+    },
+    {
+     "what": "D: drive forward in short pushes, arm held.",
+     "before": "Rim 9 cm ahead of the hand. f: metres; second loop follows the first.",
+     "code": [
+      "for f in (.12,.08,.06):",
+      "for f in (.04,.04,.04):",
+      "d=robot.drive(forward=f);print(d,robot.state().at)"
+     ],
+     "after": "Success after about 0.31 m.",
+     "why": "The arm cannot hold low pitches close in."
+    },
+    {
+     "what": "E: base back 0.25 m and in front of the rack; push hand-down, back off 9 cm, push deeper tilting to 45 in the same move.",
+     "before": "Rack front x 0.226, rim z 0.560. x 0.16: 7 cm in front; x 0.50: 27 cm past the starting front.",
+     "code": [
+      "m1 = robot.goto((0.16, -0.40, 0.55), pitch=90, yaw=0, roll=0, grip='close')",
+      "m2 = robot.goto((0.45, -0.40, 0.55), pitch=90, yaw=0, roll=0)",
+      "m0 = robot.goto((0.26, -0.40, 0.55), pitch=90, yaw=0, roll=0)",
+      "m = robot.goto((0.50, -0.40, 0.55), pitch=45, yaw=0, roll=0)"
+     ],
+     "after": "First push blocked at x 0.348; success during the tilted push.",
+     "why": "Pitch 90 cannot reach x 0.50; pitch 45 can, but not 0.35, so make no stop there."
+    }
+   ]
+  }
+ ]
+}

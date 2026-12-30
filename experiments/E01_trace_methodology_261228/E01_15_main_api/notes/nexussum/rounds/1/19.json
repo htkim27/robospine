@@ -1,0 +1,107 @@
+{
+ "source_sha256": "9d21b573a6304bb8d6a11438f0e8e84c3395962d83d49870ed16a1d17c0ec442",
+ "source_tokens": 3702,
+ "target": 1851,
+ "tokens": 1441,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.088922,
+ "cards": [
+  {
+   "title": "TurnOnMicrowave: press start with the closed gripper, then back well away",
+   "tasks": [
+    "TurnOnMicrowave"
+   ],
+   "scene": "Five kitchens. The microwave keypad faced the robot (heading 0) at about hand height, ahead and to the right: start button x 0.28 to 0.34, y -0.21 to -0.34, z 1.17 to 1.23 with the base at (0, 0). The start button's place on the keypad differed: bottom left (left of 0 and stop, stop about 8 cm to its right in one kitchen), bottom right, upper-right oval, or just below digit 9. So find it in the pictures each time. In four kitchens the arm reached it without driving; in the one with start below 9 (y -0.206) the base had to back up first (see the other card).",
+   "key": "Push the closed gripper level and straight into the button, aiming 1.5 to 2 cm behind its surface, until contact stops the hand; then pull straight back 16 to 22 cm. In all kitchens the episode was still running after the press and success came only during the retreat (about 15 steps in). In one kitchen a stop at 10 cm back was not enough; moving on towards 22 cm was.",
+   "steps": [
+    {
+     "what": "Measure the start button from two camera views.",
+     "before": "Arm at home, base at (0, 0) heading 0. Pixel pairs: the same button in the right and left pictures; ur is the start button in one kitchen.",
+     "code": [
+      "ur = robot.to_world('right', (318, 254), pair=('left', (450, 230)))"
+     ],
+     "after": "ur at (0.328, -0.311, 1.230). A closer camera check, once the hand is in front of the panel, confirmed the START label in one kitchen and shifted the aim 5 mm sideways in another.",
+     "why": ""
+    },
+    {
+     "what": "Close the gripper and bring it level in front of the button.",
+     "before": "sx, sy, sz: the measured start button. -0.12: 12 cm in front of it (10 to 16 cm worked). pitch, yaw, roll 0: pointing straight at the panel.",
+     "code": [
+      "sx, sy, sz = 0.325, -0.302, 1.167",
+      "m = robot.goto((sx - 0.12, sy, sz), pitch=0, yaw=0, roll=0, grip='close')"
+     ],
+     "after": "Closed hand in front of the button, within about 1 cm of the target.",
+     "why": ""
+    },
+    {
+     "what": "Line up just before the button.",
+     "before": "0.28: 4.5 cm short of the button's x (4 to 5 cm worked); sy, sz: the button's y and z.",
+     "code": [
+      "robot.goto((0.28, sy, sz), pitch=0, yaw=0, roll=0)"
+     ],
+     "after": "Hand about 5 cm from the button, within 5 mm of its y and z.",
+     "why": ""
+    },
+    {
+     "what": "Press slowly, straight in, aiming past the surface.",
+     "before": "0.345: 2 cm beyond the button's x (0.325); speed=0.08: slow press.",
+     "code": [
+      "robot.goto((0.345, sy, sz), pitch=0, yaw=0, roll=0, speed=0.08)"
+     ],
+     "after": "Hand stopped 26 to 28 mm short of the target, and the base was pushed in most kitchens: signs of contact. Episode still running.",
+     "why": "Stopping short is expected here; it shows the hand is blocked by the panel."
+    },
+    {
+     "what": "Pull the hand straight back, far from the panel.",
+     "before": "Closed hand against the button. 0.12: about 20 cm in front of the button's x, same y and z.",
+     "code": [
+      "robot.goto((0.12, sy, sz), pitch=0, yaw=0, roll=0)"
+     ],
+     "after": "Success was reported during this move, before it finished.",
+     "why": "The press alone did not end the episode in any kitchen."
+    }
+   ]
+  },
+  {
+   "title": "TurnOnMicrowave: button too close for a level hand, back the base up first",
+   "tasks": [
+    "TurnOnMicrowave"
+   ],
+   "scene": "START was just below digit 9, at (0.337, -0.206, 1.185). From the starting base, dry runs to 5 and 15 cm in front of it with a level hand were not reachable. Use this way when dry runs fail like that; otherwise press without driving.",
+   "key": "Back the base 0.20 m and pitch the hand 10 degrees near the panel, then press and retreat as in the other card.",
+   "steps": [
+    {
+     "what": "Back the base away from the microwave.",
+     "before": "Base at (0, 0) heading 0. -0.20: metres backward, chosen because dry runs with targets shifted 0.20 m farther away were reachable.",
+     "code": [
+      "d = robot.drive(forward=-0.20)"
+     ],
+     "after": "Base at (-0.208, 0.000), heading 0.",
+     "why": ""
+    },
+    {
+     "what": "Bring the closed gripper 10 cm in front of the button, then align closer with the hand pitched 10 degrees.",
+     "before": "start_est: the button, extrapolated 1.15 key spacings below 9 from digits 3, 6 and 9 triangulated in two views. x 0.28: about 6 cm in front of it; y, z: the button's.",
+     "code": [
+      "m = robot.goto((float(start_est[0] - 0.10), float(start_est[1]), float(start_est[2])), pitch=0, yaw=0, roll=0, grip='close')",
+      "m1 = robot.goto((0.28, -0.206, 1.185), pitch=10, yaw=0, roll=0)"
+     ],
+     "after": "First move ended about 2 cm too low; the second within 7 mm of target.",
+     "why": "At pitch 0 the wrist joint hit its limit and the hand stopped 23 mm off target."
+    },
+    {
+     "what": "Press slowly straight in, then pull straight back.",
+     "before": "x 0.355: about 2 cm beyond the button; x 0.15: about 19 cm in front of it; y, z unchanged.",
+     "code": [
+      "m2 = robot.goto((0.355, -0.206, 1.185), pitch=10, yaw=0, roll=0, speed=0.08)",
+      "m3 = robot.goto((0.15, -0.206, 1.185), pitch=10, yaw=0, roll=0)"
+     ],
+     "after": "Press stopped 35 mm short with the base pushed, no success yet; success came 15 steps into the retreat.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

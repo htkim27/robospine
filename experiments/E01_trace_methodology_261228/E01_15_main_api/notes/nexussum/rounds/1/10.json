@@ -1,0 +1,153 @@
+{
+ "source_sha256": "a9a7f1133b140c7aabbbdd6ccd52eba676ba1d93e7f43cec1ebd43cef8ec1ec6",
+ "source_tokens": 5441,
+ "target": 2720,
+ "tokens": 2452,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.142434,
+ "cards": [
+  {
+   "title": "PickPlaceCounterToCabinet: low, flat object, gripped from above, base never moved",
+   "tasks": [
+    "PickPlaceCounterToCabinet"
+   ],
+   "scene": "Ladle, dish brush, banana or sponge lying on the counter (z about 0.93) within arm's reach; cabinet already open or an open shelf above, shelf surface at z 1.41-1.48. Kitchens differed in the hand pitch used over the shelf: 45 (ladle), 35 (banana), level (brush, sponge). Another object on the shelf (carrot, shrimp) was avoided by choosing a free y.",
+   "key": "Grip from above, rise in front of the shelf while tilting the hand from 90 to 45 or less, go in about 10-14 cm above the shelf, release 3-10 cm above it, then back well out. Success never came at the release, only while the empty hand was withdrawing (about 22-26 steps after opening for ladle, brush and sponge).",
+   "steps": [
+    {
+     "what": "Go above the object pointing down, measure again from there, descend to counter height.",
+     "before": "Hand empty. bx, by, bz: first measured centre; +0.12: 12 cm above it; brush2.on_z: counter height (0.932); yaw -39: re-measured grip yaw.",
+     "code": [
+      "m1 = robot.goto((bx, by, bz + 0.12), pitch=90, yaw=brush.grip_yaw, grip='open')",
+      "brush2 = robot.measure(brush)",
+      "bx, by, _ = brush2.center",
+      "m_down = robot.goto((bx, by, brush2.on_z), pitch=90, yaw=-39)"
+     ],
+     "after": "Open fingers around the object, near the counter.",
+     "why": "The first measurement can be off: the brush centre moved 2.5 cm on re-measuring."
+    },
+    {
+     "what": "If the object slips out in the lift, grasp again lower, with centre and yaw taken from the wrist picture.",
+     "before": "Sponge (1.8 cm thick) slipped from a grasp at z 0.935, yaw 11. x, y: centre of its pixels in the wrist picture; long_yaw: direction of its long axis (34°); 0.922: 4 mm below the counter surface.",
+     "code": [
+      "m2 = robot.goto((x, y, 0.922), pitch=90, yaw=long_yaw)"
+     ],
+     "after": "Hand at z 0.929; this grasp held.",
+     "why": "Centre, yaw and depth all changed, so which one mattered is unknown."
+    },
+    {
+     "what": "Close and lift 12-15 cm.",
+     "before": "Fingers on both sides of the object. 0.12: lift in metres. The banana was closed on with 'light' instead.",
+     "code": [
+      "g = robot.gripper('close')",
+      "m_up = robot.goto(by=(0, 0, 0.12))"
+     ],
+     "after": "Holding. The ladle's 22 cm lift stopped 18 mm short and its handle shifted in the fingers, but it stayed held.",
+     "why": ""
+    },
+    {
+     "what": "Way A, tilted hand: back off in front of the shelf, rise while tilting, go in, lower.",
+     "before": "Ladle held at z 1.15. Shelf z 1.43, front edge x 0.38-0.41. x 0.25: 13-16 cm before the edge; x 0.50: about 10 cm behind it; z 1.55, 1.53, 1.46: 12, 10, 3 cm above the shelf. Last number: pitch.",
+     "code": [
+      "        (\"back\", (0.25, -0.20, 1.15), 90),",
+      "        (\"up\", (0.25, -0.20, 1.55), 45),",
+      "        (\"in\", (0.50, -0.20, 1.53), 45),",
+      "        (\"down\", (0.50, -0.20, 1.46), 45),"
+     ],
+     "after": "Ladle over the shelf. The banana went the same way at pitch 40, then 35, slowly (speed 0.15 in, 0.1 down), and was released 7 cm above the shelf.",
+     "why": "Which pitch is reachable inside decides; test it by dry runs. For the ladle 90 and 70 were out of reach and 45 worked; for the banana (x 0.65, z 1.47) 45 and 60 were out of reach, 0 and 30 worked."
+    },
+    {
+     "what": "Way B, level hand: from in front of the opening go straight in, then lower.",
+     "before": "Brush held, shelf z 1.48. x 0.44: at the opening; x 0.62: release point, 16 cm short of the back corner; z 1.62: 14 cm above the shelf; 1.56: 8 cm. roll 90 for the brush; the sponge used roll 0, entry 10 cm above its shelf.",
+     "code": [
+      "m1 = robot.goto((0.44, -0.20, 1.62), pitch=0, yaw=0, roll=90)",
+      "m2 = robot.goto((0.62, -0.20, 1.62), pitch=0, yaw=0, roll=90)",
+      "m3 = robot.goto((0.62, -0.20, 1.56), pitch=0, yaw=0, roll=90)"
+     ],
+     "after": "Inside without being blocked. Lowering stopped about 2 cm short for brush and sponge; releasing there, 7-10 cm above the shelf, was good enough.",
+     "why": "The brush's entry at 8 cm above the shelf was blocked; 6 cm higher it went through."
+    },
+    {
+     "what": "Open the gripper and back out to the point in front of the shelf.",
+     "before": "Hand over the shelf. x 0.36: in front of the cabinet, 26 cm back; z 1.62: the entry height.",
+     "code": [
+      "g = robot.gripper('open')",
+      "m4 = robot.goto((0.36, -0.20, 1.62), pitch=0, yaw=0, roll=90)"
+     ],
+     "after": "The episode ended in success during this move. With the banana a first retreat of 10 cm back and 8 cm up was not enough; success came 7 steps into a second one (15 cm back, 4 cm up).",
+     "why": "Releasing alone does not end the episode; keep withdrawing."
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceCounterToCabinet: tall upright bottle into a barely higher cabinet opening",
+   "tasks": [
+    "PickPlaceCounterToCabinet"
+   ],
+   "scene": "A 25.5 cm spray bottle stood on the counter (z 0.925). The open cabinet above had an opening only about 27 cm high: shelf top z 1.407, front edge x 0.403, upper lip about z 1.675.",
+   "key": "Grip the bottle from the front, keep it upright and slide it in slowly at an exact hand height (z 1.494), with about 1 cm or less free above and below. Entries at z 1.566 and 1.484 were blocked. Success came after the release, while the hand was backing out.",
+   "steps": [
+    {
+     "what": "Back the base away, in line with the bottle.",
+     "before": "Hand empty, bottle at (0.377, -0.195). x -0.25: about 63 cm short of it; heading 0: facing the counter.",
+     "code": [
+      "print(robot.drive(to=(-0.25,-0.2),heading=0))"
+     ],
+     "after": "Base at (-0.256, -0.205).",
+     "why": "From the start position, low hand poses in front of the bottle were out of reach."
+    },
+    {
+     "what": "Open the hand in front of and above the bottle, move slowly down and forward around it, close, lift 5 cm.",
+     "before": "First pose: 12 cm before the bottle, 14 cm above the counter. Second: 1 cm past its centre, 8 cm above the counter. p = 30.",
+     "code": [
+      "print(robot.goto((0.26,-0.2,1.065),pitch=30,yaw=0,roll=0,grip='open'))",
+      "m=robot.goto((.388,-.197,1.005),pitch=p,yaw=0,roll=0,speed=.12);print(m);break",
+      "g=robot.gripper('close');print(g)",
+      "print(robot.goto(by=(0,0,.05)))"
+     ],
+     "after": "Held at 7.3 cm width, 8 cm above the bottle's base.",
+     "why": "Pitches 0 to 20 were not reachable at grasp height; 30 was."
+    },
+    {
+     "what": "Pull the bottle back, raise it in front of the cabinet, drive the base forward.",
+     "before": "Bottle held just above the counter. First pose: 19 cm back, 5 cm up. Second: 22 cm before the shelf edge, 16 cm above the shelf.",
+     "code": [
+      "for q in [(.2,-.18,1.10),(.18,-.15,1.57)]:",
+      "m=robot.goto(q,pitch=30,yaw=0,roll=0);print(m)",
+      "print(robot.drive(forward=0.22))"
+     ],
+     "after": "The drive was blocked 6 cm early because the hand was too high for the opening; insertion worked from there (base x -0.100).",
+     "why": "Before the drive, poses inside the cabinet were not reachable."
+    },
+    {
+     "what": "Set exact height and pitch before the opening, then slide in by short slow moves.",
+     "before": "Bottle upright before the edge. 1.4935: shelf top 1.407 + 8 cm from bottle base to grasp + under 1 cm clearance. 32.5: pitch 30 plus a correction for a slight lean. servo (defined in the record) repeats a slow goto, adding the remaining error, until within 3 mm and 0.8 deg. x runs from 4 cm before the edge to 12.5 cm behind it.",
+     "code": [
+      "ok=servo(.33,1.4935,32.5);print(ok)",
+      "for x in(.365,.40,.44,.49,.53):",
+      "m=robot.goto((x,-.13,1.494),pitch=32.5,yaw=0,roll=0,speed=.07);print(m)",
+      "if not m.ok or m.blocked: break"
+     ],
+     "after": "Bottle inside, no contact.",
+     "why": "The blocked entry at z 1.484 led to measuring the shelf top again: 1.407, not 1.40."
+    },
+    {
+     "what": "Lower slightly, open, back out along the hand axis, then further.",
+     "before": "Bottle 12.5 cm behind the edge. 1.487: about 1 cm down. c, s_: cosine and sine of 32.5 deg, for a first 3 cm back along the hand axis; the last pose is 15 cm before the edge.",
+     "code": [
+      "print(robot.goto((.528,-.13,1.487),speed=.05))",
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(-.03*c,0,.03*s_),speed=.08))",
+      "print(robot.goto(by=(-.09,0,.02),speed=.12))",
+      "print(robot.goto((.25,-.13,1.53)))"
+     ],
+     "after": "Success came during the last retreat.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}
