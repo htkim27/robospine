@@ -1,0 +1,47 @@
+{
+ "run": "20261230_223258_trace_TurnOnMicrowave_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "Inspection of the right camera view reveals the microwave control panel layout. Keypad arrangement differs significantly from previous episodes, positioning the start command on the bottom-left rather than the bottom-right. Proceeding to crop the relevant image regions for targeted verification.",
+   "text": "",
+   "code": "robot.look('right', crop=(290, 220, 380, 310), zoom=6, grid=True)\nrobot.look('left', crop=(430, 190, 512, 275), zoom=6, grid=True)\nprint(robot.state())\n",
+   "output": "step 0 of 450 (450 left)\narm: grasp point (0.242, -0.005, 1.288) pitch 74 yaw 19 roll 17  gripper open 0.51  (home)\nbase: (-0.000, 0.000) heading 0\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "Comparing coordinates across frames reveals the target button shifts position significantly. The blue dividing line inside the action element moves from approximately (312, 278) to (441, 2) relative to the visual layout, indicating spatial tracking is required to account for movement between states.",
+   "text": "",
+   "code": "S = robot.to_world('right', (312, 278), pair=('left', (441, 252.5)))\nP = robot.to_world('right', (348, 282), pair=('left', (468, 250)))\nprint(\"START:\", S)\nprint(\"STOP: \", P)\nsx, sy, sz = S.at\n# Check reachability for pre-press and press\nfor x_off in (-0.15, -0.05, 0.02):\n    m = robot.goto((sx + x_off, sy, sz), pitch=0, yaw=0, roll=0, dry_run=True)\n    print(f\"x_off={x_off:+.2f}: ok={m.ok}  {m}\")\n",
+   "output": "START: Spot (0.325, -0.302, 1.167) from right (312, 278) on two views (right + left)  rays 0.4 mm apart, 36° between them  (~4.7 mm per pixel)\nSTOP:  Spot (0.330, -0.382, 1.163) from right (348, 282) on two views (right + left)  rays 0.9 mm apart, 34° between them  (~5.1 mm per pixel)\n",
+   "error": "Traceback (cell lines):\n  line 5:  sx, sy, sz = S.at\nAttributeError: 'Spot' object has no attribute 'at'"
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 35,
+   "thinking": "High ray precision of 0.4 mm confirms spatial target data is directly unpackable as coordinate tuples. Evaluating reachability across specific offset paths while planning direct approach vectors with fixed orientation and grip states to execute downstream optical verification.",
+   "text": "",
+   "code": "sx, sy, sz = 0.325, -0.302, 1.167\nfor x_off in (-0.12, -0.04, 0.02):\n    m = robot.goto((sx + x_off, sy, sz), pitch=0, yaw=0, roll=0, dry_run=True)\n    print(f\"x_off={x_off:+.2f}: ok={m.ok}  {m}\")\n\nm = robot.goto((sx - 0.12, sy, sz), pitch=0, yaw=0, roll=0, grip='close')\nprint(m)\nrobot.look('wrist', marks=[('world', (sx, sy, sz), 'START')])\n",
+   "output": "x_off=-0.12: ok=True  Move (dry run): reachable  target (0.205, -0.302, 1.167) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\nx_off=-0.04: ok=True  Move (dry run): reachable  target (0.285, -0.302, 1.167) pitch 0 yaw 0 roll 0\nx_off=+0.02: ok=True  Move (dry run): reachable  target (0.345, -0.302, 1.167) pitch 0 yaw 0 roll 0\nMove: at (0.208, -0.294, 1.162) pitch 1 yaw -1 roll 0  ±10 mm 1°  35 steps  [415 steps left]\n  note: the arm is near a joint limit there\n[picture attached: wrist (marks)]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 35,
+   "to": 88,
+   "thinking": "Initial push trajectory targets the center coordinates directly. Adjusting the approach vector slightly forward at a controlled speed to ensure complete actuation, followed by an immediate retraction phase to clear the workspace perimeter for the success validation check.",
+   "text": "",
+   "code": "sx, sy, sz = 0.325, -0.302, 1.167\nprint(robot.goto((0.28, sy, sz), pitch=0, yaw=0, roll=0))\nprint(robot.goto((0.345, sy, sz), pitch=0, yaw=0, roll=0, speed=0.08))\nprint(robot.goto((0.12, sy, sz), pitch=0, yaw=0, roll=0))\nrobot.look('all', tile=True)\n",
+   "output": "Move: at (0.278, -0.297, 1.164) pitch 0 yaw -1 roll 0  ±6 mm 1°  11 steps  [404 steps left]\nMove: short of target - at (0.318, -0.301, 1.166) pitch 0 yaw 0 roll 0, 27 mm / 0° from (0.345, -0.302, 1.167) pitch 0 yaw 0 roll 0  27 steps  [377 steps left]\n  note: the hand stopped 27 mm and 0 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n  note: the hand ended 2.7 cm from the target, though relative to the base it got within 1.3 cm: the base was pushed during the move (the hand or the arm pressed on something) - look\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

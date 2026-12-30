@@ -1,0 +1,47 @@
+{
+ "run": "20261230_223525_trace_TurnOnMicrowave_s2",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "Keypad details emerge from the right camera view, displaying the bottom-left button as Start, the middle as zero, and the bottom-right as Stop. Initial assumption from the reference record placed Start on the bottom-right, but layout verification confirms the physical labeling differs on this specific model.",
+   "text": "",
+   "code": "robot.look('right', crop=(285, 220, 375, 315), zoom=4, grid=True)\nrobot.look('left', crop=(430, 200, 512, 285), zoom=4, grid=True)\nprint(robot.state())\n",
+   "output": "step 0 of 450 (450 left)\narm: grasp point (0.246, -0.007, 1.315) pitch 70 yaw 5 roll 1  gripper open 0.51  (home)\nbase: (0.000, 0.000) heading -0\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "Coordinates for target markers shift between views due to perspective differences, with the start position partially obscured by a robotic arm in the alternate frame. Triangulating positions for points seven and nine using cross-view feature matching resolves the occlusion gap.",
+   "text": "",
+   "code": "p7 = robot.to_world('right', (309, 277), pair=('left', (450, 250)))\np9 = robot.to_world('right', (343, 281), pair=('left', (476, 246)))\npStop = robot.to_world('right', (340, 290), pair=('left', (474, 256)))\nprint(\"p7:\", p7)\nprint(\"p9:\", p9)\nprint(\"pStop:\", pStop)\n\nstart_xyz = np.array(p7.xyz) + (np.array(pStop.xyz) - np.array(p9.xyz))\nprint(\"Estimated Start xyz:\", start_xyz)\nprint(\"Start pixel in right:\", robot.to_pixel(start_xyz, 'right'))\n\nfor x_off in (-0.15, -0.05, 0.015):\n    pt = (float(start_xyz[0] + x_off), float(start_xyz[1]), float(start_xyz[2]))\n    m = robot.goto(pt, pitch=0, yaw=0, roll=0, dry_run=True)\n    print(f\"x_off={x_off:+.3f}: {m.ok}  {m}\")\n",
+   "output": "p7: Spot (0.290, -0.298, 1.195) from right (309, 277) on two views (right + left)  rays 1.8 mm apart, 37° between them  (~4.4 mm per pixel)\np9: Spot (0.293, -0.370, 1.194) from right (343, 281) on two views (right + left)  rays 5.7 mm apart, 35° between them  (~4.7 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point\npStop: Spot (0.285, -0.366, 1.173) from right (340, 290) on two views (right + left)  rays 1.9 mm apart, 35° between them  (~4.7 mm per pixel)\nEstimated Start xyz: [ 0.2826 -0.2933  1.1738]\nStart pixel in right: (306.2, 286.4)\nx_off=-0.150: True  Move (dry run): reachable  target (0.133, -0.293, 1.174) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\nx_off=-0.050: True  Move (dry run): reachable  target (0.233, -0.293, 1.174) pitch 0 yaw 0 roll 0\nx_off=+0.015: True  Move (dry run): reachable  target (0.298, -0.293, 1.174) pitch 0 yaw 0 roll 0\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 36,
+   "thinking": "Pixel coordinates align directly with the target button location, and reachable workspace coordinates are established without base movement. Initial positioning requires moving the closed gripper slightly in front of the target, followed by multi-camera visual confirmation before executing the press and retraction sequence.",
+   "text": "",
+   "code": "print(robot.goto((0.18, -0.293, 1.174), pitch=0, yaw=0, roll=0, grip='close'))\nrobot.look('wrist', marks=[('world', tuple(start_xyz), 'Start')])\nrobot.look('right', crop=(270, 220, 380, 320), zoom=3, marks=[('world', tuple(start_xyz), 'Start')])\n",
+   "output": "Move: at (0.184, -0.285, 1.170) pitch 1 yaw -1 roll 0  ±10 mm 1°  36 steps  [414 steps left]\n  note: the arm is near a joint limit there\n[picture attached: right (marks, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 36,
+   "to": 93,
+   "thinking": "Visual data from the target image pinpoints the exact alignment coordinates, shifting the lateral position slightly to land precisely between characters. Adjusting the approach vector to lead with a close frontal placement before executing a direct push past the surface threshold at zero speed.",
+   "text": "",
+   "code": "y_target = -0.298\nz_target = 1.174\nprint(robot.goto((0.24, y_target, z_target), pitch=0, yaw=0, roll=0))\nprint(robot.goto((0.305, y_target, z_target), pitch=0, yaw=0, roll=0, speed=0.08))\nprint(robot.goto((0.12, y_target, z_target), pitch=0, yaw=0, roll=0))\nprint(robot.wait(3))\nrobot.look('all', tile=True)\n",
+   "output": "Move: at (0.238, -0.294, 1.171) pitch 0 yaw -1 roll 0  ±5 mm 1°  10 steps  [404 steps left]\nMove: short of target - at (0.278, -0.299, 1.174) pitch 0 yaw 0 roll 0, 27 mm / 0° from (0.305, -0.298, 1.174) pitch 0 yaw 0 roll 0  31 steps  [373 steps left]\n  note: the hand ended 2.7 cm from the target, though relative to the base it got within 1.0 cm: the base was pushed during the move (the hand or the arm pressed on something) - look\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}
