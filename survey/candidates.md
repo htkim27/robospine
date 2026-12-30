@@ -23,6 +23,28 @@
 - **2026-11-25 survey-watch**: 전체 검토 권장 11건 신규 (아래 표), 스크리닝 13건, Context 6건, 미검증 10건 추가. PyRUA-Lean은 미검증(리더보드 엔트리)에서 전체 검토 권장으로 이동
 - **2026-12-28 survey-watch**: 전체 검토 권장 15건 (새 표), 스크리닝 24건, Context 15건, 미검증 12건 추가. HomeBody는 논문 공개로 전체 검토 권장으로 이동. 2AM은 v3에서 메모리 ablation이 생겨 재검토 대상
 - **2026-12-28 추가 (사용자 요청)**: Harness² (전체 검토 권장), Galbot-RUA (스크리닝, 논문 / 코드 공개 대기)
+- **2026-12-30 survey-watch + survey-trend** (trend-monitor pool 첫 전체 훑기): 전체 검토 권장 14건 (새 표), 스크리닝 31건, Context 18건, 미검증 9건 추가
+
+## Candidate: 전체 검토 권장 (2026-12-30 추가, `abs+`)
+
+`survey-watch`와 `survey-trend`를 함께 돌려 찾은 14건이다. 초록과 본문의 비교 / ablation 문단만 읽었으므로 수치는 `survey-triage`의 본문 확인 전까지 인용하지 않는다. 우선순위는 이 표 안의 순서다.
+
+| 우선 | 날짜 | 이름 | 출처 | 제어 모델 | 축 | 측정된 근거 / 메모 |
+|---|---|---|---|---|---|---|
+| 1 | 2026-12-28 | ORA | [2612.45193](https://arxiv.org/abs/2612.45193) | DeepSeek-V4.1-Flash, Qwen 등 오픈 모델 + GPT-6 Astra (비교) | action, percep, cost | **실험 공백 3(두께 × 모델 등급)의 통제 연구**. 태스크 30개 × 2에서 발판을 하나씩 제거: 분할 / 파지 도구는 모델이 코드로 대신하지만 **깊이와 카메라 보정은 대신하지 못한다**. 오픈 모델은 도구 위의 짧은 프로그램이 최선이고, Astra는 어느 인터페이스든 비슷하다. 주 대상이 오픈 모델이라 tier 판단 필요. 우리 소스 10개 인용 |
+| 2 | 2026-12-11 | TERN | [2612.18284](https://arxiv.org/abs/2612.18284) | GPT-6 Astra, GPT-6.1 Sol / Terra, GPT-5.6 Sol (Codex CLI) | action, percep, cost | 내비게이션. **모델과 하네스를 고정하고 인터페이스만 단계별로 확장**: 77 → 88%, 도구 호출 −62%, 입력 토큰 −43%. 픽셀 목표는 SR을 올리지만 SPL은 낮춘다. 최소 조건이 MIP와 같으므로 MIP, ATHENA와 함께 검토 |
+| 3 | 2026-12-03 | 3DWorld-Nav (World as Interface) | [2612.05553](https://arxiv.org/abs/2612.05553) | GPT-6.1 Sol (주), GPT-6.1 Terra, Kimi 3.1 Pro, Qwen3.8-27B | percep, action | 내비게이션. 재구성한 3D 장면을 가상 시점으로 살피고 찍어서 이동. **같은 모델, 1,000회 인터페이스 ablation**: 2D 지도 추가는 효과 거의 없음, 고정 3D 시점 +2.4p, 자유 시점 +1.6p 추가. 세 모델은 이득, **Qwen3.8-27B는 손해** → 결론 2번(보조 도구는 약한 모델에 이득)과 방향이 반대라 확인 필요 |
+| 4 | 2026-12-26 | RUA-RSI | [2612.43061](https://arxiv.org/abs/2612.43061) | Opus 5.5, GPT-6 Astra, Gemini 4 Argon | verify, memory | 첫 프레임으로 만든 시뮬에서 리허설한 뒤 실행. 보류 장면 640개: 한 번 작성 63.3, 실시간 에이전트 67.8, **리허설 79.7**, 이전 태스크로 다듬은 하네스 포함 83.6 (연습 기반). 세 모델 모두 이득. StageCraft / Rehearse, Then Act / RehearseBot보다 표본이 크다 |
+| 5 | 2026-12-28 | ActBridge Agent | [2612.44558](https://arxiv.org/abs/2612.44558) | GPT-6.2 Sol | action, eval | **규칙 준수의 비용을 측정**: 스텝 한도 읽기와 레이아웃 튜닝을 빼고 모션 상수를 다시 재자 같은 시드에서 −22.3점. 위원회 평가 43.48 (34개 태스크 × 50회). 실행 간 표준편차 22.9점(태스크-시드당 2회)과 짝 비교 절차는 **우리 실험 설계에 직접 필요**. 손해였던 변경 목록 공개 |
+| 6 | 2026-12-25 | Uni-MemRSI | [2612.41662](https://arxiv.org/abs/2612.41662) | GPT-6.2 / 6.3 Astra | memory, percep | 태스크 메모리 유무만 바꾼 짝 비교: 5개 태스크 합산 40 → 66% (20 / 50 → 33 / 50), 시간 −9.6–38.7%. 헤드라인 SR 93.15와 분리해서 읽을 것. 같은 태스크 안의 재사용이고 태스크 간 전이는 평가하지 않음 |
+| 7 | 2026-12-27 | Agent2Body | [2612.43096](https://arxiv.org/abs/2612.43096) | GPT-6.3 Astra, GPT-6.1 Terra (Codex), DeepSeek-V4.1-Flash (OpenCode) | action, verify | 휴머노이드 전신 제어를 CLI 명령으로 제공하고, 모션마다 **실제 이동량과 남은 오차를 영수증으로 반환**. 234개 태스크 중 Astra 163, 최고 VLA 129. 처음 보는 태스크에서도 유지 (70.0 / 68.3). 영수증 자체의 ablation은 찾지 못함 |
+| 8 | 2026-12-16 | Self-Evolving Harness for RoboMME | [2612.26742](https://arxiv.org/abs/2612.26742) | GPT-6 Astra + 공식 GroundSG VLA | concur, subpolicy, cost | Astra가 VLA에 **실행 예산과 조기 복귀 감시자**를 지정. RoboMME 97.1% (800회). 위임 vs 매 청크 검토 짝 비교(StopCube 10시드): 완료 시간 −44.3%, 입력 토큰 −60.7%, 성공 9 / 10 vs 10 / 10. 헤드라인 비교는 발표 수치와의 비교. embodied-astra-robomme와 같은 벤치마크 |
+| 9 | 2026-12-24 | ProDigi | [2612.41434](https://arxiv.org/abs/2612.41434) | GPT-6.3 Astra | percep, action, memory | 손재주 조작 120개 태스크 94.2% (채점 수정 후). ablation: **사전 준비 제거 75.8**, 제공 도구 제거 90.8, 관측 이력을 최신만 남기면 −5p. 준비는 태스크를 보기 전에 하는 코드 작성이라 연습 예산 표기 필요 |
+| 10 | 2026-12-22 | TouchICL | [2612.37035](https://arxiv.org/abs/2612.37035) | GPT-6 Astra | percep, concur, exec | 학습 없는 촉각 하네스. 12개 태스크 × 10시드 ablation: 적응형 추론 단위 제거 −8.3p, 스킬 제거 −6.7p. 이상 감지 즉시 정지 68.0 → 74.9. ToaSt, ForceHarness와 함께 접촉 플러그인으로 검토 |
+| 11 | 2026-12-28 | Do We Still Need Grasp Detectors? | [2612.44553](https://arxiv.org/abs/2612.44553) | Opus 5.6, Astra 6.3, Gemini 4 Carbon, Qwen4-Max | percep | `abs`. **파지 검출기 유무를 4개 모델에서 비교**: 약한 모델일수록 제안에서 이득을 보고, 점수를 보여 주면 과신해 첫 후보가 틀렸을 때 손해. 결론 2번(두께 × 모델 등급)의 도구 단위 근거 후보 |
+| 12 | 2026-12-25 | DexHarness | [2612.42300](https://arxiv.org/abs/2612.42300) | GPT-6.3 Astra, GPT-6.2 Astra | memory | 코딩 에이전트가 공통 도구 → 태스크 스킬 순으로 하네스를 작성 (연습 기반). 같은 Astra로 44.7 → 60.7 → 76.3 (15개 태스크), 이전 버전에도 그대로 이득 (19.7 → 42.3). 벤치마크 훈련 장면 사용 |
+| 13 | 2026-12-28 | VLMotion | [2612.44968](https://arxiv.org/abs/2612.44968) | GPT-6.3 Astra (ablation), GPT-6.1 Sol 등 | exec, percep, cost | 같은 에이전트에 끼우는 계획 + 접촉부 확대. 12개 태스크 ablation 58.3 → 68.3, 턴과 토큰도 감소. **손해인 요소도 보고**: 물체 궤적 예측을 덧붙이면 68.3 → 60.0. **원고가 미완성**: 본문에 `[+X.X]` 자리표시자가 남아 있고 RoboDojo 이득이 +2.4p와 +4.3p로 엇갈린다. 새 버전을 기다려 확인 |
+| 14 | 2026-12-03 | ManipISA | [2612.05002](https://arxiv.org/abs/2612.05002) | DeepSeek Flash, GPT-6 Astra | action, verify, cost | 명령어 집합처럼 의미가 정해진 행동 계층 + 도달 검사. RoboDojo DeepSeek Flash SR 32.65, 성공당 $0.46. 신뢰성 장치 / 인지 / 실행 제어 ablation 절이 있으나 **수치는 아직 읽지 않음**. Astra 57.14는 다른 하네스와의 비교 |
 
 ## Candidate: 전체 검토 권장 (2026-12-28 추가, `abs`–`abs+`)
 
@@ -122,6 +144,37 @@ core이면서 하네스 축에 측정된 근거가 있어 보이는 항목이다
 | 2026-12-24 | When Should RUAs Forget? | [2612.41181](https://arxiv.org/abs/2612.41181) | Fast-RUA, CaPtain-4B (학습된 오픈 모델) | memory, verify | `abs+`. transfer. 같은 상태에서 대화 유지 / 삭제: 놓쳤을 때 삭제 +44.3p, 잘 쥐고 있을 때 −42.0p. **물리 상태가 바뀌면 옛 대화를 버린다는 메모리 규칙의 통제 근거 → 격상 후보** |
 | 2026-12-24 | Auriga-Atom | [2612.40608](https://arxiv.org/abs/2612.40608) | Auriga + 학습된 행동 모델 | subpolicy, cost | `abs`. 아카이브된 Auriga의 후속. 16개 태스크 800회 49.5 → 52.3, 토큰 −14.1%. 학습된 하위 정책이라 transfer |
 | 2026-12-27 (등재) | Galbot-RUA | [리더보드](https://robodojo-benchmark.com/leaderboard), [롤아웃 영상](https://robodojo-benchmark.com/leaderboard/rollouts/Galbot_RUA?bench=sim) | 미공개 | 미상 | 논문, 코드 없음 (2026-12-28 검색 기준). 모델, 도구, VLA 사용 여부, 비용 모두 미공개라 축 근거가 없음. RoboDojo 에이전트 트랙 공식 평가 **점수 96.72 / SR 95.65** (34개 태스크, Open 제외)로 1위이고 규칙 위반 표시(`*`) 없음. Gen 93.83, Precision 97.50, Long 92.25, Memory 99.00. 약점: fill_egg_holder 64, pack_objects_into_box 74. Harness²와 같은 회사가 관여하지만 같은 시스템이라는 근거는 없음. **재검토 조건**: 코드 / 설정 또는 기술 보고서 공개 (규칙상 등재 후 3일, 약 2026-12-30) |
+| 2026-11-24 | Skill Envelope (VLAs Execute, Code Recovers) | [2611.32245](https://arxiv.org/abs/2611.32245) | 동결 π0.5 + 코드 | subpolicy, recovery | `abs`. LLM 자율 지휘는 향후 과제라 core 밖. VLA가 쓸고 가는 부피를 재서 이음매 충돌을 예측: 3–4단계 체인 29.7 → 93.8. **이음매 검사 도구**로 설계 참고 |
+| 2026-11-27 | RALLY | [2611.37676](https://arxiv.org/abs/2611.37676) | Sonnet 5.5, Fable 5.2 (정책 코드 작성) | memory, verify | `abs`. 다른 에이전트가 환경 변형을 제안해 코드 정책을 단련. ASPIRE +19.9p 등 기존 하네스에 끼움. 연습 기반이고 코드 정책 개발 쪽 |
+| 2026-12-01 | TouchMem | [2612.01109](https://arxiv.org/abs/2612.01109) | 미확인 (CaP-X 기반) | percep, memory | `abs`. 촉각 기록과 스킬 메모리. 자체 벤치마크 8개 태스크 |
+| 2026-12-02 | ReSOAR | [2612.02952](https://arxiv.org/abs/2612.02952) | 미확인 | concur, safety | `abs`. 계획은 한 번만 세우고 반사와 인터럽트는 코드로 처리. 초록에 수치 없음. 인터럽트 계층은 동시성 설계 참고 |
+| 2026-12-03 | CARE-VLA | [2612.05148](https://arxiv.org/abs/2612.05148) | GPT-5.5 (Codex) + 동결 VLA | memory, subpolicy | `abs+`. 스텝 단위 경험 검색. Harness VLA 발표 수치 대비 +8.1 / +3.6p, 같은 실행 비교는 아님 |
+| 2026-12-04 | Genie Master-Harness | [2612.06958](https://arxiv.org/abs/2612.06958) | 미확인 | concur, memory, subpolicy | `abs`. 벤더(AgiBot 계열로 보임, 확인 필요). 지속 다중 로봇 작업용 프로토콜(EEP). RoboDojo SR 56.42. 정책을 함께 학습 |
+| 2026-12-07 | R²SI | [2612.11024](https://arxiv.org/abs/2612.11024) | GPT-6 Astra | memory, exec | `abs+`. 공유 지침과 도구를 태스크 간에 개정. 56.69 → 70.85 (연습 기반), 개정에서 뺀 8개 태스크 SR 60.00. 헤드라인 비교는 시스템 전체 비교. 시연 / 지침 제거 짝 비교가 있어 메모리 축 보강 때 재검토 |
+| 2026-12-08 | FlashRUA | [2612.13580](https://arxiv.org/abs/2612.13580) | 미확인 (로컬 7B 옵션) | concur, exec, cost | `abs`. 행동 큐 + 2단 정지 감시로 호출 3.6–3.8회 / 성공. 같은 기기의 Fast-RUA 대비 +27.5p. 7B 학습 부분은 범위 밖 |
+| 2026-12-08 | Observation-Guided Coordination (HexaShell + Monitor) | [2612.12633](https://arxiv.org/abs/2612.12633) | GPT-6 Astra + VLA | subpolicy, verify | `abs+`. **아카이브된 HexaShell 기반**. 시각 Monitor로 VLA에서 기하 도구로 넘겨줌. RoboCasa 50개 태스크 66.13 (노트 없음) / 85.60 (스킬). Monitor만 뺀 비교는 찾지 못함 |
+| 2026-12-08 | PreFlight | [2612.12919](https://arxiv.org/abs/2612.12919) | GPT Astra (medium) + 동결 VLA | subpolicy, action | `abs`. 에이전트의 공간 추론을 VLA 샘플링 비용으로 변환. **짝 비교에서 VLA 단독과의 차이가 잡음 범위** (부정 결과) |
+| 2026-12-09 | PRUDENT-Nav | [2612.14496](https://arxiv.org/abs/2612.14496) | 미확인 | verify, memory | `abs`. 도착 검증 실패를 다음 탐색에 반영. ablation 있음. ATHENA의 '검증 이득 없음'과 상충하는지 확인 |
+| 2026-12-10 | BodyHarness | [2612.16041](https://arxiv.org/abs/2612.16041) | 미확인 + 학습된 모션 전문가 | subpolicy, verify | `abs`. transfer. 월드 모델로 모션을 미리 보고 VLM이 수정 |
+| 2026-12-10 | OpenSauce (From My Robot to Yours) | [2612.17072](https://arxiv.org/abs/2612.17072) | 미확인 (코딩 에이전트) | memory, action | `abs`. 플랫폼과 무관한 스킬과 환경 MCP를 분리. sim-to-sim 41.1 → 93.3, 토큰 −29.8–47.7%. 개발 시점 전이라 실행 중 제어자가 아님. **스킬 / 환경 분리는 확장성 설계 참고** |
+| 2026-12-11 | ReCaP | [2612.17848](https://arxiv.org/abs/2612.17848) | Qwen3.8-27B (실행), DeepSeek-V4.1-Flash (작성) | recovery, cost, concur | `abs+`. transfer. 컴파일된 코드 + 무토큰 감시자 + 필요할 때만 LLM 복구. **재개 가능한 단계 계약과 반납 지시를 함께 써야** 80%가 중간 단계로 제어를 돌려준다. 평시 출력 토큰 1 / 11.5. 복구 축 설계 참고 |
+| 2026-12-14 | Bayesian-RUA | [2612.22791](https://arxiv.org/abs/2612.22791) | Fast-RUA (학습된 오픈 모델), PyRUA-Lean 전이 | percep, recovery | `abs`. transfer. 깊이 오차를 확률로 다루는 제어층. **아카이브된 PyRUA-Lean에 학습 없이 끼워 +20.4p**. 보정 오차 대응 플러그인으로 참고 |
+| 2026-12-14 | Emerge-ICL (RUA-ICL) | [2612.22199](https://arxiv.org/abs/2612.22199) | GPT-6 Astra + 동결 VLA | verify, subpolicy, cost | `abs+`. 제안 경로를 영상에 그려 검토한 뒤 실행 길이를 정함. 10개 태스크 69.90 vs 62.60. 미리 보기와 검토를 함께 뺀 변형의 손실이 가장 큼, 호출은 −40.9% |
+| 2026-12-14 | LinkAgent 1.0 | [2612.22771](https://arxiv.org/abs/2612.22771) | 미확인 | concur, memory | `abs`. 다중 사용자 대화와 long-horizon 실행을 병렬 에이전트로 분리. 전체 시스템 비교만 |
+| 2026-12-16 | COHERE | [2612.27471](https://arxiv.org/abs/2612.27471) | 미확인 | concur, memory | `abs`. 실행 / 복원 에이전트 + 비동기 성찰로 실물 5대, 200 로봇-시간 무개입. 통제 비교는 초록에 없음 |
+| 2026-12-18 | Etak | [2612.30218](https://arxiv.org/abs/2612.30218) | 미확인 VLM + VLN 모델 | memory, verify, subpolicy | `abs`. 원본 궤적을 의미 구역으로 연결하는 내비게이션 메모리. 원본 기록 우선이라는 우리 메모리 결론과 같은 방향 |
+| 2026-12-21 | HoloAgent-1 | [2612.35204](https://arxiv.org/abs/2612.35204) | 미확인 + HWM-0 | concur, subpolicy | `abs`. 다중 로봇 지휘. 정책 단독 대비 SR 41.72 → 51.18 (RoboDojo 2,100회). 학습된 하위 정책 중심 |
+| 2026-12-21 | LiveRUA | [2612.34811](https://arxiv.org/abs/2612.34811) | 오픈 9B / 27B 계획자 + LoRA 감시자 | concur, safety | `abs`. transfer (감시자 학습). 20–30 Hz로 말과 교란에 끼어들고 부드럽게 정지. 개입 지연 156.8–229 ms. 중단 후 변수 보존은 설계 참고 |
+| 2026-12-21 | RING-Nav | [2612.34244](https://arxiv.org/abs/2612.34244) | 미확인 | memory | `abs`. 도구 전이 결과를 경험 그래프로 검색하는 내비게이션 하네스. 초록에 수치 없음 |
+| 2026-12-21 | TreeHarness | [2612.34417](https://arxiv.org/abs/2612.34417) | 미확인 + WAM | recovery, subpolicy | `abs`. 실패를 네 층 중 하나로 귀속해 되돌아감. 상태 복원 없이 78.7, 복원하면 90.6 (**복원은 시뮬레이터 특권**) |
+| 2026-12-22 | TempoPlan | [2612.36513](https://arxiv.org/abs/2612.36513) | GPT-6 luna, DeepSeek4.1-Flash (실행) | cost, exec | `abs`. 강한 모델이 만든 프로그램을 첫 성공에서 동결하고 저가 모델이 실행. 실험실 11개 태스크 50.8 / 72.0 |
+| 2026-12-23 | OpenXNav | [2612.39195](https://arxiv.org/abs/2612.39195) | 미확인 | action, percep | `abs`. 실외 16회, 5.27 km. '과한 하네스가 모델을 제약한다'고 주장하나 초록에 통제 비교 없음 |
+| 2026-12-24 | LoopRUA | [2612.40549](https://arxiv.org/abs/2612.40549) | 코딩 에이전트 (미확인) | memory | `abs`. PhyRC 2027 1단계 우승. 사람 감독 아래 단일 태스크 개발 |
+| 2026-12-24 | STARS* | [2612.40330](https://arxiv.org/abs/2612.40330) | GPT-6.2 Astra (감사: Fable 5.2) | memory, percep | `abs`. 실물 메인보드 분해. 연습한 보드 100%, 처음 보는 보드 64.6%, 토큰 −50%. 다른 모델이 정보 누출을 감사하는 절차는 연습 프로토콜에 참고 |
+| 2026-12-25 | ImiAgent | [2612.41945](https://arxiv.org/abs/2612.41945) | GPT-6 Sol | memory, percep | `abs`. 시연의 기하 관계를 옮김. RoboDojo 4개 태스크의 초기 결과 |
+| 2026-12-26 | CRANE | [2612.42946](https://arxiv.org/abs/2612.42946) | 미확인 (본문에서 '동결 VLM'까지만 확인) | action, safety | `abs+`. 손목 카메라 하나, 물체당 시연 1회로 SO-101 실물 120 / 150. **안전 한계를 손으로 끌어 기록한 작업 영역에서 얻는다**. 모델명이 확인되면 재검토 |
+| 2026-12-27 | E5prit | [2612.43366](https://arxiv.org/abs/2612.43366) | GPT-6.3 Astra + 학습된 4D WAM | verify, recovery, cost | `abs+`. 행동 전후를 같은 물리 계약으로 검사하고 위반 때만 LLM 호출 (에피소드의 1.8%). 규칙 기반 4D 상태 추가 54.2 → 78.1, WAM 추가 92.8 (누적식, 6개 태스크). WAM 학습 때문에 transfer지만 **실행 전후 계약은 검증 축에서 재검토 가치가 큼** |
+| 2026-12-29 | RoSTA-0.1 | [2612.46256](https://arxiv.org/abs/2612.46256) | 미확인 (동결 멀티모달 모델) | safety, action | `abs`. 봉합 시뮬에서 12단계 완료 9 / 12, 안전 위반 없는 통과 6 / 12. 완료와 안전을 따로 보고하는 방식이 참고됨 |
 
 ## Candidate: 미검증 (`found`)
 
@@ -175,6 +228,15 @@ core이면서 하네스 축에 측정된 근거가 있어 보이는 항목이다
 | 2026-12 | Obs2Act | [2612.40783](https://arxiv.org/abs/2612.40783) | 도구와 경험의 공진화 |
 | 2026-12 | A Cross-Embodiment Agent for Humanoid Loco-Manipulation | [2612.35138](https://arxiv.org/abs/2612.35138) | GPT-6.3 Astra, 145개 태스크 중 72개 |
 | 2026-12 | MobileRUA | [2612.14377](https://arxiv.org/abs/2612.14377) | GPT-6.2 Sol, BEHAVIOR-1K 42.0% (GroundedRUA의 비교 대상) |
+| 2026-12 | Thinker-RSI | [2612.18668](https://arxiv.org/abs/2612.18668) | S2 / S1 / S0 3계층, 하네스와 정책을 함께 개선 (UBTECH) |
+| 2026-12 | Explicit Intelligence | [2612.26639](https://arxiv.org/abs/2612.26639) | 중첩 상태 차트로 컴파일, 실행 중 LLM 없음 |
+| 2026-12 | ReSET (Smoke Before Fire) | [2612.24820](https://arxiv.org/abs/2612.24820) | VLA 실패 조기 감지 → 에이전트 개입 (학습된 감시자) |
+| 2026-12 | SAGE-PhyRUA | [2612.43622](https://arxiv.org/abs/2612.43622) | 광학 실험 실물, 힘 제어 자기 개선 |
+| 2026-12 | SchemaRUA | [2612.45878](https://arxiv.org/abs/2612.45878) | 보행 스킬 보관과 재사용 |
+| 2026-12 | GrimoDex | [2612.28344](https://arxiv.org/abs/2612.28344) | 양손 12종, 실행 중 LLM 없음 |
+| 2026-12 | GigaEvo-Robotics | [2612.02290](https://arxiv.org/abs/2612.02290) | 컨트롤러 진화, BEHAVIOR-1K 14개 태스크 |
+| 2026-12 | HiPhys-RSI (2026 BEHAVIOR Challenge 우승) | [2612.35965](https://arxiv.org/abs/2612.35965) | 파이프라인과 VLA를 실행 시점에 선택 |
+| 2026-12 | SHINE (Speak, Plan, Switch) | [2612.37610](https://arxiv.org/abs/2612.37610) | 말로 바뀌는 의도, 시간 색인 장면 메모리 + VLA |
 
 ## Context: 벤치마크, 서베이, 정책 내부 메모리
 
@@ -211,8 +273,28 @@ core이면서 하네스 축에 측정된 근거가 있어 보이는 항목이다
 | 2026-11-29 | RoboAgentLab (서베이 + 플랫폼) | [2611.39431](https://arxiv.org/abs/2611.39431) | 우리 소스 19개 인용. **차별화 대상** |
 | 2026-12-21 | Where Thought Meets the World: Anatomy of Embodied Agent Harnesses (서베이) | [2612.33998](https://arxiv.org/abs/2612.33998) | 우리 소스 11개 인용, 하네스 전용 서베이. **가장 가까운 차별화 대상** |
 | 2026-11-29 | Self-Improving Embodied Agents / Agentic Robotics (서베이) | [2611.39809](https://arxiv.org/abs/2611.39809) | 2611.39572와 함께. 우리 소스 14개 / 5개 인용 |
+| 2026-11-24 | ICLWorld | [2611.32649](https://arxiv.org/abs/2611.32649) | `abs`. 규칙을 맥락으로 배우는 능력. 로봇 쪽은 Opus 5.5 27%, Astra 26%. 규칙 질문은 98% 맞히고 수행은 20% |
+| 2026-11-27 | RoboMite | [2611.37041](https://arxiv.org/abs/2611.37041) | `abs`. 앞 태스크 정보가 뒤 태스크에 필요한 17개 묶음. 구조화된 기록이 키프레임만보다 +4.9p |
+| 2026-11-27 | How Much Has Embodied AI Progressed? (메타 분석) | [2611.37509](https://arxiv.org/abs/2611.37509) | `abs`. 정책 44개를 하나의 Elo 척도로. RoboDojo만 아직 포화되지 않음 |
+| 2026-12-01 | Agentic AI for Long-Horizon Robotic Tasks (비교 연구) | [2612.01746](https://arxiv.org/abs/2612.01746) | `abs`. 프레임워크 21개. **성공 판정기의 정확도를 보고한 것은 1개뿐**, 실행기 / 스킬 / 모델을 고정하고 한 축만 바꾸는 프로토콜 제안. **차별화 대상** |
+| 2026-12-02 | What Does the Success Rate Hide? | [2612.02930](https://arxiv.org/abs/2612.02930) | `abs`. 오픈 모델 21개 감사. 평가 파이프라인 버그 17개가 오류가 아닌 그럴듯한 점수로 나타남 |
+| 2026-12-07 | e2RUA | [2612.10501](https://arxiv.org/abs/2612.10501) | `abs`. 태스크 중간에 질문을 섞어 이해와 실행의 격차를 측정 |
+| 2026-12-08 | CaP-Safe | [2612.13899](https://arxiv.org/abs/2612.13899) | `abs`. 안전. 개발 중 / 배포 중 공격으로 안전 점수 −28 / −32% |
+| 2026-12-09 | Robot Daily Exam | [2612.15352](https://arxiv.org/abs/2612.15352) | `abs`. memory. 10일 연속 근무 × 6개 직장. 날짜를 넘는 메모리 유무: GPT-6.2 Astra +2.7p, DeepSeek +13.2p (약한 모델에 더 큼). 사용자 시뮬레이터 판정은 완료를 과대평가 |
+| 2026-12-12 | CurrentDojo | [2612.19531](https://arxiv.org/abs/2612.19531) | `abs`. 실물 18개 태스크 × 8개 모델, 1,000회 이상. 탁상에서는 비슷하고 휴머노이드에서 59점 차이 |
+| 2026-12-16 | COOK-E | [2612.27404](https://arxiv.org/abs/2612.27404) | `abs`. 실시간 사람-로봇 협업. 평균적으로 사람 혼자보다 못함 (지연 포함 복합 원인) |
+| 2026-12-17 | ARC-AGI-3D | [2612.28817](https://arxiv.org/abs/2612.28817) | `abs`. 추상 목표 48개 태스크. 긴급 상황 대응 4 / 240 |
+| 2026-12-19 | Hidden Solver Dependencies | [2612.32182](https://arxiv.org/abs/2612.32182) | `abs`. 재현성. 코드가 같아도 **IK 솔버 설정만 바꾸면 82.8 → 47.5** → 솔버 설정도 하네스 버전에 고정해야 함 |
+| 2026-12-21 | RoboNemesis | [2612.35259](https://arxiv.org/abs/2612.35259) | `abs`. 성공률 100% 프로그램이 깨지는 사례를 능동적으로 찾는 평가 |
+| 2026-12-22 | RoamBench | [2612.36406](https://arxiv.org/abs/2612.36406) | `abs`. 장거리 이동 벤치마크. 공용 하네스로 7개 모델 |
+| 2026-12-26 | Masonry Dojo | [2612.42551](https://arxiv.org/abs/2612.42551) | `abs`. 벽돌 5 mm 정밀도, Opus 5.6 20 / 20 |
+| 2026-12-27 | REGAIN | [2612.43849](https://arxiv.org/abs/2612.43849) | `abs`. recovery. 같은 실패 상태에서 복구 시도. Astra도 750건 중 33.1%만 복구. 복구 정책 전환이 전체 성공을 낮출 수 있음 → 복구 축 평가 설계 참고 |
+| 2026-12-28 | RoboNCAP | [2612.44596](https://arxiv.org/abs/2612.44596) | `abs`. 안전. 자동차 충돌 평가를 옮김. 거리 브레이크로 접촉은 0이 됐지만 **물체를 거친 간접 위험은 남음** (손이 노출된 채 버너 점화 23 / 30) → axis-safety |
+| 2026-12-29 | When Must a Robot Plan Change? | [2612.45801](https://arxiv.org/abs/2612.45801) | `abs`. 안전. 명시적 안전 표와 결정론적 선택 규칙을 더해도 1차 위반 수는 그대로 (텍스트 연구, Luna / GPT-6.2 Sol) → axis-safety |
 
 ## 후보 발굴용 리소스
 
 - [awesome-frontier-models-as-robot-policies](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies)
 - [Awesome-Agentic-Robots](https://github.com/chonghanqin/Awesome-Agentic-Robots)
+- [trend-monitor](https://github.com/htkim27/trend-monitor): 소스 36곳을 매일 모으는 저장소. `survey-trend` 스킬이 읽는다
+- [Awesome-Robot-Use-Agent](https://github.com/kairunwen/Awesome-Robot-Use-Agent): 아직 훑지 않음

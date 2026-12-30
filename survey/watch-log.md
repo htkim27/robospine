@@ -1,5 +1,16 @@
 # Survey watch log
 
+## 2026-12-30
+- modes: refresh, citations, ecosystem, trend
+- refresh: 아카이브 논문의 새 arXiv 버전 없음. 레포 활동(커밋 제목 기준): HexaShell은 RoboColiseum 스킬 노트 수정, PyRUA-Lean은 README만, x-as-policies는 통계 / 캐시 버그 수정, OpenRUA v0.36.0. 아카이브 수치에 영향 없음
+- candidates: 전체 검토 권장 14건 · 스크리닝 31건 · Context 18건 · 미검증 9건
+- ecosystem: 8개 항목, 트렌드 2개 추가. 핵심: 장치 단위 안전 한계의 표준화
+- trend: 첫 전체 훑기. archive 919건 (2026-11-25 이후 로봇 도메인 957건 중 38건은 이미 서베이에 있음) + live 54건 · 양쪽 공통 19건, watch만 77건, trend만 1,031건 · 실패한 소스 없음
+- trend-cursor: 2026-12-28-am
+- 읽은 범위: arXiv 959편의 초록을 받아 **패턴으로 거름** (프런티어 모델 + 하네스 용어 111편, 모델명 없이 하네스 용어만 있는 약 150편은 제목 확인). 초록을 직접 읽은 것은 약 90편, 본문의 비교 / ablation 문단까지 본 것은 21편. **나머지는 읽고 버린 것이 아니라 읽지 않은 것**이다. 후보에 넣지 않은 것 중에는 학습된 오픈 모델 에이전트(RUA-R1, Fast-RUA, AuroRUA, η0 등)가 많다
+- 스크립트: `survey-trend` 스킬 신규 (`trend_pool.py`). `survey_watch.py`는 trend만 돌린 기록을 자기 실행으로 세지 않도록 수정. GitHub 비인증 한도에 걸려 refresh와 awesome 비교는 인증 토큰으로 다시 실행
+- follow-ups: 상위(ORA, TERN, 3DWorld-Nav, RUA-RSI, ActBridge)를 `survey-triage`로. axis-safety에 RoboNCAP, 2612.45801 추가. VLMotion은 원고 미완성이라 새 버전 확인. CRANE은 모델명 확인. Awesome-Robot-Use-Agent 목록은 아직 훑지 않음
+
 ## 2026-12-28
 - modes: refresh, citations, ecosystem
 - refresh: **HexaShell v4 (12-17)**: 헤드라인 교체. RoboDojo 스킬 결과(69.92 → 85.00, Long 54.6 → 82.9)가 빠지고, 스킬 없는 에이전트 트랙 34개 태스크 결과(Astra 74.0, GPT-6.3 Astra 93.2)로 바뀜. 인지 ablation 신규 (기하 / 카메라 제거 67.8 → 41.8, SAM 3만 제거 62.8). `harnesses/2026-10-16_hexashell.md`, `README.md` (표, insight 1 / 4 / 6), `synthesis.md`, `axis-memory.md`에 반영. **RoboProbe v3 (12-10)**: 수치 변화 없음. **2AM v3 (11-30)**: 메모리 ablation 추가 → 재검토 대상. **RoboHarness(Qu) v3 (11-29)**: 사실상 새 논문이지만 Astra 하네스 ablation이 없어 격하 유지. **HomeBody 논문 공개** (2612.36163). Astranomy 논문은 아직 없음. 레포: Embo-Harness 코드 공개 (12-14), HexaShell 1.6, PyRUA-Lean CLI 0.1.0 (비교 스크립트 수정은 입력 파싱 버그라 논문 수치와 무관), OpenRUA v0.33.4 / ICLR 2027 채택. 나머지는 버그 수정과 문서

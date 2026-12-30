@@ -1,6 +1,6 @@
 # HANDOFF — 다음 세션 인계
 
-> 마지막 갱신: 2026-12-28 (survey-watch)
+> 마지막 갱신: 2026-12-30 (survey-watch + survey-trend)
 > 다음 세션은 이 문서와 `CLAUDE.md`를 먼저 읽고 시작한다.
 
 ## 1. 지금 어디까지 왔나
@@ -15,9 +15,9 @@
 | `survey/synthesis.md` | 축별 패턴 9개, RoboDojo 현황표(같은 Astra 기준), 코어 / 플러그인 잠정 표, 실험 공백 7개 |
 | `survey/axis-memory.md` | 메모리 축 설계. M0–M2는 코어, M3–M5는 플러그인 |
 | `survey/design-notes.md` | 근거는 아니지만 설계에 쓸 메커니즘 (축별, 2026-11-25 생성) |
-| `survey/ecosystem.md`, `survey/watch-log.md` | 생태계 신호, `survey-watch` 실행 기록 (2026-11-25 생성) |
+| `survey/ecosystem.md`, `survey/watch-log.md` | 생태계 신호, `survey-watch` / `survey-trend` 실행 기록 (2026-11-25 생성) |
 | `README.md` | Survey Archive 표(Axes 열 포함), Key insights 7개, Open gaps |
-| `.claude/skills/` | `survey-watch`(갱신·발굴), `survey-triage`(격상 판단), **`survey-write`(하네스 파일 작성 형식과 톤)** |
+| `.claude/skills/` | `survey-watch`(갱신·발굴), **`survey-trend`(두 번째 검색 pool, `~/dev/trend-monitor`와 같은 방식. 서베이 갱신 때 둘 다 실행)**, `survey-triage`(격상 판단), **`survey-write`(하네스 파일 작성 형식과 톤)** |
 
 **검증 상태**
 - `full`: ASPIRE, VIA, BATON, K1 (v2), Gamma, MeMoREval, RoboMME, EmbodiedEvo, EBench, RAX, SimplEvo, JustRUA, Reins, PyRUA-Lean, LogLook, Auriga, LEASH, Embo-Harness
@@ -41,6 +41,13 @@
 7. 비용과 지연 시간은 1급 지표다.
 
 ## 4. 다음 할 일 (우선순위 순)
+
+**A′. (2026-12-30 신규) 전체 검토 권장 14건** (`survey/candidates.md` 첫 표). 아래 A와 함께 `survey-triage`로 처리하고, 같은 질문끼리 묶어 읽는다:
+   - **두께 × 모델 등급** (공백 3): **ORA** (2612.45193)를 Robo-Pi, X-Harness와 함께. **3DWorld-Nav** (2612.05553)는 강한 모델이 이득, Qwen3.8-27B가 손해라 결론 2번과 방향이 반대다. 2612.44553(파지 검출기 유무)도 같은 질문
+   - **인터페이스 단계별 ablation**: **TERN** (2612.18284)을 MIP, ATHENA와 함께
+   - **실행 전 리허설**: **RUA-RSI** (2612.43061, 보류 장면 640개)를 스크리닝의 StageCraft / Rehearse, Then Act / RehearseBot과 함께
+   - **실험 설계**: **ActBridge** (2612.44558)는 규칙 준수 비용(−22.3점)과 실행 간 분산을 보고한다. 2612.32182는 IK 솔버 설정만으로 82.8 → 47.5이므로 솔버 설정도 버전 고정 대상인지 확인
+   - 안전 축(2번)에 **RoboNCAP** (2612.44596), **2612.45801** 추가
 
 **A. (2026-12-28 신규, 최우선) 전체 검토 권장 15건** (`survey/candidates.md` 첫 표)을 `survey-triage`로. 먼저 볼 것:
    - **Robo-Pi** (2612.38661), **X-Harness** (2611.34778): 하네스 두께 × 모델 등급 (공백 3)
@@ -75,7 +82,7 @@
 
 ```
 robospine 레포 작업을 이어서 하자. 먼저 CLAUDE.md와 HANDOFF.md를 읽고 현재 상태를 파악해줘.
-그다음 HANDOFF.md "4. 다음 할 일"의 A(전체 검토 권장 신규: Robo-Pi, X-Harness, LongRua-Mech, GroundedRUA, RUIBench)부터 survey-triage 스킬로 진행해줘.
+그다음 HANDOFF.md "4. 다음 할 일"의 A(Robo-Pi, X-Harness, LongRua-Mech, GroundedRUA, RUIBench)와 A′(ORA, TERN, 3DWorld-Nav, RUA-RSI, ActBridge)부터 survey-triage 스킬로 진행해줘.
 격상하면 survey-write 스킬로 harnesses/ 파일을 쓰고 README·synthesis·candidates 갱신까지 해줘.
 끝나면 2번(안전 축 조사, survey/axis-safety.md)으로 넘어가자.
 작업 단위마다 결과를 요약해서 보여주고, 커밋 전에 확인받아줘.
