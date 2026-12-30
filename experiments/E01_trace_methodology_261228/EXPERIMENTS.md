@@ -85,8 +85,8 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | [E01_07 Opus 5.6으로 atomic 태스크의 실행 기록을 모은다](E01_07_opus_collect/EXPERIMENTS.md) | 완료 | 90/90 | none 79/90 |
 | [E01_08 성공한 궤적 하나를 주면 다른 주방의 수도꼭지도 켜는가 (Neon)](E01_08_faucet_neon/EXPERIMENTS.md) | 완료 | 4/4 | trace 2/4 |
 | [E01_09 성공한 궤적 하나를 주면 다른 주방의 수도꼭지도 켜는가 (Opus 5.6)](E01_09_faucet_opus/EXPERIMENTS.md) | 완료 | 5/5 | trace 1/5 |
-| [E01_10 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Neon)](E01_10_faucet_neon_no_report/EXPERIMENTS.md) | 계획 | 0/4 | trace_no_report 0/0 |
-| [E01_11 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Opus 5.6)](E01_11_faucet_opus_no_report/EXPERIMENTS.md) | 계획 | 0/5 | trace_no_report 0/0 |
+| [E01_10 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Neon)](E01_10_faucet_neon_no_report/EXPERIMENTS.md) | 완료 | 4/4 | trace_no_report 0/4 |
+| [E01_11 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Opus 5.6)](E01_11_faucet_opus_no_report/EXPERIMENTS.md) | 완료 | 5/5 | trace_no_report 1/5 |
 <!-- results:end -->
 
 RQ1–RQ3은 E01_05에서 답하고, RQ4는 그 뒤에 추가할 하위 실험에서 다룬다.
@@ -98,6 +98,7 @@ RQ1–RQ3은 E01_05에서 답하고, RQ4는 그 뒤에 추가할 하위 실험�
 - 경험 없는 composite 성공률은 15/40(37.5%)이다 (E01_02, Neon).
 - 경험으로 쓸 atomic 기록은 두 묶음이다. Neon은 90개 중 성공 53개(E01_03), Opus 5.6은 90개 중 성공 79개(E01_07)다. Neon에는 TurnOnMicrowave의 성공 기록이 없고, Opus에는 TurnOnSinkFaucet의 성공 기록이 없다. E01_04에서 어느 묶음을 쓸지는 정하지 않았다.
 - 수도꼭지의 성공 기록 하나를 원본 그대로 주었더니, 경험 없이 실패한 다른 주방 8회 중 3회 성공했다 (E01_08 Neon 2/4, E01_09 Opus 1/4). 그 기록의 마지막 보고는 켜진 이유를 틀리게 적었고, 실제 원인은 코드와 스텝별 상태에만 남아 있었다.
+- 그 기록에서 틀린 마지막 보고만 빼고 다시 돌리자 다른 주방 8회 중 0회 성공했다 (E01_10, E01_11). 횟수가 적어 더 나빠졌다고 할 수는 없지만, 보고를 빼는 것이 해결책은 아니었다. 기록을 준 실행을 모두 합치면 다른 주방 16회 중 3회다.
 - E01_01과 E01_06은 실행 경로를 확인한 시험이고 비교 실험이 아니다.
 
 ## 결론

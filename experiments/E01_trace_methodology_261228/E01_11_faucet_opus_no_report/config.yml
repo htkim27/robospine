@@ -1,5 +1,5 @@
 title: "기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Opus 5.6)"
-status: planned            # planned, running, done (a done experiment cannot be run again)
+status: done               # planned, running, done (a done experiment cannot be run again)
 blocked:                   # what is missing before it can run; `exp run` refuses while this is filled in
 bench: "RoboCasa365 (pretrain50)"
 via: claude                   # agy, claude (claude -p), or api with api_base: https://... (key: ~/.config/hexashell/api-key)
