@@ -12,8 +12,8 @@ tasks: [KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw
 seeds: 20-24
 conditions:                # the first is the baseline of the paired comparison
   A_none: {}               # run first; the others stay blocked until their method is committed
-  B_raw: {blocked: "검색 코드, E01_04 판정"}
-  C_nexussum: {blocked: "요약 코드, E01_04 판정"}
-  D_oracle: {blocked: "짝 표 확정, E01_04 판정"}
-  E_simple: {blocked: "요약 코드, E01_04 판정"}
+  B_raw: {blocked: "notes/raw를 아직 만들지 않았다"}
+  C_nexussum: {blocked: "notes/nexussum을 아직 만들지 않았다"}
+  D_oracle: {blocked: "짝 표 확정"}
+  E_simple: {blocked: "요약 코드"}
 videos: []                 # runs shown in Git; empty: chosen by `exp report`

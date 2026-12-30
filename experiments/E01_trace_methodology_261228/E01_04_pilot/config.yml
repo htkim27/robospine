@@ -1,6 +1,6 @@
 title: "가장 좋은 기록은 도움이 되는가 (파일럿)"
 status: planned            # planned, running, done (a done experiment cannot be run again)
-blocked: "E01_03의 기록, 경험을 넣는 코드, 검색과 요약 코드"
+blocked: "보류: E01_05로 바로 간다 (2026-12-30)"
 bench: "RoboCasa365 (pretrain50)"
 via: agy                   # agy, or api with api_base: https://...
 model: gemini-4-neon
