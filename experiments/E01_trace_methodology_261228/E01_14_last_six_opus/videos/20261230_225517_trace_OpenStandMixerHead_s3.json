@@ -1,0 +1,47 @@
+{
+ "run": "20261230_225517_trace_OpenStandMixerHead_s3",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "",
+   "text": "",
+   "code": "def P(a,p,b,q,n):\n    try: print(n,robot.to_world(a,p,pair=(b,q)))\n    except Exception as e: print(n,e)\nP('left',(280,247),'right',(131,238),'tip knob')\nP('left',(376,320),'right',(230,330),'button')\nP('left',(384,333),'right',(242,350),'knob')\nfor p in [(20,135),(20,380),(420,140),(420,383),(130,383),(280,383)]:\n    print(p,[np.round(robot.to_world('wrist',p,z=z).xyz,3) for z in (1.15,1.2)])\nrobot.look('left',crop=(240,180,420,370),zoom=4)\nrobot.look('right',crop=(110,180,290,370),zoom=4)",
+   "output": "tip knob Spot (0.312, 0.120, 1.236) from left (280, 247) on two views (left + right)  rays 1.6 mm apart, 40° between them  (~3.8 mm per pixel)\nbutton Spot (0.262, -0.121, 1.033) from left (376, 320) on two views (left + right)  rays 5.9 mm apart, 37° between them  (~4.3 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point\nknob Spot (0.258, -0.150, 0.984) from left (384, 333) on two views (left + right)  rays 2.6 mm apart, 35° between them  (~4.6 mm per pixel)\n(20, 135) [array([0.44 , 0.181, 1.15 ]), array([0.406, 0.136, 1.2  ])]\n(20, 380) [array([0.249, 0.144, 1.15 ]), array([0.256, 0.107, 1.2  ])]\n(420, 140) [array([ 0.428, -0.141,  1.15 ]), array([ 0.396, -0.117,  1.2  ])]\n(420, 383) [array([ 0.253, -0.123,  1.15 ]), array([ 0.258, -0.103,  1.2  ])]\n(130, 383) [array([0.249, 0.067, 1.15 ]), array([0.255, 0.046, 1.2  ])]\n(280, 383) [array([ 0.251, -0.033,  1.15 ]), array([ 0.257, -0.033,  1.2  ])]\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 35,
+   "thinking": "I'm working out the head's lower front edge, estimating the bottom tip points at roughly (287, 280) on the left and (134, 271) on the right, and the bowl's front rim at about (318, 310) and (176, 308). Next I'm checking the microwave cabinet's side edge at the left and deciding how to set the hand's rotation.\n\nI'm weighing a roll of 0 against 90 for the hand and checking whether the pitched-up hand would clip the head's front edge. The arm sits about 8 cm back from the tip there, so the clearance is tight. I still need to measure the microwave cabinet's side edge.",
+   "text": "",
+   "code": "P('left',(287.5,280),'right',(134,271),'tip bottom')\nP('left',(318,310),'right',(176,308),'bowl front rim')\nP('left',(277,281),'right',(139,288),'bowl left rim')\nfor p in [(248,260),(248,330),(235,260),(225,330)]: print(p,robot.to_world('left',p))\nfor z in(.93,): print(robot.to_world('left',(249,410),z=z),robot.to_world('right',(75,380),z=z))\nprint(robot.drive(-0.12,0,0))\ny=.075\nfor q in [(.14,y,1.27,35),(.19,y,1.2,35),(.215,y,1.14,35),(.265,y,1.12,30)]:\n    m=robot.goto(q[:3],pitch=q[3],yaw=0,roll=0,dry_run=True);print(m)\nprint(robot.goto((0.14,y,1.27),pitch=35,yaw=0,roll=0,grip='close'))\nrobot.look('left');robot.look('right');robot.look('wrist')",
+   "output": "tip bottom Spot (0.278, 0.108, 1.169) from left (288, 280) on two views (left + right)  rays 2.1 mm apart, 39° between them  (~3.8 mm per pixel)\nbowl front rim Spot (0.290, 0.022, 1.060) from left (318, 310) on two views (left + right)  rays 0.3 mm apart, 37° between them  (~4.2 mm per pixel)\nbowl left rim Spot (0.312, 0.118, 1.118) from left (277, 281) on two views (left + right)  rays 42.8 mm apart, 37° between them  (~4.2 mm per pixel)  ⚠ the rays pass 43 mm apart: the two pixels probably do not show the same point\n(248, 260) Spot left (248, 260): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(248, 330) Spot left (248, 330): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(235, 260) Spot left (235, 260): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(225, 330) Spot left (225, 330): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot (0.135, 0.222, 0.930) from left (249, 410) on plane z 0.930  (~3.0 mm per pixel) Spot (0.134, 0.236, 0.930) from right (75, 380) on plane z 0.930  (~3.9 mm per pixel)\nDrive: base at (-0.125, 0.000) heading 0  16 steps  [434 steps left]\nMove (dry run): reachable  target (0.140, 0.075, 1.270) pitch 35 yaw 0 roll 0\nMove (dry run): reachable  target (0.190, 0.075, 1.200) pitch 35 yaw 0 roll 0\nMove (dry run): reachable  target (0.215, 0.075, 1.140) pitch 35 yaw 0 roll 0\n  note: the arm is near a joi",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 35,
+   "to": 79,
+   "thinking": "Checking the bowl rim and the head geometry: the front of the rim sits near x 0.29 with height around 1.06 to 1.1, so the fingertip at x 0.265 clears it by about a centimetre. The target is (0.275, 0.08, 1.128) at a pitch of 30. The wrist looks fine, since the fingertips land near y 0.075 and the head tip near 0.11, but I still need to check the hand's joint limits.",
+   "text": "",
+   "code": "for q in [((.19,.08,1.2),35),((.22,.08,1.145),35),((.275,.08,1.125),30)]:\n    m=robot.goto(q[0],pitch=q[1],yaw=0,roll=0,speed=.15);print(m)\nrobot.look('all',tile=True);robot.look('wrist')\nfor a in (30,60,80): print(robot.arc((.275,-.13,1.16),a,axis='x',dry_run=True))",
+   "output": "Move: at (0.188, 0.079, 1.200) pitch 35 yaw 0 roll 0  ±3 mm 0°  16 steps  [399 steps left]\nMove: at (0.218, 0.080, 1.146) pitch 35 yaw 0 roll 0  ±2 mm 0°  14 steps  [385 steps left]\n  note: the arm is near a joint limit there\nMove: at (0.272, 0.079, 1.123) pitch 29 yaw 0 roll 0  ±4 mm 1°  14 steps  [371 steps left]\n  note: the arm is near a joint limit there\nMove (dry run): reachable  target (0.272, 0.070, 1.233) pitch 25 yaw 16 roll 34\nMove (dry run): reachable  target (0.272, 0.006, 1.323) pitch 14 yaw 26 roll 63\nMove (dry run): reachable  target (0.272, -0.058, 1.360) pitch 5 yaw 29 roll 81\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 79,
+   "to": 245,
+   "thinking": "I'm checking whether the edge sits at x, since the bottom looks rounded and I want it a bit deeper. I also need to see whether the fingers rise above the bowl's interior at the rim. Moving the attachment 2cm further forward at y 0.08 looks right, with the fingers about ±1cm around it. Then I'll set x to 0.295 at z 1.13.",
+   "text": "",
+   "code": "print(robot.goto((.297,.085,1.127),pitch=27,speed=.15))\nr=robot.push_arc((.29,-.13,1.16),80,axis='x');print(r)\nprint(robot.state())\nrobot.look('all',tile=True)",
+   "output": "Move: at (0.291, 0.085, 1.121) pitch 27 yaw 0 roll 0  ±8 mm 0°  9 steps  [362 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "run": "20261230_225145_trace_TurnOnSinkFaucet_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "",
+   "text": "",
+   "code": "robot.look('right',crop=(270,160,350,270),zoom=6,grid=True)\nrobot.look('wrist',crop=(380,0,512,100),zoom=5,grid=True)\nrobot.look('left',crop=(270,180,400,280),zoom=5,grid=True)",
+   "output": "[picture attached: left (grid, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 26,
+   "thinking": "I'm trying to pin down where the faucet's lever sits in the right image, checking a few candidate coordinates and whether the bright area behind the sink is a reflection or something seen through a window.\n\nThe mirror explains the image: the faucet hub and its lever show up again as a reflection, so the wall is reflective and the lever runs from about y 238 up to 222. The record's successful grasp pushed the lever outward, so I'm guessing the tilt is outward too, which means pushing it toward -y. The gap between the lever and the faucet column is narrow, so I'm considering approaching from the front with a pitch near 20 degrees and yaw 0, fingers closing along y so one finger sits between lever and column, then moving in -y with the gripper closed.\n\nI'm working through the hand's geometry around the spout: the spout sits above the lever's column, and the lever is about 4 cm further in -y. With roll 0 the hand's 20 cm width would hit the spout, so I'm looking at roll 90 instead, which turns the hand's width vertical and lets the closed fingers pass between column and lever. I'm also weighing a top-down approach at pitch 90 and yaw 90, but I still need to measure the finger clearance and the window wall behind before settling on one.",
+   "text": "",
+   "code": "print(robot.drive(to=(0.05,-0.30),heading=0))\nfor p in [(0.85,-0.13,1.0),(0.85,-0.2,1.0)]: print(robot.to_pixel(p,'left'),robot.to_pixel(p,'right'))\nrobot.look('all',tile=True)\nrobot.look('left',crop=(200,140,340,280),zoom=5,grid=True)\nrobot.look('right',crop=(150,130,290,270),zoom=5,grid=True)",
+   "output": "Drive: base at (0.051, -0.307) heading 0  26 steps  [574 steps left]\n(225.1, 234.8) (186.6, 225.9)\n(245.4, 233.0) (205.6, 227.6)\n[picture attached: right (grid, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 26,
+   "to": 26,
+   "thinking": "I'm noting the lever's base and top coordinates on both sides, where the right-hand lever's top is a bit uncertain because a reflection overlaps it. Next I'll triangulate the column positions from those points.",
+   "text": "",
+   "code": "for n,a,b in [('leverbase',(282.5,238),(227,238)),('levermid',(282.8,222),(226.7,222)),('redot',(284,240.5),(227,240.5)),('spouttip',(283,219),(190,219)),('hubR',(286,248),(231,248)),('colR base',(271,262),(217,262)),('spout topfront',(270,176),(200,174)),('reflhub',(274,221),(235,222))]:\n    print(n,robot.to_world('left',a,pair=('right',b)))\nfor x in (.8,.84,.88):\n  for z in (1.0,1.05,1.08): print(x,z,robot.to_pixel((x,-.33,z),'left'),robot.to_pixel((x,-.33,z),'right'))\nfor q in [(0.85,-0.335,1.05),(0.85,-0.335,1.03),(0.85,-0.42,1.02),(0.80,-0.335,1.05)]:\n  for a in [(0,20,-90),(-20,20,-90),(0,20,90),(20,20,90),(20,35,90),(0,35,90),(0,60,90),(90,60,0),(90,20,0),(90,90,0),(75,20,0)]:\n    print(q,a,robot.goto(q,yaw=a[0],pitch=a[1],roll=a[2],dry_run=True).ok,end=' ')\n  print()",
+   "output": "leverbase Spot (0.753, -0.305, 1.025) from left (282, 238) on two views (left + right)  rays 0.5 mm apart, 28° between them  (~6.9 mm per pixel)\nlevermid Spot (0.759, -0.305, 1.080) from left (283, 222) on two views (left + right)  rays 0.4 mm apart, 28° between them  (~6.8 mm per pixel)\nredot Spot (0.742, -0.307, 1.021) from left (284, 240) on two views (left + right)  rays 0.0 mm apart, 28° between them  (~6.9 mm per pixel)\nspouttip Spot (0.578, -0.254, 1.185) from left (283, 219) on two views (left + right)  rays 8.9 mm apart, 33° between them  (~5.1 mm per pixel)  ⚠ the rays pass 9 mm apart: the two pixels probably do not show the same point\nhubR Spot (0.749, -0.317, 0.989) from left (286, 248) on two views (left + right)  rays 1.9 mm apart, 28° between them  (~7.1 mm per pixel)\ncolR base Spot (0.745, -0.268, 0.936) from left (271, 262) on two views (left + right)  rays 7.9 mm apart, 27° between them  (~7.4 mm per pixel)  ⚠ the rays pass 8 mm apart: the two pixels probably do not show the same point\nspout topfront Spot (0.711, -0.246, 1.259) from left (270, 176) on two views (left + right)  rays 2.2 mm apart, 31° between them  (~5.8 mm per pixel)\nreflhub Spot (0.866, -0.304, 1.026) from left (274, 221) on two views (left + right)  rays 4.0 mm apart, 26° between them  (~7.9 mm per pixel)\n0.8 1.0 (285.9, 236.8) (238.3, 238.1)\n0.8 1.05 (286.7, 223.8) (237.8, 225.0)\n0.8 1.08 (287.2, 215.7) (237.4, 216.9)\n0.84 1.0 (282.9, 231.1) (241.0, 232.3)\n0.84 1.05 (283.6, 218.2) (240.6, 219.4)\n0.84 1.08 (284.1, 210.3) (240.3, 211.4)\n0.88 1.0 (280.1, 225.6) (243.6, 226.8)\n0.88 1.05 (280.7, 213.0) (243.2, 214.0)\n0.88 1.08 (281.1, 205.1) (243.0, 206.2)\n(0.85, -0.335, 1.05) (0, 20, -90) True (0.85, -0.335, 1.05) (-20, 20, -90) True (0.85, -0.335, 1.05) (0, 20, 90) True (0.85, -0.335, 1.05) (20, 20, 90) True (0.85, -0.335, 1.05) (20, 35, 90) True (0.85, -0.335, 1.05) (0, 35, 90) True (0.85, -0.335, 1.05) (0, 60, 90) True (0.85, -0.335, 1.05) (90, 60, 0) False (0.85, -0.335, 1.05) (9",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 26,
+   "to": 26,
+   "thinking": "I'm pinning down the lever's coordinates: x at 0.755, y at -0.305, with its z running from about 1.025 up to 1.095, though I still need to work out where it passes behind the spout on the left. On the right view the lever's top sits near pixel row 216, which puts it at roughly z 1.10. I'm also checking the column's right edge against the lever, where the gap in pixels is still unresolved.\n\nI'm checking the gap between the column and the lever, which comes to about 3.5 cm, so a 2 cm finger width fits. Next I'm looking at an approach from the front with a 20° pitch and a yaw of around 25°, so the fingertip can come in diagonally past the lever.\n\nI'm planning the approach: a 10 cm pull-back, then a push of about 9 cm in -y while lowering slightly, since the lever tilts around its pivot and needs roughly a 3–4 cm tip shift. I still need to check which roll sign stays clear of the joint limit, and I'll move to the pre-pose at the start.",
+   "text": "",
+   "code": "print(robot.to_world('left',(288,219),z=1.13), robot.to_pixel((0.6,-0.26,1.13),'left'))\nP=np.array([0.76,-0.284,1.065]);best=None\nfor r in (90,-90):\n  for y in (25,15):\n    d=np.array([math.cos(math.radians(y))*math.cos(math.radians(20)),math.sin(math.radians(y))*math.cos(math.radians(20)),-math.sin(math.radians(20))])\n    for q in (P-0.12*d,P,P+[0,-0.1,-0.02]):\n        print(r,y,np.round(q,3),robot.goto(tuple(q),pitch=20,yaw=y,roll=r,dry_run=True))",
+   "output": "Spot (0.686, -0.299, 1.130) from left (288, 219) on plane z 1.130  (~6.5 mm per pixel) (282.5, 234.1)\n90 25 [ 0.658 -0.332  1.106] Move (dry run): reachable  target (0.658, -0.332, 1.106) pitch 20 yaw 25 roll 90\n90 25 [ 0.76  -0.284  1.065] Move (dry run): reachable  target (0.760, -0.284, 1.065) pitch 20 yaw 25 roll 90\n90 25 [ 0.76  -0.384  1.045] Move (dry run): reachable  target (0.760, -0.384, 1.045) pitch 20 yaw 25 roll 90\n90 15 [ 0.651 -0.313  1.106] Move (dry run): reachable  target (0.651, -0.313, 1.106) pitch 20 yaw 15 roll 90\n90 15 [ 0.76  -0.284  1.065] Move (dry run): reachable  target (0.760, -0.284, 1.065) pitch 20 yaw 15 roll 90\n90 15 [ 0.76  -0.384  1.045] Move (dry run): reachable  target (0.760, -0.384, 1.045) pitch 20 yaw 15 roll 90\n-90 25 [ 0.658 -0.332  1.106] Move (dry run): reachable  target (0.658, -0.332, 1.106) pitch 20 yaw 25 roll -90\n-90 25 [ 0.76  -0.284  1.065] Move (dry run): reachable  target (0.760, -0.284, 1.065) pitch 20 yaw 25 roll -90\n-90 25 [ 0.76  -0.384  1.045] Move (dry run): reachable  target (0.760, -0.384, 1.045) pitch 20 yaw 25 roll -90\n-90 15 [ 0.651 -0.313  1.106] Move (dry run): NOT reachable: the hand gets within 1.0 cm and 3 deg of it with the base where it is  target (0.651, -0.313, 1.106) pitch 20 yaw 15 roll -90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n-90 15 [ 0.76  -0.284  1.065] Move (dry run): reachable  target (0.760, -0.284, 1.065) pitch 20 yaw 15 roll -90\n  note: the arm is near a joint limit there\n-90 15 [ 0.76  -0.384  1.045] Move (dry run): reachable  target (0.760, -0.384, 1.045) pitch 20 yaw 15 roll -90\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 26,
+   "to": 82,
+   "thinking": "I'm checking the spout's right edge against the tip position near x 0.62, estimating its height at roughly y -0.28. Then I'm looking at the hand's palm, which starts about 10 cm behind the grasp point, and its vertical range around y -0.29 to -0.33. It's a marginal fit, so I'll look at the top edge at z 1.2 next.\n\nI'm settling on a spout-edge offset of about y -0.265 and a palm clearance near x 0.70, so I'll take yaw 30 with roll 90 and move to the pre-pose a bit farther out first.",
+   "text": "",
+   "code": "y=30;A=dict(pitch=20,yaw=y,roll=90)\nd=np.array([math.cos(math.radians(y))*math.cos(math.radians(20)),math.sin(math.radians(y))*math.cos(math.radians(20)),-math.sin(math.radians(20))])\nq=P-0.13*d\nprint(robot.goto(tuple(q+[-0.1,-0.06,0.06]),grip='close',**A))\nprint(robot.goto(tuple(q),**A))\nrobot.look('all',tile=True)\nrobot.look('left',crop=(200,140,340,280),zoom=5,grid=True)\nrobot.look('right',crop=(150,130,290,270),zoom=5,grid=True)\nfor n,p in(('P',P),('lev',(0.755,-0.305,1.06))): print(n,[robot.to_pixel(tuple(p),c) for c in('left','right','wrist')])",
+   "output": "Move: at (0.551, -0.400, 1.162) pitch 20 yaw 30 roll 89  ±10 mm 1°  40 steps  [534 steps left]\nMove: at (0.649, -0.346, 1.109) pitch 20 yaw 30 roll 90  ±6 mm 0°  16 steps  [518 steps left]\nP [(276.7, 226.7), (221.3, 225.5), (252.8, 325.7)]\nlev [(283.4, 228.2), (227.3, 228.2), (267.4, 305.8)]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 82,
+   "to": 134,
+   "thinking": "I've got the wrist view lined up: the image is rotated, so up in the world is left in the image. The lever runs from about (325, 303) to (232, 308) in wrist coordinates, and the predicted lever position at (267, 306) checks out against that. The point at (253, 326) sits between the lever and the column's upper edge, so the gap centre should be around y≈325.\n\nWrapping up the wrist-view check: the gap centre lands around y≈325, so I'm settling on that as the target.\n\nI'm sliding my closed fingers into the roughly 3.5 cm gap beside the faucet column, then pushing the lever outward, since that earlier record suggests that direction turns the water on.",
+   "text": "",
+   "code": "m=robot.goto(tuple(P),speed=0.15,**A);print(m)\nif m.ok:\n    print(robot.goto(by=(0,-0.06,-0.01),speed=0.15,**A))\n    print(robot.goto(by=(0,-0.04,-0.015),speed=0.15,**A))\nrobot.look('all',tile=True)\nrobot.look('left',crop=(200,140,340,280),zoom=5,grid=True)",
+   "output": "Move: at (0.755, -0.288, 1.065) pitch 20 yaw 30 roll 90  ±6 mm 0°  23 steps  [495 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

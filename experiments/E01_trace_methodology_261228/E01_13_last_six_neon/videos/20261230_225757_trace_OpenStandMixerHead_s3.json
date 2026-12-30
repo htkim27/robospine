@@ -1,0 +1,77 @@
+{
+ "run": "20261230_225757_trace_OpenStandMixerHead_s3",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "Initial hypothesis placed the stand mixer differently, but visual evidence confirms its head runs along the y-axis with the hinge on the right and free tip on the left. The distinct dark grey head, silver bowl, and front-left black knob match the orientation parameters of the reference record, while spatial surroundings like the adjacent cabinetry dictate safe clearance boundaries.",
+   "text": "",
+   "code": "print(robot.state())\nfor w in ['stand mixer', 'stand mixer head', 'mixer bowl']:\n    try:\n        print(robot.measure(w))\n    except Exception as e:\n        print(w, e)\nrobot.look('left', crop=(240, 200, 420, 380), zoom=3, grid=True)\nrobot.look('right', crop=(100, 200, 280, 380), zoom=3, grid=True)\n",
+   "output": "step 0 of 450 (450 left)\narm: grasp point (0.254, -0.024, 1.277) pitch 76 yaw 14 roll 13  gripper open 0.51  (home)\nbase: (0.000, 0.000) heading -0\nThing#1 'stand mixer'  center (0.275, -0.018, 0.988)  top 1.048  size 0.240×0.030×0.120  grip_yaw 86°  on z 0.928  2 views (left, right)\n  note: other 'stand mixer' seen: at (0.27, -0.01, 1.00) score 0.54\n  note: its depth readings span only 32% of its outline across (right): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=\nThing#2 'stand mixer head'  center (0.275, -0.025, 0.989)  top 1.049  size 0.232×0.032×0.120  grip_yaw 86°  on z 0.928  1 view (right)\n  note: its depth readings span only 32% of its outline across (right): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=\n  note: seen by right only: its far side is hidden, so the centre may lie up to half its depth toward that camera\nThing#3 'mixer bowl'  center (0.278, 0.035, 1.022)  top 1.050  size 0.133×0.029×0.055  grip_yaw 88°  on z 0.995  2 views (left, right)\n[picture attached: right (grid, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "Triangulating key points on the dark-grey stand mixer head using the zoomed grid references. The front-left lower corner where the silver rim meets the bottom edge maps to approximately `(295, 275)` in the left perspective, aligning with the base of the silver ring and the start of the dark grey panel edge.",
+   "text": "",
+   "code": "def P(a, p, b, q, n):\n    try:\n        print(n, robot.to_world(a, p, pair=(b, q)))\n    except Exception as e:\n        print(n, e)\n\nP('left', (295, 275), 'right', (134, 270), 'head_fl_low')\nP('left', (298, 272), 'right', (135, 266), 'head_panel_fl')\nP('left', (353, 276), 'right', (212, 275), 'neck_junction')\nP('left', (376, 319), 'right', (229, 332), 'lever')\nP('left', (278, 248), 'right', (129, 236), 'front_knob')\n",
+   "output": "head_fl_low Spot (0.261, 0.096, 1.188) from left (295, 275) on two views (left + right)  rays 8.9 mm apart, 40° between them  (~3.6 mm per pixel)  ⚠ the rays pass 9 mm apart: the two pixels probably do not show the same point\nhead_panel_fl Spot (0.258, 0.091, 1.200) from left (298, 272) on two views (left + right)  rays 5.4 mm apart, 41° between them  (~3.6 mm per pixel)  ⚠ the rays pass 5 mm apart: the two pixels probably do not show the same point\nneck_junction Spot (0.316, -0.067, 1.142) from left (353, 276) on two views (left + right)  rays 16.6 mm apart, 38° between them  (~4.0 mm per pixel)  ⚠ the rays pass 17 mm apart: the two pixels probably do not show the same point\nlever Spot (0.258, -0.120, 1.035) from left (376, 319) on two views (left + right)  rays 1.4 mm apart, 37° between them  (~4.3 mm per pixel)\nfront_knob Spot (0.312, 0.125, 1.238) from left (278, 248) on two views (left + right)  rays 4.4 mm apart, 40° between them  (~3.8 mm per pixel)\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 47,
+   "thinking": "Ray intersection metrics confirm high density, with ray spacing narrowing down to 1.4 mm on the neck lever. Spatial coordinates consistently place the mixer's front face around $x \\approx 0.26$, aligning the structural geometry across multiple component probes.",
+   "text": "",
+   "code": "print(robot.drive(-0.12, 0, 0))\nprint(robot.goto((0.15, 0.09, 1.27), pitch=35, yaw=0, roll=0, grip='close'))\nprint(robot.goto((0.20, 0.09, 1.20), pitch=35))\nrobot.look('all', tile=True)\nrobot.look('wrist', marks=[('world', (0.27, 0.09, 1.16), 't1'), ('world', (0.27, 0.09, 1.14), 't2')])\n",
+   "output": "Drive: base at (-0.125, 0.000) heading 0  16 steps  [434 steps left]\nMove: at (0.149, 0.084, 1.263) pitch 37 yaw 0 roll 0  ±9 mm 2°  19 steps  [415 steps left]\nMove: at (0.197, 0.089, 1.200) pitch 35 yaw 0 roll 0  ±4 mm 0°  12 steps  [403 steps left]\n[picture attached: wrist (marks)]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 47,
+   "to": 158,
+   "thinking": "Visual inspection of the target image reveals a clear clearance path directly beneath the front lower edge of the stand mixer head, safely away from the whisk and bowl rim. Initial approach vectors point to positioning below the edge before executing a controlled arc rotation around the hinge axis to verify reachability.",
+   "text": "",
+   "code": "print(robot.goto((0.225, 0.09, 1.165), pitch=35))\nm = robot.goto((0.275, 0.09, 1.155), pitch=30, speed=0.12)\nprint(m)\nif m.ok:\n    print(robot.push_arc((0.28, -0.10, 1.18), 80, axis='x'))\nprint(robot.state())\nrobot.look('all', tile=True)\n",
+   "output": "Move: at (0.223, 0.090, 1.166) pitch 35 yaw 0 roll 0  ±3 mm 0°  9 steps  [394 steps left]\nMove: at (0.258, 0.091, 1.159) pitch 30 yaw 0 roll 0  ±17 mm 0°  22 steps  [372 steps left]\nPush: the hand went 44 of 80 deg around the hinge (the hand slid off) - at (0.247, 0.021, 1.234) pitch 32 yaw 25 roll 41  80 steps  [292 steps left]\n  note: after 44 deg the hand came 4 cm farther from the hinge, as a hand that slid off the part (or touched nothing) does (on the part it keeps its distance): look where the hand is and whether the part turned\n  note: the hand's track turns about a line 15 cm from the center given\nstep 158 of 450 (292 left)\narm: grasp point (0.247, 0.021, 1.234) pitch 32 yaw 25 roll 41  gripper closing (1.3 cm)  (14 cm / 48° from home)\nbase: (-0.134, 0.003) heading 1\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 158,
+   "to": 261,
+   "thinking": "Initial attempt opened the lid only partially before the fingers slipped. Visual inspection of the wrist perspective reveals the grasp point sat mere centimeters short on the forward axis. Shifting the approach position deeper underneath the front edge by three centimeters ensures secure mechanical engagement prior to executing the rotational push arc.",
+   "text": "",
+   "code": "print(robot.goto((0.285, 0.05, 1.22), pitch=20, yaw=0, roll=0, speed=0.15))\nprint(robot.push_arc((0.28, -0.10, 1.18), 60, axis='x'))\nprint(robot.state())\nrobot.look('all', tile=True)\n",
+   "output": "Move: BLOCKED - at (0.247, 0.021, 1.267) pitch 47 yaw 28 roll 34, 67 mm / 40° from (0.285, 0.050, 1.220) pitch 20 yaw 0 roll 0  11 steps  [281 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\nPush: the hand went 0 of 60 deg around the hinge (touched nothing) - at (0.246, -0.047, 1.371) pitch 47 yaw 28 roll 34  92 steps  [189 steps left]\n  note: the hand went 12 cm along the push without meeting anything: look where the part is, and start nearer it\nstep 261 of 450 (189 left)\narm: grasp point (0.246, -0.047, 1.371) pitch 47 yaw 28 roll 34  gripper closing (0.1 cm)  (16 cm / 31° from home)\nbase: (-0.134, 0.002) heading 1\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 261,
+   "to": 434,
+   "thinking": "Target altitude of `1.155` triggered an upper-finger collision against the front edge of the head. Adjusting height downward to `1.14` based on prior visual evidence to safely clear the obstacle during approach.",
+   "text": "",
+   "code": "print(robot.goto((0.18, 0.09, 1.18), pitch=30, yaw=0, roll=0))\nm = robot.goto((0.285, 0.09, 1.14), pitch=30, yaw=0, roll=0, speed=0.15)\nprint(m)\nif m.at[0] >= 0.268:\n    print(robot.push_arc((0.28, -0.09, 1.16), 80, axis='x'))\nprint(robot.state())\nrobot.look('all', tile=True)\n",
+   "output": "Move: at (0.182, 0.084, 1.177) pitch 29 yaw 1 roll 1  ±7 mm 1°  25 steps  [164 steps left]\n  note: the arm is near a joint limit there\nMove: at (0.281, 0.088, 1.135) pitch 29 yaw 0 roll 0  ±7 mm 1°  20 steps  [144 steps left]\nPush: the hand went 53 of 80 deg around the hinge (the hand slid off) - at (0.273, -0.086, 1.321) pitch 20 yaw 22 roll 50  128 steps  [16 steps left]\n  note: after 53 deg the hand came 3 cm farther from the hinge, as a hand that slid off the part (or touched nothing) does (on the part it keeps its distance): look where the hand is and whether the part turned\n  note: the hand's track turns about a line 15 cm from the center given\nstep 434 of 450 (16 left)\narm: grasp point (0.273, -0.086, 1.321) pitch 20 yaw 22 roll 50  gripper closing (0.3 cm)  (17 cm / 63° from home)\nbase: (-0.136, 0.002) heading 1\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 434,
+   "to": 450,
+   "thinking": "",
+   "text": "",
+   "code": "print(robot.goto(by=(0.02, -0.06, 0.04)))\n",
+   "output": "",
+   "error": "EpisodeOver: the step budget is used up (450 of 450); the episode is over"
+  }
+ ]
+}

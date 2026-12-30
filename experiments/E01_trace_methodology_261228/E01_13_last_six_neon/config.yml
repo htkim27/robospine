@@ -1,5 +1,5 @@
 title: "두 모델 모두 실패한 6개는 성공 기록을 주면 되는가 (Neon)"
-status: planned            # planned, running, done (a done experiment cannot be run again)
+status: done               # planned, running, done (a done experiment cannot be run again)
 blocked:                   # what is missing before it can run; `exp run` refuses while this is filled in
 bench: "RoboCasa365 (pretrain50)"
 via: agy
