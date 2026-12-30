@@ -80,7 +80,7 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | [E01_02 경험 없이 어느 정도 성공하는가](E01_02_baseline/EXPERIMENTS.md) | 완료 | 40/40 | none 15/40 |
 | [E01_03 atomic 태스크에서 실행 기록을 모은다](E01_03_collect/EXPERIMENTS.md) | 완료 | 90/90 | none 53/90 |
 | [E01_04 가장 좋은 기록은 도움이 되는가 (파일럿)](E01_04_pilot/EXPERIMENTS.md) | 계획 | 0/160 | A_none 0/0, B_raw 0/0, C_nexussum 0/0, D_oracle 0/0 |
-| [E01_05 원본 검색과 NexusSum 요약의 본 비교](E01_05_main/EXPERIMENTS.md) | 진행 중 | 0/250 | A_none 0/0, B_raw 0/0, C_nexussum 0/0, D_oracle 0/0, E_simple 0/0 |
+| [E01_05 원본 검색과 NexusSum 요약의 본 비교](E01_05_main/EXPERIMENTS.md) | 진행 중 | 12/250 | A_none 5/12, B_raw 0/0, C_nexussum 0/0, D_oracle 0/0, E_simple 0/0 |
 | [E01_06 claude -p로 Opus 5.6을 돌릴 수 있는가](E01_06_opus_smoke/EXPERIMENTS.md) | 완료 | 3/3 | none 3/3 |
 | [E01_07 Opus 5.6으로 atomic 태스크의 실행 기록을 모은다](E01_07_opus_collect/EXPERIMENTS.md) | 완료 | 90/90 | none 79/90 |
 | [E01_08 성공한 궤적 하나를 주면 다른 주방의 수도꼭지도 켜는가 (Neon)](E01_08_faucet_neon/EXPERIMENTS.md) | 완료 | 4/4 | trace 2/4 |

@@ -16,4 +16,4 @@ conditions:                # the first is the baseline of the paired comparison
   C_nexussum: {blocked: "notes/nexussum을 아직 만들지 않았다"}
   D_oracle: {blocked: "짝 표 확정"}
   E_simple: {blocked: "요약 코드"}
-videos: []                 # runs shown in Git; empty: chosen by `exp report`
+videos: [20261230_231127_A_none_KettleBoiling_s20, 20261230_231132_A_none_PrepareCoffee_s20, 20261230_231137_A_none_SteamInMicrowave_s20, 20261230_231815_A_none_WashLettuce_s20]  # for now: two successes, two failures; chosen again when all runs are done
