@@ -65,7 +65,33 @@ RoboCasa365 composite 태스크 10개(seen 8개, unseen 2개), `pretrain50`의 t
 ## 결과
 
 <!-- results:begin (exp report writes this block) -->
-반영된 실행 0/150개, 전체 시도 1개 (시스템 오류·중단 0개, 예비 1개).
+반영된 실행 50/150개, 전체 시도 51개 (시스템 오류·중단 0개, 예비 1개).
+
+| 조건 | 성공 | 성공률 (95% CI) | 스텝 중앙값 | 셀 중앙값 | 시간 중앙값 (초) | 새 입력 토큰 평균 | 캐시 토큰 평균 | 출력 토큰 평균 |
+|---|---|---|---|---|---|---|---|---|
+| A_none | 21/50 | 42.0% (29–56) | 1606 | 28 | 335 | 94,218 | 1,116,623 | 12,812 |
+| B_raw | 0/0 | | | | | | | |
+| C_nexussum | 0/0 | | | | | | | |
+
+같은 태스크·시드끼리 `A_none`와 비교 (정확 McNemar):
+
+| 조건 | 짝 | 이 조건만 성공 | 기준만 성공 | 차이 (pp) | p |
+|---|---|---|---|---|---|
+| B_raw | 0 | 0 | 0 |  | 1 |
+| C_nexussum | 0 | 0 | 0 |  | 1 |
+
+| 태스크 | A_none | B_raw | C_nexussum |
+|---|---|---|---|
+| KettleBoiling | 5/5 | 0/0 | 0/0 |
+| PrepareCoffee | 2/5 | 0/0 | 0/0 |
+| SteamInMicrowave | 0/5 | 0/0 | 0/0 |
+| PreSoakPan | 2/5 | 0/0 | 0/0 |
+| DeliverStraw | 2/5 | 0/0 | 0/0 |
+| WaffleReheat | 0/5 | 0/0 | 0/0 |
+| WashLettuce | 0/5 | 0/0 | 0/0 |
+| LoadDishwasher | 1/5 | 0/0 | 0/0 |
+| GetToastedBread | 4/5 | 0/0 | 0/0 |
+| ArrangeTea | 5/5 | 0/0 | 0/0 |
 <!-- results:end -->
 
 (작성 전)
