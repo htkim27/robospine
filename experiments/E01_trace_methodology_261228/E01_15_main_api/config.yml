@@ -1,5 +1,5 @@
 title: "원본 검색과 NexusSum 요약의 본 비교 (OpenRouter API)"
-status: running            # planned, running, done (a done experiment cannot be run again)
+status: done            # planned, running, done (a done experiment cannot be run again)
 blocked:
 bench: "RoboCasa365 (pretrain50)"
 via: api
@@ -19,4 +19,11 @@ conditions:                # the first is the baseline of the paired comparison
   B_raw: {notes: notes/raw}
   C1_round2: {notes: notes/nexussum/round2}   # 23,825 tokens
   C1_round3: {notes: notes/nexussum/round3}   # 17,664 tokens
-videos: []                 # runs shown in Git; empty: chosen by `exp report`
+videos:                    # runs shown in Git; empty: chosen by `exp report`
+  - 20261231_004006_A_none_PreSoakPan_s22
+  - 20261231_084912_C1_round3_PreSoakPan_s22
+  - 20261231_024156_B_raw_LoadDishwasher_s20
+  - 20261231_083230_C1_round3_LoadDishwasher_s20
+  - 20261231_003458_A_none_ArrangeTea_s21
+  - 20261231_025615_B_raw_ArrangeTea_s21
+  - 20261231_083855_C1_round3_SteamInMicrowave_s21

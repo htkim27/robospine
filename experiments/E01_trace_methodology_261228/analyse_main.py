@@ -9,9 +9,10 @@
 
 Success, steps and time come from the results.csv files. The rest needs the run folders of this machine: the cost that the
 endpoint billed (run.json), whether water or the microwave started (sim/visual.jsonl, the simulator's own switch of what is
-shown), and points of the notes that stand unchanged in the run's code (trace.json). Writes report_3_data.json.
+shown), how the model itself closed a failed run (finish: stuck or no_budget), and points of the notes that stand unchanged in the run's code (trace.json). Writes report_3_data.json.
 """
 
+from collections import Counter
 import csv
 import json
 from math import comb
@@ -77,7 +78,10 @@ def look(cond: str, row: dict) -> dict:
     card = trace["card"] if isinstance(trace["card"], str) else json.dumps(trace["card"])
     notes = card.split("## Notes for this task", 1)[1] if "## Notes for this task" in card else ""
     code = "\n".join(re.findall(r"```python\n(.*?)```", (run / "trace.md").read_text(), re.S))
-    return {"usd": info["api"]["cost_usd"], "water_step": water[0] if water else None,
+    said = [c["arguments"] for t in trace["turns"] for c in t["calls"] if c["name"] == "finish"]
+    said = json.loads(said[-1]) if said and isinstance(said[-1], str) else said[-1] if said else {}
+    end = "success" if row["success"] == "True" else said.get("status") or "steps_out"
+    return {"usd": info["api"]["cost_usd"], "end": end, "water_step": water[0] if water else None,
             "copied": len(points(notes) & points(code))}
 
 
@@ -94,6 +98,9 @@ def main() -> None:
             "usd": sum(s["usd"] for s in seen[c].values()),
             "water": {t: [sum(s["water_step"] is not None for k, s in seen[c].items() if k[0] == t),
                           sum(k[0] == t for k in r)] for t in FAUCET},
+            "water_step_median": float(np.median(w)) if (w := [s["water_step"] for k, s in seen[c].items()
+                                                              if k[0] in FAUCET and s["water_step"] is not None]) else None,
+            "ends": dict(Counter(s["end"] for s in seen[c].values())),
             "runs_with_copied_points": sum(s["copied"] > 0 for s in seen[c].values()),
             "copied_points": sum(s["copied"] for s in seen[c].values())}
         for (t, s), row in sorted(r.items()):
