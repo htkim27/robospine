@@ -1,0 +1,125 @@
+task,seed,kind,detail,upright,fact
+CloseBlenderLid,0,hold,knob/open,,lid held by its knob from above
+CloseBlenderLid,0,set,fit,yes,lid lowered level onto the rim until it bears
+CloseToasterOvenDoor,0,door,bottom/close/toaster oven,,"door hinged at the bottom, pushed up and in"
+CloseFridge,0,door,side/close/fridge,,"door hinged at the side, swept from outside, then pushed shut"
+OpenCabinet,0,door,side/open/cabinet,,"door hinged at the side, pulled by its handle around the hinge"
+OpenDrawer,0,slide,out/drawer,,"handle gripped or hooked, base driven back"
+OpenStandMixerHead,0,door,bottom/open/mixer head,,head pushed up around a level axis
+TurnOffStove,0,knob,off,,knob gripped and turned to off
+TurnOnElectricKettle,0,lever,kettle,,closed fingers press the lever slowly down
+TurnOnMicrowave,0,button,microwave,,"closed fingers press START, then back off"
+TurnOnSinkFaucet,0,faucet,on,,lever moved until the water runs
+PickPlaceToasterToCounter,0,hold,slab/slot,,toast gripped by its exposed top and lifted out
+PickPlaceToasterToCounter,0,set,flat,,released low over the plate
+CloseBlenderLid,1,hold,knob/open,,lid held by its knob from above
+CloseBlenderLid,1,set,fit,yes,lid lowered level onto the rim until it bears
+CloseToasterOvenDoor,1,door,bottom/close/toaster oven,,"door hinged at the bottom, pushed up and in"
+CloseFridge,1,door,side/close/fridge,,"door hinged at the side, swept from outside, then pushed shut"
+OpenCabinet,1,door,side/open/cabinet,,"door hinged at the side, pulled by its handle around the hinge"
+OpenDrawer,1,slide,out/drawer,,"handle gripped or hooked, base driven back"
+OpenStandMixerHead,1,door,bottom/open/mixer head,,head pushed up around a level axis
+TurnOffStove,1,knob,off,,knob gripped and turned to off
+TurnOnElectricKettle,1,lever,kettle,,closed fingers press the lever slowly down
+TurnOnMicrowave,1,button,microwave,,"closed fingers press START, then back off"
+TurnOnSinkFaucet,1,faucet,on,,lever moved until the water runs
+PickPlaceToasterToCounter,1,hold,slab/slot,,toast gripped by its exposed top and lifted out
+PickPlaceToasterToCounter,1,set,flat,,released low over the plate
+CloseBlenderLid,2,hold,knob/open,,lid held by its knob from above
+CloseBlenderLid,2,set,fit,yes,lid lowered level onto the rim until it bears
+CloseToasterOvenDoor,2,door,bottom/close/toaster oven,,"door hinged at the bottom, pushed up and in"
+CloseFridge,2,door,side/close/fridge,,"door hinged at the side, swept from outside, then pushed shut"
+OpenCabinet,2,door,side/open/cabinet,,"door hinged at the side, pulled by its handle around the hinge"
+OpenDrawer,2,slide,out/drawer,,"handle gripped or hooked, base driven back"
+OpenStandMixerHead,2,door,bottom/open/mixer head,,head pushed up around a level axis
+TurnOffStove,2,knob,off,,knob gripped and turned to off
+TurnOnElectricKettle,2,lever,kettle,,closed fingers press the lever slowly down
+TurnOnMicrowave,2,button,microwave,,"closed fingers press START, then back off"
+TurnOnSinkFaucet,2,faucet,on,,lever moved until the water runs
+PickPlaceToasterToCounter,2,hold,slab/slot,,toast gripped by its exposed top and lifted out
+PickPlaceToasterToCounter,2,set,flat,,released low over the plate
+CloseBlenderLid,3,hold,knob/open,,lid held by its knob from above
+CloseBlenderLid,3,set,fit,yes,lid lowered level onto the rim until it bears
+CloseToasterOvenDoor,3,door,bottom/close/toaster oven,,"door hinged at the bottom, pushed up and in"
+CloseFridge,3,door,side/close/fridge,,"door hinged at the side, swept from outside, then pushed shut"
+OpenCabinet,3,door,side/open/cabinet,,"door hinged at the side, pulled by its handle around the hinge"
+OpenDrawer,3,slide,out/drawer,,"handle gripped or hooked, base driven back"
+OpenStandMixerHead,3,door,bottom/open/mixer head,,head pushed up around a level axis
+TurnOffStove,3,knob,off,,knob gripped and turned to off
+TurnOnElectricKettle,3,lever,kettle,,closed fingers press the lever slowly down
+TurnOnMicrowave,3,button,microwave,,"closed fingers press START, then back off"
+TurnOnSinkFaucet,3,faucet,on,,lever moved until the water runs
+PickPlaceToasterToCounter,3,hold,slab/slot,,toast gripped by its exposed top and lifted out
+PickPlaceToasterToCounter,3,set,flat,,released low over the plate
+CloseBlenderLid,4,hold,knob/open,,lid held by its knob from above
+CloseBlenderLid,4,set,fit,yes,lid lowered level onto the rim until it bears
+CloseToasterOvenDoor,4,door,bottom/close/toaster oven,,"door hinged at the bottom, pushed up and in"
+CloseFridge,4,door,side/close/fridge,,"door hinged at the side, swept from outside, then pushed shut"
+OpenCabinet,4,door,side/open/cabinet,,"door hinged at the side, pulled by its handle around the hinge"
+OpenDrawer,4,slide,out/drawer,,"handle gripped or hooked, base driven back"
+OpenStandMixerHead,4,door,bottom/open/mixer head,,head pushed up around a level axis
+TurnOffStove,4,knob,off,,knob gripped and turned to off
+TurnOnElectricKettle,4,lever,kettle,,closed fingers press the lever slowly down
+TurnOnMicrowave,4,button,microwave,,"closed fingers press START, then back off"
+TurnOnSinkFaucet,4,faucet,on,,lever moved until the water runs
+PickPlaceToasterToCounter,4,hold,slab/slot,,toast gripped by its exposed top and lifted out
+PickPlaceToasterToCounter,4,set,flat,,released low over the plate
+NavigateKitchen,1,drive,,,base only
+NavigateKitchen,2,drive,,,base only
+NavigateKitchen,3,drive,,,base only
+NavigateKitchen,4,drive,,,base only
+CoffeeSetupMug,0,hold,rim/open,yes,mug held by near-left rim wall
+CoffeeSetupMug,0,set,overhang,yes,mug lowered onto the tray under the machine head
+CoffeeSetupMug,1,hold,body/open,yes,mug held around its body (6.7 cm)
+CoffeeSetupMug,1,set,overhang,yes,mug lowered onto the tray under the machine head
+CoffeeSetupMug,2,hold,handle/open,yes,"mug held by side handle, level hand"
+CoffeeSetupMug,2,set,overhang,yes,mug lowered onto the tray under the machine head
+CoffeeSetupMug,3,hold,rim/open,yes,mug held by left wall below the rim
+CoffeeSetupMug,3,set,overhang,yes,mug lowered onto the tray under the machine head
+CoffeeSetupMug,4,hold,handle/open,yes,mug held by side handle from the front
+CoffeeSetupMug,4,set,overhang,yes,mug lowered onto the tray under the machine head
+PickPlaceCounterToCabinet,0,hold,bar/open,,ladle by its handle
+PickPlaceCounterToCabinet,0,set,box,,released on the shelf from the front
+PickPlaceCounterToCabinet,1,hold,bar/open,,dish brush
+PickPlaceCounterToCabinet,1,set,box,,released on the shelf from the front
+PickPlaceCounterToCabinet,2,hold,body/open,yes,upright spray bottle
+PickPlaceCounterToCabinet,2,set,box,yes,released on the shelf from the front
+PickPlaceCounterToCabinet,3,hold,bar/open,,banana across its width
+PickPlaceCounterToCabinet,3,set,box,,released on the shelf from the front
+PickPlaceCounterToCabinet,4,hold,small/open,,sponge
+PickPlaceCounterToCabinet,4,set,box,,released on the shelf from the front
+PickPlaceCounterToStove,0,hold,bar/open,,thin stick on a plate
+PickPlaceCounterToStove,0,set,hollow,,released low over the pan
+PickPlaceCounterToStove,1,hold,small/open,,tomato on a plate
+PickPlaceCounterToStove,1,set,hollow,,released low over the pan
+PickPlaceCounterToStove,2,hold,bar/open,,carrot on a plate
+PickPlaceCounterToStove,2,set,hollow,,released low over the pan
+PickPlaceCounterToStove,3,hold,small/open,,mushroom on a plate
+PickPlaceCounterToStove,3,set,hollow,,released low over the pan
+PickPlaceCounterToStove,4,hold,small/open,,garlic on a plate
+PickPlaceCounterToStove,4,set,hollow,,released low over the pan
+PickPlaceDrawerToCounter,0,hold,bar/drawer,,measuring cup by its handle
+PickPlaceDrawerToCounter,0,set,flat,,released on the counter
+PickPlaceDrawerToCounter,1,hold,bar/drawer,,spoon
+PickPlaceDrawerToCounter,1,set,flat,,released on the counter
+PickPlaceDrawerToCounter,2,hold,bar/drawer,,whisk
+PickPlaceDrawerToCounter,2,set,flat,,released on the counter
+PickPlaceDrawerToCounter,3,hold,bar/drawer,,rolling pin
+PickPlaceDrawerToCounter,3,set,flat,,released on the counter
+PickPlaceDrawerToCounter,4,hold,bar/drawer,,tongs
+PickPlaceDrawerToCounter,4,set,flat,,released on the counter
+PickPlaceSinkToCounter,0,hold,small/sink,,orange
+PickPlaceSinkToCounter,0,set,flat,,released low over the plate
+PickPlaceSinkToCounter,1,hold,small/sink,,thin steak
+PickPlaceSinkToCounter,1,set,flat,,released low over the plate
+PickPlaceSinkToCounter,2,hold,body/sink,yes,upright milk carton
+PickPlaceSinkToCounter,2,set,flat,yes,released low over the plate
+PickPlaceSinkToCounter,3,hold,small/sink,,mango
+PickPlaceSinkToCounter,3,set,flat,,released low over the plate
+PickPlaceSinkToCounter,4,hold,small/sink,,broccoli
+PickPlaceSinkToCounter,4,set,flat,,released low over the plate
+SlideDishwasherRack,0,slide,out/rack,,rack pulled out
+SlideDishwasherRack,1,slide,out/rack,,rack pulled out
+SlideDishwasherRack,2,slide,in/rack,,rack pushed in
+SlideDishwasherRack,3,slide,in/rack,,rack pushed in
+SlideDishwasherRack,4,slide,out/rack,,rack pulled out
