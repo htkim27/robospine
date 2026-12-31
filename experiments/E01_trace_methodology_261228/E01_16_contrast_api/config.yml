@@ -1,5 +1,5 @@
 title: "성공과 실패를 견준 NexusSum 요약 (OpenRouter API)"
-status: planned            # planned, running, done (a done experiment cannot be run again)
+status: done            # planned, running, done (a done experiment cannot be run again)
 blocked:
 bench: "RoboCasa365 (pretrain50)"
 via: api
@@ -16,4 +16,10 @@ tasks: [KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw
 seeds: 20-24
 conditions:                # compared with the runs of E01_15 on the same tasks and seeds
   C2_contrast: {notes: notes/contrast/round3}
-videos: []                 # runs shown in Git; empty: chosen by `exp report`
+videos:                    # runs shown in Git; empty: chosen by `exp report`
+  - 20261231_092351_C2_contrast_DeliverStraw_s20
+  - 20261231_092702_C2_contrast_WashLettuce_s20
+  - 20261231_092848_C2_contrast_LoadDishwasher_s20
+  - 20261231_093356_C2_contrast_SteamInMicrowave_s21
+  - 20261231_093712_C2_contrast_WaffleReheat_s21
+  - 20261231_095602_C2_contrast_PrepareCoffee_s23

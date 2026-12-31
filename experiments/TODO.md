@@ -1,22 +1,18 @@
 # TODO: 지금의 작업 상태
 
-> 마지막 갱신: 2026-12-30. 작업을 시작할 때 읽고 상태가 바뀌면 고친다. 규칙은 [README.md](README.md)에 있다.
+> 마지막 갱신: 2026-12-31. 작업을 시작할 때 읽고 상태가 바뀌면 고친다. 규칙은 [README.md](README.md)에 있다.
 
 ## 지금
 
-[E01 실행 기록을 어떤 형태로 줄 것인가](E01_trace_methodology_261228/EXPERIMENTS.md). 기록 수집이 끝났고, 본 실험을 OpenRouter API로 돌린다(E01_15). A(경험 없음)부터 시작했다.
+[E01 실행 기록을 어떤 형태로 줄 것인가](E01_trace_methodology_261228/EXPERIMENTS.md). 본 실험(E01_15)과 대조 요약(E01_16)이 끝났다. 돌고 있는 실험은 없다. 결과와 해석은 [report_3.html](E01_trace_methodology_261228/report_3.html)에 있다.
 
-- E01_02: 경험 없는 composite 15/40 (37.5%). 기준 안이다.
-- E01_03: Neon의 atomic 기록 90개, 성공 53개. TurnOnMicrowave 0/5.
-- E01_07: Opus 5.6(`claude -p`)의 atomic 기록 90개, 성공 79개. TurnOnSinkFaucet 0/5.
-- E01_08–E01_12: 같은 태스크의 성공 기록 하나를 주는 시험. 수도꼭지 3/16(다른 주방), 나머지 세 태스크 12/13.
-- E01_13, E01_14: 두 모델이 모두 실패한 6개 중 5개가 풀렸다. 90개 중 89개에 성공 기록이 있다. 남은 NavigateKitchen 시드 0은 목표가 벽 속이라 불가능하다.
+- composite 50장면(Neon, OpenRouter API): A 21, B 27, C1 2번 압축 28, C1 3번 압축 31, C2 대조 34.
+- A보다 높다고 할 수 있는 것은 C1 3번 압축과 C2다. 요약과 원본 검색, C2와 C1의 차이는 가려지지 않았다.
+- 전자레인지 태스크 두 개는 다섯 조건을 합쳐 50회 중 3회만 성공했다. 그릇을 들고 옮기는 기록이 재료에 없다.
+- E01_05는 `agy`로 A 12회까지 하고 중단했고, E01_15로 대신했다. 합치지 않는다.
+- E01_04 파일럿은 보류 중이다.
 
-- E01_15: A_none 50회를 5개씩 돌리는 중이다. 멈췄으면 `experiments/exp run E01_15 --condition A_none --jobs 5`로 잇는다. 키는 저장소 맨 위 `.env`의 `OPENROUTER_KEY`다(Git에서 제외). 시험 1회는 $0.32였다.
-- E01_05: `agy`로 A 12회(5회 성공)까지 하고 중단했다. E01_15와 합치지 않는다.
-- 경험 재료: [성공 기록 89개](E01_trace_methodology_261228/pool/README.md)를 고르는 중이다(판정 41/89 장면).
-
-SAM 3 서비스는 켜져 있다. 돌릴 실험이 없으면 끈다. 켤 때:
+SAM 3 서비스는 꺼 두었다. 켤 때:
 
 ```bash
 cd ~/dev/HexaShell && source config/env.sh && bash scripts/sam3_service.sh start 0 18300
@@ -24,17 +20,14 @@ cd ~/dev/HexaShell && source config/env.sh && bash scripts/sam3_service.sh start
 
 ## 다음
 
-- [x] 같은 태스크의 성공 기록을 다른 태스크로 넓히기 (2026-12-30, E01_12): Neon이 실패한 13회 중 12회 성공. 수도꼭지는 처음 기록으로 다른 주방 16회 중 3회였지만, 켜진 까닭이 맞게 적힌 기록을 주자 4/4 (E01_13, E01_14)
-- [ ] 89개 고르기: `select_pool.py … judge` → 불확실한 판정 다시 보기 → `choose`
-- [ ] B: `retrieve_notes.py`를 E01_04의 태스크로 시험한 뒤 `E01_15_main_api/notes/raw`를 만든다
-- [ ] C: `make_cards.py` → `compress_cards.py`로 `E01_15_main_api/notes/nexussum`을 만든다
-- [ ] config.yml에 `notes:`를 넣고 막은 것을 푼 뒤 커밋하고 B와 C를 50회씩 돌린다
-- [ ] 성공과 실패를 견준 카드로 만든 NexusSum: 따로 실험한다 (짝이 있는 장면 39개)
-- [ ] composite 시드(E01_04의 10–19, E01_05의 20–24)에 성공할 수 없는 장면이 있는지 돌리기 전에 확인
-- [x] 검색과 NexusSum 코드 (2026-12-30). 단순 요약 코드는 아직이다
-- [x] E01_04 파일럿은 보류하고 본 실험으로 바로 간다 (2026-12-30)
-- [ ] E01_15 본 실험 (150회: 태스크 10개 × 시드 5개 × A, B, C)
-- [x] API 경로(`via: api`)를 실제 키로 시험 (2026-12-31, OpenRouter, 1회 성공)
+무엇을 먼저 할지는 사용자가 정한다.
+
+- [ ] 그릇을 들고 옮기는 기록을 재료에 더하고 새 시드로 시험
+- [ ] E(한 번에 줄인 단순한 요약)와 비교: 요약의 효과가 NexusSum의 계층 구조 덕분인지 가린다 (RQ3)
+- [ ] B와 C2를 새 시드에서 더 돌리기 (이번 차이 +14pp, 보정한 p 0.12)
+- [ ] 조건 D(사람이 고른 기록)
+- [ ] composite 시드에 성공할 수 없는 장면이 있는지 확인. DeliverStraw 시드 20은 뒤가 막혀 서랍을 열지 못한 실행이 있으나, C1 3번 압축은 성공했다
+- [x] E01_15 본 실험 200회, E01_16 50회 (2026-12-31)
 
 ## 결정할 것
 
