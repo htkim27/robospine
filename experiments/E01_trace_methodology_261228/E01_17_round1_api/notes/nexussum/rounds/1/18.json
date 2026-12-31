@@ -1,0 +1,62 @@
+{
+ "source_sha256": "3a725e437aa6ec4177d278385d97a8e786039ee213e61138bc514f43b5967bdb",
+ "source_tokens": 3048,
+ "target": 1524,
+ "tokens": 1064,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.072386,
+ "cards": [
+  {
+   "title": "TurnOnElectricKettle: press the lever down with the closed gripper, coming in from the side under the handle",
+   "tasks": [
+    "TurnOnElectricKettle"
+   ],
+   "scene": "Five kitchens, each with an electric kettle on a counter within arm's reach (base not moved). The lever is a small tab low on the kettle's right side (-y), 2 to 5 cm above the counter, with free space to the right. In four kitchens the handle was noted above it (3 to 6 cm where measured), blocking a straight descent from above. The kitchens differed in lever position and in which hand angles were reachable.",
+   "key": "Triangulate the lever from two camera views. With the gripper closed, stage outside the lever, slip in under the handle to 1 to 3 cm above the lever, then press slowly (speed 0.05 to 0.1) straight down with a target 1.5 to 3 cm below its measured height. Success came during the press, with no lift needed. Choose the angle by dry runs of the staging and pressed poses: yaw 90 (pointing +y at the kettle) worked with pitch 0, 40 and 45. Diagonal ways that worked: pitch 30 yaw 45, and pitch 45 yaw 60. Yaw 0 failed at pitch 20, 30 and 60, and was near a joint limit at pitch 70, as was pitch 45 yaw 30.",
+   "steps": [
+    {
+     "what": "Close the gripper and stage outside the lever, already at the pressing angle.",
+     "before": "Nothing held. lx, ly, lz: measured lever point. Line 2, yaw 90 horizontal: about 10 cm outside the lever (-y), 1.2 cm above it. Line 3, diagonal, used instead when yaw 0 was unreachable: 4 cm back in x and y, 3 cm above the lever tip (there 0.425, -0.086, 0.983). With pitch 40 to 45 at yaw 90, staging was 10 to 15 cm outside and 11 to 15 cm above.",
+     "code": [
+      "lx, ly, lz = 0.420, -0.117, 0.984",
+      "m1 = robot.goto((lx, -0.22, lz + 0.012), pitch=0, yaw=90, grip='close')",
+      "m1 = robot.goto((lx - 0.04, ly - 0.04, lz + 0.03), pitch=30, yaw=45, grip='close')"
+     ],
+     "after": "Closed hand clear of kettle and handle.",
+     "why": "The handle is above the lever, so a vertical approach risks hitting it."
+    },
+    {
+     "what": "Move in under the handle to just above the lever.",
+     "before": "Hand staged. Line 1, yaw 90: 8 mm short of the lever point, 1.2 cm above it. Line 2, diagonal: 6 mm short in x and y, 1.5 cm above. At pitch 40 to 45, 2 to 3 cm above also worked.",
+     "code": [
+      "m2 = robot.goto((lx, ly - 0.008, lz + 0.012), pitch=0, yaw=90, speed=0.1)",
+      "m2 = robot.goto((lx - 0.006, ly - 0.006, lz + 0.015), pitch=30, yaw=45, speed=0.1)"
+     ],
+     "after": "Fingertips over the lever. Stopping 9 to 15 mm off target was still close enough.",
+     "why": ""
+    },
+    {
+     "what": "Press slowly straight down through the lever.",
+     "before": "Closed fingertips just above the lever; same x, y and angle. Line 1, yaw 90: target 3 cm below the lever point. Line 2, diagonal: 2.5 cm below.",
+     "code": [
+      "m3 = robot.goto((lx, ly - 0.008, lz - 0.030), pitch=0, yaw=90, speed=0.1)",
+      "m3 = robot.goto((lx - 0.006, ly - 0.006, lz - 0.025), pitch=30, yaw=45, speed=0.05)"
+     ],
+     "after": "Success reported during the descent in four kitchens.",
+     "why": ""
+    },
+    {
+     "what": "If the episode is still running, push again with a lower target.",
+     "before": "One kitchen, pitch 40 yaw 90: lever measured at z 0.970, counter at 0.929. The press aimed at z 0.95 (2 cm below the lever) stopped at 0.960. New target: 4 cm below the lever, about counter level, x and y within 5 mm of the last target.",
+     "code": [
+      "robot.goto((0.345,-0.067,0.93),speed=0.1)"
+     ],
+     "after": "Success 4 steps into this move.",
+     "why": "The first press stopped 1 cm short of its target and did not end the episode."
+    }
+   ]
+  }
+ ]
+}

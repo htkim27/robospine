@@ -1,0 +1,165 @@
+{
+ "source_sha256": "33df438d3a10924762536c6da02728c96ed26ad1c94549df3a119257e1627375",
+ "source_tokens": 3776,
+ "target": 1888,
+ "tokens": 2044,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.11726,
+ "cards": [
+  {
+   "title": "CoffeeSetupMug: carry the mug by its handle onto the coffee machine tray, then back well away",
+   "tasks": [
+    "CoffeeSetupMug"
+   ],
+   "scene": "Upright mug, body about 9 cm wide (too wide for the gripper), on the counter about 30 cm in front of the machine, handle pointing to the robot's right (-y). The portafilter handle stuck out above the tray and a steam wand hung on the right, so the mug had to go in low from the front.",
+   "key": "Grip the handle from the front at pitch 30, carry the mug level, release it upright on the tray (about 4 cm short of the estimated spout was enough). Success came neither at release nor with the hand about 22 cm away, but during the further retreat, so the hand clearing the mug was most likely the last condition.",
+   "steps": [
+    {
+     "what": "Back the base off until the handle is about 0.75 m ahead and 0.09 m to the left.",
+     "before": "Base at x 0, handle at x 0.265, y 0.091. Metres backwards, about 0.48 in all.",
+     "code": [
+      "print(robot.drive(-0.33,0,0))",
+      "print(robot.drive(-0.14,0,0))"
+     ],
+     "after": "The pitch 30 pre-grasp is reachable.",
+     "why": "After the first drive alone it was refused."
+    },
+    {
+     "what": "Line up before the handle, narrow the fingers, advance along the pointing direction.",
+     "before": "h: handle's outer bar at mid-height (counter z 0.92); d: pointing direction at pitch 30, yaw 0. Stops 7 cm, then 3 cm before h.",
+     "code": [
+      "h=np.array([0.265,0.091,0.963]);d=np.array([math.cos(math.radians(30)),0,-.5])",
+      "print(robot.goto(h-0.07*d,pitch=30,yaw=0,roll=0,grip=0.3))",
+      "print(robot.gripper(0.22))",
+      "print(robot.goto(h+[0,.0,0]-0.03*d,speed=0.08))"
+     ],
+     "after": "Fingers about 1.9 cm apart, on either side of the bar's line.",
+     "why": ""
+    },
+    {
+     "what": "Push onto the handle, close, lift 10 cm.",
+     "before": "Target 4 mm past h; -.003 corrects a small y error of the hand.",
+     "code": [
+      "mv=robot.goto(h+[0,-.003,0]+0.004*d,speed=0.08);print(mv)",
+      "g=robot.gripper('close');print(g)",
+      "if g.holding:",
+      "    print(robot.goto(by=(0,0,0.1),speed=0.12)); print(robot.state())"
+     ],
+     "after": "The push stopped 16 mm short, but the grip held; mug level.",
+     "why": ""
+    },
+    {
+     "what": "Lower to carrying height and bring the mug to the machine with the base.",
+     "before": "Mug centre about 8 cm left of the hand, so hand y 0.066 centres it on the machine (y 0.144). z 1.057 passes under the portafilter handle (tip z 1.14) and above the tray (z 0.99).",
+     "code": [
+      "print(robot.goto((0.27,0.066,1.057),speed=0.1))",
+      "print(robot.drive(0.13,0,0))",
+      "print(robot.drive(0.0,-0.017,0))"
+     ],
+     "after": "Hand at (0.407, 0.065, 1.065), mug held.",
+     "why": "The arm stopped 19 mm short, so the base made the sideways correction."
+    },
+    {
+     "what": "Slide the mug in over the tray in short, slow moves.",
+     "before": "p: current hand position. Last x 0.52 is just short of the steam wand (x 0.537, y 0.052, tip z 1.06).",
+     "code": [
+      "print(robot.goto((p[0]+0.045,0.066,1.046),speed=0.08))",
+      "for x in (0.487,0.52):",
+      "    mv=robot.goto((x,0.066,1.046),speed=0.08);print(mv)",
+      "    if not mv.ok: break"
+     ],
+     "after": "Mug over the tray under the machine's head.",
+     "why": ""
+    },
+    {
+     "what": "Seat the mug, open slightly, back out along the pointing direction.",
+     "before": "z 1.036: 1 cm lower, to seat the mug; 0.25: fingers about 2 cm apart, just off the handle; 0.09: retreat in metres.",
+     "code": [
+      "print(robot.goto((0.524,0.066,1.036),speed=0.06))",
+      "print(robot.gripper(0.25))",
+      "p=np.array(robot.state().at)",
+      "print(robot.goto(p-0.09*d,speed=0.12))"
+     ],
+     "after": "Mug upright on the tray, hand about 11 cm away; no success yet.",
+     "why": ""
+    },
+    {
+     "what": "Keep backing the hand away until the episode ends.",
+     "before": "13 cm straight back, then 8 cm back and 5 cm up while closing.",
+     "code": [
+      "print(robot.goto(by=(-0.13,0,0.0)))",
+      "print(robot.goto(by=(-0.08,0,0.05),grip='close'))"
+     ],
+     "after": "Success during the second move.",
+     "why": "The planned push toward the spout was not needed."
+    }
+   ]
+  },
+  {
+   "title": "NavigateKitchen: line up with the target, face it squarely, drive in",
+   "tasks": [
+    "NavigateKitchen"
+   ],
+   "scene": "Start at (0, 0), heading 0. Targets: a coffee machine on a counter ahead but 2.1 m to the left; a dishwasher behind; a sink in the opposite counter behind; a sink in an island 2.6 m behind, reached through the aisle on its +y side. The target's place decides the way round and the final heading.",
+   "key": "Level with the target's centre, facing its front, drive in. Success always came during this last approach drive, not on merely being level (side-on at the coffee machine) or facing it from too far (0.64 m from the sink's counter edge). Drive goals that worked: 0.47 m from the coffee machine's centre, 0.6 m from the island sink's centre, 0.2 m short of the opposite counter's edge.",
+   "steps": [
+    {
+     "what": "Back away from the start counter and turn left; for a target behind, turn 90 more.",
+     "before": "Base at (0, 0), heading 0. Arguments: metres forward, metres left, degrees left.",
+     "code": [
+      "print(robot.drive(-0.5, 0, 90))",
+      "print(robot.drive(0, 0, 90))"
+     ],
+     "after": "Base at x about -0.5, heading 180. For the coffee machine: -0.3 m and one 90° turn.",
+     "why": "The coffee machine and island sink could be measured from the new pose."
+    },
+    {
+     "what": "Target along the same counter: drive parallel to it until level, then turn to face it while closing in.",
+     "before": "Base at (-0.3, 0), heading 90. y: machine's centre y; x 0.0: 0.47 m short of its centre.",
+     "code": [
+      "cm = robot.measure('coffee machine')",
+      "y = cm.center[1]",
+      "print(robot.drive(to=(-0.3, y), heading=90))",
+      "print(robot.drive(to=(0.0, y), heading=0))"
+     ],
+     "after": "Success during the last drive.",
+     "why": ""
+    },
+    {
+     "what": "Sink in the opposite counter: sidestep until in front of it, locate it, drive in square on.",
+     "before": "Base at (-0.5, 0), heading about 180. 0.9: metres left (-y here); -1: heading trim. yc: sink's middle along the counter; x -0.95: 0.2 m before the counter edge (x -1.14).",
+     "code": [
+      "print(robot.drive(0.0,0.9,-1)); robot.look('all',tile=True)",
+      "print(robot.drive(to=(-0.95,yc),heading=180)); robot.look('all',tile=True)"
+     ],
+     "after": "Success during the second drive.",
+     "why": ""
+    },
+    {
+     "what": "Island sink: shift into the aisle, drive along it until level while turning to the sink, then go straight in.",
+     "before": "Base at (-0.505, 0), heading -180. y 0.85: aisle line, 1.06 m from the sink's centre; x -2.65: sink's centre x; heading -90 faces it; 0.45: metres forward.",
+     "code": [
+      "d1 = robot.drive(to=(-0.505, 0.85), heading=-180)",
+      "if d1.reached:",
+      "    d2 = robot.drive(to=(-2.65, 0.85), heading=-90)",
+      "print(robot.drive(0.45, 0, 0))"
+     ],
+     "after": "Success during the last drive.",
+     "why": ""
+    },
+    {
+     "what": "Dishwasher, only judged from pictures: close in with short forward-and-right drives until the episode ends.",
+     "before": "Base at (-0.505, 0), heading -180, dishwasher ahead, slightly right. Metres; negative left is right.",
+     "code": [
+      "print(robot.drive(forward=0.6, left=-0.1))",
+      "print(robot.drive(forward=0.25, left=-0.15))"
+     ],
+     "after": "No success at (-1.114, 0.098) after the first; success 12 steps into the second.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

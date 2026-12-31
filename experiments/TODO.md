@@ -4,15 +4,16 @@
 
 ## 지금
 
-[E01 실행 기록을 어떤 형태로 줄 것인가](E01_trace_methodology_261228/EXPERIMENTS.md). 본 실험(E01_15)과 대조 요약(E01_16)이 끝났다. 돌고 있는 실험은 없다. 결과와 해석은 [report_3.html](E01_trace_methodology_261228/report_3.html)에 있다.
+[E01 실행 기록을 어떤 형태로 줄 것인가](E01_trace_methodology_261228/EXPERIMENTS.md). 본 실험(E01_15)과 대조 요약(E01_16)이 끝났다. 결과와 해석은 [report_3.html](E01_trace_methodology_261228/report_3.html)에 있다.
 
+- **진행 중**: E01_17, 한 번만 압축한 요약(43,408토큰) 50회. 끝나면 `exp report`, `analyse_main.py`, 결과·결론을 쓴다.
 - composite 50장면(Neon, OpenRouter API): A 21, B 27, C1 2번 압축 28, C1 3번 압축 31, C2 대조 34.
 - A보다 높다고 할 수 있는 것은 C1 3번 압축과 C2다. 요약과 원본 검색, C2와 C1의 차이는 가려지지 않았다.
 - 전자레인지 태스크 두 개는 다섯 조건을 합쳐 50회 중 3회만 성공했다. 그릇을 들고 옮기는 기록이 재료에 없다.
 - E01_05는 `agy`로 A 12회까지 하고 중단했고, E01_15로 대신했다. 합치지 않는다.
 - E01_04 파일럿은 보류 중이다.
 
-SAM 3 서비스는 꺼 두었다. 켤 때:
+SAM 3 서비스는 E01_17을 돌리는 동안 켜 두고, 끝나면 끈다. 켤 때:
 
 ```bash
 cd ~/dev/HexaShell && source config/env.sh && bash scripts/sam3_service.sh start 0 18300

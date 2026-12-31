@@ -1,0 +1,65 @@
+{
+ "source_sha256": "abfa29e13e313da5bef23aa0feab494d8eb69d6cd294414ad54c57d02fdcadad",
+ "source_tokens": 1484,
+ "target": 742,
+ "tokens": 743,
+ "tries": 2,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.098882,
+ "cards": [
+  {
+   "title": "CloseFridge (two French doors)",
+   "tasks": [
+    "CloseFridge"
+   ],
+   "scene": "Two French doors open about 90°: hinges x 0.70, y ±0.42, free edges x 0.31, bottoms z 0.73. Base starts centred at (0, 0), heading 0; something blocks it on the right at y -0.245.",
+   "key": "Put the closed hand on the outer side of each door, sweep it toward the middle, then drive the base forward to push it shut. The arm alone strains partway.",
+   "steps": [
+    {
+     "what": "Back off, go outside the left door, bring the closed hand near its free edge.",
+     "before": "Base at (0, 0). x 0.36: 5 cm in from the free edge; y 0.50: 8 cm outside the door; z 1.1: above its bottom; yaw -60: toward the door.",
+     "code": [
+      "print(robot.drive(-0.4,0,0))",
+      "print(robot.drive(to=(-0.35,0.6),heading=0))",
+      "print(robot.goto((0.2,0.66,1.1),pitch=20,yaw=-65,grip='close'))",
+      "print(robot.goto((0.36,0.50,1.1),pitch=20,yaw=-60))"
+     ],
+     "after": "Hand closed, just outside the door.",
+     "why": "A 12 cm push from y 0.62 touched nothing."
+    },
+    {
+     "what": "Push the door round its hinge, then drive forward with the hand held out.",
+     "before": "(0.70, 0.42, 1.1): left hinge at hand height; 88: degrees; push: toward the middle. (0.0, 0.42): 0.35 forward, in line with the hinge.",
+     "code": [
+      "r=robot.push_arc((0.70,0.42,1.1),88,axis='z',push=(0,-1,0),press=0.04)",
+      "print(robot.drive(to=(0.0,0.42),heading=0))"
+     ],
+     "after": "Arm strained at 58°; the drive stopped at x -0.092 at full force, door looked shut.",
+     "why": "The arm was stretched too far to finish alone."
+    },
+    {
+     "what": "Back out, cross right, then go forward along the outside of the right door.",
+     "before": "Hand still held out at (0.522, 0.154). -0.29: hand clears the door edge; 0.17: hand ends 8 cm past the edge, 9 cm outside the door.",
+     "code": [
+      "print(robot.drive(-0.29,0,0))",
+      "print(robot.drive(to=(-0.36,-0.5),heading=0))",
+      "print(robot.drive(0.17,0,0))"
+     ],
+     "after": "Base blocked at y -0.245, but hand outside the door at (0.395, -0.510).",
+     "why": "An arm move to y -0.62 was blocked, so the base did the moving."
+    },
+    {
+     "what": "Drive left to sweep the right door, then forward to shut it.",
+     "before": "Arm held still. 0.28: left, hand crosses the hinge line; 0.26: forward toward the fridge.",
+     "code": [
+      "print(robot.drive(0.03,0.28,0))",
+      "print(robot.drive(0.26,0.05,0))"
+     ],
+     "after": "Door over halfway shut after the sweep; success during the forward drive.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}
