@@ -50,19 +50,33 @@ def pictures_of(content) -> list[dict]:
     return out
 
 
-def messages_of(record: Path) -> list[dict]:
+def messages_of(record: Path, events: list[dict] | None = None) -> list[dict]:
     """The conversation, with the parts that a summary replaced later put back."""
-    out, seen = [], set()
-    files = sorted(record.glob("transcript_before_compaction_*.json"), key=lambda p: int(p.stem.rsplit("_", 1)[1]))
-    for path in [*files, record / "transcript.json"]:
+    out = []
+    if events is None:
+        events = lines(record / "events.jsonl")
+    # A failed attempt reuses the same snapshot number. Only the last attempt describes the file on disk.
+    sizes = {e["number"]: e.get("messages") for e in events if e.get("kind") == "compaction" and "number" in e}
+    files = {int(p.stem.rsplit("_", 1)[1]): p for p in record.glob("transcript_before_compaction_*.json")}
+    prefix = 0
+    for number, path in [*sorted(files.items()), (None, record / "transcript.json")]:
         if not path.exists():
             continue
         data = json.loads(path.read_text())
-        for message in data if isinstance(data, list) else data["messages"]:
-            key = json.dumps(message, sort_keys=True)
-            if key not in seen:
-                seen.add(key)
-                out.append(message)
+        messages = data if isinstance(data, list) else data["messages"]
+        if prefix is None:  # older or interrupted records without a post-compaction size
+            out.extend(m for m in messages if m not in out)
+        else:
+            # HexaShell keeps the head, then a summary or notice, then possibly old replies with blocks removed.
+            # Everything after that prefix is new, even if a reply or nudge is identical to an earlier one.
+            for message in messages[:prefix]:
+                if message["role"] == "assistant":
+                    break
+                if message not in out:
+                    out.append(message)
+            out.extend(messages[prefix:])
+        size = sizes.get(number)
+        prefix = size[1] if size and len(size) == 2 else None
     return out
 
 
@@ -81,7 +95,8 @@ def build(run: Path) -> dict:
     records = sorted((run / "record").glob("*/result.json"))
     record = records[0].parent if records else next(iter(sorted((run / "record").glob("*"))), run / "record" / "none")
     result = json.loads((record / "result.json").read_text()) if records else {}
-    events, cells, messages = lines(record / "events.jsonl"), lines(record / "cells.jsonl"), messages_of(record)
+    events, cells = lines(record / "events.jsonl"), lines(record / "cells.jsonl")
+    messages = messages_of(record, events)
     opened = agy_opened(run)
 
     answers = {m["tool_call_id"]: plain(m["content"]) for m in messages if m["role"] == "tool"}
