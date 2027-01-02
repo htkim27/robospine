@@ -422,9 +422,11 @@ def reel():
         figs = ""
         for clip, (k, name, *_), cls, say in zip(clips, COND, ("bad", "b", "c"), (a, b, c)):
             ok = k == "C2_contrast"
+            n = sum(T[task][k].values())
+            tally = {0: "5번 모두 실패", 5: "5번 모두 성공"}.get(n, f"5번 중 {n}번 성공")
             figs += (f'<figure><div class="clip"><video src="media/{clip}.mp4" poster="media/{clip}.jpg" muted playsinline preload="none" aria-label="{KO[task]}, {name}: {say}"></video>'
                      f'<span class="mark {"y" if ok else "n"}">{"성공" if ok else "실패"}</span></div>'
-                     f'<figcaption><span class="pill {cls}">{name}</span> <small>5번 중 {sum(T[task][k].values())}번 성공</small><p>{say}</p></figcaption></figure>')
+                     f'<figcaption><span class="pill {cls}">{name}</span> <small>{tally}</small><p>{say}</p></figcaption></figure>')
         out += f'<div class="slide" role="group" aria-label="{i} / {len(REEL)}"><div class="card-hd"><h3>{KO[task]}</h3><span>{what}</span></div><div class="g3">{figs}</div></div>'
     return out
 
