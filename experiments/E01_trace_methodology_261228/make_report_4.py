@@ -279,37 +279,29 @@ def concept():
 
 
 def retrieval():
-    d = json.loads((HERE / "E01_15_main_api/notes/raw/PrepareCoffee_s20.json").read_text())
-    ko = {"OpenCabinet": "수납장 열기", "CoffeeSetupMug": "머그를 커피머신에 놓기", "TurnOnMicrowave": "전자레인지 버튼 누르기"}
-    act = ["① 수납장 문을 연다", "② 머그를 커피머신에 놓는다", "③ 커피머신 버튼을 누른다"]
-    o = [
-        text(0, 18, "지시문에서 나눈 동작", 12.5, MUT, weight=700),
-        text(320, 18, "찾은 기본 동작", 12.5, MUT, weight=700),
-        text(590, 18, "넣은 로그의 길이", 12.5, MUT, weight=700),
-    ]
-    y = 30
-    for a, name in zip(d["actions"], act):
-        took = [t for t in d["taken"] if t["task"] in a["tasks"]]
-        dead = a["tasks"] == ["OpenCabinet"]
-        h = 32 * len(took) + 18
-        col = A if dead else B
-        o += [
-            text(0, y + h / 2 + 5, name, 14.5, MUT if dead else INK, weight=600),
-            f'<path d="M255 {y + h / 2}H306" stroke="{col}" stroke-width="2" class="flow" fill="none"/>',
-            text(320, y + h / 2 + 5, ko[a["tasks"][0]], 14.5, MUT if dead else INK, weight=600 if not dead else 400),
-            f'<path d="M525 {y + h / 2}H576" stroke="{col}" stroke-width="2" class="flow" fill="none"/>',
-        ]
-        for i, t in enumerate(took):
-            n = int(t["md_tokens"])
-            w = n / 26
-            o += [
-                f'<rect x="590" y="{y + 9 + 32 * i}" width="{w:.0f}" height="23" rx="5" fill="{BAD if dead else B}" fill-opacity="{.22 if dead else .88}"/>',
-                text(598 + w, y + 25 + 32 * i, f"{n:,} 토큰" + (" (필요 없음)" if dead else ""), 13, BAD if dead else INK, weight=600 if dead else 500),
-            ]
-        y += h
-        o.append(f'<line x1="0" x2="1000" y1="{y}" y2="{y}" stroke="{HAIR}"/>')
-    waste = sum(int(t["md_tokens"]) for t in d["taken"] if t["task"] == "OpenCabinet") / sum(int(t["md_tokens"]) for t in d["taken"])
-    return svg(1000, y + 2, "".join(o), "커피 내리기에서 찾은 로그와 그 길이"), f"{100 * waste:.0f}"
+    """One scene of condition B, step by step: the action, what the search ranked first, what the model picked, what went in."""
+    notes = HERE / "E01_15_main_api/notes/raw"
+    d = json.loads((notes / "PrepareCoffee_s20.json").read_text())
+    ko = {"Open the cabinet door.": "수납장 문 열기",
+          "Pick the mug from the counter and place it under the coffee machine dispenser.": "머그를 커피머신에 놓기",
+          "Navigate to the coffee machine.": "커피머신 앞으로 이동하기",
+          "OpenCabinet": "수납장 문 열기", "CoffeeSetupMug": "머그를 커피머신에 놓기", "TurnOnMicrowave": "전자레인지 버튼 누르기"}
+    act = ("수납장 문 열기", "머그를 커피머신에 놓기", "커피머신 버튼 누르기")
+    use = ('<span class="bad">필요 없음</span><br><small>수납장이 이미 열려 있음</small>', '<span class="ok">필요함</span><br><small>같은 동작</small>',
+           '<span class="ok">필요함</span><br><small>기계는 달라도 누르는 동작이 같음</small>')
+    out = "<tr><th>1. 나눈 동작</th><th>2. 검색 1순위</th><th>3. LLM이 고른 것</th><th>4. 넣은 로그</th><th>이 작업에는</th></tr>"
+    total = sum(int(t["md_tokens"]) for t in d["taken"])
+    assert len(d["actions"]) == 3
+    for a, name, why in zip(d["actions"], act, use):
+        (task,), first = a["tasks"], ko[a["candidates"][0]]
+        sizes = [int(t["md_tokens"]) for t in d["taken"] if t["task"] == task]
+        pick = ko[task] if ko[task] == first else f"<b>{ko[task]}</b>"
+        out += f"<tr><td>{name}</td><td>{first}</td><td>{pick}</td><td>{len(sizes)}개 <small>({sum(sizes):,} 토큰)</small></td><td>{why}</td></tr>"
+    waste = sum(int(t["md_tokens"]) for t in d["taken"] if t["task"] == "OpenCabinet") / total
+    records = re.findall(r'<record number="\d+">\n(.*?)\n</record>', (notes / "PrepareCoffee_s20.md").read_text(), re.S)
+    assert len(records) == len(d["taken"])
+    button = next(r for r, t in zip(records, d["taken"]) if t["task"] == "TurnOnMicrowave")
+    return out, f"{100 * waste:.0f}", esc(button, quote=False)
 
 
 def rounds(contrast):
@@ -611,6 +603,7 @@ def main():
         "CONCEPTC": concept()[1],
         "RETR": retrieval()[0],
         "WASTE": retrieval()[1],
+        "RECORD": retrieval()[2],
         **{f"{n}{x}": C[c]["ends"]["stuck"] if n == "STUCK" else C[c]["ends"].get("no_budget", 0) + C[c]["ends"].get("steps_out", 0)
            for n in ("OUT", "STUCK") for x, (c, *_) in zip("ABC", COND)},
         "SHRINK": btn,
