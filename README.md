@@ -12,7 +12,25 @@ sources, and build a harness from what the evidence supports:
   memory, concurrency, safety, learned sub-policies). Model- and embodiment-agnostic interfaces;
   validated and tuned on frontier API models (GPT-6 Astra and later).
 
-> 🚧 Early stage — survey & archive in progress.
+> 🚧 Early stage — the survey is ongoing and the first simulation study is done.
+
+**Start here**: [Experiments](#experiments) — what we tested and found · [Survey Archive](#survey-archive) — 23 harnesses, verified against primary sources · [Roadmap](#roadmap)
+
+## Experiments
+
+We test what the survey suggests: in simulation, with frontier API models, no training. Every study keeps its method (committed before the runs), results, and example videos in [`experiments/`](experiments/).
+
+| Study | Question | Success rate on unseen tasks | Read |
+|---|---|---|---|
+| **E01** · 2026-12 | How should a robot agent receive its past experience: a few raw logs found by search, or a summary of all of them? | No experience 42% → raw retrieval 54% → **hierarchical summary 68%** | [**Post with videos**](https://htkim27.github.io/robospine/e01/) (Korean) · [Overview](experiments/E01_trace_methodology_261228/README.md) · [Method & data](experiments/E01_trace_methodology_261228/EXPERIMENTS.md) |
+
+**What E01 found**
+
+- **Coverage matters most.** Retrieval worked well when it found every log a task needed (60 → 90%), but barely helped when it missed one (38 → 45%). The summary holds all the experience, so there is nothing to miss.
+- **The wrong experience can hurt.** One task solved 5/5 with no experience dropped to 2/5 when retrieval added logs that did not fit it.
+- **Neither method makes up for experience that was never collected.** What to collect matters as much as how to deliver it.
+
+*Setup*: [HexaShell](https://github.com/HexaFuture/HexaShell) on [RoboCasa365](https://robocasa.ai), controlled by Gemini 4 Neon; experience from 18 atomic tasks, tested on 10 composite tasks in 5 new kitchens (50 runs per method). One harness, one benchmark, one controller, simulation only. The gain of the summary over no experience is statistically clear; its 14-point lead over retrieval needs more runs to confirm.
 
 ## Survey Archive
 

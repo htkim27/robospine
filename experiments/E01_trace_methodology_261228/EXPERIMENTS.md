@@ -98,7 +98,7 @@ RQ1과 RQ2는 E01_15에서 답했다(E01_05를 API로 옮긴 것). E01_16은 성
 
 ## 결과
 
-본 실험(E01_15, E01_16)의 결과와 해석은 [report_3.html](report_3.html)에 있다. composite 10개 × 시드 5개, Neon, OpenRouter API다.
+본 실험(E01_15, E01_16)의 결과와 해석은 [report_3.html](report_3.html)에 있다. 외부 공개용으로 쉽게 쓴 글은 [report_4](report_4/index.html)다. composite 10개 × 시드 5개, Neon, OpenRouter API다.
 
 - 경험 없음(A) 21/50, 원본 검색(B) 27/50, NexusSum 2번 압축 28/50, 3번 압축 31/50, 성공과 실패를 견준 NexusSum(C2) 34/50.
 - A보다 높다고 할 수 있는 것은 3번 압축한 요약(보정한 p 0.032)과 C2(0.0005)다. B와 2번 압축은 A보다 높게 나왔지만 가려지지 않는다.

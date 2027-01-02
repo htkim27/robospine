@@ -1,6 +1,10 @@
-# 실험 관리
+# 실험
 
-현재 하는 일은 [TODO.md](TODO.md)에 있다.
+| 실험 | 질문 | 결과 | 읽기 |
+|---|---|---|---|
+| [E01](E01_trace_methodology_261228/README.md) | 로봇에게 경험을 줄 때, 필요한 원본을 검색해 주는 것과 전체를 요약해 주는 것 중 무엇이 더 나을까? | 경험 없음 42%, 원본검색 54%, 계층요약 68% | [글](https://htkim27.github.io/robospine/e01/) · [방법과 데이터](E01_trace_methodology_261228/EXPERIMENTS.md) |
+
+아래는 실험을 만들고 돌리는 사람을 위한 안내다. 현재 하는 일은 [TODO.md](TODO.md)에 있다.
 
 ## 구조
 

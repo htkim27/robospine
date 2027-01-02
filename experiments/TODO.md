@@ -1,12 +1,13 @@
 # TODO: 지금의 작업 상태
 
-> 마지막 갱신: 2026-12-31. 작업을 시작할 때 읽고 상태가 바뀌면 고친다. 규칙은 [README.md](README.md)에 있다.
+> 마지막 갱신: 2027-01-02. 작업을 시작할 때 읽고 상태가 바뀌면 고친다. 규칙은 [README.md](README.md)에 있다.
 
 ## 지금
 
 [E01 실행 기록을 어떤 형태로 줄 것인가](E01_trace_methodology_261228/EXPERIMENTS.md). 본 실험(E01_15)과 대조 요약(E01_16)이 끝났다. 결과와 해석은 [report_3.html](E01_trace_methodology_261228/report_3.html)에 있다.
 
-- **대기**: E01_17, 한 번만 압축한 요약(43,408토큰) 50회. 2026-12-31 19:06에 시작했으나 OpenRouter 크레딧이 없어(402) 모델 답을 한 번도 받지 못하고 멈췄다. 충전한 뒤 SAM 3를 켜고 `./exp run E01_17 --jobs 5`로 다시 돌린다. 끝나면 `exp report`, `analyse_main.py`, 결과·결론을 쓴다.
+- **대기**: E01_17, 한 번만 압축한 요약(43,408토큰) 50회. 2026-12-31 19:06에 시작했으나 OpenRouter 크레딧이 없어(402) 모델 답을 한 번도 받지 못하고 멈췄다. 비용 때문에 사용자가 보류했다. 충전한 뒤 SAM 3를 켜고 `./exp run E01_17 --jobs 5`로 다시 돌린다. 끝나면 `exp report`, `analyse_main.py`, 결과·결론을 쓴다.
+- 외부 공개용 글을 완성했다: [report_4](E01_trace_methodology_261228/report_4/index.html), 소개는 [E01 README](E01_trace_methodology_261228/README.md). 고칠 때는 `report_4/template.html`과 `make_report_4.py`를 고치고 다시 만든다. main에 합치면 `.github/workflows/pages.yml`이 https://htkim27.github.io/robospine/e01/ 에 올린다(저장소 설정에서 Pages의 Source를 GitHub Actions로 켜야 한다).
 - B의 검색을 채점했다: 충족률 66%, 정밀도 73% ([retrieval_labels](E01_trace_methodology_261228/retrieval_labels/README.md)). 라벨은 Opus 5.6 혼자 붙였고 사람의 확인이 남아 있다.
 - composite 50장면(Neon, OpenRouter API): A 21, B 27, C1 2번 압축 28, C1 3번 압축 31, C2 대조 34.
 - A보다 높다고 할 수 있는 것은 C1 3번 압축과 C2다. 요약과 원본 검색, C2와 C1의 차이는 가려지지 않았다.
