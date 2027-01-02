@@ -35,6 +35,7 @@ E01_15와 같다. 주 지표는 짝지은 성공률 차이이고, 비용과 부�
 ## 결과
 
 <!-- results:begin (exp report writes this block) -->
+반영된 실행 0/50개, 전체 시도 5개 (시스템 오류·중단 5개, 예비 0개).
 <!-- results:end -->
 
 (작성 전)

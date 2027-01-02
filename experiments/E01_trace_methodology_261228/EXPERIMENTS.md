@@ -92,6 +92,7 @@ RoboCasa365(MuJoCo)를 HexaShell로 실행한다. 키친 분할은 `pretrain50`�
 | [E01_14 두 모델 모두 실패한 6개는 성공 기록을 주면 되는가 (Opus 5.6)](E01_14_last_six_opus/EXPERIMENTS.md) | 완료 | 6/6 | trace 4/6 |
 | [E01_15 원본 검색과 NexusSum 요약의 본 비교 (OpenRouter API)](E01_15_main_api/EXPERIMENTS.md) | 완료 | 200/200 | A_none 21/50, B_raw 27/50, C1_round2 28/50, C1_round3 31/50 |
 | [E01_16 성공과 실패를 견준 NexusSum 요약 (OpenRouter API)](E01_16_contrast_api/EXPERIMENTS.md) | 완료 | 50/50 | C2_contrast 34/50 |
+| [E01_17 한 번만 압축한 NexusSum 요약 (OpenRouter API)](E01_17_round1_api/EXPERIMENTS.md) | 계획 | 0/50 | C1_round1 0/0 |
 <!-- results:end -->
 
 RQ1과 RQ2는 E01_15에서 답했다(E01_05를 API로 옮긴 것). E01_16은 성공과 실패를 견준 요약이다. RQ3(단순 요약과의 비교)과 RQ4는 뒤에 추가할 하위 실험에서 다룬다.

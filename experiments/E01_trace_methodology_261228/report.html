@@ -216,13 +216,19 @@ padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outlin
 <td>50/50</td>
 <td>C2_contrast 34/50</td>
 </tr>
+<tr>
+<td><a href="E01_17_round1_api/report.html">E01_17 한 번만 압축한 NexusSum 요약 (OpenRouter API)</a></td>
+<td>계획</td>
+<td>0/50</td>
+<td>C1_round1 0/0</td>
+</tr>
 </tbody>
 </table>
 <!-- results:end -->
 
 <p>RQ1과 RQ2는 E01_15에서 답했다(E01_05를 API로 옮긴 것). E01_16은 성공과 실패를 견준 요약이다. RQ3(단순 요약과의 비교)과 RQ4는 뒤에 추가할 하위 실험에서 다룬다.</p>
 <h2>결과</h2>
-<p>본 실험(E01_15, E01_16)의 결과와 해석은 <a href="report_3.html">report_3.html</a>에 있다. composite 10개 × 시드 5개, Neon, OpenRouter API다.</p>
+<p>본 실험(E01_15, E01_16)의 결과와 해석은 <a href="report_3.html">report_3.html</a>에 있다. 외부 공개용으로 쉽게 쓴 글은 <a href="report_4/index.html">report_4</a>다. composite 10개 × 시드 5개, Neon, OpenRouter API다.</p>
 <ul>
 <li>경험 없음(A) 21/50, 원본 검색(B) 27/50, NexusSum 2번 압축 28/50, 3번 압축 31/50, 성공과 실패를 견준 NexusSum(C2) 34/50.</li>
 <li>A보다 높다고 할 수 있는 것은 3번 압축한 요약(보정한 p 0.032)과 C2(0.0005)다. B와 2번 압축은 A보다 높게 나왔지만 가려지지 않는다.</li>
@@ -14346,7 +14352,7 @@ press: Move: short of target - at (0.312, -0.096, 1.207) pitch 11 yaw 3 roll 1, 
   note: the arm stopped with joint 6 (the wrist) at the end of its travel: ask for other angles: another pitch (pointing near level: more down; pointing down close to the base: less), or the roll 180 degrees off (the fingers are symmetric); or move the base
 retreat: Move: at (0.165, -0.086, 1.212) pitch 15 yaw 0 roll 0  ±5 mm 0°  21 steps  [90 steps left]
 home: Home: arm home  60 steps  [30 steps left]
-</pre></div></details></figcaption></figure></div>
+</pre></div></details></figcaption></figure></div><h2><a href="E01_17_round1_api/report.html">E01_17. 한 번만 압축한 NexusSum 요약 (OpenRouter API)</a></h2><div class="wide"><p>반영된 실행 0/50개, 전체 시도 5개 (시스템 오류·중단 5개, 예비 0개).</p></div>
 </main><script>
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;
 const v=b.closest('figure').querySelector('video');v.currentTime=+b.dataset.t;v.play();v.scrollIntoView({block:'nearest'})})
