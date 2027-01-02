@@ -357,15 +357,6 @@ def shrink():
     return btn, [paint(d) for d in docs], sizes, totals, [len(c) for c in stages]
 
 
-def samples():
-    """What the three summaries of the appendix say about the same button."""
-    out = ""
-    for contrast, n, (_, name, *_) in zip((False, False, True), (2, 3, 3), VARIANTS):
-        mine = "\n".join(markdown(c) for c in rounds(contrast)[n] if "TurnOnMicrowave" in c["tasks"])
-        out += f'<div><div class="smp-hd"><b>{name}</b><span>{size(mine)} 토큰</span></div><div class="doc" tabindex="0"><pre>{paint(mine)}</pre></div></div>'
-    return out
-
-
 KO = {
     "KettleBoiling": "주전자 불에 올리기",
     "GetToastedBread": "토스트 구워 접시에 놓기",
@@ -642,7 +633,6 @@ def main():
         "PHDISH": phases("LoadDishwasher", runs),
         "VBARS": bars(VARIANTS, "B_raw"),
         "VHEAT": heat(VARIANTS),
-        "SAMPLES": samples(),
         "ENDS": ends(),
         "MICRO": sum(sum(T[t][c].values()) for t in ("WaffleReheat", "SteamInMicrowave") for c, *_ in COND),
         "COV": f'{100 * L["coverage"]:.0f}',

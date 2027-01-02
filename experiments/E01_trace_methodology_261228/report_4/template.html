@@ -66,7 +66,7 @@ h1 .c{color:var(--c-dark)}
 #s0{margin-top:40px}
 #s0 .sec-hd p,#s1 .sec-hd p,#s2 .sec-hd p,#s3 .sec-hd p,#s4 .sec-hd p,#s5 .sec-hd p,#s6 .sec-hd p,details .sec-hd p{line-height:1.75}
 #s0 .sec-hd p b,#s1 .sec-hd p b,#s2 .sec-hd p b,#s3 .sec-hd p b,#s4 .sec-hd p b,#s5 .sec-hd p b,#s6 .sec-hd p b,details .sec-hd p b{color:var(--ink)}
-#s0 .sec-hd p+p,#s1 .sec-hd p+p,#s3 .sec-hd p+p,#s5 .sec-hd p+p,#s6 .sec-hd p+p,#s4 .sec-hd p+p{margin-top:14px}
+#s0 .sec-hd p+p,#s1 .sec-hd p+p,#s3 .sec-hd p+p,#s5 .sec-hd p+p,#s6 .sec-hd p+p,#s4 .sec-hd p+p,details .sec-hd p+p{margin-top:14px}
 /* the two kinds of task, colored by make_report_4.py */
 .t1{color:#0f766e;fill:#0f766e}
 .t2{color:#6b4fa0;fill:#6b4fa0}
@@ -260,7 +260,11 @@ a[href^="#a"]{white-space:nowrap}
   .eq img{aspect-ratio:16/9}
   .eq>span{transform:rotate(90deg);display:inline-block}
   .shrink{gap:5px}
-  .shrink button{height:175px;font-size:11px;padding:8px 3px}
+  .shrink button{height:236px;font-size:11px;padding:8px 3px}
+  .dots{grid-template-columns:1fr 1.25fr 1.35fr;gap:9px 8px;font-size:13px}
+  .dots .r{gap:3px}
+  .dots i{width:11px;height:11px}
+  .dots span.f{margin-left:2px;font-size:12px;white-space:nowrap}
   .shrink b{font-size:11.5px}
   .pool-strip{grid-template-columns:1fr 1fr}
   .card{padding:16px}
@@ -466,7 +470,7 @@ a[href^="#a"]{white-space:nowrap}
 
   <div class="card case">
     <h4>상추 씻기</h4>
-    <p>상추를 집어 물줄기 아래에 놓고, 물을 트는 작업입니다. 원본검색은 물을 트는 로그는 정확히 찾았지만, 상추처럼 둥근 식재료를 집어 내려놓는 로그는 찾지 못했습니다. 5번 모두 물을 틀었지만, 4번은 상추를 물줄기 아래에 제대로 두지 못했습니다. 반면 계층요약에는 토마토나 브로콜리를 위에서 집어 접시나 팬에 내려놓는 요령이 있었습니다.</p>
+    <p>상추를 집어 물줄기 아래에 놓고, 물을 트는 작업입니다. 원본검색은 물을 트는 로그는 정확히 찾았지만, 상추처럼 둥근 식재료를 집어 내려놓는 로그는 찾지 못했습니다. 5번 중 4번은 물을 틀었지만, 그중 3번은 상추를 물줄기 아래에 제대로 두지 못했습니다. 반면 계층요약에는 토마토나 브로콜리를 위에서 집어 접시나 팬에 내려놓는 요령이 있었습니다.</p>
     <div class="g2">
       <figure>
         <video src="media/lettuce_B.mp4" poster="media/lettuce_B.jpg" muted loop playsinline controls preload="metadata"></video>
@@ -517,26 +521,31 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 1 · 성공 경험(기본 동작) 구축</h2></summary>
   <div class="sec-hd">
-    <p>경험으로 사용한 성공 로그 @@NREC@@개는 두 모델(Gemini 4 Neon, Claude Opus 5.6)이 기본 동작 18종을 주방 5곳에서 수행하며 수집한 것입니다. 이 과정에서 성공 경험이 실제로 도움이 되는지도 함께 확인했습니다. Neon이 실패했던 13개 장면에 <b>다른 주방의 성공 로그를 하나씩 제공하자 12개에 성공했습니다.</b> 다만 성공 로그라고 해서 모두 같은 도움이 된 것은 아니었습니다. 수도꼭지 켜기에서는 성공한 이유가 틀리게 적힌 로그로는 끝내 실패하던 주방 2곳을, 이유가 정확히 적힌 로그로 성공했습니다. 경험으로 쓸 로그를 선별할 때도 성공 여부와 함께 이유가 틀리게 적히지 않았는지 확인했습니다.</p>
+    <p>본문에서 경험으로 쓴 성공 로그 @@NREC@@개를 모은 과정과, 그 과정에서 성공 로그가 실제로 도움이 되는지 확인한 결과입니다.</p>
   </div>
 
   <div class="sec-hd part">
     <h3 class="sub">구축 과정</h3>
-    <p>성공 경험은 수행, 재시도, 선별의 세 단계로 수집했습니다. 먼저 두 모델이 90개 장면(18종 × 주방 5곳)을 경험 없이 한 번씩 수행했습니다. 그다음 실패한 장면 일부를 성공 로그를 참고해 다시 시도했고, 이렇게 얻은 성공 로그 @@PCAND@@개 중 의도한 동작으로 성공했고 성공한 이유도 틀리게 적히지 않은 로그를 장면마다 하나씩 골랐습니다. 장면 하나는 목표 지점이 벽 속에 있어 성공할 수 없었으므로 제외했습니다.</p>
-  </div>
-
-  <div class="g3">
-    <div class="spec"><small>1. 경험 없이 수행 · 180회</small><b>Neon @@PNEON@@ · Opus @@POPUS@@ 성공</b><span>90개 장면 중 @@PFIRST@@개에서 성공 로그 확보</span></div>
-    <div class="spec"><small>2. 성공 로그를 참고해 재시도 · @@PRUNS@@회</small><b>@@PWINS@@회 성공</b><span>아무도 못 풀던 장면 @@PMORE@@개 추가 확보</span></div>
-    <div class="spec"><small>3. 장면마다 하나씩 선별</small><b>성공 로그 @@PCAND@@개 → @@NREC@@개</b><span>의도한 동작으로 성공했고, 이유를 틀리게 적지 않았으며, 스텝이 적은 로그 우선</span></div>
+    <p>먼저 Gemini 4 Neon(이하 Neon)과 Claude Opus 5.6(이하 Opus)이 90개 장면(기본 동작 18종 × 주방 5곳)을 경험 없이 한 번씩 수행했습니다. 그다음 실패한 장면 일부를 다른 성공 로그를 참고해 다시 시도했습니다. 이렇게 얻은 성공 로그 @@PCAND@@개에서 의도한 동작으로 성공했고 성공한 이유도 틀리게 적히지 않은 로그를 장면마다 하나씩 골랐습니다. 장면 하나는 목표 지점이 벽 속에 있어 성공할 수 없었으므로 제외했습니다.</p>
   </div>
 
   <div class="sec-hd part">
     <h3 class="sub">다른 주방으로의 경험 전이</h3>
-    <p><b>다른 주방에서 얻은 성공 로그 하나로도 실패하던 동작 대부분을 성공했습니다.</b> Neon이 자주 실패한 기본 동작 3종에서 실패한 13개 장면만 선별해, Opus가 다른 주방에서 성공한 로그를 하나씩 제공했습니다. 그 결과 12개를 성공했고, 평균 스텝도 625에서 385로 줄었습니다. 다만 실패한 장면만 한 번씩 다시 실행한 결과이며, 더 강한 모델의 로그를 제공한 효과가 섞여 있을 수 있습니다.</p>
+    <p>Neon이 자주 실패한 기본 동작 3종에서, 실패한 장면 13개에 Opus가 다른 주방에서 성공한 로그를 하나씩 주었습니다. 그러자 <b>13번 중 12번을 성공했고</b>, 평균 스텝도 625에서 385로 줄었습니다. 다만 실패한 장면만 한 번씩 다시 실행한 결과이며, 더 강한 모델의 로그를 준 효과가 섞여 있을 수 있습니다.</p>
   </div>
 
-  <div class="card">
+  <div class="sec-hd part">
+    <h3 class="sub">성공한 이유가 맞게 적힌 로그의 중요성</h3>
+    <p>성공한 로그라도 그 이유가 틀리게 적혀 있으면 큰 도움이 되지 않았습니다. 수도꼭지 켜기의 첫 성공 로그는 손잡이를 바깥쪽으로 기울여 물을 켰는데도, 보고서에는 앞으로 돌려서 켰다고 적혀 있었습니다. 이 로그를 그대로 주거나 보고서만 빼고 주었을 때는 다른 주방에서 16번 중 3번만 성공했습니다. 반면 한 번도 성공하지 못한 주방 2곳에 이유와 방법이 정확히 적힌 다른 로그를 주자 4번 모두 성공했습니다. 다만 두 로그는 설명뿐 아니라 동작도 달라, 설명만의 효과라고 단정할 수는 없습니다. 경험으로 쓸 로그를 고를 때도 성공 여부와 함께 이유가 틀리게 적히지 않았는지 확인했습니다.</p>
+  </div>
+
+  <div class="g3">
+    <div class="spec"><small>1. 경험 없이 수행 · 180회</small><b>Neon @@PNEON@@ · Opus @@POPUS@@ 성공</b><span>90개 장면 중 @@PFIRST@@개에서 성공 로그 확보</span></div>
+    <div class="spec"><small>2. 성공 로그를 참고해 재시도 · @@PRUNS@@회</small><b>@@PWINS@@회 성공</b><span>경험 없이는 두 모델 모두 실패한 장면 @@PMORE@@개 추가 확보</span></div>
+    <div class="spec"><small>3. 장면마다 하나씩 선별</small><b>성공 로그 @@PCAND@@개 → @@NREC@@개</b><span>의도한 동작으로 성공했고, 이유를 틀리게 적지 않았으며, 스텝이 적은 로그 우선</span></div>
+  </div>
+
+  <div class="card mt">
     <div class="card-hd"><h3>실패한 장면의 재시도 결과</h3><span>점 하나: 주방 1곳</span></div>
     <div class="dots">
       <div class="h t">기본 동작</div><div class="h">경험 없음</div><div class="h">다른 주방의 성공 로그 1개</div>
@@ -546,7 +555,7 @@ a[href^="#a"]{white-space:nowrap}
 
   <div class="card case">
     <h4>전자레인지 버튼 누르기</h4>
-    <p>성패를 가른 것은 <b>버튼을 누른 뒤 얼마나 물러나는지</b>였습니다. 15cm 넘게 물러나야 성공으로 판정되는데, 경험이 없을 때는 5번 모두 버튼을 누르고도 7–8cm까지만 물러나 실패했습니다. 성공 로그를 제공하자 5번 모두 성공했고, 그중 4번은 한 번 누르고 바로 충분히 물러났습니다. 다만 해당 로그에는 Opus가 판정 기준을 추측한 내용도 포함되어 있어, 평가 규칙을 알게 된 효과일 수도 있습니다.</p>
+    <p>성패를 가른 것은 버튼을 누른 뒤 얼마나 물러나는지였습니다. 15cm 넘게 물러나야 성공으로 판정되는데, 경험이 없을 때는 5번 모두 버튼을 누르고도 7–8cm까지만 물러나 실패했습니다. 성공 로그를 주자 5번 모두 성공했고, 그중 4번은 한 번 누르고 바로 충분히 물러났습니다. 다만 이 로그에는 Opus가 판정 기준을 추측한 내용도 있어, 평가 규칙을 알게 된 효과일 수도 있습니다.</p>
     <div class="g2">
       <figure>
         <video src="media/micro_before.mp4" poster="media/micro_before.jpg" muted loop playsinline controls preload="metadata"></video>
@@ -559,11 +568,6 @@ a[href^="#a"]{white-space:nowrap}
     </div>
     <figure style="max-width:640px;margin:22px auto 0">@@DIST@@</figure>
   </div>
-
-  <div class="sec-hd part">
-    <h3 class="sub">성공한 이유가 맞게 적힌 로그의 중요성</h3>
-    <p><b>성공한 로그라도 그 이유가 틀리게 적혀 있으면 큰 도움이 되지 않았습니다.</b> 수도꼭지 켜기의 첫 성공 로그는 손잡이를 바깥쪽으로 기울여 물을 켰는데도, 보고서에는 앞으로 돌려서 켰다고 적혀 있었습니다. 이 로그를 그대로 주거나 보고서만 빼고 주었을 때는 다른 주방에서 16번 중 3번만 성공했습니다. 반면 한 번도 성공하지 못한 주방 2곳에 이유와 방법이 정확히 적힌 다른 로그를 주자 4번 모두 성공했습니다. 다만 두 로그는 설명뿐 아니라 동작도 달라, 설명만의 효과라고 단정할 수는 없습니다.</p>
-  </div>
   </details>
 </section>
 
@@ -571,10 +575,23 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 2 · 구현 세부</h2></summary>
   <div class="sec-hd">
-    <p>두 방식은 같은 성공 로그 @@NREC@@개를 서로 다르게 가공합니다. 원본검색은 작업 지시문을 동작 단위로 나누고, 동작마다 BM25와 BGE 임베딩(bge-base-en-v1.5)을 결합한 하이브리드 검색기로 후보 로그 20개를 검색합니다. 두 방법이 각각 매긴 순위를 합쳐 상위 20개를 남기는 방식입니다. 그중 LLM이 작업에 필요한 로그 3–5개를 골라, 최대 16k 토큰까지 원본 그대로 넣습니다. 계층요약은 로그마다 핵심을 카드 한 장으로 정리하면서, 같은 장면의 실패 로그가 있으면 무엇이 성패를 갈랐는지도 비교해 적습니다(실패대조). 그다음 카드를 묶어 압축하는 과정을 세 번 반복해, 약 46만 토큰(461k)의 로그를 약 1만 8천 토큰(18k)의 문서 하나로 줄입니다.</p>
+    <p>본문 03에서 설명한 두 방식의 세부 설정과, 각 방식이 실제로 로봇에게 넣어 준 내용의 예입니다.</p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">원본검색</h3>
+    <p>BM25와 BGE 임베딩(bge-base-en-v1.5)이 각각 매긴 순위를 합쳐, 동작마다 상위 20개를 후보로 남깁니다. LLM은 이 후보에서 3–5개를 고르고, 고른 로그는 최대 16k 토큰까지 원본 그대로 들어갑니다.</p>
+    <p>커피 내리기를 예로 들면, 지시문을 나눈 세 동작마다 로그를 찾아 넣었습니다. 다만 지시문만 보고 검색하므로 <b>현재 장면의 상태는 반영하지 못합니다.</b> 이 장면에서는 수납장이 이미 열려 있는데도 수납장을 여는 로그가 들어가, 입력의 @@WASTE@@%가 필요 없는 내용이었습니다.</p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">계층요약</h3>
+    <p>로그마다 카드 한 장을 만들고, 카드를 묶음당 6k 토큰까지 나눠 묶음마다 압축하기를 세 번 반복합니다. 같은 장면에 실패 로그가 있으면 성공 로그와 비교한 내용을 카드에 더합니다(실패대조, 39개 장면의 실패 63회). 성패를 가른 요인은 <code>Decided</code>에, 그 근거는 <code>Evidence</code>에 적습니다.</p>
+    <p>전자레인지 버튼 누르기를 예로 들면, 로그 5개가 @@S0@@ 토큰에서 @@S4@@ 토큰으로 줄었습니다. 그래도 버튼을 누른 뒤 16–22cm 물러나야 한다는, <b>성패를 가른 조건은 끝까지 남았습니다</b>(카드 원문의 노란색).</p>
   </div>
 
   <div class="card">
+    <div class="card-hd"><h3>두 방식의 처리 과정</h3></div>
     <figure class="sc">@@IDEA@@</figure>
   </div>
 
@@ -585,22 +602,13 @@ a[href^="#a"]{white-space:nowrap}
     <div class="spec"><small>하네스</small><b><a href="https://github.com/HexaFuture/HexaShell">HexaShell</a></b><span>물체 인식: SAM 3</span></div>
   </div>
 
-  <div class="sec-hd part">
-    <h3 class="sub">원본검색의 예: 커피 내리기</h3>
-    <p>원본검색은 지시문만 보고 검색하므로 <b>현재 장면의 상태를 반영하지 못합니다.</b> 이 예에서는 수납장이 이미 열려 있는데도 수납장을 여는 로그가 들어가, 입력의 @@WASTE@@%가 필요 없는 내용이었습니다.</p>
-  </div>
-
-  <div class="card">
+  <div class="card mt">
+    <div class="card-hd"><h3>원본검색의 예: 커피 내리기</h3></div>
     <figure class="sc">@@RETR@@</figure>
   </div>
 
-  <div class="sec-hd part">
-    <h3 class="sub">계층요약의 예: 전자레인지 버튼 누르기</h3>
-    <p>계층요약은 압축을 거듭해도 <b>성패를 가른 조건을 보존합니다.</b> 버튼 누르기 로그 5개는 @@S0@@ 토큰에서 @@S4@@ 토큰으로 줄었지만, 버튼을 누른 뒤 16–22cm 물러나야 한다는 조건은 끝까지 유지되었습니다(노란색). 실패대조(39개 장면, 실패 63회)에서 도출한 내용은 카드에 따로 기록했습니다. 성패를 가른 핵심 요인을 <code>Decided</code>에, 근거를 <code>Evidence</code>에 담았습니다.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-hd"><h3>단계별 카드 원문</h3><span>단계를 누르면 내용이 바뀝니다</span></div>
+  <div class="card mt">
+    <div class="card-hd"><h3>계층요약의 예: 전자레인지 버튼 누르기</h3><span>단계를 누르면 카드 원문이 바뀝니다</span></div>
     <div class="shrink" id="shrink">@@SHRINK@@</div>
     <div class="doc" id="doc" tabindex="0" aria-live="polite"><pre></pre></div>
   </div>
@@ -616,12 +624,27 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 3 · 결과 보충</h2></summary>
   <div class="sec-hd">
-    <p><b>경험을 제공하자 스텝 부족으로 끝나는 실패가 크게 줄었습니다.</b> 반면 물건을 떨어뜨리는 실수는 거의 줄지 않았습니다. 검색 성능을 채점한 결과, 원본검색은 필요한 동작의 약 3분의 2만 로그로 채웠습니다.</p>
+    <p>본문 04와 05의 결과를 작업별 성공 횟수, 실패 유형, 검색 성능, 진행 과정으로 나누어 자세히 정리했습니다.</p>
   </div>
 
   <div class="sec-hd part">
     <h3 class="sub">작업별 성공 횟수</h3>
-    <p><b>계층요약이 모든 작업에서 앞선 것은 아니었습니다.</b> 10종 중 6종은 두 방식의 차이가 1회 이내였습니다. 2회 이상 벌어진 작업 중 차 쟁반 차리기, 식기세척기 넣고 닫기, 상추 씻기에서는 계층요약이, 커피 내리기에서는 원본검색이 앞섰습니다.</p>
+    <p>10종 중 6종은 두 방식의 차이가 1회 이내였습니다. 2회 이상 벌어진 작업 중 차 쟁반 차리기, 식기세척기 넣고 닫기, 상추 씻기에서는 계층요약이, 커피 내리기에서는 원본검색이 앞섰습니다.</p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">실패 유형</h3>
+    <p>경험을 주자 정해진 스텝 안에 끝내지 못한 실패(스텝 부족)가 경험 없음 @@OUTA@@회에서 원본검색 @@OUTB@@회, 계층요약 @@OUTC@@회로 줄었습니다. 반면 물건을 떨어뜨리는 것처럼 되돌릴 수 없는 실수는 @@STUCKA@@회, @@STUCKB@@회, @@STUCKC@@회로 비슷했습니다.</p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">원본검색의 검색 성능</h3>
+    <p>원본검색은 <b>필요한 동작의 @@COV@@%만 로그로 채웠습니다.</b> 작업 10종 중 필요한 로그를 모두 찾은 것은 커피 내리기와 토스트 구워 접시에 놓기 2종뿐이었습니다. 같은 토큰 한도에서 로그를 가장 잘 골랐다면 @@ORA@@%까지 채울 수 있었으므로, 검색기를 개선하면 계층요약과의 격차가 줄어들 수 있습니다. 채점은 실행 결과를 아는 Claude Opus 5.6이 혼자 했으며, 사람이 따로 검수하지는 않았습니다(<a href="https://github.com/htkim27/robospine/blob/main/experiments/E01_trace_methodology_261228/retrieval_labels/README.md">채점 기준</a>).</p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">작업별 진행 과정</h3>
+    <p>두 방식의 차이가 컸던 작업 중 식기세척기 넣고 닫기, 차 쟁반 차리기, 커피 내리기를 앞 단계와 뒤 단계로 나누어 보았습니다. 세 작업에서 두 방식이 실패한 10번 중 8번은 앞 단계를 마치고 뒤 단계에서 실패했습니다. 그림의 막대는 주방마다 사용한 스텝입니다.</p>
   </div>
 
   <div class="card">
@@ -629,48 +652,12 @@ a[href^="#a"]{white-space:nowrap}
     <div class="sc"><table class="heat">@@HEAT@@</table></div>
   </div>
 
-  <div class="sec-hd part">
-    <h3 class="sub">실패 유형</h3>
-    <p>경험을 주자 <b>스텝 부족으로 끝나는 실패가 줄었습니다.</b> 이런 실패는 경험 없음 @@OUTA@@회, 원본검색 @@OUTB@@회, 계층요약 @@OUTC@@회였습니다. 반면 물건을 떨어뜨리는 것처럼 되돌릴 수 없는 실수는 @@STUCKA@@회, @@STUCKB@@회, @@STUCKC@@회로 비슷했습니다.</p>
-  </div>
-
-  <div class="card">
+  <div class="card mt">
     <div class="card-hd"><h3>실행이 끝난 이유</h3><span>방식마다 50회</span></div>
     <figure style="max-width:720px;margin:0 auto">@@ENDS@@</figure>
   </div>
 
-  <div class="card case">
-    <h4>팬 담그고 물 틀기</h4>
-    <p>경험을 주자 <b>실제로 물을 튼 횟수가 크게 늘었습니다.</b> 물을 트는 작업 2종(팬 담그고 물 틀기, 상추 씻기)의 10번 중 경험 없음은 2번, 원본검색은 9번, 계층요약은 8번 물을 틀었습니다.</p>
-    <div class="g2">
-      <figure>
-        <video src="media/soak_A.mp4" poster="media/soak_A.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><span class="pill bad">경험 없음</span> 팬과 스펀지는 놓았지만 물을 틀지 못함</figcaption>
-      </figure>
-      <figure>
-        <video src="media/soak_C2.mp4" poster="media/soak_C2.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><span class="pill c">계층요약</span> 같은 주방에서 레버를 옆으로 밀어 물을 틂</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="card case">
-    <h4>전자레인지로 데우기</h4>
-    <div class="g2">
-      <p>전자레인지 작업 2종은 <b>세 방식을 합쳐 30회 중 @@MICRO@@회만 성공했습니다.</b> 그릇을 들고 옮기는 로그를 모아 둔 적이 없어 대부분 그릇을 바닥에 떨어뜨렸습니다. 로봇 팔이 바닥에 닿지 않아 다시 주울 수도 없었습니다.</p>
-      <figure>
-        <video src="media/steam_C2.mp4" poster="media/steam_C2.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><span class="pill c">계층요약</span> 그릇을 옮기다 떨어뜨림</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="sec-hd part">
-    <h3 class="sub">원본검색의 검색 성능</h3>
-    <p>원본검색은 필요한 동작의 <b>@@COV@@%만 로그로 채웠습니다.</b> 작업 10종 중 필요한 로그를 모두 찾은 것은 커피 내리기와 토스트 구워 접시에 놓기 2종뿐이었습니다. 동일한 토큰 예산 안에서 최적으로 선별했다면 @@ORA@@%까지 채울 수 있었으므로, 검색기를 개선하면 계층요약과의 격차가 줄어들 수 있습니다. 채점은 실행 결과를 아는 Claude Opus 5.6이 단독으로 수행했으며, 사람의 별도 검수는 거치지 않았습니다(<a href="https://github.com/htkim27/robospine/blob/main/experiments/E01_trace_methodology_261228/retrieval_labels/README.md">채점 기준</a>).</p>
-  </div>
-
-  <div class="g2">
+  <div class="g2 mt">
     <div class="card">
       <div class="card-hd"><h3>필요한 동작 중 로그로 채운 비율</h3><span>무작위로 고르면 @@COVR@@%</span></div>
       <div class="meter-row">
@@ -687,22 +674,43 @@ a[href^="#a"]{white-space:nowrap}
     </div>
   </div>
 
-  <div class="sec-hd part">
-    <h3 class="sub">작업별 진행 과정</h3>
-    <p>세 작업에서 두 방식이 실패한 10번 중 <b>8번은 뒤 단계에서</b> 실패했습니다. 막대는 주방마다 사용한 스텝이며, 연한 색은 앞 단계, 진한 색은 뒤 단계입니다.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-hd"><h3>식기세척기 넣고 닫기</h3><span>연한 색: 컵·그릇 담기 · 진한 색: 선반 넣고 문 닫기</span></div>
+  <div class="card mt">
+    <div class="card-hd"><h3>식기세척기 넣고 닫기: 주방별 진행 과정</h3><span>연한 색: 컵·그릇 담기 · 진한 색: 선반 넣고 문 닫기</span></div>
     <figure class="duo">@@PHDISH@@</figure>
   </div>
   <div class="card mt">
-    <div class="card-hd"><h3>차 쟁반 차리기</h3><span>연한 색: 쟁반에 옮기기 · 진한 색: 수납장 문 닫기</span></div>
+    <div class="card-hd"><h3>차 쟁반 차리기: 주방별 진행 과정</h3><span>연한 색: 쟁반에 옮기기 · 진한 색: 수납장 문 닫기</span></div>
     <figure class="duo">@@PHTEA@@</figure>
   </div>
   <div class="card mt">
-    <div class="card-hd"><h3>커피 내리기</h3><span>연한 색: 머그를 커피머신에 놓기 · 진한 색: 버튼 누르기</span></div>
+    <div class="card-hd"><h3>커피 내리기: 주방별 진행 과정</h3><span>연한 색: 머그를 커피머신에 놓기 · 진한 색: 버튼 누르기</span></div>
     <figure class="duo">@@PHCOFFEE@@</figure>
+  </div>
+
+  <div class="card case">
+    <h4>경험으로 줄어든 실패: 팬 담그고 물 틀기</h4>
+    <p>물을 트는 작업 2종(팬 담그고 물 틀기, 상추 씻기)의 10번 중 경험 없음은 2번, 원본검색은 9번, 계층요약은 8번 물을 틀었습니다.</p>
+    <div class="g2">
+      <figure>
+        <video src="media/soak_A.mp4" poster="media/soak_A.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><span class="pill bad">경험 없음</span> 팬과 스펀지는 놓았지만 물을 틀지 못함</figcaption>
+      </figure>
+      <figure>
+        <video src="media/soak_C2.mp4" poster="media/soak_C2.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><span class="pill c">계층요약</span> 같은 주방에서 레버를 옆으로 밀어 물을 틂</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="card case">
+    <h4>경험으로도 줄지 않은 실패: 전자레인지로 데우기</h4>
+    <div class="g2">
+      <p>본문 04에서 본 것처럼 대부분 그릇을 옮기다 바닥에 떨어뜨렸습니다. 로봇 팔이 바닥에 닿지 않아 다시 주울 수도 없었습니다.</p>
+      <figure>
+        <video src="media/steam_C2.mp4" poster="media/steam_C2.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><span class="pill c">계층요약</span> 그릇을 옮기다 떨어뜨림</figcaption>
+      </figure>
+    </div>
   </div>
   </details>
 </section>
@@ -711,7 +719,22 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 4 · 요약 방식</h2></summary>
   <div class="sec-hd">
-    <p>요약 방식 중에서는 <b>3차 압축에 실패대조를 더한 구성이 68%로 가장 높았습니다.</b> 본문의 계층요약은 이 구성을 가리킵니다. 압축 횟수와 실패 로그의 포함 여부를 바꿔 동일한 50회 조건으로 비교했습니다.</p>
+    <p>본문의 계층요약은 3차까지 압축하고 실패대조를 더한 구성입니다. 압축 횟수와 실패대조 여부를 바꾼 구성도 같은 조건에서 50회씩 시험했고, <b>본문의 구성이 68%로 가장 높았습니다.</b></p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">압축 횟수: 2차와 3차</h3>
+    <p>실패대조 없이 2차까지 압축한 문서와 3차까지 압축한 문서를 비교했습니다. 길이는 23.8k에서 17.7k 토큰으로 26% 줄었지만, 성공률은 떨어지지 않고 56%에서 62%로 올랐습니다. 1차나 4차 이상의 압축은 시험하지 않았습니다.</p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">실패대조: 없을 때와 있을 때</h3>
+    <p>똑같이 3차까지 압축한 문서에 실패대조를 더하자 성공률이 62%에서 68%로 올랐습니다. 길이는 17.7k와 18.1k 토큰으로 비슷합니다. 다만 실패 로그라는 재료와 카드의 형식이 함께 바뀌었으므로, 어느 쪽의 효과인지는 분리하지 못했습니다.</p>
+  </div>
+
+  <div class="sec-hd part">
+    <h3 class="sub">작업별 차이</h3>
+    <p>세 구성의 성공 횟수는 50회 중 28회, 31회, 34회로 3회씩 차이가 났습니다. 작업에 따라서는 순서가 바뀌기도 했습니다.</p>
   </div>
 
   <div class="card">
@@ -722,27 +745,7 @@ a[href^="#a"]{white-space:nowrap}
     <figure class="sc">@@VBARS@@</figure>
   </div>
 
-  <div class="sec-hd part">
-    <h3 class="sub">압축 횟수: 2차와 3차</h3>
-    <p><b>더 짧게 압축해도 성공률은 떨어지지 않았습니다.</b> 한 번 더 압축하자 길이는 23.8k에서 17.7k 토큰으로 26% 줄었고, 성공률은 56%에서 62%로 높아졌습니다. 1차나 4차 이상의 압축은 시험하지 않았습니다.</p>
-  </div>
-
-  <div class="sec-hd part">
-    <h3 class="sub">실패대조: 없을 때와 있을 때</h3>
-    <p><b>실패 로그와 비교한 내용을 더하자 성공률이 62%에서 68%로 상승했습니다.</b> 길이는 17.7k와 18.1k 토큰으로 비슷합니다. 카드에는 성패를 가른 핵심 요인(<code>Decided</code>)과 근거(<code>Evidence</code>)가 추가되었습니다. 다만 재료와 형식이 함께 바뀌었으므로, 어느 쪽의 효과인지는 분리하지 못했습니다.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-hd"><h3>요약 방식별 카드 원문</h3><span>전자레인지 버튼 누르기</span></div>
-    <div class="g3">@@SAMPLES@@</div>
-  </div>
-
-  <div class="sec-hd part">
-    <h3 class="sub">작업별 성공 횟수</h3>
-    <p><b>한 요약 방식이 모든 작업에서 앞선 것은 아니었습니다.</b> 세 요약 방식은 차례로 50회 중 3회씩 차이가 났고, 작업에 따라 순서가 바뀌기도 했습니다.</p>
-  </div>
-
-  <div class="card">
+  <div class="card mt">
     <div class="card-hd"><h3>복합 동작별 성공 횟수 (각 5개 주방)</h3></div>
     <div class="sc"><table class="heat">@@VHEAT@@</table></div>
   </div>
