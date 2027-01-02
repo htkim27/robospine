@@ -447,6 +447,20 @@ def dots():
     return out
 
 
+def faucet():
+    """The two kitchens where nobody had turned on the faucet, by the record that was given."""
+    def won(*names):
+        rows = [r for e in names for r in csv.DictReader((HERE / e / "results.csv").open())
+                if r["task"] == "TurnOnSinkFaucet" and r["seed"] in ("0", "2") and r["status"] == "ok" and r["draft"] != "True"]
+        assert len(rows) == 4
+        return [r["success"] == "True" for r in rows]
+    given = (("이유가 틀리게 적힌 로그", "앞으로 돌려서 켰다고 적힘 (실제로는 바깥쪽으로 기울임)", won("E01_08_faucet_neon", "E01_09_faucet_opus")),
+             ("같은 로그에서 보고서만 뺀 것", "이유가 적혀 있지 않음", won("E01_10_faucet_neon_no_report", "E01_11_faucet_opus_no_report")),
+             ("이유가 맞게 적힌 다른 로그", "이유와 방법이 정확히 적힘", won("E01_13_last_six_neon", "E01_14_last_six_opus")))
+    assert [sum(w) for *_, w in given] == [0, 0, 4]
+    return "".join(f'<div class="t">{n}</div><div>{what}</div><div class="r">{"".join(f"""<i class="{"y" if x else ""}"></i>""" for x in w)}<span class="f">{sum(w)}/4</span></div>' for n, what, w in given)
+
+
 def collected():
     """How the pool came about: runs and successes without experience, the retries with a record, and the scenes each solved."""
     alone, retry, first = {}, [0, 0], set()
@@ -561,6 +575,7 @@ def main():
         "NRETRY": sum(r["condition"] != "none" for r in POOL),
         "NOPUS": sum("opus" in r["model"] for r in POOL),
         "DOTS": dots(),
+        "FAUCET": faucet(),
         **collected(),
         "DIST": distance(),
         "BARS": bars(),

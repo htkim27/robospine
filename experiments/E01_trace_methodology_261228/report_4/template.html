@@ -516,7 +516,7 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 1 · 성공 경험(기본 동작) 구축</h2></summary>
   <div class="sec-hd">
-    <p>본문에서 경험으로 쓴 성공 로그 @@NREC@@개를 모은 과정과, 그 과정에서 성공 로그가 실제로 도움이 되는지 확인한 결과입니다.</p>
+    <p><a href="#s3">본문 03</a>에서 경험으로 쓴 성공 로그 @@NREC@@개를 어떻게 모으고 골랐는지 설명합니다. 그 과정에서 성공 로그가 실제로 도움이 되는지, 어떤 로그가 도움이 되는지도 확인했습니다.</p>
   </div>
 
   <div class="sec-hd part">
@@ -526,12 +526,12 @@ a[href^="#a"]{white-space:nowrap}
 
   <div class="sec-hd part">
     <h3 class="sub">다른 주방으로의 경험 전이</h3>
-    <p>Neon이 자주 실패한 기본 동작 3종에서, 실패한 장면 13개에 Opus가 다른 주방에서 성공한 로그를 하나씩 주었습니다. 그러자 <b>13번 중 12번을 성공했고</b>, 평균 스텝도 625에서 385로 줄었습니다. 다만 실패한 장면만 한 번씩 다시 실행한 결과이며, 더 강한 모델의 로그를 준 효과가 섞여 있을 수 있습니다.</p>
+    <p>Neon이 자주 실패한 기본 동작 3종에서, 실패한 장면 13개에 Opus가 다른 주방에서 성공한 로그를 하나씩 주었습니다. 그러자 <b>13번 중 12번을 성공했고</b>, 평균 스텝도 625에서 385로 줄었습니다. 다만 실패한 장면만 한 번씩 다시 실행한 결과이며, 더 강한 모델의 로그를 준 효과가 섞여 있을 수 있습니다. 로그 하나가 행동을 어떻게 바꾸었는지는 아래 전자레인지 버튼 누르기 영상에서 볼 수 있습니다.</p>
   </div>
 
   <div class="sec-hd part">
     <h3 class="sub">성공한 이유가 맞게 적힌 로그의 중요성</h3>
-    <p>성공한 로그라도 그 이유가 틀리게 적혀 있으면 큰 도움이 되지 않았습니다. 수도꼭지 켜기의 첫 성공 로그는 손잡이를 바깥쪽으로 기울여 물을 켰는데도, 보고서에는 앞으로 돌려서 켰다고 적혀 있었습니다. 이 로그를 그대로 주거나 보고서만 빼고 주었을 때는 다른 주방에서 16번 중 3번만 성공했습니다. 반면 한 번도 성공하지 못한 주방 2곳에 이유와 방법이 정확히 적힌 다른 로그를 주자 4번 모두 성공했습니다. 다만 두 로그는 설명뿐 아니라 동작도 달라, 설명만의 효과라고 단정할 수는 없습니다. 경험으로 쓸 로그를 고를 때도 성공 여부와 함께 이유가 틀리게 적히지 않았는지 확인했습니다.</p>
+    <p>성공한 로그라도 그 이유가 틀리게 적혀 있으면 큰 도움이 되지 않았습니다. 수도꼭지 켜기의 첫 성공 로그는 손잡이를 바깥쪽으로 기울여 물을 켰는데도, 보고서에는 앞으로 돌려서 켰다고 적혀 있었습니다. 이 로그를 그대로 주거나 보고서만 빼고 주었을 때는 다른 주방에서 16번 중 3번만 성공했습니다. 반면 그때 한 번도 성공하지 못한 주방 2곳에 이유와 방법이 정확히 적힌 다른 로그를 주자 4번 모두 성공했습니다. 다만 두 로그는 설명뿐 아니라 동작도 달라, 설명만의 효과라고 단정할 수는 없습니다. 본문에서 경험으로 쓸 로그를 고를 때 이유가 틀리게 적히지 않았는지 함께 확인한 것도 같은 맥락입니다.</p>
   </div>
 
   <div class="g3">
@@ -564,6 +564,14 @@ a[href^="#a"]{white-space:nowrap}
     <div class="smp-hd" style="margin-top:24px"><b>버튼을 누른 뒤 손이 물러난 거리</b><span>위 두 영상의 기록 · 초록 영역까지 물러나야 성공</span></div>
     <figure style="max-width:640px;margin:0 auto">@@DIST@@</figure>
   </div>
+
+  <div class="card mt">
+    <div class="card-hd"><h3>수도꼭지 켜기: 어떤 로그를 주었을 때 성공했나</h3><span>같은 주방 2곳 · 점 하나: 1회 실행</span></div>
+    <div class="dots">
+      <div class="h t">준 로그</div><div class="h">로그에 적힌 이유</div><div class="h">성공</div>
+      @@FAUCET@@
+    </div>
+  </div>
   </details>
 </section>
 
@@ -571,7 +579,7 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 2 · 구현 세부</h2></summary>
   <div class="sec-hd">
-    <p>두 방식이 로그를 실제로 어떻게 가공해 로봇에게 넣어 주는지, 작업 하나씩을 예로 들어 순서대로 따라가 보겠습니다.</p>
+    <p><a href="#s3">본문 03</a>에서 짧게 소개한 두 방식이 로그를 실제로 어떻게 가공해 로봇에게 넣어 주는지, 작업 하나씩을 예로 들어 순서대로 따라가 보겠습니다.</p>
   </div>
 
   <div class="sec-hd part">
@@ -581,7 +589,7 @@ a[href^="#a"]{white-space:nowrap}
     <p><b>2. 후보 찾기.</b> 로그마다 어떤 작업이었는지 적힌 지시문이 한 줄씩 있습니다. 나눈 동작을 이 지시문들과 비교해 비슷한 것 20개를 후보로 남깁니다. 이때 두 가지 기준을 함께 씁니다. BM25는 같은 단어가 얼마나 겹치는지를, BGE 임베딩(bge-base-en-v1.5)은 뜻이 얼마나 가까운지를 봅니다. 두 기준이 매긴 순위를 합쳐 최종 순위를 정합니다.</p>
     <p><b>3. 필요한 것 고르기.</b> 글이 비슷하다고 꼭 필요한 경험은 아닙니다. ‘커피머신 버튼 누르기’로 검색하면 ‘커피머신 앞으로 이동하기’가 1순위로 나옵니다. 둘 다 커피머신이 나오지만 움직임은 전혀 다릅니다. 그래서 LLM이 후보를 읽고 같은 움직임을 보여 주는 것을 고릅니다. 여기서는 기계는 달라도 누르는 동작이 같은 ‘전자레인지 버튼 누르기’를 골랐습니다.</p>
     <p><b>4. 원본 그대로 넣기.</b> 고른 동작의 로그를 요약하거나 고치지 않고 통째로 넣습니다. LLM의 생각, 실행한 Python 코드, 실행 결과, 마지막 보고서가 모두 들어 있으며, 카메라 사진만 빠집니다. 적은 스텝으로 성공한 로그부터, 모두 합쳐 16k 토큰을 넘지 않는 만큼 넣습니다. 작업마다 3–5개가 들어갔습니다.</p>
-    <p>이 과정에는 약점도 있습니다. 검색할 때 보는 것은 지시문뿐이고, 로봇 앞의 실제 주방은 보지 않습니다. 커피 내리기의 수납장은 처음부터 열려 있었지만, 지시문만 본 LLM은 문부터 열어야 한다고 판단했습니다. 그래서 <b>넣은 로그의 @@WASTE@@%가 필요 없는 수납장 열기 로그였습니다.</b></p>
+    <p>이 과정에는 약점도 있습니다. 검색할 때 보는 것은 지시문뿐이고, 로봇 앞의 실제 주방은 보지 않습니다. 커피 내리기의 수납장은 처음부터 열려 있었지만, 지시문만 본 LLM은 문부터 열어야 한다고 판단했습니다. 그래서 <b>넣은 로그의 @@WASTE@@%가 필요 없는 수납장 열기 로그였습니다.</b> 커피 내리기는 그래도 5번 모두 성공했지만, 차 쟁반 차리기에서는 이렇게 맞지 않는 로그가 들어갔을 때 성공률이 떨어졌습니다(<a href="#s5">본문 05</a>의 인사이트 2).</p>
   </div>
 
   <div class="sec-hd part">
@@ -621,7 +629,7 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 3 · 결과 보충</h2></summary>
   <div class="sec-hd">
-    <p>본문 04와 05의 결과를 작업별 성공 횟수, 실패 유형, 검색 성능, 진행 과정으로 나누어 자세히 정리했습니다.</p>
+    <p><a href="#s4">본문 04</a>의 성공률이 작업마다 어떻게 달랐고 무엇 때문에 실패했는지, <a href="#s5">본문 05</a>에서 말한 검색의 빈틈이 얼마나 컸는지를 자세히 정리했습니다.</p>
   </div>
 
   <div class="sec-hd part">
@@ -631,17 +639,17 @@ a[href^="#a"]{white-space:nowrap}
 
   <div class="sec-hd part">
     <h3 class="sub">실패 유형</h3>
-    <p>경험을 주자 정해진 스텝 안에 끝내지 못한 실패(스텝 부족)가 경험 없음 @@OUTA@@회에서 원본검색 @@OUTB@@회, 계층요약 @@OUTC@@회로 줄었습니다. 반면 물건을 떨어뜨리는 것처럼 되돌릴 수 없는 실수는 @@STUCKA@@회, @@STUCKB@@회, @@STUCKC@@회로 비슷했습니다.</p>
+    <p>경험을 주자 정해진 스텝 안에 끝내지 못한 실패(스텝 부족)가 줄었고, 계층요약에서는 @@OUTC@@회로 경험이 없을 때(@@OUTA@@회)의 3분의 1 수준이었습니다. 물을 트는 작업 2종(팬 담그고 물 틀기, 상추 씻기)이 좋은 예로, 물을 튼 횟수가 10번 중 2번에서 원본검색은 9번, 계층요약은 8번으로 늘었습니다. 반면 물건을 떨어뜨리는 것처럼 되돌릴 수 없는 실수는 세 방식이 비슷했습니다. 그릇을 옮기다 떨어뜨린 전자레인지 작업이 여기에 해당합니다.</p>
   </div>
 
   <div class="sec-hd part">
     <h3 class="sub">원본검색의 검색 성능</h3>
-    <p>원본검색은 <b>필요한 동작의 @@COV@@%만 로그로 채웠습니다.</b> 무작위로 고르는 것보다는 훨씬 나았지만, 동작 셋 중 하나는 도움이 될 로그 없이 수행한 셈입니다. 넣은 로그 중에서는 @@PREC@@%가 쓸모 있었습니다. 작업 10종 중 필요한 로그를 모두 찾은 것은 커피 내리기와 토스트 구워 접시에 놓기 2종뿐이었습니다. 같은 토큰 한도에서 로그를 가장 잘 골랐다면 @@ORA@@%까지 채울 수 있었으므로, 검색기를 개선하면 계층요약과의 격차가 줄어들 수 있습니다. 채점은 실행 결과를 아는 Claude Opus 5.6이 혼자 했으며, 사람이 따로 검수하지는 않았습니다(<a href="https://github.com/htkim27/robospine/blob/main/experiments/E01_trace_methodology_261228/retrieval_labels/README.md">채점 기준</a>).</p>
+    <p>원본검색은 <b>필요한 동작의 @@COV@@%만 로그로 채웠습니다.</b> 무작위로 고르는 것보다는 훨씬 나았지만, 동작 셋 중 하나는 도움이 될 로그 없이 수행한 셈입니다. 넣은 로그 중에서는 @@PREC@@%가 쓸모 있었습니다. 필요한 로그를 모두 찾은 작업은 10종 중 커피 내리기와 토스트 구워 접시에 놓기뿐이며, 본문 05의 인사이트 1은 이 2종과 나머지 8종을 비교한 것입니다. 같은 토큰 한도에서 로그를 가장 잘 골랐다면 @@ORA@@%까지 채울 수 있었으므로, 검색기를 개선하면 계층요약과의 격차가 줄어들 수 있습니다. 채점은 실행 결과를 아는 Claude Opus 5.6이 혼자 했으며, 사람이 따로 검수하지는 않았습니다(<a href="https://github.com/htkim27/robospine/blob/main/experiments/E01_trace_methodology_261228/retrieval_labels/README.md">채점 기준</a>).</p>
   </div>
 
   <div class="sec-hd part">
     <h3 class="sub">작업별 진행 과정</h3>
-    <p>두 방식의 차이가 컸던 작업 중 식기세척기 넣고 닫기, 차 쟁반 차리기, 커피 내리기를 앞 단계와 뒤 단계로 나누어 보았습니다. 두 방식이 실패한 10번 중 8번은 앞 단계를 마친 뒤, 문 닫기나 버튼 누르기 같은 뒤 단계에서 실패했습니다.</p>
+    <p>본문 05에서 살펴본 식기세척기 넣고 닫기와 차 쟁반 차리기, 그리고 원본검색이 앞선 커피 내리기를 앞 단계와 뒤 단계로 나누어 보았습니다. 두 방식이 실패한 10번 중 8번은 앞 단계를 마친 뒤, 문 닫기나 버튼 누르기 같은 뒤 단계에서 실패했습니다. 특히 식기세척기에서는 원본검색이 찾지 못한 로그가 바로 뒤 단계의 선반 밀어 넣기였고, 실패 4번도 모두 뒤 단계에서 나왔습니다.</p>
   </div>
 
   <div class="card">
@@ -652,6 +660,32 @@ a[href^="#a"]{white-space:nowrap}
   <div class="card mt">
     <div class="card-hd"><h3>성공 횟수와 실패한 이유</h3><span>방식마다 50회</span></div>
     <figure style="max-width:720px;margin:0 auto">@@ENDS@@</figure>
+  </div>
+
+  <div class="card case">
+    <h4>경험으로 줄어든 실패: 팬 담그고 물 틀기</h4>
+    <p>같은 주방에서 팬과 스펀지를 싱크대에 놓는 것까지는 둘 다 해냈지만, 물을 튼 것은 경험을 받은 쪽뿐이었습니다.</p>
+    <div class="g2">
+      <figure>
+        <video src="media/soak_A.mp4" poster="media/soak_A.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><span class="pill bad">경험 없음</span> 팬과 스펀지는 놓았지만 물을 틀지 못함</figcaption>
+      </figure>
+      <figure>
+        <video src="media/soak_C2.mp4" poster="media/soak_C2.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><span class="pill c">계층요약</span> 같은 주방에서 레버를 옆으로 밀어 물을 틂</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="card case">
+    <h4>경험으로도 줄지 않은 실패: 전자레인지로 데우기</h4>
+    <div class="g2">
+      <p>그릇을 들고 옮기는 로그를 모아 둔 적이 없어, 경험을 주어도 대부분 그릇을 떨어뜨렸습니다. 로봇 팔이 바닥에 닿지 않아 다시 주울 수도 없었습니다.</p>
+      <figure>
+        <video src="media/steam_C2.mp4" poster="media/steam_C2.jpg" muted loop playsinline controls preload="metadata"></video>
+        <figcaption><span class="pill c">계층요약</span> 그릇을 옮기다 떨어뜨림</figcaption>
+      </figure>
+    </div>
   </div>
 
   <div class="g2 mt">
@@ -669,32 +703,6 @@ a[href^="#a"]{white-space:nowrap}
     <div class="card-hd"><h3>실패한 10번은 어느 단계에서 멈췄나</h3><span>방식마다 작업별 5번 중 실패한 횟수</span></div>
     <div class="sc"><table class="heat">@@PHASES@@</table></div>
   </div>
-
-  <div class="card case">
-    <h4>경험으로 줄어든 실패: 팬 담그고 물 틀기</h4>
-    <p>물을 트는 작업 2종(팬 담그고 물 틀기, 상추 씻기)의 10번 중 경험 없음은 2번, 원본검색은 9번, 계층요약은 8번 물을 틀었습니다.</p>
-    <div class="g2">
-      <figure>
-        <video src="media/soak_A.mp4" poster="media/soak_A.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><span class="pill bad">경험 없음</span> 팬과 스펀지는 놓았지만 물을 틀지 못함</figcaption>
-      </figure>
-      <figure>
-        <video src="media/soak_C2.mp4" poster="media/soak_C2.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><span class="pill c">계층요약</span> 같은 주방에서 레버를 옆으로 밀어 물을 틂</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="card case">
-    <h4>경험으로도 줄지 않은 실패: 전자레인지로 데우기</h4>
-    <div class="g2">
-      <p>본문 04에서 본 것처럼 대부분 그릇을 옮기다 바닥에 떨어뜨렸습니다. 로봇 팔이 바닥에 닿지 않아 다시 주울 수도 없었습니다.</p>
-      <figure>
-        <video src="media/steam_C2.mp4" poster="media/steam_C2.jpg" muted loop playsinline controls preload="metadata"></video>
-        <figcaption><span class="pill c">계층요약</span> 그릇을 옮기다 떨어뜨림</figcaption>
-      </figure>
-    </div>
-  </div>
   </details>
 </section>
 
@@ -702,7 +710,7 @@ a[href^="#a"]{white-space:nowrap}
   <details>
   <summary><h2>부록 4 · 요약 방식</h2></summary>
   <div class="sec-hd">
-    <p>본문의 계층요약은 3차까지 압축하고 실패대조를 더한 구성입니다. 압축 횟수와 실패대조 여부를 바꾼 구성도 같은 조건에서 50회씩 시험했고, <b>본문의 구성이 68%로 가장 높았습니다.</b> 다만 세 구성의 차이는 50회 중 3회씩으로 크지 않습니다.</p>
+    <p>본문의 계층요약은 3차까지 압축하고 실패대조를 더한 구성입니다(만드는 과정은 <a href="#a2">부록 2</a>). 압축 횟수와 실패대조 여부를 바꾼 구성도 같은 조건에서 50회씩 시험했고, <b>본문의 구성이 68%로 가장 높았습니다.</b> 다만 세 구성의 차이는 50회 중 3회씩으로 크지 않습니다.</p>
   </div>
 
   <div class="sec-hd part">
