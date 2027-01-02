@@ -31,9 +31,9 @@ COND = [
 ]
 # The appendix (Sub RQ): the three summaries, with the best one being the one of the main text
 VARIANTS = [
-    ("C1_round2", "2차 압축", "성공만 · 23.8k 토큰", CC),
-    ("C1_round3", "3차 압축", "성공만 · 17.7k 토큰", CC),
-    ("C2_contrast", "3차 압축 + 실패대조", "성공 + 실패 · 18.1k 토큰", "#1d4ed8"),
+    ("C1_round2", "2차 압축", "실패대조 없음 · 23.8k 토큰", "#93b4f5"),
+    ("C1_round3", "3차 압축", "실패대조 없음 · 17.7k 토큰", "#93b4f5"),
+    ("C2_contrast", "3차 압축 + 실패대조", "본문의 계층요약 · 18.1k 토큰", "#1d4ed8"),
 ]
 INKS = {"원본검색": B, "계층요약": "#1d4ed8"}  # the two terms in the drawings
 esc = html.escape
@@ -67,11 +67,11 @@ def bars(conds=COND, ref=None):
         mid = x + 70
         out.append(
             f'<g><title>{name}: {k}/{n} ({pct:.0f}%)</title>'
-            f'<rect x="{x:.1f}" y="{top:.1f}" width="140" height="{y0 - top:.1f}" rx="7" fill="{col}" fill-opacity=".92"/></g>'
+            f'<rect x="{x:.1f}" y="{top:.1f}" width="140" height="{y0 - top:.1f}" rx="7" fill="{col}"/></g>'
         )
         out += [
-            text(mid, top - 10, f"{pct:.0f}%", 22, col if c != "A_none" else "#475569", "middle", 800),
-            text(mid, top + 24, f"{k}/{n}", 13.5, "#fff", "middle", 700),
+            text(mid, top - 10, f"{pct:.0f}%", 22, "#475569" if c == "A_none" else "#1d4ed8" if c.startswith("C") else col, "middle", 800),
+            text(mid, top + 24, f"{k}/{n}", 13.5, INK if col == "#93b4f5" else "#fff", "middle", 700),
             text(mid, y0 + 24, name, 14.5, INKS.get(name, INK), "middle", 700),
             text(mid, y0 + 43, tok, 12.5, MUT, "middle", 500),
         ]
@@ -124,69 +124,6 @@ def distance():
             far = max(pts[first:], key=lambda p: p[1])
             out += [text(X(275), Y(10.8), f"경험 없음: 최대 {far[1]:.1f}cm 물러남 (실패)", 11.5, "#475569", "middle", 600)]
     return svg(500, 252, "".join(out), "스텝에 따른 그리퍼와 버튼 거리 궤적")
-
-
-def idea():
-    card = lambda x, y, w, h, col, bg="#fff": f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{bg}" stroke="{col}" stroke-width="1.8"/>'  # noqa: E731
-    arrow = lambda d, col: f'<path d="{d}" fill="none" stroke="{col}" stroke-width="2.2" class="flow" marker-end="url(#h{col[1:]})"/>'  # noqa: E731
-    heads = "<defs>" + "".join(f'<marker id="h{c[1:]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c in (A, B, CC)) + "</defs>"
-    o = [
-        heads,
-        text(110, 22, "1. 경험 모으기", 13, MUT, "middle", 700),
-        text(484, 22, "2. 경험 전달하기", 13, MUT, "middle", 700),
-        text(875, 22, "3. 평가하기", 13, MUT, "middle", 700),
-        card(10, 38, 200, 284, HAIR, "#f8fafc"),
-        text(110, 92, "기본 동작 18종", 15, INK, "middle", 700),
-        text(110, 112, "× 주방 5곳 실행", 13, MUT, "middle", 500),
-    ]
-    for i in range(18):
-        o.append(f'<rect x="{37 + (i % 6) * 25}" y="{134 + (i // 6) * 25}" width="19" height="19" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="1.3"/>')
-    o += [
-        text(110, 242, f"성공 로그 {len(POOL)}개", 15, INK, "middle", 700),
-        text(110, 262, "총 461k 토큰", 12.5, MUT, "middle", 500),
-        arrow("M212 160C232 160 228 137 248 137", B),
-        arrow("M212 194C234 194 226 259 248 259", CC),
-        card(252, 38, 464, 40, A, "#f8fafc"),
-        text(270, 63, "경험 없음", 14.5, "#475569", weight=700),
-        text(698, 63, "추가 입력 없음", 13, MUT, "end", 600),
-        card(252, 88, 464, 98, B, "#fff1f2"),
-        text(270, 113, "원본검색", 15, B, weight=700),
-        text(698, 113, "약 14–16k 토큰", 13, B, "end", 700),
-    ]
-
-    def steps(y, col, edge, items):
-        for i, (head, sub) in enumerate(items):
-            x = 266 + i * 111
-            o.extend([
-                f'<rect x="{x}" y="{y}" width="103" height="48" rx="7" fill="#fff" stroke="{edge}" stroke-width="1.2"/>',
-                text(x + 51.5, y + 20, head, 12.5, INK, "middle", 700),
-                text(x + 51.5, y + 37, sub, 11.5, "#475569", "middle", 500),
-            ])
-            if i:
-                o.append(f'<path d="M{x - 6.5} {y + 20}l4.5 4l-4.5 4" fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
-
-    # common/retrieve_notes.py; the 3-5 records follow from the 16k budget, the model picks tasks
-    steps(125, B, "#fda4af", [("지시문 분해", "LLM이 동작 단위로"), ("BM25 + BGE 검색", "동작마다 후보 20개"), ("LLM이 선택", "필요한 로그만"), ("원본 3–5개 넣기", "최대 16k 토큰")])
-    o += [
-        card(252, 196, 464, 126, CC, "#eff6ff"),
-        text(270, 222, "계층요약", 15, "#1d4ed8", weight=700),
-        text(698, 222, "약 18k 토큰", 13, "#1d4ed8", "end", 700),
-        text(270, 306, "실패대조: 같은 장면의 성공과 실패(63회)를 비교해 성패를 가른 점을 추가", 12.5, "#1e3a8a", weight=600),
-    ]
-    # common/make_cards.py and compress_cards.py
-    steps(234, CC, "#93c5fd", [("카드 + 실패대조", "로그마다 1장"), ("묶음으로 나누기", "묶음당 6k 토큰까지"), ("묶음마다 압축", "3번 반복"), ("문서 하나 넣기", "모든 작업에 동일")])
-    o += [
-        arrow("M718 58C742 58 736 163 758 163", A),
-        arrow("M718 137C738 137 738 180 758 180", B),
-        arrow("M718 259C742 259 736 197 758 197", CC),
-        card(762, 105, 228, 150, INK, "#fff"),
-        text(876, 139, "복합 동작 10종", 16, INK, "middle", 800),
-        text(876, 161, "× 새로운 주방 5곳", 13.5, MUT, "middle", 600),
-        f'<line x1="786" x2="966" y1="179" y2="179" stroke="{HAIR}"/>',
-        text(876, 203, "방식마다 50회씩", 13.5, INK, "middle", 600),
-        text(876, 228, "성공률 비교", 15, INK, "middle", 700),
-    ]
-    return svg(1000, 332, "".join(o), "실험 파이프라인: 경험 모으기, 세 가지 전달 방식, 복합 동작 평가")
 
 
 SIGNAL, NOISE = "#f59e0b", "#cbd5e1"
@@ -335,8 +272,10 @@ def shrink():
     sizes = [sum(int(r["md_tokens"]) for r in POOL if r["task"] == skill)]
     stages = rounds(contrast=True)
     docs, totals = ["[5개 중 1개]\n\n" + full], [sum(int(r["md_tokens"]) for r in POOL)]
+    held = []
     for cards in stages:
         mine = [c for c in cards if skill in c["tasks"]]
+        held.append(len(mine))
         totals.append(size("\n".join(map(markdown, cards))))
         sizes.append(sum(size(markdown(c)) for c in mine))
         docs.append("\n".join(map(markdown, mine)))
@@ -346,7 +285,7 @@ def shrink():
         f'<button aria-pressed="false"><span class="bar-wrap"><i style="height:{max(8, top * math.sqrt(s)):.0f}px;width:{max(16, 74 * math.sqrt(s / sizes[0])) if s else 0:.0f}%"></i></span><b>{n}</b><span>{s:,} 토큰</span></button>'
         for n, s in zip(names, sizes)
     )
-    return btn, [paint(d) for d in docs], sizes, totals, [len(c) for c in stages]
+    return btn, [paint(d) for d in docs], sizes, totals, [len(c) for c in stages], held
 
 
 KO = {
@@ -402,27 +341,34 @@ def stages():
     return out
 
 
-def phases(task, runs):
-    both = ""
-    for c, name, _, col in COND[1:]:
-        rows, out = runs[task, c], []
-        px, x0, w, y = 0, 58, 372, 36
-        assert sum(ok for *_, ok in rows) == sum(T[task][c].values())
-        out += [text(px, 18, f'{name} <tspan font-weight="800">{sum(ok for *_, ok in rows)}/5</tspan>', 16, col, weight=700)]
-        for i, (placed, end, limit, ok) in enumerate(rows):
-            X = lambda s: x0 + w * s / limit  # noqa: E731
-            cut = placed or end
-            out += [
-                text(px, y + 15, f"주방 {i + 1}", 13, MUT, weight=500),
-                f'<rect x="{x0}" y="{y}" width="{w}" height="21" rx="5" fill="#f1f5f9"/>',
-                f'<g><title>{PHASES[task][0]} {cut}스텝, 종료 {end}스텝</title><rect x="{x0}" y="{y}" width="{X(cut) - x0:.1f}" height="21" rx="5" fill="{col}" fill-opacity=".28"/>',
-                f'<rect x="{X(cut) + 2:.1f}" y="{y}" width="{max(0, X(end) - X(cut) - 2):.1f}" height="21" rx="5" fill="{col}"/></g>' if placed else "</g>",
-                text(x0 + w + 12, y + 16, "성공" if ok else "실패", 13, OK if ok else BAD, weight=700),
-            ]
-            y += 29
-        out += [text(x0, y + 12, "0", 12, MUT), text(x0 + w, y + 12, f"{rows[0][2]:,}스텝 (제한)", 12, MUT, "end")]
-        both += svg(470, 198, "".join(out), f"{KO[task]}, {name}: 주방별 단계와 걸린 스텝")
-    return both
+def phases(runs):
+    """Where the failed runs of the three tasks ended: before or after their first stage was done."""
+    out = '<tr><th rowspan="2">복합 동작</th><th rowspan="2">앞 단계 → 뒤 단계</th><th class="n tb" colspan="2">원본검색의 실패</th><th class="n tc" colspan="2">계층요약의 실패</th></tr>'
+    out += "<tr>" + '<th class="n">앞 단계</th><th class="n">뒤 단계</th>' * 2 + "</tr>"
+    early = late = 0
+    for task, (one, two) in PHASES.items():
+        cells = ""
+        for c, rgb in (("B_raw", "225,29,72"), ("C2_contrast", "37,99,235")):
+            rows = runs[task, c]
+            assert sum(ok for *_, ok in rows) == sum(T[task][c].values())
+            k = [sum(not ok and placed is None for placed, *_, ok in rows), sum(not ok and placed is not None for placed, *_, ok in rows)]
+            early, late = early + k[0], late + k[1]
+            cells += "".join(f'<td class="n" style="background:rgba({rgb},{v * .1:.2f})">{f"{v}번" if v else "–"}</td>' for v in k)
+        out += f"<tr><td>{KO[task]}</td><td>{one} → {two}</td>{cells}</tr>"
+    assert (early, late) == (2, 8)
+    return out
+
+
+def meter(name, pct, col, cls="", note=""):
+    return (f'<div class="meter-row"><div class="meter-hd"><span class="{cls}">{name}</span><span><b>{pct}%</b>{f" <small>{note}</small>" if note else ""}</span></div>'
+            f'<div class="meter-track"><div class="meter-fill" style="width:{pct}%;background:{col}"></div></div></div>')
+
+
+def quality():
+    pct = lambda v: math.floor(100 * v + .5)  # noqa: E731
+    rows = lambda chance, got: meter("무작위로 골랐을 때", pct(chance), A) + meter("원본검색", pct(got), B, "tb")  # noqa: E731
+    return (rows(L["random"][0], L["coverage"]) + meter("같은 길이로 가장 잘 골랐을 때", pct(L["in_budget"]), "#475569"),
+            rows(L["random"][1], L["precision"]))
 
 
 def covered():
@@ -442,8 +388,7 @@ def covered():
         for name, c, col, cls in (("경험 없음", "A_none", A, ""), ("원본검색", "B_raw", B, "tb"), ("계층요약", "C2_contrast", CC, "tc")):
             k, n = map(int, won(c, ts).split("/"))
             pct = math.floor(100 * k / n + .5)
-            out += (f'<div class="meter-row"><div class="meter-hd"><span class="{cls}">{name}</span><span><b>{pct}%</b> <small>{k}/{n}</small></span></div>'
-                    f'<div class="meter-track"><div class="meter-fill" style="width:{pct}%;background:{col}"></div></div></div>')
+            out += meter(name, pct, col, cls, f"{k}/{n}")
         return out
 
     return {"FULLBARS": meters(full), "MISSBARS": meters(set(T) - full)} | {f"{n}{x}": won(c, ts) for n, ts in (("FULL", full), ("MISS", set(T) - full)) for x, c in (("A", "A_none"), ("B", "B_raw"), ("C", "C2_contrast"))}
@@ -587,17 +532,19 @@ def main():
     for r in DEMO:
         for part in re.split(r"…|\n| ×\d", "\n".join(r["code"]) + "\n" + r["res"]):
             assert re.sub(r"\s+", "", part) in re.sub(r"\s+", "", trace) or part.strip().startswith("[picture"), part
-    btn, docs, sizes, totals, counts = shrink()
+    btn, docs, sizes, totals, counts, mine = shrink()
     js = lambda x: json.dumps(x, ensure_ascii=False).replace("</", "<\\/")  # noqa: E731
-    pool_Labels = [f"원본 {len(POOL)}개", f"카드 {counts[0]}장"] + [f"{i}차 압축 ({n}장)" for i, n in enumerate(counts[1:], 1)]
-    pool_strip = "".join(
-        f'<div class="ps-item{" on" if i == 4 else ""}"><span>{lbl}</span><b>{t / 1000:.0f}k 토큰</b></div>'
-        for i, (lbl, t) in enumerate(zip(pool_Labels, totals))
-    )
-    runs = stages()
+    k = lambda i: f"{totals[i] / 1000:.0f}k"  # noqa: E731
+    notes = [
+        f"LLM의 생각, 코드, 실행 결과가 모두 남아 있는 로그입니다. 5개 중 1개를 보여 줍니다. 전체 로그 {len(POOL)}개는 {k(0)} 토큰입니다.",
+        f"로그마다 장면, 성공의 핵심, 단계별 코드만 남기고, 실패 로그와 비교한 내용(Decided, Evidence)을 더했습니다. 전체로는 카드 {counts[0]}장, {k(1)} 토큰입니다.",
+        f"주방마다 따로 있던 카드를 합치기 시작했습니다. 5장이던 전자레인지 카드는 {mine[1]}장이 되었습니다. 전체로는 카드 {counts[1]}장, {k(2)} 토큰입니다.",
+        f"남은 카드를 다시 묶어 더 짧게 썼습니다. 전체로는 카드 {counts[2]}장, {k(3)} 토큰입니다.",
+        f"실험에서 로봇에게 준 내용입니다. ‘누른 뒤 16–22cm 물러나라’는 핵심과, 실패한 로그는 5–8cm만 물러났다는 근거가 남아 있습니다. 전체로는 카드 {counts[3]}장, {k(4)} 토큰입니다.",
+    ]
+    print("microwave cards:", mine)
     put = {
         "NREC": len(POOL),
-        "IDEA": idea(),
         "FLOW": flow(),
         "CONCEPTB": concept()[0],
         "CONCEPTC": concept()[1],
@@ -610,7 +557,6 @@ def main():
         "S0": f"{sizes[0]:,}",
         "S4": sizes[-1],
         "CUT": f"{100 * (1 - sizes[-1] / sizes[0]):.0f}",
-        "POOLSTRIP": pool_strip,
         "NNEON": sum("gemini" in r["model"] for r in POOL),
         "NRETRY": sum(r["condition"] != "none" for r in POOL),
         "NOPUS": sum("opus" in r["model"] for r in POOL),
@@ -621,20 +567,18 @@ def main():
         "HEAT": heat(),
         "REEL": reel(),
         **covered(),
-        "PHTEA": phases("ArrangeTea", runs),
-        "PHCOFFEE": phases("PrepareCoffee", runs),
-        "PHDISH": phases("LoadDishwasher", runs),
+        "PHASES": phases(stages()),
+        "QCOV": quality()[0],
+        "QPREC": quality()[1],
         "VBARS": bars(VARIANTS, "B_raw"),
-        "VHEAT": heat(VARIANTS),
         "ENDS": ends(),
         "MICRO": sum(sum(T[t][c].values()) for t in ("WaffleReheat", "SteamInMicrowave") for c, *_ in COND),
         "COV": f'{100 * L["coverage"]:.0f}',
         "PREC": f'{math.floor(100 * L["precision"] + .5)}',
-        "COVR": f'{100 * L["random"][0]:.0f}',
-        "PRECR": f'{100 * L["random"][1]:.0f}',
         "ORA": f'{100 * L["in_budget"]:.0f}',
         "DEMOJS": js(DEMO),
         "DOCSJS": js(docs),
+        "NOTESJS": js(notes),
     }
     page = (OUT / "template.html").read_text()
     for k, v in put.items():
