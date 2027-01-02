@@ -1,0 +1,4 @@
+#!/bin/bash
+# Stands in for the simulator's Python: the same interpreter, with every control step recorded (sim_recorder.py).
+# HexaShell starts it as `sim_python -m <server module> <fd>`; the runner sets the two RUA_ variables.
+exec "$RUA_BENCH_PYTHON" "$(dirname "$(readlink -f "$0")")/sim_recorder.py" "$@"

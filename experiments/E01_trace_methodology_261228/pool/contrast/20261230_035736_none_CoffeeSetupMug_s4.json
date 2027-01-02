@@ -1,0 +1,28 @@
+{
+ "run": "20261230_035736_none_CoffeeSetupMug_s4",
+ "task": "CoffeeSetupMug",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_035845_none_CoffeeSetupMug_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.27632,
+ "sha256": [
+  "a0cc3ee334d106ad17e29c91d2fd9de06a72d987da4fb4e6e0a96b231b67d9ec",
+  "ab7253bc8f43ade94a8ce557af3cb58c043d0caa95bafaacde624cd047475586"
+ ],
+ "failed": [
+  {
+   "did": "It pinched the mug's near rim from above (pitch 90, later 45 with roll 90) and was blocked on every push toward the machine, so it released the mug at the tray's front edge, could not grasp it again and gave up at step 544.",
+   "quote": "to tray: Move: BLOCKED - at (0.343, 0.149, 1.032) pitch 87 yaw 89 roll 0, 148 mm / 3° from (0.491, 0.155, 1.035) pitch 90 yaw 90 roll 0  16 steps  [319 steps left]"
+  }
+ ],
+ "decided": "Choose the grasp for the placement, not just the pick: back the base off, take the handle from the front at pitch about 30, and enter level with the hand beside the machine's centre line and the mug's bottom already above the tray edge. Do not carry the mug in by its rim with the hand pointing down or at pitch 45 on the centre line: a reachable dry run there does not show that the path is free, and once under the machine's front the hand could not be raised to clear the tray lip.",
+ "evidence": "With the handle grip (pitch 30, hand y 0.065, z 1.049) the hand reached x 0.518 unblocked and the mug stood on the tray; with the rim grip (hand y about 0.155) it stopped at x 0.32 and 0.343 at pitch 90, and at x 0.435 to 0.457 at pitch 45, where a lift to z 1.07 was blocked at 1.013.",
+ "sure": true
+}

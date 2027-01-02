@@ -1,0 +1,57 @@
+{
+ "run": "20261230_001306_none_PickPlaceCounterToStove_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "",
+   "text": "",
+   "code": "for w in ['yellow stick on plate','pan','white plate']:\n    try: print(robot.measure(w))\n    except Exception as e: print(e)\nprint(robot.to_world('left',(56,365),z=0.94))\nprint(robot.to_world('left',(210,325),z=0.96))\nfor y in (0.3,0.45): print(robot.goto((0.55,y,1.0),pitch=90,yaw=0,roll=0,dry_run=True))\nrobot.look('left',crop=(0,230,260,450),zoom=3)",
+   "output": "Thing 'yellow stick on plate'  NOT FOUND: 'yellow stick on plate' is outlined in left (1), but with no depth readings on it (stereo depth has none on plain, shiny, see-through or small things, where one of the two matched cameras does not see, or on the robot)\n  note: place it from a pixel of it: robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=\nThing#1 'pan'  center (0.429, 0.278, 1.002)  top 1.022  size 0.085×0.051×0.040  grip_yaw 89°  on z 0.981  1 view (left)\n  note: its depth readings span only 24% of its outline across (left): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=\n  note: seen by left only: its far side is hidden, so the centre may lie up to half its depth toward that camera\nThing 'white plate'  NOT FOUND: 'white plate' is outlined in left (1), but with no depth readings on it (stereo depth has none on plain, shiny, see-through or small things, where one of the two matched cameras does not see, or on the robot)\n  note: place it from a pixel of it: robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=\nSpot (0.347, 0.660, 0.940) from left (56, 365) on plane z 0.940  (~4.1 mm per pixel)\nSpot (0.399, 0.277, 0.960) from left (210, 325) on plane z 0.960  (~4.1 mm per pixel)\nMove (dry run): reachable  target (0.550, 0.300, 1.000) pitch 90 yaw 0 roll 0\nMove (dry run): reachable  target (0.550, 0.450, 1.000) pitch 90 yaw 0 roll 0\n[picture attached: left (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 33,
+   "thinking": "I need the counter's height, and I need its depth too. The stick runs mostly along y, and the fingers close along x, so the yaw should be 90. For the counter's z, I could get it from depth in the left camera, but the right camera may not see the left counter, so I'll drive left 0.35 m to get both cameras on it. The base is 0.25 m wide, which is fine, so I'll drive over and look.",
+   "text": "",
+   "code": "print(robot.drive(0,0.45,0))\nfor w in ['yellow stick on plate','pan','white plate']:\n    try: print(robot.measure(w))\n    except Exception as e: print(e)\nrobot.look('all',tile=True)",
+   "output": "Drive: base at (0.000, 0.459) heading 0  33 steps  [567 steps left]\nThing#2 'yellow stick on plate'  center (0.349, 0.662, 0.942)  top 0.951  size 0.114×0.012×0.018  grip_yaw 86°  on z 0.933  3 views (left, right, wrist)\nThing#3 'pan'  center (0.254, 0.398, 1.005)  top 1.012  size 0.111×0.015×0.014  grip_yaw -59°  on z 0.998  2 views (right, wrist)\n  note: its depth readings span only 24% of its outline across (wrist): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=\nThing#4 'white plate'  center (0.346, 0.650, 0.929)  top 0.935  size 0.206×0.187×0.012 round  grip_yaw any  on z 0.924  3 views (left, right, wrist)\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 33,
+   "to": 69,
+   "thinking": "I'm checking whether x at 0.349 is close enough to the base at x=0 to reach, then I'll try it. For the pan's center I'm weighing the left side against the right pixel at (263,318) with z around 0.97, and the wrist at (425,280). The pan's rim sits near z 1.01 and its bottom near 0.965.",
+   "text": "",
+   "code": "print(robot.to_world('right',(263,316),z=1.0),robot.to_world('wrist',(427,280),z=1.0))\nprint(robot.goto((0.349,0.662,1.04),pitch=90,yaw=86,roll=0,grip=0.5))\nt=robot.measure('yellow stick on plate');print(t)\nrobot.look('all',tile=True,marks=[('world',(0.349,0.662,0.942),'t')])",
+   "output": "Spot (0.370, 0.280, 1.000) from right (263, 316) on plane z 1.000  (~4.1 mm per pixel) Spot (0.356, 0.269, 1.000) from wrist (427, 280) on plane z 1.000  (~1.6 mm per pixel)\nMove: at (0.349, 0.658, 1.045) pitch 90 yaw 83 roll 0  ±6 mm 3°  36 steps  [531 steps left]\nThing#5 'yellow stick on plate'  center (0.346, 0.619, 0.940)  top 0.945  size 0.027×0.013×0.010  grip_yaw 80°  on z 0.935  3 views (left, right, wrist)\n[picture attached: left, right, wrist (marks), side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 69,
+   "to": 155,
+   "thinking": "The alignment looks good, so I'll descend to 0.935. For the small soft food, cheese seems right, and I'm leaning toward a light option.",
+   "text": "",
+   "code": "print(robot.goto((0.349,0.66,0.936),pitch=90,yaw=86,speed=0.12))\ng=robot.gripper('light');print(g)\nif g.holding:\n    print(robot.goto(by=(0,0,0.17)))\n    print(robot.goto((0.362,0.275,1.11),pitch=90,yaw=86))\n    print(robot.state())\nrobot.look('all',tile=True)",
+   "output": "Move: at (0.348, 0.660, 0.939) pitch 90 yaw 86 roll 0  ±3 mm 0°  24 steps  [507 steps left]\nGrip: closed on something ~2.5 cm wide (holding)  7 steps  [500 steps left]\n  note: then eased to a light hold: the fingers are set at 1.6 cm\nMove: at (0.348, 0.659, 1.100) pitch 90 yaw 86 roll 0  ±7 mm 0°  19 steps  [481 steps left]\nMove: at (0.361, 0.281, 1.110) pitch 90 yaw 86 roll 0  ±6 mm 0°  36 steps  [445 steps left]\nstep 155 of 600 (445 left)\narm: grasp point (0.361, 0.281, 1.110) pitch 90 yaw 86 roll 0  gripper closed, holding (2.5 cm)  (29 cm / 86° from home)\nbase: (-0.000, 0.459) heading 0\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 155,
+   "to": 217,
+   "thinking": "I'm confirming the grip holds, then checking the pan's center against the mark. The pan's interior is about 0.19 across and the stick is 0.114, which looks fine. The pan's x position lines up with the hand span, and I'm lowering toward 0.99 while the fingers open only slightly.",
+   "text": "",
+   "code": "print(robot.goto((0.362,0.275,0.995),pitch=90,yaw=86,speed=0.12))\nprint(robot.gripper(0.6))\nprint(robot.goto(by=(0,0,0.17)))\nprint(robot.home())\nrobot.look('all',tile=True)",
+   "output": "Move: at (0.363, 0.276, 1.001) pitch 90 yaw 86 roll 0  ±6 mm 0°  25 steps  [420 steps left]\nGrip: open 0.60 (gap ~4.5 cm)  7 steps  [413 steps left]\nMove: at (0.362, 0.275, 1.161) pitch 90 yaw 86 roll 0  ±6 mm 0°  19 steps  [394 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

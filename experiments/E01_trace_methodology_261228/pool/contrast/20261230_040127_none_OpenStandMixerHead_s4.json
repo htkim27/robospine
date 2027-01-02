@@ -1,0 +1,28 @@
+{
+ "run": "20261230_040127_none_OpenStandMixerHead_s4",
+ "task": "OpenStandMixerHead",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_040355_none_OpenStandMixerHead_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.174172,
+ "sha256": [
+  "f17f268ff1a3d1859a9d06785938a5b6abbdafd667887482ed5874e7352d43e4",
+  "d60a29b21572d83456a2c8eb9375ac4a65e34e77087b5d7d584da43ec8d8ed15"
+ ],
+ "failed": [
+  {
+   "did": "It went in from the free end's side (yaw -30, then -90) without backing the base up, was blocked or stopped short and made one empty push, then pushed a 60° arc to its end without success; it withdrew the hand, reported that the head fell back, and ran low on steps trying to reach a button.",
+   "quote": "push_arc: Push: the hand went 61 of 60 deg around the hinge (all the way) - at (0.288, 0.022, 1.418) pitch 56 yaw -84 roll 5  132 steps  [95 steps left]"
+  }
+ ],
+ "decided": "Probably the size of the lift: ask for about 80° in one push, not 60°, and if the arc completes without success, keep pushing higher from there instead of withdrawing, since the head may not stay up. Not certain: the approach also differed (from the front under the edge at y 0.14, against from the free end at y 0.19), and the head's angle was never measured.",
+ "evidence": "The success asked for 80° from (0.270, 0.141, 1.137) and ended during that push; the failure's hand completed 61 of 60° from (0.288, 0.188, 1.158) and the episode went on, with no success after the hand moved away either.",
+ "sure": false
+}

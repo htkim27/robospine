@@ -1,0 +1,28 @@
+{
+ "run": "20261230_035358_none_CloseBlenderLid_s4",
+ "task": "CloseBlenderLid",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_000315_none_CloseBlenderLid_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.181856,
+ "sha256": [
+  "f3aafe4060e944b94c95ef5519ac3709709635bfa1d72c3e45b1d44a7dcb5239",
+  "bd56a4931053003e50a975924e7e5286a8f7c00a413e3c3e2d5423c2549040f2"
+ ],
+ "failed": [
+  {
+   "did": "It took the jar centre from one left-camera pixel put on a rim height whose two rays missed each other by 17 mm, so it lowered the lid at x 0.403, about 5.5 cm too far forward; the lid jammed high at hand z 1.407, and regrasping, small shifts and pressing down never seated it before the steps ran out.",
+   "quote": "down: Move: BLOCKED - at (0.399, 0.058, 1.407) pitch 90 yaw 89 roll 0, 32 mm / 0° from (0.403, 0.059, 1.375) pitch 90 yaw 89 roll 0  21 steps  [710 steps left]"
+  }
+ ],
+ "decided": "Where the lid was centred over the jar decided it: find the rim centre before grasping, from two straight-down wrist views a few cm apart, and do not rely on a side-camera pixel or a pair flagged with rays 17 mm apart, which put the centre 5.5 cm too far forward. If the hand stops about 2 cm higher than a seated lid should, do not release, nudge by 1 cm or press: lift and measure the centre again.",
+ "evidence": "Success lowered at (0.347, 0.067) and the hand came to rest at z 1.388; the failure lowered at (0.403, 0.059), then (0.390, 0.073), was BLOCKED at z 1.407 both times, and a later press at (0.395, 0.060) was BLOCKED at 1.420.",
+ "sure": true
+}

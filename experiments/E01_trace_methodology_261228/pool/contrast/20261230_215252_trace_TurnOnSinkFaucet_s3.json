@@ -1,0 +1,55 @@
+{
+ "run": "20261230_215252_trace_TurnOnSinkFaucet_s3",
+ "task": "TurnOnSinkFaucet",
+ "seed": "3",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_000038_none_TurnOnSinkFaucet_s3"
+  },
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_035328_none_TurnOnSinkFaucet_s3"
+  },
+  {
+   "experiment": "E01_10_faucet_neon_no_report",
+   "run": "20261230_220816_trace_no_report_TurnOnSinkFaucet_s3"
+  },
+  {
+   "experiment": "E01_11_faucet_opus_no_report",
+   "run": "20261230_221215_trace_no_report_TurnOnSinkFaucet_s3"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.529336,
+ "sha256": [
+  "0d67069e2e5af9e922cad8abfe8b66a6352d7efd3dd5376364b97967fe92f77c",
+  "9938d7c39d5cb112f9d8e1482ae512b938ef080714aaf590b0f9c9bc9bcd4647",
+  "aaff2b8377719a37166b557566148e69d344a84ee441aaacb04ba8c07b7338d2",
+  "a8b9d6a6adb81735e1fa5529c256d22657d5a2fbabaf1b014c9fa865d71a4308",
+  "26d45c3adbc3a23f359bc77e324443fd50ba709948259a6ffbcd5acf2cb8df82"
+ ],
+ "failed": [
+  {
+   "did": "Pushed at the lever from several sides with a closed hand, then closed on nothing and made its pulls with an empty hand; it gave up with 6 steps left.",
+   "quote": "grip: Grip: closed fully (empty - unless it is something thin: check a picture)  10 steps  [236 steps left]"
+  },
+  {
+   "did": "Pulled with open fingers around the lever, wedged the arm while pushing from behind, then spent the last steps pushing the lever back toward the wall, and ran out of steps.",
+   "quote": "Move: BLOCKED - at (0.635, -0.073, 1.012) pitch 31 yaw 14 roll 122, 119 mm / 5° from (0.750, -0.050, 1.030) pitch 30 yaw 20 roll 125  44 steps  [7 steps left]"
+  },
+  {
+   "did": "Gripped and arced the lever, but the further pull at roll -70 was blocked after 3 mm and the sideways pull did not end it; it then let go, only pushed, never gripped again, and ran out of steps.",
+   "quote": "m1: Move: BLOCKED - at (0.657, -0.044, 0.997) pitch 7 yaw 71 roll -69, 28 mm / 1° from (0.630, -0.044, 0.986) pitch 7 yaw 71 roll -70  14 steps  [401 steps left]"
+  },
+  {
+   "did": "Gripped and arced the lever by about 50°, lost it in a second arc, then pushed it down and back toward the wall; it tried to grip again only in the last 100 steps and ran out.",
+   "quote": "  note: the fingers closed fully: what they held slipped out - look where it went"
+  }
+ ],
+ "decided": "Probably a second grip on the lever and a longer pull toward the robot while still holding it: after the arc, ease the roll (about -73 to -50) and pull until the hand is about 5-6 cm nearer the robot than the pivot, then pull sideways. If the lever slips or a pull stalls at 3-4 cm, grip it again and continue the same way; do not rely on closed-hand pushes or reverse toward the wall.",
+ "evidence": "In the success, a first held pull to x 0.656 plus a sideways pull did not end it, but a second grip pulled to x 0.634 plus a sideways pull did; the failures stalled at x 0.657 while holding, lost the lever in the second arc, or never had a firm grip, and none completed a second grip and pull.",
+ "sure": false
+}

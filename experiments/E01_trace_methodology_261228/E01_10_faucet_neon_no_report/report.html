@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E01_10. 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Neon)</title><style>
+:root{--bg:#fbfbfa;--ink:#1d2127;--dim:#666f7a;--line:#dfe2e6;--card:#fff;--good:#1b7f45;--bad:#b3402a;--link:#1f5fb4}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--ink:#e6e9ed;--dim:#98a1ad;--line:#2c323a;--card:#1b1f25;
+--good:#5cc98a;--bad:#ef8a72;--link:#8ab8f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:16px/1.65 "Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:32px 20px 80px}h1{font-size:28px;line-height:1.3;margin:0 0 4px}
+h2{font-size:20px;margin:40px 0 8px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:16px;margin:24px 0 8px}
+a{color:var(--link)}.dim{color:var(--dim)}.wide{overflow-x:auto}table{border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc td{white-space:normal}code{font-size:.9em}pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;
+padding:10px;overflow-x:auto;font-size:12px;line-height:1.5;margin:6px 0}.pair{display:grid;gap:16px;
+grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}figure{margin:0;background:var(--card);
+border:1px solid var(--line);border-radius:6px;overflow:hidden}video{display:block;width:100%;background:#000}
+figcaption{padding:10px 12px;font-size:14px}.good{color:var(--good);font-weight:600}.bad{color:var(--bad);font-weight:600}
+details{font-size:14px}summary{cursor:pointer;padding:4px 0}.said{margin:6px 0}.cell{border-top:1px solid var(--line);padding:6px 0}
+button{font:inherit;font-size:13px;color:var(--link);background:none;border:1px solid var(--line);border-radius:4px;
+padding:1px 8px;cursor:pointer}button:focus-visible,summary:focus-visible{outline:2px solid var(--link)}
+</style></head><body><main>
+<h1>E01_10. 기록에서 마지막 보고를 빼면 수도꼭지를 더 잘 켜는가 (Neon)</h1><p class="dim"><a href="../report.html">E01_trace_methodology_261228</a> · 완료 · 모델 gemini-4-neon, effort low, agy · RoboCasa365 (pretrain50)</p>
+<h2>예시 영상</h2><p class="dim">왼쪽 카메라, 오른쪽 카메라, 손목 카메라. 로봇의 실제 속도이며 모델이 생각한 시간은 빠져 있다.</p>
+<h3>TurnOnSinkFaucet · 시드 0</h3><div class="pair"><figure><video controls preload="none" muted playsinline poster="videos/20261230_220807_trace_no_report_TurnOnSinkFaucet_s0.jpg" src="videos/20261230_220807_trace_no_report_TurnOnSinkFaucet_s0.mp4"></video><figcaption><b>trace_no_report</b> · <span class="bad">실패</span> · 592스텝 · 셀 15개 · 281초<span class="dim"></span><details><summary>모델의 생각, 코드, 출력</summary><div class="cell"><button data-t="0.00">셀 1</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Visual correlation across camera feeds reveals the sink faucet positioned centrally with a vertical lever on the right, matching the reference record. Initial perspective from the left camera suggested arm obstruction, but alternate angles confirm clear spatial access to the target handle.</p><pre>print(robot.state())
+m = robot.measure(&#x27;faucet handle&#x27;)
+print(&#x27;handle:&#x27;, m)
+robot.look(&#x27;right&#x27;, crop=(270, 170, 360, 270), zoom=3, grid=True)
+robot.look(&#x27;wrist&#x27;, crop=(430, 0, 512, 80), zoom=3, grid=True)
+</pre><pre>step 0 of 600 (600 left)
+arm: grasp point (0.257, -0.009, 1.285) pitch 74 yaw 13 roll 9  gripper open 0.51  (home)
+base: (0.000, 0.000) heading -0
+handle: Thing &#x27;faucet handle&#x27;  NOT FOUND: &#x27;faucet handle&#x27; is outlined in right (7), but with no depth readings on it (stereo depth has none on plain, shiny, see-through or small things, where one of the two matched cameras does not see, or on the robot)
+  note: place it from a pixel of it: robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=
+[picture attached: wrist (grid, crop)]
+</pre></div><div class="cell"><button data-t="0.00">셀 2</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Visual coordinates for the red dot on the faucet hub established across the right and wrist perspectives at `(325, 245)` and `(506, 17)` respectively. Lever trajectory projects approximately five to seven centimeters vertically above this marker. Triangulation requires combining these view vectors before evaluating lateral drive adjustments.</p><pre>dot = robot.to_world(&#x27;right&#x27;, (325, 245), pair=(&#x27;wrist&#x27;, (506, 17)))
+print(&#x27;dot:&#x27;, dot)
+p = dot.xyz
+# Lever tip is roughly 6-7 cm above the red dot; let&#x27;s check z + 0.055
+grasp_pt = (p[0], p[1], p[2] + 0.055)
+stage_pt = (p[0], p[1] - 0.09, p[2] + 0.055)
+print(&#x27;grasp_pt:&#x27;, grasp_pt)
+print(&#x27;stage dry_run (p=20, y=90):&#x27;, robot.goto(stage_pt, pitch=20, yaw=90, dry_run=True))
+print(&#x27;grasp dry_run (p=20, y=90):&#x27;, robot.goto(grasp_pt, pitch=20, yaw=90, dry_run=True))
+</pre><pre>dot: Spot (0.753, -0.313, 1.007) from right (325, 245) on two views (right + wrist)  rays 9.7 mm apart, 29° between them  (~6.8 mm per pixel)  ⚠ the rays pass 10 mm apart: the two pixels probably do not show the same point
+grasp_pt: (0.7527, -0.3133, 1.0623)
+stage dry_run (p=20, y=90): Move (dry run): NOT reachable: the hand gets within 15.1 cm and 10 deg of it with the base where it is  target (0.753, -0.403, 1.062) pitch 20 yaw 90 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+grasp dry_run (p=20, y=90): Move (dry run): NOT reachable: the hand gets within 10.1 cm and 8 deg of it with the base where it is  target (0.753, -0.313, 1.062) pitch 20 yaw 90 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+</pre></div><div class="cell"><button data-t="0.00">셀 3</button> <span class="dim">스텝 0→33</span><p class="said"><span class="dim">생각</span> Coordinate mapping places the target faucet handle offset at `31` centimeters laterally. Initial assumption suggested a direct approach, but positional data requires a base shift of `0.35` meters right to align the manipulation envelope properly. Executing this lateral adjustment places the end-effector within optimal reaching distance based on historical spatial records.</p><pre>d = robot.drive(forward=0.0, left=-0.45, turn=0)
+print(&#x27;drive:&#x27;, d)
+robot.look(&#x27;all&#x27;, tile=True)
+</pre><pre>drive: Drive: base at (-0.000, -0.459) heading -0  33 steps  [567 steps left]
+[picture attached: left, right, wrist, side by side]
+</pre></div><div class="cell"><button data-t="1.65">셀 4</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Both camera perspectives capture the faucet handle clearly. Cropping the relevant pixel regions with an overlay grid will yield precise coordinate mapping for triangulating the pivot and lever positions.</p><pre>robot.look(&#x27;left&#x27;, crop=(190, 170, 270, 260), zoom=3, grid=True)
+robot.look(&#x27;wrist&#x27;, crop=(140, 0, 230, 70), zoom=3, grid=True)
+</pre><pre>[picture attached: wrist (grid, crop)]
+</pre></div><div class="cell"><button data-t="1.65">셀 5</button> <span class="dim">스텝 33→105</span><p class="said"><span class="dim">생각</span> Triangulating the target coordinates from both camera views yields the precise 3D position for the red dot and lever tip. Simulation checks confirm the grasp approach and pivot rotation are reachable under the specified axis and angle constraints. Executing the combined grasp and arc sequence in a single execution block to complete the action.</p><pre>dot = robot.to_world(&#x27;left&#x27;, (235, 237), pair=(&#x27;wrist&#x27;, (175, 11)))
+print(&#x27;dot:&#x27;, dot)
+px, py, pz = dot.xyz
+# Lever goes up ~6-7 cm from hub; grasp at pz + 0.055
+grasp_pt = (px, py, pz + 0.055)
+stage_pt = (px, py - 0.09, pz + 0.055)
+print(&#x27;stage dry_run:&#x27;, robot.goto(stage_pt, pitch=20, yaw=90, dry_run=True))
+print(&#x27;grasp dry_run:&#x27;, robot.goto(grasp_pt, pitch=20, yaw=90, dry_run=True))
+
+r1 = robot.goto(stage_pt, pitch=20, yaw=90, dry_run=True)
+r2 = robot.goto(grasp_pt, pitch=20, yaw=90, dry_run=True)
+if r1.ok and r2.ok:
+    m1 = robot.goto(stage_pt, pitch=20, yaw=90, grip=&#x27;open&#x27;)
+    print(&#x27;m1:&#x27;, m1)
+    if m1.ok:
+        m2 = robot.goto(grasp_pt, pitch=20, yaw=90, speed=0.1)
+        print(&#x27;m2:&#x27;, m2)
+        g = robot.gripper(&#x27;close&#x27;)
+        print(&#x27;grip:&#x27;, g)
+        if g.holding:
+            print(&#x27;arc dry_run:&#x27;, robot.arc((px, py, pz), -45, axis=&#x27;y&#x27;, dry_run=True))
+            a1 = robot.arc((px, py, pz), -45, axis=&#x27;y&#x27;, speed=0.08)
+            print(&#x27;a1:&#x27;, a1)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>dot: Spot (0.731, -0.307, 1.029) from left (235, 237) on two views (left + wrist)  rays 2.3 mm apart, 25° between them  (~7.6 mm per pixel)
+stage dry_run: Move (dry run): reachable  target (0.731, -0.397, 1.084) pitch 20 yaw 90 roll 0
+grasp dry_run: Move (dry run): reachable  target (0.731, -0.307, 1.084) pitch 20 yaw 90 roll 0
+m1: Move: BLOCKED - at (0.672, -0.406, 1.081) pitch 20 yaw 90 roll 1, 60 mm / 1° from (0.731, -0.397, 1.084) pitch 20 yaw 90 roll 0  72 steps  [495 steps left]
+  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="5.25">셀 6</button> <span class="dim">스텝 105→198</span><p class="said"><span class="dim">생각</span> Visual data from `picture_009.jpg` reveals the arm fails to reach simply because the base remains at the origin without prior forward travel. Translating the base forward shifts the entire kinematic chain into range, though coordinate adjustments must account for the offset.</p><pre>d = robot.drive(forward=0.08, left=0.0, turn=0)
+print(&#x27;drive:&#x27;, d)
+px, py, pz = 0.731, -0.307, 1.029
+stage_pt = (px, py - 0.09, pz + 0.055)
+grasp_pt = (px, py, pz + 0.055)
+m1 = robot.goto(stage_pt, pitch=20, yaw=90, grip=&#x27;open&#x27;)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto(grasp_pt, pitch=20, yaw=90, speed=0.1)
+    print(&#x27;m2:&#x27;, m2)
+    g = robot.gripper(&#x27;close&#x27;)
+    print(&#x27;grip:&#x27;, g)
+    if g.holding:
+        a1 = robot.arc((px, py, pz), -45, axis=&#x27;y&#x27;, speed=0.08)
+        print(&#x27;a1:&#x27;, a1)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>drive: Drive: BLOCKED - base at (0.059, -0.460) heading -0, 21 mm / 0° from (0.080, -0.460) heading -0  23 steps  [472 steps left]
+  note: the base stopped: the arm, held out with the elbow open wider than a right angle, pressed on something at full force, and driving on would have snapped it straight; it pulled the hand 5 cm back toward the shoulder. Look what it touched (the hand, the wrist or the forearm) and move it clear, or home(), before driving on
+m1: Move: at (0.723, -0.396, 1.084) pitch 20 yaw 90 roll 0  ±8 mm 0°  10 steps  [462 steps left]
+m2: Move: short of target - at (0.724, -0.338, 1.083) pitch 20 yaw 89 roll 0, 32 mm / 1° from (0.731, -0.307, 1.084) pitch 20 yaw 90 roll 0  46 steps  [416 steps left]
+  note: the hand stopped 31 mm and 1 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+  note: the hand ended 3.1 cm from the target, though relative to the base it got within 1.4 cm: the base was pushed during the move (the hand or the arm pressed on something) - look
+grip: Grip: closed fully (empty - unless it is something thin: check a picture)  14 steps  [402 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="9.90">셀 7</button> <span class="dim">스텝 198→246</span><p class="said"><span class="dim">생각</span> Visual inspection of the latest frame indicates the manipulator halted just 3 centimeters right of the lever, contrary to expectations. Re-examining the spatial boundaries suggests potential unintended contact between the upper arm and the adjacent counter edge rather than reaching a target limit. Evaluating whether adjusting the approach vector clears the physical obstruction.
+
+Visual analysis contradicts the initial collision hypothesis, revealing instead that the forearm contacted the counter edge while reaching. Spatial positioning confirms the manipulator cleared the physical boundary but missed the target offset by mere centimeters. Adjusting the approach vector or angle rather than forcing a linear path should bypass the obstruction entirely.</p><pre>px, py, pz = 0.731, -0.307, 1.029
+stage_pt = (px - 0.04, py - 0.06, pz + 0.045)
+grasp_pt = (px, py, pz + 0.045)
+print(&#x27;stage:&#x27;, robot.goto(stage_pt, pitch=20, yaw=60, dry_run=True))
+print(&#x27;grasp:&#x27;, robot.goto(grasp_pt, pitch=20, yaw=60, dry_run=True))
+
+m1 = robot.goto(stage_pt, pitch=20, yaw=60, grip=&#x27;open&#x27;)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto(grasp_pt, pitch=20, yaw=60, speed=0.1)
+    print(&#x27;m2:&#x27;, m2)
+    g = robot.gripper(&#x27;close&#x27;)
+    print(&#x27;grip:&#x27;, g)
+    if g.holding:
+        a1 = robot.arc((px, py, pz), -45, axis=&#x27;y&#x27;, speed=0.08)
+        print(&#x27;a1:&#x27;, a1)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>stage: Move (dry run): reachable  target (0.691, -0.367, 1.074) pitch 20 yaw 60 roll 0
+grasp: Move (dry run): reachable  target (0.731, -0.307, 1.074) pitch 20 yaw 60 roll 0
+m1: Move: at (0.690, -0.361, 1.073) pitch 20 yaw 62 roll 0  ±7 mm 2°  15 steps  [387 steps left]
+m2: Move: at (0.729, -0.309, 1.074) pitch 20 yaw 60 roll 0  ±2 mm 0°  19 steps  [368 steps left]
+grip: Grip: closed fully (empty - unless it is something thin: check a picture)  14 steps  [354 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="12.30">셀 8</button> <span class="dim">스텝 246→335</span><pre>px, py, pz = 0.731, -0.307, 1.029
+print(&#x27;arc dry_run:&#x27;, robot.arc((px, py, pz), -45, axis=&#x27;y&#x27;, dry_run=True))
+a1 = robot.arc((px, py, pz), -45, axis=&#x27;y&#x27;, speed=0.08)
+print(&#x27;a1:&#x27;, a1)
+# If still running, arc a bit more
+a2 = robot.arc((px, py, pz), -30, axis=&#x27;y&#x27;, speed=0.08)
+print(&#x27;a2:&#x27;, a2)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>arc dry_run: Move (dry run): reachable  target (0.700, -0.307, 1.061) pitch -5 yaw 55 roll -38
+a1: Move: at (0.699, -0.306, 1.060) pitch -5 yaw 55 roll -37  ±1 mm 1°  52 steps  [302 steps left]
+a2: Move: at (0.687, -0.305, 1.045) pitch -20 yaw 60 roll -62  ±6 mm 2°  37 steps  [265 steps left]
+  note: the arm is near a joint limit there
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="16.75">셀 9</button> <span class="dim">스텝 335→371</span><p class="said"><span class="dim">생각</span> Initial depth estimates placed the gripper alongside the lever, but visual evidence reveals the fingers missed alignment due to a spatial offset. The red dot reference marker sits forward on the hub face, whereas the physical lever mounts slightly recessed behind this plane. Accounting for this spatial disparity should correct the positioning error for subsequent attempts.</p><pre>px, py, pz = 0.731, -0.307, 1.029
+p1 = (0.765, -0.36, 1.078)
+p2 = (0.765, -0.305, 1.078)
+p3 = (0.675, -0.305, 1.078)
+for name, p in [(&#x27;p1&#x27;, p1), (&#x27;p2&#x27;, p2), (&#x27;p3&#x27;, p3)]:
+    print(name, robot.goto(p, pitch=20, yaw=60, roll=0, dry_run=True))
+
+m1 = robot.goto(p1, pitch=20, yaw=60, roll=0, grip=&#x27;close&#x27;)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto(p2, pitch=20, yaw=60, roll=0, speed=0.1)
+    print(&#x27;m2:&#x27;, m2)
+    m3 = robot.goto(p3, pitch=20, yaw=60, roll=0, speed=0.08)
+    print(&#x27;m3:&#x27;, m3)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>p1 Move (dry run): reachable  target (0.765, -0.360, 1.078) pitch 20 yaw 60 roll 0
+p2 Move (dry run): reachable  target (0.765, -0.305, 1.078) pitch 20 yaw 60 roll 0
+p3 Move (dry run): reachable  target (0.675, -0.305, 1.078) pitch 20 yaw 60 roll 0
+m1: Move: short of target - at (0.755, -0.351, 1.084) pitch 20 yaw 59 roll -2, 14 mm / 2° from (0.765, -0.360, 1.078) pitch 20 yaw 60 roll 0  36 steps  [229 steps left]
+  note: the hand stopped 15 mm and 2 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="18.55">셀 10</button> <span class="dim">스텝 371→418</span><pre>m2 = robot.goto((0.755, -0.305, 1.078), pitch=20, yaw=60, roll=0, speed=0.1)
+print(&#x27;m2:&#x27;, m2)
+m3 = robot.goto((0.665, -0.305, 1.078), pitch=20, yaw=60, roll=0, speed=0.08)
+print(&#x27;m3:&#x27;, m3)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>m2: Move: at (0.755, -0.320, 1.079) pitch 20 yaw 59 roll 0  ±15 mm 1°  19 steps  [210 steps left]
+m3: Move: at (0.667, -0.305, 1.078) pitch 20 yaw 60 roll 0  ±2 mm 0°  28 steps  [182 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="20.90">셀 11</button> <span class="dim">스텝 418→486</span><p class="said"><span class="dim">생각</span> Visual inspection of the image reveals a positional offset where the grasp point missed the lever due to a slight coordinate miscalculation. The red reference marker aligns with the outer hub face rather than the actual lever mounting position, which sits further left. Current finger coordinates sit just forward and right of the target component, requiring a lateral adjustment to correct the alignment error.</p><pre>m1 = robot.goto((0.755, -0.340, 1.078), pitch=20, yaw=60, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.755, -0.275, 1.078), pitch=20, yaw=60, roll=0, speed=0.1)
+print(&#x27;m2:&#x27;, m2)
+m3 = robot.goto((0.665, -0.275, 1.078), pitch=20, yaw=60, roll=0, speed=0.08)
+print(&#x27;m3:&#x27;, m3)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>m1: Move: at (0.751, -0.340, 1.078) pitch 20 yaw 60 roll 0  ±4 mm 0°  13 steps  [169 steps left]
+m2: Move: short of target - at (0.755, -0.318, 1.078) pitch 20 yaw 59 roll 0, 43 mm / 1° from (0.755, -0.275, 1.078) pitch 20 yaw 60 roll 0  24 steps  [145 steps left]
+  note: the hand stopped 43 mm and 1 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+  note: the hand ended 4.3 cm from the target, though relative to the base it got within 3.0 cm: the base was pushed during the move (the hand or the arm pressed on something) - look
+m3: Move: at (0.667, -0.276, 1.078) pitch 20 yaw 60 roll 0  ±2 mm 0°  31 steps  [114 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="24.30">셀 12</button> <span class="dim">스텝 486→530</span><p class="said"><span class="dim">생각</span> Visual inspection reveals the end-effector positioned directly against the lever at spatial coordinates `(0.667, -0.276, 1.078)`. Motion toward `0.755` is obstructed by a glass backsplash located near `x ≈ 0.76`. Alternative trajectories require lateral displacement along the negative y-axis or retraction along the positive x-axis to successfully manipulate the control.</p><pre># Push +x first (in case lever tips backward), then sweep -y (in case lever tips outward)
+m1 = robot.goto((0.735, -0.276, 1.078), pitch=20, yaw=60, roll=0, speed=0.1)
+print(&#x27;m1 (+x):&#x27;, m1)
+m2 = robot.goto((0.735, -0.355, 1.078), pitch=20, yaw=60, roll=0, speed=0.08)
+print(&#x27;m2 (-y):&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>m1 (+x): Move: at (0.733, -0.277, 1.078) pitch 20 yaw 60 roll 0  ±2 mm 0°  19 steps  [95 steps left]
+m2 (-y): Move: at (0.735, -0.353, 1.078) pitch 20 yaw 60 roll 0  ±2 mm 0°  25 steps  [70 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="26.50">셀 13</button> <span class="dim">스텝 530→580</span><p class="said"><span class="dim">생각</span> Triangulated coordinates place the gripper behind the lever relative to the camera frame, visible in the background reflection. Initial assumption of lever engagement during previous steps is incorrect since spatial positioning kept the effector offset from the target hardware. Adjusting coordinates to account for the actual depth separation.</p><pre>m1 = robot.goto((0.745, -0.290, 1.055), pitch=20, yaw=60, roll=0, speed=0.15)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.655, -0.290, 1.055), pitch=20, yaw=60, roll=0, speed=0.10)
+print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 320, 290), zoom=2)
+</pre><pre>m1: Move: short of target - at (0.749, -0.310, 1.062) pitch 20 yaw 60 roll 0, 22 mm / 0° from (0.745, -0.290, 1.055) pitch 20 yaw 60 roll 0  25 steps  [45 steps left]
+  note: the hand stopped 22 mm and 0 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+m2: Move: at (0.657, -0.290, 1.055) pitch 20 yaw 60 roll 0  ±2 mm 0°  25 steps  [20 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="29.00">셀 14</button> <span class="dim">스텝 580→592</span><pre>m1 = robot.goto((0.735, -0.320, 1.075), pitch=20, yaw=60, roll=0, speed=0.25)
+print(&#x27;m1:&#x27;, m1)
+</pre><pre>m1: Move: at (0.731, -0.320, 1.074) pitch 20 yaw 60 roll 0  ±4 mm 0°  12 steps  [8 steps left]
+</pre></div></details></figcaption></figure></div><h3>TurnOnSinkFaucet · 시드 2</h3><div class="pair"><figure><video controls preload="none" muted playsinline poster="videos/20261230_220812_trace_no_report_TurnOnSinkFaucet_s2.jpg" src="videos/20261230_220812_trace_no_report_TurnOnSinkFaucet_s2.mp4"></video><figcaption><b>trace_no_report</b> · <span class="bad">실패</span> · 600스텝 · 셀 13개 · 220초<span class="dim"></span><details><summary>모델의 생각, 코드, 출력</summary><div class="cell"><button data-t="0.00">셀 1</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Visual comparison reveals the faucet matches the reference record, exhibiting a distinct vertical lever on the right side of the base. Initial assumption that the left camera view of the handle is fully occluded by the gripper needs correction, as the handle remains partially visible across multiple angles.</p><pre>print(robot.state())
+m = robot.measure(&#x27;faucet handle&#x27;)
+print(&#x27;measure:&#x27;, m)
+robot.look(&#x27;right&#x27;, crop=(200, 210, 280, 290), zoom=3, grid=True)
+robot.look(&#x27;wrist&#x27;, crop=(300, 0, 390, 90), zoom=3, grid=True)
+</pre><pre>step 0 of 600 (600 left)
+arm: grasp point (0.256, 0.009, 1.277) pitch 78 yaw 24 roll 20  gripper open 0.51  (home)
+base: (-0.000, 0.000) heading 0
+measure: Thing#1 &#x27;faucet handle&#x27;  ⚠ its depth points lie on the surface behind it: it is flat on it, or they are that surface&#x27;s own (stereo found none on the thing itself: plain, shiny or see-through) - then it is not where it is measured: place it with pair=  center (0.663, -0.042, 0.985)  top 0.994  size 0.012×0.007×0.020  grip_yaw -29°  on z 0.975  1 view (wrist)
+  note: &#x27;faucet handle&#x27; is also outlined where there is no depth, not measured (another one, or a part of this one that camera sees and the depth does not): wrist (346, 28) score 0.64; left (2, 358) score 0.28; place one with robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=
+  note: its depth readings span only 30% of its outline across (wrist): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=
+  note: seen by wrist only, whose depth is the matched cameras&#x27; points it also sees: a part they do not see is missing from its size and centre; check its height with pair=
+[picture attached: wrist (grid, crop)]
+</pre></div><div class="cell"><button data-t="0.00">셀 2</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Coordinates extracted for the lever tip, base, and hub center across both camera views provide the geometric anchors needed for spatial mapping. Red dot tracking remains pending to establish the full kinematic transformation.</p><pre>tip = robot.to_world(&#x27;right&#x27;, (243, 243), pair=(&#x27;wrist&#x27;, (350, 11)))
+base_rod = robot.to_world(&#x27;right&#x27;, (243, 256), pair=(&#x27;wrist&#x27;, (343, 44)))
+hub = robot.to_world(&#x27;right&#x27;, (242, 261), pair=(&#x27;wrist&#x27;, (339, 57)))
+dot = robot.to_world(&#x27;right&#x27;, (232, 256), pair=(&#x27;wrist&#x27;, (315, 48)))
+print(&#x27;tip:&#x27;, tip)
+print(&#x27;base_rod:&#x27;, base_rod)
+print(&#x27;hub:&#x27;, hub)
+print(&#x27;dot:&#x27;, dot)
+
+# Midpoint of lever rod:
+p_mid = tuple(0.5 * (tip.xyz[i] + base_rod.xyz[i]) for i in range(3))
+print(&#x27;p_mid:&#x27;, p_mid)
+p_stage = (p_mid[0], p_mid[1] - 0.08, p_mid[2])
+for pitch in [20, 30]:
+    for yaw in [90, 70]:
+        r1 = robot.goto(p_stage, pitch=pitch, yaw=yaw, dry_run=True)
+        r2 = robot.goto(p_mid, pitch=pitch, yaw=yaw, dry_run=True)
+        print(f&#x27;p={pitch} y={yaw}: stage={r1.ok} target={r2.ok}&#x27;)
+</pre><pre>tip: Spot (0.672, -0.058, 1.030) from right (243, 243) on two views (right + wrist)  rays 0.4 mm apart, 22° between them  (~8.6 mm per pixel)
+base_rod: Spot (0.668, -0.058, 0.983) from right (243, 256) on two views (right + wrist)  rays 0.9 mm apart, 22° between them  (~8.5 mm per pixel)
+hub: Spot (0.662, -0.055, 0.968) from right (242, 261) on two views (right + wrist)  rays 0.5 mm apart, 22° between them  (~8.4 mm per pixel)
+dot: Spot (0.666, -0.021, 0.980) from right (232, 256) on two views (right + wrist)  rays 1.1 mm apart, 20° between them  (~9.3 mm per pixel)
+p_mid: (0.67005, -0.05785, 1.0066000000000002)
+p=20 y=90: stage=True target=True
+p=20 y=70: stage=True target=True
+p=30 y=90: stage=True target=True
+p=30 y=70: stage=True target=True
+</pre></div><div class="cell"><button data-t="0.00">셀 3</button> <span class="dim">스텝 0→172</span><p class="said"><span class="dim">생각</span> Sub-millimeter triangulation accuracy achieved, indicating the target point sits within direct reach without base translation. Direct trajectory from the home position to the target coordinates requires collision clearance verification against the faucet spout, arch, and wicker basket visible in the image context. Initial visual checks suggest the manipulator currently occupies a sufficiently elevated pose.</p><pre>p_mid = (0.670, -0.058, 1.007)
+p_stage = (0.670, -0.140, 1.007)
+p_hub = (0.662, -0.055, 0.968)
+
+m1 = robot.goto(p_stage, pitch=20, yaw=90, grip=&#x27;open&#x27;)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto(p_mid, pitch=20, yaw=90, speed=0.1)
+    print(&#x27;m2:&#x27;, m2)
+    if m2.ok:
+        g = robot.gripper(&#x27;close&#x27;)
+        print(&#x27;grip:&#x27;, g)
+        if g.holding:
+            print(&#x27;arc dry_run:&#x27;, robot.arc(p_hub, -65, axis=&#x27;y&#x27;, dry_run=True))
+            a1 = robot.arc(p_hub, -65, axis=&#x27;y&#x27;, speed=0.08)
+            print(&#x27;a1:&#x27;, a1)
+robot.look(&#x27;right&#x27;, crop=(180, 180, 320, 320), zoom=2)
+</pre><pre>m1: Move: at (0.669, -0.145, 1.008) pitch 20 yaw 90 roll 1  ±6 mm 1°  57 steps  [543 steps left]
+m2: Move: at (0.667, -0.057, 1.007) pitch 20 yaw 89 roll 0  ±3 mm 1°  30 steps  [513 steps left]
+grip: Grip: closed on something ~0.9 cm wide (holding)  12 steps  [501 steps left]
+  note: the grasp point is 1.2 cm over the top of Thing#1 &#x27;faucet handle&#x27; as last measured (2.0 cm high): closed this near their top, low things slip out as the hand rises about half the time. Unless it has to stick out under the fingers (a sponge to scrub with) or is a part of a fixture (a knob, a lever, a faucet handle), open, go down to the height it stands on (z 0.975; a move that stops short within 1 cm over it, on the surface, is fine) and close again
+arc dry_run: Move (dry run): reachable  target (0.630, -0.058, 0.991) pitch 8 yaw 72 roll -66
+a1: Move: at (0.640, -0.058, 0.993) pitch 9 yaw 72 roll -65  ±10 mm 1°  73 steps  [428 steps left]
+  note: the gap between the fingers changed from 0.9 to 1.5 cm: what they hold turned or slid in them (it may have hit something) - look
+[picture attached: right (crop)]
+</pre></div><div class="cell"><button data-t="8.60">셀 4</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> The current viewpoint is obstructed by the arm. Initial rotation around the primary axis reached only sixty-five degrees, falling short of the ninety to one hundred degrees required based on historical records. Adjusting the approach to include an additional thirty-five degree arc combined with a lateral shift should clear the obstruction and improve visibility from the alternative angle.</p><pre>p_hub = (0.662, -0.055, 0.968)
+a2 = robot.arc(p_hub, -35, axis=&#x27;y&#x27;, speed=0.08)
+print(&#x27;a2:&#x27;, a2)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 380, 320), zoom=2)
+</pre><pre class="bad">Traceback (cell lines):
+  line 2:  a2 = robot.arc(p_hub, -35, axis=&#x27;y&#x27;, speed=0.08)
+NotExecuted: Move: NOT executed - half way: the hand gets within 0.1 cm and 7 deg of it with the base where it is; target (0.629, -0.058, 0.976) pitch -3 yaw 70 roll -98
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height</pre></div><div class="cell"><button data-t="8.60">셀 5</button> <span class="dim">스텝 172→210</span><pre>m1 = robot.goto(by=(-0.03, 0.0, -0.02), speed=0.08)
+print(&#x27;m1:&#x27;, m1)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 380, 320), zoom=2)
+</pre><pre class="bad">Traceback (cell lines):
+  line 1:  m1 = robot.goto(by=(-0.03, 0.0, -0.02), speed=0.08)
+RobotError: Move: BLOCKED - at (0.590, -0.054, 0.990) pitch 10 yaw 70 roll -65, 26 mm / 2° from (0.610, -0.058, 0.973) pitch 8 yaw 72 roll -66  38 steps  [390 steps left]
+  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent
+  note: the fingers closed fully: what they held slipped out - look where it went
+what the hand held slipped out on the way, so the cell stops here</pre></div><div class="cell"><button data-t="10.50">셀 6</button> <span class="dim">움직임 없음</span><pre>robot.look(&#x27;left&#x27;, crop=(200, 150, 380, 320), zoom=2)
+robot.look(&#x27;right&#x27;, crop=(180, 180, 320, 320), zoom=2)
+</pre><pre>[picture attached: right (crop)]
+</pre></div><div class="cell"><button data-t="10.50">셀 7</button> <span class="dim">스텝 210→237</span><p class="said"><span class="dim">생각</span> Lever tilt toward negative x indicates incomplete activation requiring a combined directional push along negative x and z axes, or a possible outward pull along y. Repositioning the arm clearance offset and adjusting camera perspectives from right and wrist angles to verify the exact mechanical state before executing the next movement.</p><pre>m = robot.goto((0.63, -0.16, 1.08), pitch=20, yaw=90, roll=0)
+print(&#x27;m:&#x27;, m)
+robot.look(&#x27;right&#x27;, crop=(180, 200, 300, 300), zoom=2)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 380, 320), zoom=2)
+</pre><pre>m: Move: at (0.630, -0.158, 1.079) pitch 20 yaw 90 roll -3  ±2 mm 3°  27 steps  [363 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="11.85">셀 8</button> <span class="dim">움직임 없음</span><pre>robot.look(&#x27;wrist&#x27;)
+</pre><pre>[picture attached: wrist]
+</pre></div><div class="cell"><button data-t="11.85">셀 9</button> <span class="dim">스텝 237→270</span><p class="said"><span class="dim">생각</span> Visual inspection of the target image reveals the lever is already tilted approximately forty-five to fifty degrees toward the negative x-axis without reaching full horizontal extension. Re-evaluating the manipulation strategy shows grasping is unnecessary; repositioning the closed gripper directly above the lever tip at the target coordinates will suffice to push it downward along the negative z-axis.</p><pre>m1 = robot.goto((0.620, -0.058, 1.050), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto((0.620, -0.058, 0.955), pitch=20, yaw=90, roll=0, speed=0.08)
+    print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;wrist&#x27;)
+</pre><pre>m1: Move: at (0.622, -0.067, 1.052) pitch 20 yaw 91 roll 0  ±10 mm 1°  14 steps  [349 steps left]
+m2: Move: BLOCKED - at (0.620, -0.061, 1.027) pitch 20 yaw 90 roll 0, 72 mm / 0° from (0.620, -0.058, 0.955) pitch 20 yaw 90 roll 0  19 steps  [330 steps left]
+  note: the hand stopped behind its plan: it is pressing on something - look before going on
+[picture attached: wrist]
+</pre></div><div class="cell"><button data-t="13.50">셀 10</button> <span class="dim">스텝 270→498</span><p class="said"><span class="dim">생각</span> Initial assumption was that the lever position at `z = 1.027` represented the interaction point, but failure to depress indicates a misinterpretation of the control axes. Visual inspection of the faucet base reveals color-coded orientation markers, implying that lateral movement dictates directional mixing rather than linear activation. Re-evaluating the historical trajectory records to determine whether the target arc corresponds to flow regulation instead of direct mechanical engagement.
+
+Initial deduction of linear resistance was incorrect, as trajectory records indicate success was triggered during a rotational arc around the lateral axis. Simple downward force causes mechanical binding against the body, whereas pivoting along the hub axis matches the rotational mixing behavior of side-lever faucets. Shifting strategy to execute a controlled arc rotation around the hub to properly engage the valve.</p><pre>p_hub = (0.662, -0.055, 0.968)
+p1 = robot.push_arc(p_hub, -60, axis=&#x27;y&#x27;, press=0.03)
+print(&#x27;p1:&#x27;, p1)
+robot.look(&#x27;wrist&#x27;)
+</pre><pre>p1: Push: the hand went 0 of -60 deg around the hinge (the part stopped turning) - at (0.583, -0.061, 1.023) pitch 20 yaw 88 roll -5  228 steps  [102 steps left]
+  note: the part stopped turning at 0 deg though the hand pressed harder: it is at the end of its travel, or the hand pushes where it does not turn it (near the hinge, or on the wrong face): look
+  note: the hand&#x27;s track turns about a line 13 cm from the center given
+[picture attached: wrist]
+</pre></div><div class="cell"><button data-t="24.90">셀 11</button> <span class="dim">스텝 498→556</span><p class="said"><span class="dim">생각</span> Visual inspection reveals the lever at maximum negative travel, yet the faucet remains inactive. Single-handle actuation typically requires outward pulling or alternative axis rotation, though prior records indicate activation via negative travel rotation. Re-evaluating mechanism kinematics to determine if a multi-axis displacement is necessary for water flow.
+
+Previous spatial coordinates suggest the end-effector may have collided with the fixture base prematurely rather than engaging the lever fully. Adjusting the approach vector lower and outward relative to the hub to test alternative rotational axes. Executing a repositioning sequence to verify whether outward pulling or a reverse-angle sweep initiates flow.</p><pre>m1 = robot.goto((0.615, -0.055, 1.000), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.615, -0.110, 1.000), pitch=20, yaw=90, roll=0)
+print(&#x27;m2 (-y):&#x27;, m2)
+m3 = robot.goto((0.620, -0.058, 1.015), pitch=20, yaw=90, roll=0)
+print(&#x27;m3:&#x27;, m3)
+m4 = robot.goto((0.710, -0.058, 1.015), pitch=20, yaw=90, roll=0)
+print(&#x27;m4 (+x):&#x27;, m4)
+</pre><pre>m1: Move: short of target - at (0.618, -0.061, 1.027) pitch 20 yaw 90 roll 0, 28 mm / 0° from (0.615, -0.055, 1.000) pitch 20 yaw 90 roll 0  13 steps  [89 steps left]
+  note: the hand stopped 28 mm and 0 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+m2 (-y): Move: at (0.614, -0.105, 1.002) pitch 20 yaw 90 roll 0  ±6 mm 0°  10 steps  [79 steps left]
+m3: Move: at (0.621, -0.071, 1.013) pitch 20 yaw 90 roll 0  ±14 mm 0°  19 steps  [60 steps left]
+m4 (+x): Move: at (0.702, -0.068, 1.015) pitch 20 yaw 90 roll 0  ±13 mm 0°  16 steps  [44 steps left]
+</pre></div><div class="cell"><button data-t="27.80">셀 12</button> <span class="dim">스텝 556→584</span><pre>m1 = robot.goto((0.725, -0.058, 0.970), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.725, -0.058, 0.940), pitch=20, yaw=90, roll=0)
+print(&#x27;m2:&#x27;, m2)
+</pre><pre>m1: Move: at (0.726, -0.060, 0.972) pitch 20 yaw 91 roll 0  ±3 mm 1°  16 steps  [28 steps left]
+m2: Move: at (0.726, -0.059, 0.942) pitch 20 yaw 90 roll 0  ±2 mm 0°  12 steps  [16 steps left]
+</pre></div><div class="cell"><button data-t="29.20">셀 13</button> <span class="dim">스텝 584→600</span><pre>m1 = robot.goto((0.650, -0.059, 0.980), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+</pre><pre class="bad">EpisodeOver: the step budget is used up (600 of 600); the episode is over</pre></div></details></figcaption></figure></div><h3>TurnOnSinkFaucet · 시드 3</h3><div class="pair"><figure><video controls preload="none" muted playsinline poster="videos/20261230_220816_trace_no_report_TurnOnSinkFaucet_s3.jpg" src="videos/20261230_220816_trace_no_report_TurnOnSinkFaucet_s3.mp4"></video><figcaption><b>trace_no_report</b> · <span class="bad">실패</span> · 600스텝 · 셀 13개 · 246초<span class="dim"></span><details><summary>모델의 생각, 코드, 출력</summary><div class="cell"><button data-t="0.00">셀 1</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Visual match confirmed between current faucet style and historical records, specifically featuring the vertical right-side lever with indicator dots. Initial assumption requires extracting high-resolution gridded crops from dual camera feeds. This enables precise 3D triangulation of the lever tip and pivot hub coordinates to replicate recorded spatial maneuvers accurately.</p><pre>print(robot.state())
+robot.look(&#x27;left&#x27;, crop=(250, 200, 330, 280), zoom=3, grid=True)
+robot.look(&#x27;right&#x27;, crop=(200, 200, 280, 280), zoom=3, grid=True)
+</pre><pre>step 0 of 600 (600 left)
+arm: grasp point (0.233, -0.005, 1.312) pitch 71 yaw 2 roll -4  gripper open 0.51  (home)
+base: (-0.000, 0.000) heading 0
+[picture attached: right (grid, crop)]
+</pre></div><div class="cell"><button data-t="0.00">셀 2</button> <span class="dim">스텝 0→185</span><p class="said"><span class="dim">생각</span> Lever tip and hub pivot coordinates mapped across both visual frames. Triangulation targets set for the approach vector. Adjusting movement parameters to drive closer toward the target from the right side.</p><pre>tip = robot.to_world(&#x27;left&#x27;, (297, 232), pair=(&#x27;right&#x27;, (241, 234)))
+dot = robot.to_world(&#x27;left&#x27;, (294, 249), pair=(&#x27;right&#x27;, (238, 251)))
+print(&#x27;tip:&#x27;, tip)
+print(&#x27;dot:&#x27;, dot)
+
+# Drive closer and to the right of the faucet spout
+d = robot.drive(forward=0.08, left=-0.30, turn=0)
+print(&#x27;drive:&#x27;, d)
+
+tx, ty, tz = tip.xyz
+px, py, pz = dot.xyz
+# Grasp point: slightly below the tip, on the lever
+grasp_pt = (tx, ty, tz - 0.02)
+stage_pt = (tx, ty - 0.09, tz - 0.02)
+
+r1 = robot.goto(stage_pt, pitch=20, yaw=90, dry_run=True)
+r2 = robot.goto(grasp_pt, pitch=20, yaw=90, dry_run=True)
+print(&#x27;dry_run stage:&#x27;, r1)
+print(&#x27;dry_run grasp:&#x27;, r2)
+
+if r1.ok and r2.ok:
+    m1 = robot.goto(stage_pt, pitch=20, yaw=90, grip=&#x27;open&#x27;)
+    print(&#x27;m1:&#x27;, m1)
+    if m1.ok:
+        m2 = robot.goto(grasp_pt, pitch=20, yaw=90, speed=0.1)
+        print(&#x27;m2:&#x27;, m2)
+        g = robot.gripper(&#x27;close&#x27;)
+        print(&#x27;grip:&#x27;, g)
+        if g.holding:
+            # Arc around y axis at pivot (dot) by -45 deg (tilting lever forward toward -x)
+            a1 = robot.arc(dot.xyz, -45, axis=&#x27;y&#x27;, speed=0.08)
+            print(&#x27;a1:&#x27;, a1)
+            # If still running, try a bit further
+            a2 = robot.arc(dot.xyz, -25, axis=&#x27;y&#x27;, speed=0.08)
+            print(&#x27;a2:&#x27;, a2)
+
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>tip: Spot (0.701, -0.045, 1.044) from left (297, 232) on two views (left + right)  rays 1.5 mm apart, 28° between them  (~6.9 mm per pixel)
+dot: Spot (0.690, -0.036, 0.986) from left (294, 249) on two views (left + right)  rays 0.2 mm apart, 28° between them  (~7.1 mm per pixel)
+drive: Drive: BLOCKED - base at (0.026, -0.172) heading 0, 139 mm / 0° from (0.080, -0.300) heading 0  16 steps  [584 steps left]
+  note: the base was held off its path and stopped (3 cm behind and 4 cm to the left of where it should have been): it touches something (a counter, an open door) - look before going on
+dry_run stage: Move (dry run): reachable  target (0.701, -0.135, 1.024) pitch 20 yaw 90 roll 0
+dry_run grasp: Move (dry run): reachable  target (0.701, -0.045, 1.024) pitch 20 yaw 90 roll 0
+m1: Move: at (0.698, -0.148, 1.024) pitch 19 yaw 90 roll 1  ±14 mm 1°  48 steps  [536 steps left]
+m2: Move: at (0.699, -0.046, 1.024) pitch 20 yaw 90 roll 0  ±2 mm 0°  26 steps  [510 steps left]
+grip: Grip: closed on something ~1.3 cm wide (holding)  11 steps  [499 steps left]
+a1: Move: at (0.673, -0.044, 1.015) pitch 14 yaw 76 roll -46  ±5 mm 1°  52 steps  [447 steps left]
+  note: the gap between the fingers changed from 1.3 to 1.9 cm: what they hold turned or slid in them (it may have hit something) - look
+a2: Move: at (0.660, -0.044, 1.006) pitch 7 yaw 71 roll -69  ±2 mm 2°  32 steps  [415 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="9.25">셀 3</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Initial visual inspection shows the lever tilted forward horizontally, yet the water remains inactive. Suspecting either insufficient forward rotation angle or an unexecuted lateral pull along the secondary axis. Re-examining the prior successful execution path to determine the missing kinematic adjustment.</p><pre>a3 = robot.arc(dot.xyz, -30, axis=&#x27;y&#x27;, speed=0.08)
+print(&#x27;a3:&#x27;, a3)
+m_out = robot.goto(by=(0.0, -0.04, 0.0), speed=0.08)
+print(&#x27;m_out:&#x27;, m_out)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre class="bad">Traceback (cell lines):
+  line 1:  a3 = robot.arc(dot.xyz, -30, axis=&#x27;y&#x27;, speed=0.08)
+NotExecuted: Move: NOT executed - half way: the hand gets within 0.0 cm and 5 deg of it with the base where it is; target (0.654, -0.044, 0.989) pitch -3 yaw 70 roll -97
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height</pre></div><div class="cell"><button data-t="9.25">셀 4</button> <span class="dim">스텝 185→239</span><pre>m1 = robot.goto(by=(-0.03, 0.0, -0.02), speed=0.08)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto(by=(0.0, -0.05, 0.0), speed=0.08)
+print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>m1: Move: BLOCKED - at (0.657, -0.044, 0.997) pitch 7 yaw 71 roll -69, 28 mm / 1° from (0.630, -0.044, 0.986) pitch 7 yaw 71 roll -70  14 steps  [401 steps left]
+  note: the arm is near a joint limit there
+  note: the hand stopped behind its plan: it is pressing on something - look before going on
+  note: the gap between the fingers changed from 1.9 to 2.3 cm: what they hold turned or slid in them (it may have hit something) - look
+m2: Move: short of target - at (0.664, -0.075, 1.001) pitch 7 yaw 72 roll -70, 21 mm / 1° from (0.657, -0.094, 0.997) pitch 7 yaw 71 roll -70  40 steps  [361 steps left]
+  note: the hand stopped 21 mm and 1 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+  note: the gap between the fingers changed from 2.3 to 1.7 cm: what they hold turned or slid in them (it may have hit something) - look
+  note: the hand ended 2.1 cm from the target, though relative to the base it got within 1.1 cm: the base was pushed during the move (the hand or the arm pressed on something) - look
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="11.95">셀 5</button> <span class="dim">스텝 239→313</span><p class="said"><span class="dim">생각</span> Visual inspection of the target image reveals the lever positioned forward and outward along the negative y-axis while remaining engaged. The lack of system activation suggests either insufficient travel depth along the primary axis or an alternative required rotational plane. Re-evaluating the actuation vector to test whether greater forward displacement or a backward tilt triggers the mechanism.
+
+Re-examination of the visual evidence indicates the lever permits outward displacement along the negative axis, but previous execution under-traveled in the primary forward direction due to improper grasp depth and subsequent finger slippage. Attempting a higher grasp elevation coupled with a neutral roll orientation should enable sufficient clearance to drive the lever fully forward and downward.</p><pre>robot.gripper(&#x27;open&#x27;)
+m1 = robot.goto(by=(0.0, 0.0, 0.05), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+robot.gripper(&#x27;close&#x27;)
+m2 = robot.goto(by=(-0.03, 0.01, -0.08), pitch=20, yaw=90, roll=0, speed=0.08)
+print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>m1: Move: at (0.666, -0.075, 1.052) pitch 20 yaw 90 roll -3  ±2 mm 3°  29 steps  [318 steps left]
+m2: Move: BLOCKED - at (0.657, -0.073, 1.032) pitch 20 yaw 90 roll 0, 66 mm / 0° from (0.635, -0.065, 0.971) pitch 20 yaw 90 roll 0  17 steps  [287 steps left]
+  note: the hand stopped behind its plan: it is pressing on something - look before going on
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="15.65">셀 6</button> <span class="dim">스텝 313→369</span><p class="said"><span class="dim">생각</span> Visual analysis reveals the lever is tilted forward and right while downward pressure is applied, but physical travel is fully obstructed. Comparing dot orientations between frames shows the hub retains its top-side alignment despite the shift, contradicting initial assumptions about rotational state. Re-evaluating the mechanical interaction to determine why downward translation fails despite proper positioning.</p><pre># Lift slightly, move behind (+x) the lever, then push forward (-x)
+m1 = robot.goto((0.72, -0.075, 1.05), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.72, -0.075, 1.00), pitch=20, yaw=90, roll=0)
+print(&#x27;m2:&#x27;, m2)
+m3 = robot.goto((0.62, -0.075, 1.00), pitch=20, yaw=90, roll=0, speed=0.08)
+print(&#x27;m3:&#x27;, m3)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>m1: Move: at (0.715, -0.074, 1.049) pitch 20 yaw 90 roll 0  ±5 mm 0°  11 steps  [276 steps left]
+m2: Move: at (0.722, -0.078, 1.004) pitch 20 yaw 91 roll 0  ±5 mm 1°  9 steps  [267 steps left]
+m3: Move: BLOCKED - at (0.632, -0.087, 1.005) pitch 20 yaw 90 roll 0, 18 mm / 0° from (0.620, -0.075, 1.000) pitch 20 yaw 90 roll 0  36 steps  [231 steps left]
+  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="18.45">셀 7</button> <span class="dim">스텝 369→431</span><p class="said"><span class="dim">생각</span> Visual inspection of the latest frame contradicts prior assumptions regarding lever orientation. The handle projects horizontally along the lateral axis rather than forward, indicating spatial coordinates require immediate recalibration.
+
+Visual frames indicate the lever failed to translate forward despite contact, suggesting spatial motion was physically blocked rather than executed. Re-evaluating the camera perspective reveals the lever orientation corresponds to a rotation around the lateral axis, meaning the interaction coordinates require recalculation relative to the hub&#x27;s actual rotational plane.</p><pre># Move slightly left (-y -&gt; +y) to align with lever, then push backward (+x)
+m1 = robot.goto((0.632, -0.055, 1.01), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.76, -0.055, 1.02), pitch=20, yaw=90, roll=0, speed=0.08)
+print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>m1: Move: at (0.630, -0.067, 1.005) pitch 20 yaw 90 roll 0  ±13 mm 0°  23 steps  [208 steps left]
+m2: Move: at (0.758, -0.061, 1.019) pitch 20 yaw 90 roll 0  ±6 mm 0°  39 steps  [169 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="21.55">셀 8</button> <span class="dim">스텝 431→482</span><p class="said"><span class="dim">생각</span> Spatial data for the hand position places the coordinates behind the lever rather than making contact. Visual inspection of the image indicates the lever is tilted outward at an angle while the reach coordinates remain oriented too far backward and misaligned with the actual physical orientation of the handle.
+
+Visual comparison shows the lever tilt shifted laterally while coordinates remained static, revealing previous contact occurred off-center from the handle axis. Adjusting positioning laterally to align directly with the inclined handle center, followed by a forward trajectory shift to engage the tilted lever properly.</p><pre># Move right behind the lever (y=-0.045) and push straight forward (-x)
+m1 = robot.goto((0.74, -0.045, 1.005), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.62, -0.045, 0.995), pitch=20, yaw=90, roll=0, speed=0.08)
+print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>m1: Move: at (0.747, -0.051, 1.007) pitch 20 yaw 91 roll 1  ±9 mm 1°  7 steps  [162 steps left]
+m2: Move: BLOCKED - at (0.658, -0.068, 1.007) pitch 37 yaw 51 roll 3, 47 mm / 44° from (0.620, -0.045, 0.995) pitch 20 yaw 90 roll 0  44 steps  [118 steps left]
+  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="24.10">셀 9</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Initial assumption pointed to finger obstruction, but visual evidence shows the lever hasn&#x27;t actually rotated along the expected axis despite previous translation commands. The applied angular and linear movements instead tilted the mechanism outward, leaving the core rotational alignment incorrect. Testing whether an explicit rotation around the target axis forces the correct toggle angle.</p><pre># Lift above the hub, move behind lever, push forward (-x) at lever height, then outward (-y)
+m1 = robot.goto((0.72, -0.05, 1.04), pitch=20, yaw=90, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.62, -0.05, 1.02), pitch=20, yaw=90, roll=0, speed=0.08)
+print(&#x27;m2:&#x27;, m2)
+m3 = robot.goto((0.62, -0.10, 1.02), pitch=20, yaw=90, roll=0, speed=0.08)
+print(&#x27;m3:&#x27;, m3)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre class="bad">Traceback (cell lines):
+  line 2:  m1 = robot.goto((0.72, -0.05, 1.04), pitch=20, yaw=90, roll=0)
+NotExecuted: Move: NOT executed - the hand gets within 0.4 cm and 45 deg of it from the arm&#x27;s pose now; from home (robot.home()) it gets there; target (0.720, -0.050, 1.040) pitch 20 yaw 90 roll 0
+  note: robot.home() first, then the same move: from home the arm gets there with the base where it is</pre></div><div class="cell"><button data-t="24.10">셀 10</button> <span class="dim">움직임 없음</span><pre>m1 = robot.goto(by=(0.0, 0.0, 0.03))
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto(by=(0.06, 0.01, 0.0))
+print(&#x27;m2:&#x27;, m2)
+m3 = robot.goto(by=(-0.10, 0.0, -0.01), speed=0.08)
+print(&#x27;m3:&#x27;, m3)
+m4 = robot.goto(by=(0.0, -0.05, 0.0), speed=0.08)
+print(&#x27;m4:&#x27;, m4)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre class="bad">Traceback (cell lines):
+  line 1:  m1 = robot.goto(by=(0.0, 0.0, 0.03))
+NotExecuted: Move: NOT executed - the hand gets within 2.3 cm and 40 deg of it from the arm&#x27;s pose now; from home (robot.home()) it gets there; target (0.658, -0.068, 1.037) pitch 20 yaw 90 roll 0
+  note: robot.home() first, then the same move: from home the arm gets there with the base where it is</pre></div><div class="cell"><button data-t="24.10">셀 11</button> <span class="dim">스텝 482→496</span><pre>p, y, r = robot.state().angles
+m1 = robot.goto(by=(0.0, 0.0, 0.03), pitch=p, yaw=y, roll=r)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto(by=(0.06, 0.01, 0.0), pitch=p, yaw=y, roll=r)
+print(&#x27;m2:&#x27;, m2)
+m3 = robot.goto(by=(-0.10, 0.0, -0.01), pitch=p, yaw=y, roll=r, speed=0.08)
+print(&#x27;m3:&#x27;, m3)
+m4 = robot.goto(by=(0.0, -0.05, 0.0), pitch=p, yaw=y, roll=r, speed=0.08)
+print(&#x27;m4:&#x27;, m4)
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>m1: Move: at (0.652, -0.068, 1.030) pitch 36 yaw 49 roll 3  ±10 mm 2°  14 steps  [104 steps left]
+  note: the arm is near a joint limit there
+</pre><pre class="bad">Traceback (cell lines):
+  line 4:  m2 = robot.goto(by=(0.06, 0.01, 0.0), pitch=p, yaw=y, roll=r)
+NotExecuted: Move: NOT executed - the hand gets within 1.2 cm and 7 deg of it from the arm&#x27;s pose now; from home (robot.home()) it gets there; target (0.712, -0.058, 1.030) pitch 38 yaw 51 roll 3
+  note: robot.home() first, then the same move: from home the arm gets there with the base where it is</pre></div><div class="cell"><button data-t="24.80">셀 12</button> <span class="dim">스텝 496→571</span><pre>for yaw in [0, 30, 45]:
+    for pitch in [30, 45, 60]:
+        r1 = robot.goto((0.72, -0.05, 1.04), pitch=pitch, yaw=yaw, roll=0, dry_run=True)
+        r2 = robot.goto((0.62, -0.05, 1.01), pitch=pitch, yaw=yaw, roll=0, dry_run=True)
+        if r1.ok and r2.ok:
+            print(f&#x27;OK: pitch={pitch} yaw={yaw}&#x27;)
+            m1 = robot.goto((0.72, -0.05, 1.04), pitch=pitch, yaw=yaw, roll=0)
+            print(&#x27;m1:&#x27;, m1)
+            m2 = robot.goto((0.62, -0.05, 1.01), pitch=pitch, yaw=yaw, roll=0, speed=0.08)
+            print(&#x27;m2:&#x27;, m2)
+            break
+    else:
+        continue
+    break
+robot.look(&#x27;left&#x27;, crop=(180, 150, 380, 350), zoom=2)
+</pre><pre>OK: pitch=30 yaw=0
+m1: Move: short of target - at (0.719, -0.071, 1.038) pitch 29 yaw 2 roll 1, 21 mm / 2° from (0.720, -0.050, 1.040) pitch 30 yaw 0 roll 0  37 steps  [67 steps left]
+  note: the arm is near a joint limit there
+  note: the hand stopped 21 mm and 2 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+m2: Move: at (0.624, -0.048, 1.018) pitch 30 yaw 0 roll 0  ±9 mm 0°  38 steps  [29 steps left]
+  note: the arm is near a joint limit there
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="28.55">셀 13</button> <span class="dim">스텝 571→600</span><pre>m1 = robot.goto(by=(0.10, 0.0, -0.02), pitch=30, yaw=0, roll=0, speed=0.15)
+print(&#x27;m1:&#x27;, m1)
+</pre><pre class="bad">EpisodeOver: the step budget is used up (600 of 600); the episode is over</pre></div></details></figcaption></figure></div><h3>TurnOnSinkFaucet · 시드 4</h3><div class="pair"><figure><video controls preload="none" muted playsinline poster="videos/20261230_221210_trace_no_report_TurnOnSinkFaucet_s4.jpg" src="videos/20261230_221210_trace_no_report_TurnOnSinkFaucet_s4.mp4"></video><figcaption><b>trace_no_report</b> · <span class="bad">실패</span> · 576스텝 · 셀 17개 · 256초<span class="dim"></span><details><summary>모델의 생각, 코드, 출력</summary><div class="cell"><button data-t="0.00">셀 1</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Stereo frames confirm the faucet layout featuring a tall arch spout and right-side lever handle. Initial obstruction from the arm in the left perspective obscures the handle, but right-camera data resolves the coordinate bounds around the control lever.</p><pre>print(robot.state())
+m_handle = robot.measure(&#x27;faucet handle&#x27;)
+print(&#x27;handle:&#x27;, m_handle)
+robot.look(&#x27;right&#x27;, crop=(250, 200, 330, 280), zoom=3, grid=True)
+robot.look(&#x27;wrist&#x27;, crop=(350, 0, 480, 100), zoom=3, grid=True)
+</pre><pre>step 0 of 600 (600 left)
+arm: grasp point (0.256, -0.006, 1.298) pitch 73 yaw 9 roll 5  gripper open 0.51  (home)
+base: (0.000, 0.000) heading -0
+handle: Thing#1 &#x27;faucet handle&#x27;  center (0.740, -0.156, 0.992)  top 1.013  size 0.024×0.008×0.042  grip_yaw -25°  on z 0.971  2 views (right, wrist)
+  note: &#x27;faucet handle&#x27; is also outlined where there is no depth, not measured (another one, or a part of this one that camera sees and the depth does not): right (296, 243) score 0.54; wrist (421, 51) score 0.35; right (295, 245) score 0.29; right (296, 232) score 0.26; place one with robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=
+  note: its depth readings span only 29% of its outline across (right): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=
+[picture attached: wrist (grid, crop)]
+</pre></div><div class="cell"><button data-t="0.00">셀 2</button> <span class="dim">움직임 없음</span><p class="said"><span class="dim">생각</span> Extracting coordinate mappings for key anatomical and structural points across the provided perspectives. Red dot locations and lever boundaries align, though mapping the upper lever bounds requires extrapolation near the frame edge. Verifying spatial consistency of the lever base against the cylindrical hub coordinates before finalizing the trajectory vectors.</p><pre>dot = robot.to_world(&#x27;right&#x27;, (285, 243), pair=(&#x27;wrist&#x27;, (404, 49)))
+hub = robot.to_world(&#x27;right&#x27;, (296, 245), pair=(&#x27;wrist&#x27;, (424, 50)))
+base_lever = robot.to_world(&#x27;right&#x27;, (296, 240), pair=(&#x27;wrist&#x27;, (427, 40)))
+print(&#x27;dot:&#x27;, dot)
+print(&#x27;hub:&#x27;, hub)
+print(&#x27;base_lever:&#x27;, base_lever)
+# Lever tip is straight above base_lever in right view at (296, 222)
+# Let&#x27;s see what z corresponds to (296, 222) at x=base_lever.xyz[0] or y=base_lever.xyz[1]
+# Actually we can just check where (base_lever.x, base_lever.y, z) projects in right view
+for dz in [0.04, 0.06, 0.08, 0.10]:
+    p = (base_lever.xyz[0], base_lever.xyz[1], base_lever.xyz[2] + dz)
+    print(f&#x27;dz={dz}: {p} -&gt; right {robot.to_pixel(p, &quot;right&quot;)}&#x27;)
+</pre><pre>dot: Spot (0.732, -0.184, 1.009) from right (285, 243) on two views (right + wrist)  rays 1.6 mm apart, 25° between them  (~7.7 mm per pixel)
+hub: Spot (0.744, -0.219, 0.998) from right (296, 245) on two views (right + wrist)  rays 1.7 mm apart, 26° between them  (~7.5 mm per pixel)
+base_lever: Spot (0.747, -0.217, 1.014) from right (296, 240) on two views (right + wrist)  rays 0.8 mm apart, 26° between them  (~7.5 mm per pixel)
+dz=0.04: (0.7468, -0.2175, 1.0537) -&gt; right (296.4, 229.4)
+dz=0.06: (0.7468, -0.2175, 1.0737) -&gt; right (296.6, 223.9)
+dz=0.08: (0.7468, -0.2175, 1.0937000000000001) -&gt; right (296.8, 218.3)
+dz=0.1: (0.7468, -0.2175, 1.1137000000000001) -&gt; right (297.1, 212.7)
+</pre></div><div class="cell"><button data-t="0.00">셀 3</button> <span class="dim">스텝 0→23</span><p class="said"><span class="dim">생각</span> Calculated coordinate projections match the physical lever dimensions closely, confirming the vertical span ranges from `z=1.014` to `z=1.080`. Initial doubt regarding spatial alignment dissipates as the projected pixel coordinates closely intersect the visible top of the lever.</p><pre>d = robot.drive(forward=0.0, left=-0.25, turn=0)
+print(&#x27;drive:&#x27;, d)
+
+pivot = (0.744, -0.219, 0.998)
+stage = (0.747, -0.30, 1.050)
+target = (0.747, -0.217, 1.050)
+
+print(&#x27;stage dry_run:&#x27;, robot.goto(stage, pitch=20, yaw=90, dry_run=True))
+print(&#x27;target dry_run:&#x27;, robot.goto(target, pitch=20, yaw=90, dry_run=True))
+
+m1 = robot.goto(stage, pitch=20, yaw=90, grip=&#x27;open&#x27;)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto(target, pitch=20, yaw=90, speed=0.1)
+    print(&#x27;m2:&#x27;, m2)
+    g = robot.gripper(&#x27;close&#x27;)
+    print(&#x27;grip:&#x27;, g)
+    if g.holding:
+        print(&#x27;arc dry_run:&#x27;, robot.arc(pivot, -60, axis=&#x27;y&#x27;, dry_run=True))
+        a1 = robot.arc(pivot, -60, axis=&#x27;y&#x27;, speed=0.08)
+        print(&#x27;a1:&#x27;, a1)
+robot.look(&#x27;right&#x27;, crop=(150, 150, 350, 330), zoom=2)
+</pre><pre>drive: Drive: base at (-0.000, -0.259) heading -0  23 steps  [577 steps left]
+stage dry_run: Move (dry run): NOT reachable: there the arm would be stretched almost straight (the elbow 24 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is  target (0.747, -0.300, 1.050) pitch 20 yaw 90 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+target dry_run: Move (dry run): reachable  target (0.747, -0.217, 1.050) pitch 20 yaw 90 roll 0
+</pre><pre class="bad">Traceback (cell lines):
+  line 11:  m1 = robot.goto(stage, pitch=20, yaw=90, grip=&#x27;open&#x27;)
+NotExecuted: Move: NOT executed - there the arm would be stretched almost straight (the elbow 24 deg short of straight; it needs 35): a stretched arm gets stuck. That is about as far as the arm reaches with the base where it is; target (0.747, -0.300, 1.050) pitch 20 yaw 90 roll 0
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height</pre></div><div class="cell"><button data-t="1.15">셀 4</button> <span class="dim">스텝 23→186</span><pre>d = robot.drive(forward=0.08, left=-0.05, turn=0)
+print(&#x27;drive:&#x27;, d)
+
+pivot = (0.744, -0.219, 0.998)
+stage = (0.747, -0.30, 1.050)
+target = (0.747, -0.217, 1.050)
+
+print(&#x27;stage dry_run:&#x27;, robot.goto(stage, pitch=20, yaw=90, dry_run=True))
+print(&#x27;target dry_run:&#x27;, robot.goto(target, pitch=20, yaw=90, dry_run=True))
+
+m1 = robot.goto(stage, pitch=20, yaw=90, grip=&#x27;open&#x27;)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto(target, pitch=20, yaw=90, speed=0.1)
+    print(&#x27;m2:&#x27;, m2)
+    g = robot.gripper(&#x27;close&#x27;)
+    print(&#x27;grip:&#x27;, g)
+    if g.holding:
+        print(&#x27;arc dry_run:&#x27;, robot.arc(pivot, -60, axis=&#x27;y&#x27;, dry_run=True))
+        a1 = robot.arc(pivot, -60, axis=&#x27;y&#x27;, speed=0.08)
+        print(&#x27;a1:&#x27;, a1)
+robot.look(&#x27;right&#x27;, crop=(150, 150, 350, 330), zoom=2)
+</pre><pre>drive: Drive: BLOCKED - base at (0.045, -0.285) heading -0, 42 mm / 0° from (0.080, -0.309) heading -0  12 steps  [565 steps left]
+  note: the base was held off its path and stopped (3 cm behind and 2 cm to the left of where it should have been): it touches something (a counter, an open door) - look before going on
+stage dry_run: Move (dry run): reachable  target (0.747, -0.300, 1.050) pitch 20 yaw 90 roll 0
+target dry_run: Move (dry run): reachable  target (0.747, -0.217, 1.050) pitch 20 yaw 90 roll 0
+m1: Move: at (0.744, -0.309, 1.050) pitch 19 yaw 90 roll 1  ±9 mm 1°  47 steps  [518 steps left]
+m2: Move: at (0.745, -0.218, 1.050) pitch 20 yaw 90 roll 0  ±2 mm 0°  24 steps  [494 steps left]
+grip: Grip: closed on something ~0.9 cm wide (holding)  12 steps  [482 steps left]
+arc dry_run: Move (dry run): reachable  target (0.700, -0.216, 1.026) pitch 10 yaw 72 roll -62
+a1: Move: at (0.706, -0.216, 1.029) pitch 10 yaw 72 roll -61  ±7 mm 1°  68 steps  [414 steps left]
+  note: the gap between the fingers changed from 1.0 to 1.4 cm: what they hold turned or slid in them (it may have hit something) - look
+[picture attached: right (crop)]
+</pre></div><div class="cell"><button data-t="9.30">셀 5</button> <span class="dim">움직임 없음</span><pre>pivot = (0.744, -0.219, 0.998)
+print(&#x27;arc -30 dry_run:&#x27;, robot.arc(pivot, -30, axis=&#x27;y&#x27;, dry_run=True))
+a2 = robot.arc(pivot, -30, axis=&#x27;y&#x27;, speed=0.08)
+print(&#x27;a2:&#x27;, a2)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>arc -30 dry_run: Move (dry run): NOT reachable: the end of the arc: the hand gets within 0.1 cm and 8 deg of it with the base where it is  target (0.696, -0.216, 1.006) pitch 0 yaw 70 roll -89
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height
+</pre><pre class="bad">Traceback (cell lines):
+  line 3:  a2 = robot.arc(pivot, -30, axis=&#x27;y&#x27;, speed=0.08)
+NotExecuted: Move: NOT executed - the end of the arc: the hand gets within 0.1 cm and 8 deg of it with the base where it is; target (0.696, -0.216, 1.006) pitch 0 yaw 70 roll -89
+  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height</pre></div><div class="cell"><button data-t="9.30">셀 6</button> <span class="dim">스텝 186→217</span><pre>pivot = (0.744, -0.219, 0.998)
+for ang in [-20, -15]:
+    r = robot.arc(pivot, ang, axis=&#x27;y&#x27;, dry_run=True)
+    print(f&#x27;arc {ang}:&#x27;, r)
+    if r.ok:
+        a2 = robot.arc(pivot, ang, axis=&#x27;y&#x27;, speed=0.08)
+        print(&#x27;a2:&#x27;, a2)
+        break
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>arc -20: Move (dry run): reachable  target (0.698, -0.216, 1.014) pitch 4 yaw 70 roll -80
+  note: the arm is near a joint limit there
+a2: Move: short of target - at (0.708, -0.216, 1.025) pitch 4 yaw 70 roll -77, 15 mm / 3° from (0.698, -0.216, 1.014) pitch 4 yaw 70 roll -80  31 steps  [383 steps left]
+  note: the arm is near a joint limit there
+  note: the hand stopped 15 mm and 3 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+  note: the gap between the fingers changed from 1.4 to 2.1 cm: what they hold turned or slid in them (it may have hit something) - look
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="10.85">셀 7</button> <span class="dim">스텝 217→229</span><p class="said"><span class="dim">생각</span> Lever in `picture_007.jpg` appears rotated forward yet inactive, pointing to alternative activation requirements. Hypothesizing the mechanism requires a lateral outward pull, a greater downward arc, or a rotational shift rather than the current forward position.</p><pre>m1 = robot.goto(by=(0.0, -0.04, 0.0), speed=0.08)
+print(&#x27;m1 (-y):&#x27;, m1)
+m2 = robot.goto(by=(-0.02, 0.0, -0.03), speed=0.08)
+print(&#x27;m2 (-x, -z):&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>m1 (-y): Move: BLOCKED - at (0.710, -0.216, 1.031) pitch 4 yaw 71 roll -78, 40 mm / 2° from (0.708, -0.256, 1.025) pitch 4 yaw 70 roll -80  12 steps  [371 steps left]
+  note: the arm is near a joint limit there
+  note: the hand stopped behind its plan: it is pressing on something - look before going on
+</pre><pre class="bad">Traceback (cell lines):
+  line 3:  m2 = robot.goto(by=(-0.02, 0.0, -0.03), speed=0.08)
+NotExecuted: Move: NOT executed - the hand gets within 0.0 cm and 3 deg of it from the arm&#x27;s pose now; from home (robot.home()) it gets there; target (0.690, -0.216, 1.001) pitch 4 yaw 70 roll -80
+  note: robot.home() first, then the same move: from home the arm gets there with the base where it is</pre></div><div class="cell"><button data-t="11.45">셀 8</button> <span class="dim">스텝 229→255</span><p class="said"><span class="dim">생각</span> Movement blockade indicates rotation constraint rather than linear translation along the axis. Joint limit proximity at specific roll angles explains premature halting. Repositioning requires opening the gripper, retracting backward to clear constraints, and applying downward vertical force from a top-down approach. Visual verification of the lever angle requires backing off to clear the line of sight.</p><pre>print(robot.gripper(&#x27;open&#x27;))
+print(robot.goto(by=(0.0, -0.06, 0.05)))
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>Grip: open 1.00 (gap ~7.7 cm)  14 steps  [357 steps left]
+Move: at (0.709, -0.273, 1.078) pitch 4 yaw 70 roll -80  ±5 mm 0°  12 steps  [345 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="12.75">셀 9</button> <span class="dim">스텝 255→325</span><p class="said"><span class="dim">생각</span> Visual analysis of the image reveals the lever is only tilted forward by roughly 40 degrees. Initial trajectory planning requires a closed gripper descending from above toward the lever tip coordinates, adjusting approach angles to push the mechanism downward.</p><pre>for p in [45, 60]:
+    r1 = robot.goto((0.70, -0.217, 1.08), pitch=p, yaw=0, roll=0, dry_run=True)
+    r2 = robot.goto((0.70, -0.217, 0.98), pitch=p, yaw=0, roll=0, dry_run=True)
+    print(f&#x27;pitch {p}: above={r1.ok} down={r2.ok}&#x27;)
+
+m1 = robot.goto((0.70, -0.217, 1.08), pitch=45, yaw=0, roll=0, grip=&#x27;close&#x27;)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto((0.70, -0.217, 0.98), pitch=45, yaw=0, roll=0, speed=0.08)
+    print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>pitch 45: above=True down=True
+pitch 60: above=True down=True
+m1: Move: BLOCKED - at (0.651, -0.239, 1.078) pitch 36 yaw 7 roll -10, 54 mm / 18° from (0.700, -0.217, 1.080) pitch 45 yaw 0 roll 0  70 steps  [275 steps left]
+  note: the arm is near a joint limit there
+  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="16.25">셀 10</button> <span class="dim">스텝 325→337</span><pre>m1 = robot.goto((0.70, -0.217, 1.08), pitch=45, yaw=0, roll=0)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto((0.70, -0.217, 0.97), pitch=45, yaw=0, roll=0, speed=0.08)
+    print(&#x27;m2:&#x27;, m2)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>m1: Move: BLOCKED - at (0.675, -0.223, 1.015) pitch 39 yaw 1 roll 0, 69 mm / 6° from (0.700, -0.217, 1.080) pitch 45 yaw 0 roll 0  12 steps  [263 steps left]
+  note: the hand stopped behind its plan: it is pressing on something - look before going on
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="16.85">셀 11</button> <span class="dim">스텝 337→393</span><p class="said"><span class="dim">생각</span> Initial attempt failed because the manipulator was positioned underneath the lever rather than above it, causing an upward motion to jam against the mechanism. Reversing the strategy to establish proper contact requires shifting laterally before executing any vertical clearance movements.</p><pre>m1 = robot.goto(by=(-0.04, 0.0, 0.0))
+print(&#x27;m1 (back):&#x27;, m1)
+m2 = robot.goto(by=(0.0, 0.0, 0.08))
+print(&#x27;m2 (up):&#x27;, m2)
+m3 = robot.goto((0.705, -0.217, 1.095), pitch=45, yaw=0, roll=0)
+print(&#x27;m3 (above lever):&#x27;, m3)
+if m3.ok:
+    m4 = robot.goto((0.705, -0.217, 0.96), pitch=45, yaw=0, roll=0, speed=0.08)
+    print(&#x27;m4 (push down):&#x27;, m4)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>m1 (back): Move: short of target - at (0.624, -0.233, 0.989) pitch 42 yaw 1 roll 1, 30 mm / 3° from (0.635, -0.223, 1.015) pitch 45 yaw 0 roll 0  13 steps  [250 steps left]
+  note: the hand stopped 30 mm and 3 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+m2 (up): Move: short of target - at (0.608, -0.244, 1.024) pitch 41 yaw 2 roll 1, 49 mm / 4° from (0.624, -0.233, 1.069) pitch 45 yaw 0 roll 0  17 steps  [233 steps left]
+  note: the hand stopped 49 mm and 4 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+m3 (above lever): Move: short of target - at (0.691, -0.223, 1.057) pitch 48 yaw -1 roll -1, 41 mm / 3° from (0.705, -0.217, 1.095) pitch 45 yaw 0 roll 0  26 steps  [207 steps left]
+  note: the hand stopped 41 mm and 3 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="19.65">셀 12</button> <span class="dim">스텝 393→428</span><pre>m1 = robot.goto((0.691, -0.217, 0.95), pitch=45, yaw=0, roll=0, speed=0.08)
+print(&#x27;m1 (push down):&#x27;, m1)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>m1 (push down): Move: at (0.694, -0.222, 0.957) pitch 46 yaw 0 roll 0  ±9 mm 1°  35 steps  [172 steps left]
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="21.40">셀 13</button> <span class="dim">스텝 428→441</span><p class="said"><span class="dim">생각</span> Visual inspection reveals a critical error in positioning: forward movement inadvertently pushed the lever back to the vertical position rather than pulling it. Current coordinates place the agent in front of the upright lever, requiring a repositioning maneuver behind it at a downward angle to properly execute the pull.</p><pre>pts = [
+    (&#x27;stage&#x27;, (0.78, -0.27, 1.05)),
+    (&#x27;behind&#x27;, (0.78, -0.217, 1.05)),
+    (&#x27;pull1&#x27;, (0.70, -0.217, 1.02)),
+    (&#x27;pull2&#x27;, (0.68, -0.217, 0.98)),
+]
+for name, p in pts:
+    print(name, robot.goto(p, pitch=45, yaw=0, roll=0, dry_run=True))
+
+m1 = robot.goto((0.78, -0.27, 1.05), pitch=45, yaw=0, roll=0)
+print(&#x27;m1:&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto((0.78, -0.217, 1.05), pitch=45, yaw=0, roll=0)
+    print(&#x27;m2:&#x27;, m2)
+    if m2.ok:
+        m3 = robot.goto((0.70, -0.217, 1.02), pitch=45, yaw=0, roll=0, speed=0.10)
+        print(&#x27;m3:&#x27;, m3)
+        m4 = robot.goto((0.68, -0.217, 0.98), pitch=45, yaw=0, roll=0, speed=0.10)
+        print(&#x27;m4:&#x27;, m4)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>stage Move (dry run): reachable  target (0.780, -0.270, 1.050) pitch 45 yaw 0 roll 0
+behind Move (dry run): reachable  target (0.780, -0.217, 1.050) pitch 45 yaw 0 roll 0
+pull1 Move (dry run): reachable  target (0.700, -0.217, 1.020) pitch 45 yaw 0 roll 0
+pull2 Move (dry run): reachable  target (0.680, -0.217, 0.980) pitch 45 yaw 0 roll 0
+m1: Move: BLOCKED - at (0.722, -0.214, 0.981) pitch 48 yaw -5 roll -3, 106 mm / 5° from (0.780, -0.270, 1.050) pitch 45 yaw 0 roll 0  13 steps  [159 steps left]
+  note: the hand stopped behind its plan: it is pressing on something - look before going on
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="22.05">셀 14</button> <span class="dim">스텝 441→510</span><pre>m0 = robot.goto(by=(0.0, -0.06, 0.0))
+print(&#x27;m0 (right):&#x27;, m0)
+m1 = robot.goto((0.78, -0.27, 1.05), pitch=45, yaw=0, roll=0)
+print(&#x27;m1 (stage):&#x27;, m1)
+if m1.ok:
+    m2 = robot.goto((0.78, -0.217, 1.05), pitch=45, yaw=0, roll=0)
+    print(&#x27;m2 (behind):&#x27;, m2)
+    if m2.ok:
+        m3 = robot.goto((0.70, -0.217, 1.02), pitch=45, yaw=0, roll=0, speed=0.10)
+        print(&#x27;m3 (pull1):&#x27;, m3)
+        m4 = robot.goto((0.68, -0.217, 0.98), pitch=45, yaw=0, roll=0, speed=0.10)
+        print(&#x27;m4 (pull2):&#x27;, m4)
+robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>m0 (right): Move: BLOCKED - at (0.667, -0.222, 0.992) pitch 61 yaw -15 roll -13, 77 mm / 18° from (0.722, -0.274, 0.981) pitch 45 yaw 0 roll 0  31 steps  [128 steps left]
+  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent
+m1 (stage): Move: at (0.772, -0.266, 1.043) pitch 45 yaw 0 roll 0  ±11 mm 1°  24 steps  [104 steps left]
+m2 (behind): Move: short of target - at (0.776, -0.255, 1.049) pitch 45 yaw 0 roll -1, 38 mm / 1° from (0.780, -0.217, 1.050) pitch 45 yaw 0 roll 0  14 steps  [90 steps left]
+  note: the hand stopped 38 mm and 1 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+[picture attached: left (crop)]
+</pre></div><div class="cell"><button data-t="25.50">셀 15</button> <span class="dim">스텝 510→576</span><pre>m1 = robot.goto((0.776, -0.255, 1.09), pitch=45, yaw=0, roll=0)
+print(&#x27;m1:&#x27;, m1)
+m2 = robot.goto((0.776, -0.217, 1.06), pitch=45, yaw=0, roll=0)
+print(&#x27;m2:&#x27;, m2)
+m3 = robot.goto((0.68, -0.217, 1.00), pitch=45, yaw=0, roll=0, speed=0.15)
+print(&#x27;m3:&#x27;, m3)
+m4 = robot.goto((0.67, -0.217, 0.96), pitch=45, yaw=0, roll=0, speed=0.15)
+print(&#x27;m4:&#x27;, m4)
+</pre><pre>m1: Move: at (0.776, -0.254, 1.087) pitch 45 yaw 0 roll 0  ±4 mm 0°  9 steps  [81 steps left]
+m2: Move: short of target - at (0.778, -0.245, 1.078) pitch 45 yaw 0 roll 1, 33 mm / 0° from (0.776, -0.217, 1.060) pitch 45 yaw 0 roll 0  14 steps  [67 steps left]
+  note: the hand stopped 33 mm and 0 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch
+m3: Move: at (0.684, -0.225, 1.005) pitch 45 yaw 1 roll 0  ±10 mm 1°  28 steps  [39 steps left]
+m4: Move: at (0.674, -0.221, 0.968) pitch 46 yaw 0 roll 0  ±10 mm 1°  15 steps  [24 steps left]
+</pre></div><div class="cell"><button data-t="28.80">셀 16</button> <span class="dim">움직임 없음</span><pre>robot.look(&#x27;left&#x27;, crop=(200, 150, 420, 350), zoom=2)
+</pre><pre>[picture attached: left (crop)]
+</pre></div></details></figcaption></figure></div>
+<div class="doc wide"><h2>목적</h2>
+<p>E01_08에서 준 성공 기록에는 모델의 마지막 보고가 들어 있었고, 그 보고는 수도꼭지가 켜진 이유를 틀리게 적었다("앞으로 돌려서 켰다". 실제로는 이어서 오른쪽으로 당길 때 켜졌다). 보고를 빼면 결과가 나아지는지 확인한다.</p>
+<h2>RQ</h2>
+<ul>
+<li><strong>RQ1</strong>: 마지막 보고를 뺀 기록을 주면 E01_08(2/4)보다 많이 성공하는가?</li>
+<li><strong>RQ2</strong>: 틀린 설명이 없으면 물을 켜는 동작(손잡이를 바깥쪽, 즉 로봇의 오른쪽으로 당기기)을 더 일찍 시도하는가?</li>
+</ul>
+<h2>방법</h2>
+<ul>
+<li><strong>설정</strong>: E01_08과 모두 같다. 모델은 <code>gemini-4-neon</code>(effort low)이고 <code>agy</code>로 실행한다. 한도는 답변 60번, 120분이고, SAM 3를 켜고 HexaShell의 태스크별 스킬은 끈다.</li>
+<li><strong>조건</strong>: <code>trace_no_report</code> 하나. E01_08에 넣은 글(<a href="notes/trace_no_report/TurnOnSinkFaucet.md">notes/trace_no_report/TurnOnSinkFaucet.md</a>)에서 마지막 절 "After the episode"만 통째로 뺐다. 앞의 설명, 생각, 코드, 결과는 한 글자도 바꾸지 않았다. 생각에 들어 있는 추측도 그대로 둔다.</li>
+<li><strong>규모</strong>: 태스크 1개 × 시드 4개 = 4회. 시드도 E01_08과 같다.</li>
+<li><strong>비교 대상</strong>: 새로 돌리지 않고 E01_08(보고 있음)과 E01_03(경험 없음)의 같은 시드 결과를 쓴다.</li>
+<li><strong>해석 (실행 전에 정함)</strong>: 시드마다 한 번뿐이라 성공 수가 1–2회 달라지는 것은 우연과 구별하지 못한다. 두 모델을 합친 다른 주방 8회에서 E01_08과 E01_09의 3회보다 3회 이상 많거나 적을 때만 차이가 있어 보인다고 적고, 그 안이면 "구별되지 않음"으로 적는다. RQ2는 저장된 손잡이 각도와 코드로 판단한다.</li>
+</ul>
+<p>같은 방법을 다른 모델로 하는 실험은 E01_11이다.</p>
+<h2>벤치마크</h2>
+<p>RoboCasa365의 atomic 태스크 TurnOnSinkFaucet, <code>pretrain50</code>의 learn 시드 0, 2, 3, 4. 스텝 한도는 600이다.</p>
+<h2>지표</h2>
+<p>성공 수, 손잡이의 바깥쪽 최대 기울기(0.40 rad을 넘으면 켜진다), 바깥쪽으로 당기기를 처음 시도한 스텝, 스텝, 토큰.</p>
+<h2>결과</h2>
+<!-- results:begin (exp report writes this block) -->
+<p>반영된 실행 4/4개, 전체 시도 4개 (시스템 오류·중단 0개, 예비 0개).</p>
+<table>
+<thead>
+<tr>
+<th>조건</th>
+<th>성공</th>
+<th>성공률 (95% CI)</th>
+<th>스텝 중앙값</th>
+<th>셀 중앙값</th>
+<th>시간 중앙값 (초)</th>
+<th>새 입력 토큰 평균</th>
+<th>캐시 토큰 평균</th>
+<th>출력 토큰 평균</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trace_no_report</td>
+<td>0/4</td>
+<td>0.0% (0–49)</td>
+<td>596</td>
+<td>14</td>
+<td>251</td>
+<td>92,204</td>
+<td>1,094,375</td>
+<td>10,024</td>
+</tr>
+</tbody>
+</table>
+<!-- results:end -->
+
+<p><strong>시뮬레이터에 저장된 손잡이의 바깥쪽 기울기 (rad). 0.40을 넘으면 물이 켜진다.</strong> 괄호는 처음 0.05를 넘은 스텝이다.</p>
+<table>
+<thead>
+<tr>
+<th>시드</th>
+<th>경험 없음 (E01_03)</th>
+<th>보고 있는 기록 (E01_08)</th>
+<th>보고를 뺀 기록</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>실패, 0.03</td>
+<td>실패, 0.00</td>
+<td>실패, 0.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>실패, 0.00</td>
+<td>실패, 0.06 (217)</td>
+<td>실패, 0.00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>실패, 0.00</td>
+<td><strong>성공</strong>, 0.41 (208)</td>
+<td>실패, <strong>0.39</strong> (212)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>실패, 0.08 (59)</td>
+<td><strong>성공</strong>, 0.41 (449)</td>
+<td>실패, 0.06 (490)</td>
+</tr>
+</tbody>
+</table>
+<p>네 번 모두 기록처럼 오른쪽에서 접근해 손잡이를 잡고 로봇 쪽으로 돌리는 것부터 했다. 시드 3은 239스텝 전에 기록과 같은 순서로 오른쪽으로 당겨 0.39까지 기울였으나 켜지기 직전에 멈췄고, 그 뒤로는 앞뒤로 돌리는 데 스텝을 썼다.</p>
+<h2>결론</h2>
+<ul>
+<li><strong>RQ1</strong>: 나아지지 않았다. 두 모델을 합친 다른 주방 8회에서 보고가 있을 때는 3회, 뺐을 때는 0회 성공했다. 실행 전에 정한 기준(3회 이상 차이)으로는 "더 나빠 보인다"에 해당한다. 그러나 이 기준은 느슨했다. 갈린 3쌍이 모두 한쪽이어도 McNemar 정확 검정의 p는 0.25이고, 보고를 뺀 Neon 시드 3은 0.39까지 기울어 기준(0.40)에 거의 닿았으며, 보고가 있던 Opus 시드 3의 성공은 우연에 가까웠다. 보고를 빼서 나빠졌다고 결론짓지 않는다.</li>
+<li><strong>RQ2</strong>: 바깥쪽으로 기울기 시작한 때가 일관되게 빨라지지 않았다.</li>
+<li><strong>병목은 설명이 아니라 실행으로 보인다.</strong> 틀린 설명을 빼도, 켜는 방향을 알아낸 실행이 손잡이를 놓치거나 스텝이 모자라 실패했다.</li>
+</ul>
+<h2>한계</h2>
+<ul>
+<li>시드마다 한 번뿐이라 이 정도 차이는 우연으로도 생긴다.</li>
+<li>마지막 보고만 뺐다. 기록의 생각에 남은 "앞으로 당긴다"는 가정은 그대로여서, 틀린 설명을 모두 없앤 결과가 아니다.</li>
+<li>수도꼭지 하나, 기록 하나의 결과다.</li>
+</ul></div>
+<h2>모든 실행</h2><p class="dim">이 표의 영상 링크는 실행한 컴퓨터의 runs/ 폴더를 가리킨다.</p>
+<div class="wide"><table><tr><th>조건</th><th>태스크</th><th>시드</th><th>시도</th><th>스텝</th><th>셀</th><th>초</th><th>종료</th>
+<th>결과</th><th>영상</th><th>비고</th></tr><tr><td>trace_no_report</td><td>TurnOnSinkFaucet</td><td>0</td><td>1</td><td>592</td><td>15</td><td>281.0</td><td>finish</td><td><span class="bad">실패</span></td><td><a href="../../../runs/E01_trace_methodology_261228/E01_10_faucet_neon_no_report/20261230_220807_trace_no_report_TurnOnSinkFaucet_s0/video.mp4">영상</a></td><td></td></tr><tr><td>trace_no_report</td><td>TurnOnSinkFaucet</td><td>2</td><td>1</td><td>600</td><td>13</td><td>220.4</td><td>episode_over</td><td><span class="bad">실패</span></td><td><a href="../../../runs/E01_trace_methodology_261228/E01_10_faucet_neon_no_report/20261230_220812_trace_no_report_TurnOnSinkFaucet_s2/video.mp4">영상</a></td><td></td></tr><tr><td>trace_no_report</td><td>TurnOnSinkFaucet</td><td>3</td><td>1</td><td>600</td><td>13</td><td>245.9</td><td>episode_over</td><td><span class="bad">실패</span></td><td><a href="../../../runs/E01_trace_methodology_261228/E01_10_faucet_neon_no_report/20261230_220816_trace_no_report_TurnOnSinkFaucet_s3/video.mp4">영상</a></td><td></td></tr><tr><td>trace_no_report</td><td>TurnOnSinkFaucet</td><td>4</td><td>1</td><td>576</td><td>17</td><td>256.3</td><td>finish</td><td><span class="bad">실패</span></td><td><a href="../../../runs/E01_trace_methodology_261228/E01_10_faucet_neon_no_report/20261230_221210_trace_no_report_TurnOnSinkFaucet_s4/video.mp4">영상</a></td><td></td></tr></table></div>
+</main><script>
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;
+const v=b.closest('figure').querySelector('video');v.currentTime=+b.dataset.t;v.play();v.scrollIntoView({block:'nearest'})})
+</script></body></html>

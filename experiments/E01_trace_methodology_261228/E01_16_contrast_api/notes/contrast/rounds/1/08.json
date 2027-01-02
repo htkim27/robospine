@@ -1,0 +1,81 @@
+{
+ "source_sha256": "e351144303883c9bd0d4b7fa5334d8d5ca802648612ec7529f145f2a5276caef",
+ "source_tokens": 3030,
+ "target": 1515,
+ "tokens": 1363,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.07923720000000001,
+ "cards": [
+  {
+   "title": "OpenCabinet: upper cabinet with two doors, each swung by its handle about its outer hinge",
+   "tasks": [
+    "OpenCabinet"
+   ],
+   "scene": "Two kitchens, both with a closed upper cabinet: two doors about 0.45-0.65 m wide, hinged at the outer edges, vertical bar handles side by side at the centre (9-12 cm apart, z about 1.46 to 1.58-1.67). They differed only in door width and in how far the arm swung: 60° or about 65°.",
+   "key": "Grip each handle from a base about 0.68 m back, swing the door about its measured hinge with two arm arcs (60-65° in all), then a further 28-30° by driving the base about the same hinge. Do one door fully, retreat, then the other. In both kitchens success came during the base drive on the second door, not after its arcs.",
+   "decided": "Not certain, one kitchen each. (1) The first door must stay open while you do the second: push it past the arm's 65-70° with a base turn (whether this extra angle was needed is unclear), release, back the base about 25 cm away, home the arm there, and only then drive to the other handle. Do not sweep the hand from an open door to the other handle from a parked base, or home the arm beside an open door. After any BLOCKED, re-measure the first door's handle. (2) Do about 60° by arm arcs and only 30° by base drive, not 85° by base alone. If success does not come, check the angle of both doors before letting go, and do not pull the hand back toward the base past an open door.",
+   "evidence": "(1) Success: 65° arm + 28° base, retreat and homing with no block. Failure: 70° by arm only, blocked on the way to the right handle, no success even after the right door's 45° arc + 41° base turn; the left handle was then measured at its closed position. (2) Success: 60° arcs + 30° drive on each door. Failure: the right 85° drive stopped at 42°, an arc then reached yaw 87 without success, and the 8 cm retreat after release was BLOCKED.",
+   "steps": [
+    {
+     "what": "Park in front of the left handle and grip it at mid-height.",
+     "before": "Arm home, gripper open. Left handle measured at (0.406, -0.006). Base target: about 0.69 m back from it, at its y. Hand x 0.29: about 12 cm in front; x 0.415: about 1 cm past the handle; z 1.55: on its length.",
+     "code": [
+      "print(robot.drive(to=(-0.28, -0.01), heading=0))",
+      "print(robot.goto((0.29, -0.005, 1.55), pitch=0, yaw=0, grip=0.6))",
+      "print(robot.goto((0.415, -0.005, 1.55), pitch=0, yaw=0))",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Holding something about 2 cm wide.",
+     "why": "From 9 cm further back the move to the handle was refused: arm almost straight."
+    },
+    {
+     "what": "Swing the left door 60-65° with two arm arcs.",
+     "before": "Handle held. H_L: measured outer edge of the left door (x, y) at grip height. Negative opens the left door. a: -30 in one kitchen; -35 in the other, the largest angle its dry run found reachable.",
+     "code": [
+      "H_L = (0.455, 0.450, 1.55)",
+      "print('arc -30:', robot.arc(H_L, -30))",
+      "print('arc', a, robot.arc(H_L, a))"
+     ],
+     "after": "Hand yaw -60 to -64, still holding; base not moved.",
+     "why": "After the first 30°, dry runs of a further 40-60° were not reachable."
+    },
+    {
+     "what": "Swing it further by driving the base about the hinge.",
+     "before": "Handle held at yaw about -64, base heading 0. H_L[:2]: hinge x, y; -28: further angle (-30 in the other kitchen).",
+     "code": [
+      "print('drive turn:', robot.drive(turn=-28, about=H_L[:2]))"
+     ],
+     "after": "Base heading -28. The handle slipped out on the way in both kitchens; this did not prevent success.",
+     "why": "The arm alone could not reach much further."
+    },
+    {
+     "what": "Open the gripper, back away, home the arm, park in front of the right handle.",
+     "before": "Base at (-0.405, 0.392) heading -28. (-0.65, 0.35): about 25 cm back; (-0.55, -0.10): clear of the cabinet at the right handle's y; (-0.28, -0.10): same standoff as for the left.",
+     "code": [
+      "print(robot.gripper('open'))",
+      "print(robot.drive(to=(-0.65, 0.35)))",
+      "print(robot.home())",
+      "print(robot.drive(to=(-0.55, -0.10), heading=0))",
+      "print(robot.drive(to=(-0.28, -0.10), heading=0))"
+     ],
+     "after": "Base in front of the right handle, heading 0, arm home.",
+     "why": "Moving the hand 8 cm sideways first was refused (arm almost straight), so move the base."
+    },
+    {
+     "what": "Grip the right handle as the left, then swing the right door the same way with positive angles.",
+     "before": "Right handle held at its measured y (-0.094), same x and z as the left. H_R: measured outer edge of the right door at grip height. a: 30 or 35, as for the left; 28: further angle by base (30 in the other kitchen).",
+     "code": [
+      "H_R = (0.455, -0.553, 1.55)",
+      "print('arc 30:', robot.arc(H_R, 30))",
+      "print('arc', a, robot.arc(H_R, a))",
+      "print(robot.drive(turn=28, about=H_R[:2]))"
+     ],
+     "after": "Yaw 59-63 after the arcs; success came 13-19 steps into the drive.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

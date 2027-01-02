@@ -1,0 +1,5 @@
+robospine
+Copyright 2026 Hyuntak Kim
+
+The execution traces under experiments/ (traces.tar.gz) contain the manual and task cards of HexaShell
+(https://github.com/HexaFuture/HexaShell, commit cedcc80), licensed under the Apache License 2.0.

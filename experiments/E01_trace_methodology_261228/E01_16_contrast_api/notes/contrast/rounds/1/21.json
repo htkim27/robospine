@@ -1,0 +1,70 @@
+{
+ "source_sha256": "4e1aeb97b74b8ca09ce783166cc0ee1ad4fd23bd3ad08e686d7674d54cb9f460",
+ "source_tokens": 4537,
+ "target": 2268,
+ "tokens": 1223,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.0913172,
+ "cards": [
+  {
+   "title": "TurnOnMicrowave: press the start button with the closed gripper, then pull the hand far back",
+   "tasks": [
+    "TurnOnMicrowave"
+   ],
+   "scene": "Five kitchens. The keypad faced the robot at heading 0, start button at x 0.28-0.34, y -0.21 to -0.34 (to the robot's right), z 1.17-1.23. The start button's place on the keypad differed: bottom left (two kitchens, once with stop about 8 cm to its right), bottom right, just below digit 9, or the upper of two ovals on the right. So find it by its label and measure it from the left and right camera views. In four kitchens the arm reached it from the starting base pose without driving. In the fifth (button at (0.337, -0.206, 1.185), least far to the right) a level hand could not reach the points 5 and 15 cm in front of it, so the base first backed up 0.20 m.",
+   "key": "Press the closed gripper slowly and straight into the button, with a target about 2 cm behind its surface, until contact stops the hand; then pull it straight back to 16-22 cm in front of the button. In all five kitchens the episode was still running when the press ended, and success came during the long retreat, about 15 steps in where counted.",
+   "decided": "The retreat distance after the press. After one firm press that stalls at the button, command the hand 16-22 cm back from it, not 4-10 cm, before judging the press. An episode still running, or an unchanged display, after a short retreat does not show a miss: do not re-press at other heights, angles, depths or buttons before backing well away.\nNot certain (kitchen with the base backed up): the hand angle also differed, pitch 4 in the success against 24-25 in the failure, so press near level if reachable.",
+   "evidence": "Seen in five kitchens, in four of them clearly. There the first presses of success and failure stopped within about 5 mm of each other. The successes then retreated towards x 0.12-0.15 and ended on the way; one was still running at 10 cm back. The failures' measured retreats ended only about 5-8 cm from the button, and up to 9 presses brought no success. In the fifth kitchen contact was also nearly the same and the failure's retreats stopped at x 0.259-0.283, but the pitch differed too.",
+   "steps": [
+    {
+     "what": "Only if points in front of the button are out of reach with a level hand: back the base away.",
+     "before": "Base at (0, 0) heading 0; dry runs to 5 and 15 cm in front of the button failed. -0.20: metres backward, chosen because dry runs with targets 0.20 m farther away were reachable.",
+     "code": [
+      "d = robot.drive(forward=-0.20)"
+     ],
+     "after": "Base at (-0.208, 0.000), heading 0; the button is within reach.",
+     "why": "The button was too close for the arm to point level at it."
+    },
+    {
+     "what": "Close the gripper and bring it level in front of the button.",
+     "before": "Hand at home. sx, sy, sz: the measured start button; -0.12: 12 cm in front of it (10-16 cm worked); pitch, yaw, roll 0: pointing straight at the panel.",
+     "code": [
+      "sx, sy, sz = 0.325, -0.302, 1.167",
+      "m = robot.goto((sx - 0.12, sy, sz), pitch=0, yaw=0, roll=0, grip='close')"
+     ],
+     "after": "Closed hand level, about 12 cm in front of the button.",
+     "why": ""
+    },
+    {
+     "what": "Line up 4-6 cm in front of the button, at its y and z.",
+     "before": "Closed hand 10-16 cm in front. 0.28: 4.5 cm short of the button's x (0.325).",
+     "code": [
+      "robot.goto((0.28, sy, sz), pitch=0, yaw=0, roll=0)"
+     ],
+     "after": "Hand about 5 cm from the button, within about 5 mm in y and z. In the kitchen with the base backed up, pitch 0 hit the wrist limit and left the hand 23 mm off; pitch=10 brought it within 7 mm.",
+     "why": "If the wrist limit keeps the hand off target, a slight pitch helps."
+    },
+    {
+     "what": "Press slowly, straight in, aiming past the surface.",
+     "before": "Closed hand about 5 cm in front of the button. 0.345: 2 cm beyond the button's x (1.5-2 cm worked); speed=0.08: slow press.",
+     "code": [
+      "robot.goto((0.345, sy, sz), pitch=0, yaw=0, roll=0, speed=0.08)"
+     ],
+     "after": "Hand stopped 26-35 mm short of the target, about 0.5-2 cm before the measured button x; in four kitchens the base was pushed. These are signs of contact. Episode still running.",
+     "why": ""
+    },
+    {
+     "what": "Pull the hand straight back, far from the button, in one move.",
+     "before": "Closed hand pressed against the button. 0.12: about 20 cm in front of the button's x; same y and z.",
+     "code": [
+      "robot.goto((0.12, sy, sz), pitch=0, yaw=0, roll=0)"
+     ],
+     "after": "Success was reported during this move, before it finished.",
+     "why": "The press alone, or a retreat to about 10 cm, had not ended the episode."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "run": "20261230_034728_none_PickPlaceDrawerToCounter_s3",
+ "task": "PickPlaceDrawerToCounter",
+ "seed": "3",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_235338_none_PickPlaceDrawerToCounter_s3"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.343144,
+ "sha256": [
+  "c20c0132d5c04d0263953a013aa2c49fc6f315e4a148803dfc4fd7c0d4058d7d",
+  "64b59018e4ccc1c8f6dc43b100979f8acf79ac201d112f669d43950e6de74832"
+ ],
+ "failed": [
+  {
+   "did": "After pushing the drawer in, it closed on the handle empty five times before a sixth grip and a base drive pulled the drawer out (step 567). It then aimed at x 0.387, still beyond the counter edge, was blocked above the drawer, closed empty twice and gave up with 61 steps left.",
+   "quote": "pre: Move: BLOCKED - at (0.311, -0.113, 0.906) pitch 55 yaw 2 roll 70, 147 mm / 38° from (0.387, -0.113, 0.780) pitch 90 yaw -54 roll 0  20 steps  [118 steps left]"
+  }
+ ],
+ "decided": "Pull the drawer out early, from inside its front panel rather than by repeated guesses at the handle, then locate the pin again and descend only if the grasp point is in front of the counter edge (x below about 0.336). Do not descend steeply at x about 0.39: a reachable dry run does not show that the counter is in the way. If a new position after the pull still equals the old one, check it in another view before moving.",
+ "evidence": "The success had the drawer out and the pin re-measured at x 0.275 by step 371, then reached (0.243, -0.076, 0.686) and held 4.8 cm; the failure had the drawer out only at step 567, took x 0.387 from one left-camera pixel, and was blocked at z 0.906, 0.925, 0.900 and 0.901.",
+ "sure": false
+}

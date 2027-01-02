@@ -1,0 +1,19 @@
+title: "원본 검색과 NexusSum 요약의 본 비교"
+status: running            # planned, running, done (a done experiment cannot be run again)
+blocked: "중단: API로 바꿔 E01_15에서 다시 한다 (2026-12-31)"
+bench: "RoboCasa365 (pretrain50)"
+via: agy                   # agy, or api with api_base: https://...
+model: gemini-4-neon
+effort: low
+turns:                     # empty: HexaShell's own limit (60 replies atomic, 100 composite)
+minutes: 120               # HexaShell's own limit
+sam3_url: http://127.0.0.1:18300
+tasks: [KettleBoiling, PrepareCoffee, SteamInMicrowave, PreSoakPan, DeliverStraw, WaffleReheat, WashLettuce, LoadDishwasher, GetToastedBread, ArrangeTea]
+seeds: 20-24
+conditions:                # the first is the baseline of the paired comparison
+  A_none: {}               # run first; the others stay blocked until their method is committed
+  B_raw: {blocked: "notes/raw를 아직 만들지 않았다"}
+  C_nexussum: {blocked: "notes/nexussum을 아직 만들지 않았다"}
+  D_oracle: {blocked: "짝 표 확정"}
+  E_simple: {blocked: "요약 코드"}
+videos: [20261230_231127_A_none_KettleBoiling_s20, 20261230_231132_A_none_PrepareCoffee_s20, 20261230_231137_A_none_SteamInMicrowave_s20, 20261230_231815_A_none_WashLettuce_s20]  # for now: two successes, two failures; chosen again when all runs are done

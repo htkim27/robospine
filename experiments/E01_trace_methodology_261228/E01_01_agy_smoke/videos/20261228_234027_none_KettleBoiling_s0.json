@@ -1,0 +1,137 @@
+{
+ "run": "20261228_234027_none_KettleBoiling_s0",
+ "fps": 20,
+ "source": "replay",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 28,
+   "thinking": "Visual assessment of the initial scene identifies a teal kettle positioned on the counter adjacent to a four-burner stove. Directing focus toward formulating the manipulation sequence: grasping the kettle handle and moving it onto a targeted burner before activating the heating element.",
+   "text": "",
+   "code": "print(robot.drive(0, 0.35, 0))\nprint(robot.state())\nrobot.look('left', grid=True)\nrobot.look('right', grid=True)\n",
+   "output": "Drive: base at (0.000, 0.358) heading -0  28 steps  [1472 steps left]\nstep 28 of 1500 (1472 left)\narm: grasp point (0.250, 0.357, 1.312) pitch 71 yaw 13 roll 8  gripper open 0.50  (home)\nbase: (0.000, 0.358) heading -0\n[picture attached: right (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 28,
+   "to": 28,
+   "thinking": "Both views isolate the kettle's wooden handle, mapping coordinates around roughly (172, 266) and (83, 242) respectively. Pinpointing the front-left burner next to align the spatial references across frames.",
+   "text": "",
+   "code": "# Kettle handle center\nh_mid = robot.to_world('left', (172, 266), pair=('right', (83, 242)))\nprint(\"handle mid:\", h_mid)\n# Kettle handle left end and right end\nh_l = robot.to_world('left', (160, 263), pair=('right', (75, 238)))\nh_r = robot.to_world('left', (183, 268), pair=('right', (90, 246)))\nprint(\"handle left:\", h_l)\nprint(\"handle right:\", h_r)\n\n# Front-left burner center\nb_fl = robot.to_world('left', (332, 307), pair=('right', (224, 312)))\nprint(\"burner FL:\", b_fl)\n\n# Compute yaw so fingers close ACROSS the handle\n# Pointing straight down (pitch=90), yaw=0 closes fingers along y, yaw=90 closes along x.\n# Wait: \"at yaw 0 they close along y, at yaw 90 along x; in general across the heading yaw.\"\n# So if the handle runs along direction `d`, we want `yaw` to be along `d` so fingers close ACROSS `d`!\nd = np.array(h_r.xyz) - np.array(h_l.xyz)\nhandle_yaw = math.degrees(math.atan2(d[1], d[0]))\nprint(f\"handle vec: {d}, handle_yaw: {handle_yaw:.1f}\")\n\n# Check reachability for pre-grasp, grasp, lift, and place\nhx, hy, hz = h_mid.xyz\nbx, by, bz = b_fl.xyz\nprint(\"dry pre-grasp:\", robot.goto((hx, hy, hz + 0.12), pitch=90, yaw=handle_yaw, dry_run=True))\nprint(\"dry grasp:\", robot.goto((hx, hy, hz), pitch=90, yaw=handle_yaw, dry_run=True))\nprint(\"dry over burner:\", robot.goto((bx, by, hz + 0.15), pitch=90, yaw=handle_yaw, dry_run=True))\nprint(\"dry on burner:\", robot.goto((bx, by, bz + 0.18), pitch=90, yaw=handle_yaw, dry_run=True))\n",
+   "output": "handle mid: Spot (0.466, 0.718, 1.112) from left (172, 266) on two views (left + right)  rays 4.7 mm apart, 31° between them  (~5.9 mm per pixel)\nhandle left: Spot (0.476, 0.747, 1.117) from left (160, 263) on two views (left + right)  rays 6.3 mm apart, 30° between them  (~6.1 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point\nhandle right: Spot (0.455, 0.691, 1.109) from left (183, 268) on two views (left + right)  rays 6.0 mm apart, 32° between them  (~5.8 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point\nburner FL: Spot (0.402, 0.293, 0.968) from left (332, 307) on two views (left + right)  rays 1.6 mm apart, 33° between them  (~5.3 mm per pixel)\nhandle vec: [-0.0202 -0.0565 -0.0088], handle_yaw: -109.7\ndry pre-grasp: Move (dry run): reachable  target (0.466, 0.718, 1.232) pitch 90 yaw -110 roll 0\n  note: the arm is near a joint limit there\ndry grasp: Move (dry run): reachable  target (0.466, 0.718, 1.112) pitch 90 yaw -110 roll 0\n  note: the arm is near a joint limit there\ndry over burner: Move (dry run): reachable  target (0.402, 0.293, 1.262) pitch 90 yaw -110 roll 0\ndry on burner: Move (dry run): reachable  target (0.402, 0.293, 1.148) pitch 90 yaw -110 roll 0\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 28,
+   "to": 70,
+   "thinking": "Gripper reachability verified from the current vantage point. Exploiting symmetry yields an alternative yaw angle of 70.3 degrees, avoiding potential joint limits. Simulating the pre-grasp pose slightly above the handle with an open configuration to capture wrist camera imagery for grasp refinement.",
+   "text": "",
+   "code": "hx, hy, hz = h_mid.xyz\nbx, by, bz = b_fl.xyz\nyaw_pick = handle_yaw + 180.0\nprint(\"dry pre-grasp yaw+180:\", robot.goto((hx, hy, hz + 0.12), pitch=90, yaw=yaw_pick, dry_run=True))\nm = robot.goto((hx, hy, hz + 0.12), pitch=90, yaw=yaw_pick, grip='open')\nprint(m)\nrobot.look('wrist', grid=True)\n",
+   "output": "dry pre-grasp yaw+180: Move (dry run): reachable  target (0.466, 0.718, 1.232) pitch 90 yaw 70 roll 0\nMove: BLOCKED - at (0.358, 0.580, 1.231) pitch 83 yaw 49 roll 0, 175 mm / 22° from (0.466, 0.718, 1.232) pitch 90 yaw 70 roll 0  42 steps  [1430 steps left]\n  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent\n[picture attached: wrist (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 70,
+   "to": 117,
+   "thinking": "Visual data from the wrist camera confirms close proximity to the kettle, though previous reach attempts likely failed due to workspace boundary collisions. Shifting the base laterally by 0.25 meters aligns the chassis directly with the target coordinates. Executing the positional translation to clear the vertical obstruction and enable a direct grasp vector.\n\nInitial elevation calculations suggest potential clearance issues with upper cabinets, but vertical limits remain safely above the current trajectory. Visual feedback confirms finger orientation aligns perpendicularly across the wooden handle for a secure closure. Proceeding with lateral translation followed by a top-down approach vector to initiate the grasp sequence.",
+   "text": "",
+   "code": "print(robot.drive(0, 0.25, 0))\nm1 = robot.goto((hx, hy, hz + 0.08), pitch=90, yaw=yaw_pick, grip='open')\nprint(\"pre-grasp:\", m1)\nif m1.ok:\n    m2 = robot.goto((hx, hy, hz - 0.005), pitch=90, yaw=yaw_pick)\n    print(\"grasp:\", m2)\n    g = robot.gripper('close')\n    print(\"grip:\", g)\n    if g.holding:\n        m3 = robot.goto(by=(0, 0, 0.12))\n        print(\"lift:\", m3)\nrobot.look('left')\nrobot.look('wrist')\n",
+   "output": "Drive: base at (0.000, 0.615) heading -0  23 steps  [1407 steps left]\npre-grasp: Move: short of target - at (0.440, 0.746, 1.198) pitch 85 yaw 70 roll 0, 38 mm / 5° from (0.466, 0.718, 1.192) pitch 90 yaw 70 roll 0  24 steps  [1383 steps left]\n  note: the hand stopped 38 mm and 5 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n[picture attached: wrist]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 117,
+   "to": 155,
+   "thinking": "Visual evidence from frames indicates a collision between the manipulator elbow and the bottom of the upper cabinet. The handle sits squarely between the fingers, yet elevating to the calculated height with a vertical pitch forces the wrist joint upward into the overhead structure.",
+   "text": "",
+   "code": "m2 = robot.goto((hx, hy, hz - 0.005), pitch=80, yaw=yaw_pick)\nprint(\"grasp:\", m2)\ng = robot.gripper('close')\nprint(\"grip:\", g)\nif g.holding:\n    m3 = robot.goto(by=(0, 0, 0.06))\n    print(\"lift:\", m3)\nrobot.look('left')\n",
+   "output": "grasp: Move: at (0.459, 0.726, 1.111) pitch 80 yaw 61 roll -10  ±12 mm 2°  19 steps  [1364 steps left]\ngrip: Grip: closed on something ~2.0 cm wide (holding)  10 steps  [1354 steps left]\nlift: Move: BLOCKED - at (0.451, 0.723, 1.109) pitch 80 yaw 70 roll 0, 59 mm / 1° from (0.462, 0.723, 1.167) pitch 80 yaw 70 roll 0  9 steps  [1345 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\n[picture attached: left]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 155,
+   "to": 295,
+   "thinking": "Visual inspection confirms a successful grasp on the kettle handle, though the wrist joint sits perilously close beneath the upper cabinet edge. Initial instinct suggests a direct upward lift, but spatial clearance requires a compound trajectory. Shifting the arm backward and rightward while simultaneously elevating clears the obstruction hazard.",
+   "text": "",
+   "code": "# Pull out from under the upper cabinet (back -x, right -y, slightly up +z)\nm_out = robot.goto(by=(-0.10, -0.15, 0.04))\nprint(\"pull out:\", m_out)\n# Lift higher now that we are clear of the cabinet\nm_up = robot.goto(by=(0, 0, 0.12))\nprint(\"lift:\", m_up)\n# Drive right to face the front-left burner (by = 0.293)\nd = robot.drive(0, -0.35, 0)\nprint(\"drive:\", d)\n# Move over the front-left burner\nm_over = robot.goto((bx, by, 1.28), pitch=85, yaw=yaw_pick)\nprint(\"over burner:\", m_over)\n# Lower onto the burner (grate is at bz=0.968, handle is ~0.19m above bottom -> ~1.16m)\nm_down = robot.goto((bx, by, 1.16), pitch=85, yaw=yaw_pick, speed=0.08)\nprint(\"down on burner:\", m_down)\ng_open = robot.gripper('open')\nprint(\"open:\", g_open)\n# Lift clear\nm_clear = robot.goto(by=(0, 0, 0.12))\nprint(\"clear:\", m_clear)\nrobot.look('left', grid=True)\nrobot.look('right', grid=True)\n",
+   "output": "pull out: Move: at (0.352, 0.581, 1.147) pitch 80 yaw 67 roll -4  ±8 mm 1°  20 steps  [1325 steps left]\nlift: Move: at (0.352, 0.581, 1.260) pitch 80 yaw 70 roll 0  ±6 mm 0°  15 steps  [1310 steps left]\ndrive: Drive: base at (0.001, 0.259) heading 0  28 steps  [1282 steps left]\nover burner: Move: at (0.400, 0.289, 1.278) pitch 85 yaw 70 roll 0  ±5 mm 0°  13 steps  [1269 steps left]\ndown on burner: Move: at (0.402, 0.292, 1.162) pitch 85 yaw 70 roll 0  ±2 mm 0°  35 steps  [1234 steps left]\nopen: Grip: open 1.00 (gap ~7.7 cm)  14 steps  [1220 steps left]\nclear: Move: at (0.403, 0.293, 1.274) pitch 85 yaw 70 roll 0  ±5 mm 0°  15 steps  [1205 steps left]\n[picture attached: right (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 295,
+   "to": 357,
+   "thinking": "Kettle placement confirmed on the front-left burner. Visual mapping across stove panel images identifies the correct control interface, though knob assignments require verification against physical layout constraints to prevent misfire.\n\nInitial pixel crop reveals partial obstruction from the manipulator arm near the control panel. Repositioning the base backward and resetting the manipulator posture clears the field of view for high-resolution target verification.",
+   "text": "",
+   "code": "robot.look('left', crop=(220, 370, 340, 440), zoom=4)\nprint(robot.home())\nprint(robot.drive(-0.20, 0, 0))\nrobot.look('left', grid=True)\nrobot.look('right', grid=True)\n",
+   "output": "Home: arm home  42 steps  [1163 steps left]\nDrive: base at (-0.206, 0.258) heading 0  20 steps  [1143 steps left]\n[picture attached: right (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 357,
+   "to": 381,
+   "thinking": "Far-left knob markings indicate the burner icon with the bottom-left dot filled, confirming control over the front-left burner. Dial orientation requires a counter-clockwise rotation from the top off-position, corresponding to a negative roll angle adjustment.",
+   "text": "",
+   "code": "knob = robot.to_world('left', (240, 344), pair=('right', (144, 329)))\nprint(\"knob:\", knob)\nkx, ky, kz = knob.xyz\nprint(\"dry approach:\", robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))\nprint(\"dry grasp:\", robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))\nprint(\"dry turn:\", robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=-90, dry_run=True))\n\n# Execute if reachable\nm1 = robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, grip=0.6)\nprint(\"approach:\", m1)\nif m1.ok:\n    m2 = robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=0, speed=0.1)\n    print(\"onto knob:\", m2)\n    g = robot.gripper('close')\n    print(\"grip knob:\", g)\n    if g.holding:\n        m3 = robot.goto(roll=-90, speed=0.1)\n        print(\"turn -90:\", m3)\n        robot.gripper('open')\n        robot.goto(by=(-0.10, 0, 0))\nrobot.look('left')\n",
+   "output": "knob: Spot (0.210, 0.454, 0.855) from left (240, 344) on two views (left + right)  rays 6.1 mm apart, 30° between them  (~6.3 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point\ndry approach: Move (dry run): reachable  target (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\ndry grasp: Move (dry run): reachable  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\ndry turn: Move (dry run): reachable  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll -90\n  note: the arm is near a joint limit there\napproach: Move: BLOCKED - at (0.076, 0.368, 1.144) pitch 38 yaw 3 roll 0, 303 mm / 38° from (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0  24 steps  [1119 steps left]\n  note: the arm is near a joint limit there\n  note: the arm stopped with joint 4 (the elbow) fully bent: the target is too close in for the arm: move the base back, or the target out\n[picture attached: left]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 381,
+   "to": 407,
+   "thinking": "Elbow joint limit error indicates the target lies too close to the base along the x-axis. Initial plan to shift the base position backward and adjust lateral coordinates places the target at an optimal distance for the end-effector pitch configuration.",
+   "text": "",
+   "code": "print(robot.drive(-0.25, 0.18, 0))\nprint(\"dry approach:\", robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))\nprint(\"dry grasp:\", robot.goto((kx + 0.005, ky, kz), pitch=0, yaw=0, roll=0, dry_run=True))\nm1 = robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, grip=0.6)\nprint(\"approach:\", m1)\nrobot.look('wrist', grid=True)\n",
+   "output": "Drive: base at (-0.464, 0.441) heading 0  26 steps  [1093 steps left]\ndry approach: Move (dry run): NOT reachable: the hand gets within 8.7 cm and 38 deg of it with the base where it is  target (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\ndry grasp: Move (dry run): NOT reachable: the hand gets within 9.1 cm and 30 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n",
+   "error": "Traceback (cell lines):\n  line 4:  m1 = robot.goto((kx - 0.10, ky, kz), pitch=0, yaw=0, roll=0, grip=0.6)\nNotExecuted: Move: NOT executed - the hand gets within 8.7 cm and 38 deg of it with the base where it is; target (0.110, 0.454, 0.855) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 10,
+   "from": 407,
+   "to": 407,
+   "thinking": "Target distance requires a steeper descent angle than a level hand affords. Testing varying pitch increments from the current position before attempting lateral adjustments.",
+   "text": "",
+   "code": "for p in [0, 15, 25, 35]:\n    print(f\"pitch={p}:\", robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=0, dry_run=True))\n",
+   "output": "pitch=0: Move (dry run): NOT reachable: the hand gets within 9.1 cm and 30 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\npitch=15: Move (dry run): NOT reachable: the hand gets within 10.6 cm and 31 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 15 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\npitch=25: Move (dry run): NOT reachable: the hand gets within 5.5 cm and 16 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 25 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\npitch=35: Move (dry run): reachable  target (0.215, 0.454, 0.855) pitch 35 yaw 0 roll 0\n  note: the arm is near a joint limit there\n",
+   "error": ""
+  },
+  {
+   "cell": 11,
+   "from": 407,
+   "to": 425,
+   "thinking": "",
+   "text": "",
+   "code": "print(robot.drive(0.15, 0, 0))\nbest_p = None\nfor p in [0, 10, 15, 20, 25]:\n    r = robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=0, dry_run=True)\n    print(f\"pitch={p}:\", r)\n    if r.reached and best_p is None:\n        best_p = p\nif best_p is not None:\n    print(\"Using pitch =\", best_p)\n    m1 = robot.goto((kx - 0.08, ky, kz + 0.02), pitch=best_p, yaw=0, roll=0, grip=0.6)\n    print(\"approach:\", m1)\nrobot.look('wrist', grid=True)\n",
+   "output": "Drive: base at (-0.307, 0.442) heading 0  18 steps  [1075 steps left]\npitch=0: Move (dry run): NOT reachable: the hand gets within 7.7 cm and 38 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\npitch=10: Move (dry run): NOT reachable: the hand gets within 11.0 cm and 38 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 10 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\npitch=15: Move (dry run): NOT reachable: the hand gets within 10.4 cm and 33 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 15 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\npitch=20: Move (dry run): NOT reachable: the hand gets within 9.3 cm and 29 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 20 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\npitch=25: Move (dry run): NOT reachable: the hand gets within 8.1 cm and 25 deg of it with the base where it is  target (0.215, 0.454, 0.855) pitch 25 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n[picture attached: wrist (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 12,
+   "from": 425,
+   "to": 455,
+   "thinking": "Initial range constraints failed due to low coordinate positioning, but higher angle orientations yield successful reachability. Testing expanded pitch parameters to verify robust grasp validation against the vertical panel structure.",
+   "text": "",
+   "code": "best_p = None\nfor p in [30, 35, 40, 45, 50]:\n    r1 = robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=0, dry_run=True)\n    r2 = robot.goto((kx + 0.005, ky, kz), pitch=p, yaw=0, roll=-90, dry_run=True)\n    print(f\"pitch={p}: r0={r1.reached}, r-90={r2.reached}\")\n    if r1.reached and r2.reached and best_p is None:\n        best_p = p\nif best_p is not None:\n    print(\"Using pitch =\", best_p)\n    m1 = robot.goto((kx - 0.06, ky, kz + 0.05), pitch=best_p, yaw=0, roll=0, grip=0.6)\n    print(\"approach:\", m1)\nrobot.look('wrist', grid=True)\n",
+   "output": "pitch=30: r0=False, r-90=False\npitch=35: r0=False, r-90=False\npitch=40: r0=False, r-90=False\npitch=45: r0=True, r-90=True\npitch=50: r0=True, r-90=True\nUsing pitch = 45\napproach: Move: at (0.142, 0.457, 0.904) pitch 45 yaw 0 roll 0  ±8 mm 0°  30 steps  [1045 steps left]\n  note: the arm is near a joint limit there\n[picture attached: wrist (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 13,
+   "from": 455,
+   "to": 526,
+   "thinking": "Visual inspection places the knob horizontally centered between the gripper fingers with a slight rightward offset. Alignment analysis of the dial iconography confirms that a counter-clockwise rotation brings the pointer to the target setting. Trajectory planning must adjust the coordinates slightly to correct the spatial offset prior to engagement.",
+   "text": "",
+   "code": "m2 = robot.goto((kx + 0.005, ky - 0.010, kz - 0.005), pitch=45, yaw=0, roll=0, speed=0.08)\nprint(\"onto knob:\", m2)\ng = robot.gripper('close')\nprint(\"grip knob:\", g)\nif g.holding:\n    m3 = robot.goto(roll=-90, speed=0.08)\n    print(\"turn -90:\", m3)\n    print(\"open:\", robot.gripper('open'))\n    print(\"back off:\", robot.goto(by=(-0.08, 0, 0.06)))\nrobot.look('wrist')\n",
+   "output": "onto knob: Move: BLOCKED - at (0.189, 0.446, 0.874) pitch 46 yaw -1 roll 0, 35 mm / 1° from (0.215, 0.444, 0.850) pitch 45 yaw 0 roll 0  26 steps  [1019 steps left]\n  note: the arm is near a joint limit there\n  note: the arm stopped with joint 6 (the wrist) at the end of its travel: ask for other angles: another pitch (pointing near level: more down; pointing down close to the base: less), or the roll 180 degrees off (the fingers are symmetric); or move the base\ngrip knob: Grip: closed on something ~3.2 cm wide (holding)  6 steps  [1013 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

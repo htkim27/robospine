@@ -1,0 +1,73 @@
+{
+ "run": "20261230_225145_trace_TurnOnSinkFaucet_s0",
+ "task": "TurnOnSinkFaucet",
+ "seed": "0",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_230100_none_TurnOnSinkFaucet_s0"
+  },
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_001805_none_TurnOnSinkFaucet_s0"
+  },
+  {
+   "experiment": "E01_08_faucet_neon",
+   "run": "20261230_215241_trace_TurnOnSinkFaucet_s0"
+  },
+  {
+   "experiment": "E01_09_faucet_opus",
+   "run": "20261230_215236_trace_TurnOnSinkFaucet_s0"
+  },
+  {
+   "experiment": "E01_10_faucet_neon_no_report",
+   "run": "20261230_220807_trace_no_report_TurnOnSinkFaucet_s0"
+  },
+  {
+   "experiment": "E01_11_faucet_opus_no_report",
+   "run": "20261230_220803_trace_no_report_TurnOnSinkFaucet_s0"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.746384,
+ "sha256": [
+  "84d81835af259f4fcf0881a549bf075ff3233ab38cadf8dd955fb3685bba2c6b",
+  "7f424941503ca1c20f542a35c81c0b7e3ac3b04a343e4a82e418479a3032b26a",
+  "8c1855f2b5f749ea4af155e1321fc19429f1a17d58b18dff43fc439950f8bc33",
+  "0a943a4a7c2abbba5d1339d02543345b4642028e6ab73c350acc9d79f2e5e050",
+  "168fce103fcda314457b64c244d7c9c09a6b9dc01a1038db9e736f43a879299b",
+  "aa03ab0e933007bc5d34d648c9645f84a6b93ef4230c94cf2c42f63968283475",
+  "953a87383e279c7097321cd9ed0a1edb8ffc6bd530a91472c1a8be4cf06d1882"
+ ],
+ "failed": [
+  {
+   "did": "Pushed the lever towards the wall (+x); its one -y push started at the lever's own y (-0.307), not in the gap, and was blocked, then pulls towards the robot (-x) failed and it gave up at 588 steps.",
+   "quote": "Move: BLOCKED - at (0.774, -0.307, 1.063) pitch 16 yaw 2 roll -1, 80 mm / 3° from (0.774, -0.387, 1.063) pitch 15 yaw 0 roll 0  15 steps  [390 steps left]"
+  },
+  {
+   "did": "Knocked the spout aside, then mostly pushed the lever towards the wall; its one -y pull followed a grip that closed empty and left the lever behind, and the steps ran out.",
+   "quote": "Grip: closed fully (empty - unless it is something thin: check a picture)  8 steps  [80 steps left]"
+  },
+  {
+   "did": "Gripped the upright lever and pulled it -x, then -y, but it slipped out each time; later -x and +x pushes did nothing and it gave up at 587 steps.",
+   "quote": "RobotError: Move: at (0.755, -0.366, 1.049) pitch 0 yaw 45 roll 0  ±4 mm 0°  21 steps  [125 steps left]"
+  },
+  {
+   "did": "Swung the lever towards the robot and then the wall without success; the late -y pull slipped off the tilted lever, later grips closed empty, and the steps ran out.",
+   "quote": "RobotError: Move: at (0.785, -0.354, 1.036) pitch 30 yaw 30 roll 0  ±7 mm 0°  14 steps  [80 steps left]"
+  },
+  {
+   "did": "Grips closed empty and -x sweeps did nothing; its closed-finger -y sweep began on the column side but at x 0.735, about 2 cm short of the lever, and it gave up at 592 steps.",
+   "quote": "m2 (-y): Move: at (0.735, -0.353, 1.078) pitch 20 yaw 60 roll 0  ±2 mm 0°  25 steps  [70 steps left]"
+  },
+  {
+   "did": "Swung the lever to its stop towards the robot, then towards the wall; late -y pulls closed empty or slipped, a last open-finger hook was blocked, and it gave up at 597 steps.",
+   "quote": "Move: at (0.781, -0.351, 1.029) pitch 25 yaw 35 roll 0  ±14 mm 0°  19 steps  [53 steps left]"
+  }
+ ],
+ "decided": "Push the still-upright lever sideways, away from the column, with closed fingers already in the gap on its column side and as deep as the lever itself (2 cm short in depth missed). Do not swing it towards the robot or the wall, and do not rely on gripping it and pulling sideways: the thin lever slips out.",
+ "evidence": "The success pushed -y from (0.755, -0.288) and ended within 29 steps; swings of about 45° towards the robot and 40-45° towards the wall gave nothing, three gripped -y pulls slipped after 4.5-5.5 cm, and a closed-finger -y sweep at x 0.735 (y -0.277 to -0.353) also did nothing.",
+ "sure": true
+}

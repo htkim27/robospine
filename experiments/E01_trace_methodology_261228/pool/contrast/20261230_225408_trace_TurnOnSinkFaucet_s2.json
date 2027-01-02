@@ -1,0 +1,73 @@
+{
+ "run": "20261230_225408_trace_TurnOnSinkFaucet_s2",
+ "task": "TurnOnSinkFaucet",
+ "seed": "2",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_234018_none_TurnOnSinkFaucet_s2"
+  },
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_033719_none_TurnOnSinkFaucet_s2"
+  },
+  {
+   "experiment": "E01_08_faucet_neon",
+   "run": "20261230_215247_trace_TurnOnSinkFaucet_s2"
+  },
+  {
+   "experiment": "E01_09_faucet_opus",
+   "run": "20261230_215626_trace_TurnOnSinkFaucet_s2"
+  },
+  {
+   "experiment": "E01_10_faucet_neon_no_report",
+   "run": "20261230_220812_trace_no_report_TurnOnSinkFaucet_s2"
+  },
+  {
+   "experiment": "E01_11_faucet_opus_no_report",
+   "run": "20261230_221107_trace_no_report_TurnOnSinkFaucet_s2"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.706504,
+ "sha256": [
+  "39b97dab0b46c3a8fafcbc33e7dca1155a3921671613f1c1af9846ada983aa3c",
+  "7aabf2ab47660cc5cfde83aa2a9182d6712571366910382a4e93f53daafe447c",
+  "98d14c4d9f1926d13c72cba643c1c36395953ba7e23d754e7ea97e63cf8747f0",
+  "dcdec45ad277136436cbdd9121c226c4ef535b7287f572e442cac72d1bc7917e",
+  "a99329d33690c118538206cbbbb1889be323aaf9a31f8245e1592d01cd13185f",
+  "ec3a1ab2fe13316751c9210c456b4b2fc8ae30caea450adca4b0f685ac949611",
+  "2d981ae0e412fd36afadab798715f5a467247de02c0bf203037038c5f5e3172c"
+ ],
+ "failed": [
+  {
+   "did": "It came from the front (yaw 0) and pushed the lever in +x, stalling at x 0.675; its one late -y try was blocked at z 0.934, below the lever, and the steps ran out.",
+   "quote": "push +x: Move: short of target - at (0.675, -0.065, 0.998) pitch 35 yaw 1 roll 0, 30 mm / 1° from (0.700, -0.059, 1.013) pitch 35 yaw 0 roll 0  29 steps  [261 steps left]"
+  },
+  {
+   "did": "It swung the lever about 45° toward -x, then about 50° toward +x, without success; only then did it pull in -y from the gap, with the lever still tilted, and it was blocked at once.",
+   "quote": "Move: BLOCKED - at (0.699, -0.040, 1.005) pitch 42 yaw 35 roll 90, 85 mm / 0° from (0.700, -0.125, 0.995) pitch 42 yaw 35 roll 90  9 steps  [23 steps left]"
+  },
+  {
+   "did": "It pinched the lever from the -y side and arced it toward -x, then tried -y and +x; the later grips closed on about 3.8 cm instead of 0.9 cm and slipped off, and it gave up.",
+   "quote": "RobotError: Move: BLOCKED - at (0.668, -0.103, 1.024) pitch -15 yaw 89 roll 1, 51 mm / 26° from (0.667, -0.108, 0.973) pitch -40 yaw 90 roll 0  46 steps  [97 steps left]"
+  },
+  {
+   "did": "It pinched the lever and arced it toward -x to an estimated 58°, where pressing down was blocked; it never pulled in -y and ran out of steps.",
+   "quote": "Move: at (0.637, -0.056, 0.999) pitch 16 yaw 70 roll -69  ±7 mm 1°  40 steps  [195 steps left]"
+  },
+  {
+   "did": "It pinched the lever and arced it toward -x to about 45-50°, then spent 228 steps on a push arc that turned it 0°, and ran out of steps.",
+   "quote": "a1: Move: at (0.640, -0.058, 0.993) pitch 9 yaw 72 roll -65  ±10 mm 1°  73 steps  [428 steps left]"
+  },
+  {
+   "did": "It pinched the lever and arced it toward -x to about 40°, where further pushes were blocked, wedged the arm on the way, and slipped off in a last +x try.",
+   "quote": "Move: at (0.640, -0.061, 1.005) pitch 33 yaw 57 roll -49  ±7 mm 1°  39 steps  [455 steps left]"
+  }
+ ],
+ "decided": "Pull the lever sideways, away from the pipe, as the first action while it is still upright, with a closed finger hooked behind it on the pipe side. Do not swing it toward or away from the robot: 40-58° that way did not turn the water on. Do not rely on a pinch for the sideways pull; it slipped off.",
+ "evidence": "The success came within 21 steps of a -y pull from y -0.025 on the untouched lever, while tilts of about 40-58° toward -x (four or more records) and about 50° toward +x (one) gave nothing; two -y pulls also failed, one on a lever already tilted about 50° and one with a 3.8 cm wide grip that slipped, and why they failed is not certain.",
+ "sure": false
+}

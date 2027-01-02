@@ -1,0 +1,180 @@
+{
+ "source_sha256": "7b71ec83dd725d55fae884fae479b58274b3ba65c6a19950c4b61ef0d74c173f",
+ "source_tokens": 5314,
+ "target": 2657,
+ "tokens": 2740,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.148614,
+ "cards": [
+  {
+   "title": "PickPlaceDrawerToCounter: open the drawer further, then grasp from above",
+   "tasks": [
+    "PickPlaceDrawerToCounter"
+   ],
+   "scene": "Drawer already open, but a long object (rolling pin, spoon) lay flat in it, partly under or beyond the counter's front edge (edge x about 0.33, top z 0.905 to 0.92; object z about 0.69). Pin kitchen: closed fingers dragged the drawer out. Spoon kitchen: the drawer came out about 16 cm, unplanned, when the base backed up with the hand still inside. If the object can be gripped by a near part, or already lies in front of the edge, see the other card.",
+   "key": "With the drawer further out, the object's middle was clear of the counter edge and a nearly vertical grasp (pitch 82 to 88) across its long axis worked. Tilted reaches under the edge (pitch 52, 68) were blocked and pushed the drawer in about 10 cm. Success came neither at release nor after a 10 to 12 cm lift, but while the arm moved home.",
+   "steps": [
+    {
+     "what": "Back the base away, then lower closed fingers behind the drawer's front panel.",
+     "before": "Base at its start pose, hand empty. -0.3: metres back. x .262: about 5 cm beyond the panel's inner edge; y -.13: near the drawer handle's y; z .90: above the drawer; .722: below the panel top (about 0.77).",
+     "code": [
+      "print(robot.drive(-0.3,0,0))",
+      "print(robot.goto((.262,-.13,.90),pitch=88,yaw=0,roll=0,grip='close'))",
+      "m=robot.goto((.262,-.13,.722),speed=.15);print(m)"
+     ],
+     "after": "Descent blocked at (0.285, -0.129, 0.789), still deep enough to pull.",
+     "why": "From the start pose the base was too close for most grasp poses."
+    },
+    {
+     "what": "Drag the drawer out slowly in two pulls, then lift the hand clear and measure the object again.",
+     "before": "Closed fingers behind the panel. x .12, then .05: about 23 cm of pull in all; z .785: the height where the descent stopped. Last line: off the panel and up.",
+     "code": [
+      "m=robot.goto(xyz=(.12,-.13,.785),speed=.12);print(m)",
+      "print(robot.goto((.05,-.13,.785),speed=.12))",
+      "print(robot.goto(by=(.035,0,.05)))"
+     ],
+     "after": "Pin centre moved from x 0.39 to 0.275, its middle in front of the counter edge.",
+     "why": ""
+    },
+    {
+     "what": "Other way (spoon): with the hand down in the drawer, drive back; then lift out, back up more and measure again.",
+     "before": "Base at (0, 0). First line: hand near the spoon's near end, about 11 cm above the drawer bottom. -0.25, -0.12: metres back; z 1.0: above the counter.",
+     "code": [
+      "print(robot.goto((0.265,0.236,0.80)))",
+      "print(robot.drive(-0.25,0.0,0))",
+      "print(robot.goto((0.26,0.237,1.0),pitch=80,yaw=-22,roll=0))",
+      "print(robot.drive(-0.12,0.0,0))"
+     ],
+     "after": "Spoon at x 0.10 to 0.25, clear of the edge; base at x -0.383.",
+     "why": "The drive was only meant to give the bent arm room. The second one was needed because the spoon was now closer to the robot."
+    },
+    {
+     "what": "Grasp the object at its middle from above and lift.",
+     "before": "Hand open above the object. P: x, y of far, middle and near points along it from the wrist picture, on the object's height plane; g: the middle; yaw: its direction. z 0.76: 7 cm above; 0.692: drawer-bottom height.",
+     "code": [
+      "d=P[0]-P[2];yaw=math.degrees(math.atan2(d[1],d[0]));g=P[1];print(yaw,g)",
+      "print(robot.goto((g[0],g[1],0.76),pitch=88,yaw=yaw,roll=0))",
+      "print(robot.goto((g[0],g[1],0.692),speed=0.12))",
+      "G=robot.gripper('close');print(G)",
+      "if G.holding: print(robot.goto(by=(0,0,0.1)))"
+     ],
+     "after": "Spoon held (1.5 cm). The pin was held (4.8 cm) at pitch 82, yaw 0, roll 43, at pin mid-height, approached from 17 cm and then 10 cm back at speed .15.",
+     "why": ""
+    },
+    {
+     "what": "Raise above the counter in front of its edge, then drive forward if the counter spot is out of reach.",
+     "before": "Spoon held, base at x -0.383. z 1.05: about 15 cm above the counter; 0.12, 0.07: metres forward.",
+     "code": [
+      "print(robot.goto((0.20,0.215,1.05)))",
+      "    print(robot.drive(0.12,0,0))",
+      "print(robot.drive(0.07,0,0))"
+     ],
+     "after": "Base at x -0.182; a spot at x 0.46 was reachable. With the pin no drive was needed from base x -0.308: x 0.42 was reachable at z 1.05, but 0.46 to 0.50 was not at z 1.06.",
+     "why": "From x -0.383 the target was 8.3 cm out of reach; from -0.257 the arm would have been almost straight."
+    },
+    {
+     "what": "Lower onto a clear part of the counter, 11 to 13 cm past its edge.",
+     "before": "Pin held above the counter. x .45: 11 cm past the edge; y .03: 26 cm from a bottle; z down to about 2 cm above the counter top.",
+     "code": [
+      "print(robot.goto((.42,.03,1.05)))",
+      "print(robot.goto((.45,.03,.965),speed=.15))",
+      "m=robot.goto((.45,.03,.942),speed=.08);print(m)"
+     ],
+     "after": "Hand at z 0.947, pin still held. The spoon was first moved 6 cm sideways, away from a sponge, and released at z 0.929.",
+     "why": ""
+    },
+    {
+     "what": "Open, lift straight up and send the arm home.",
+     "before": "Object at the counter. .8: gripper opening; .1: 10 cm up.",
+     "code": [
+      "print(robot.gripper(.8))",
+      "print(robot.goto(by=(0,0,.1)))",
+      "print(robot.home())"
+     ],
+     "after": "SUCCESS during the move home (25 steps into it with the spoon).",
+     "why": "The lift, and a 5-step wait after it, did not end the episode."
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceDrawerToCounter: grasp the near part, or bring the object nearer",
+   "tasks": [
+    "PickPlaceDrawerToCounter"
+   ],
+   "scene": "Drawer already open, object partly under or beyond the counter's front edge (counter top z about 0.92), drawer not moved. Measuring cup: its handle pointed to the robot, so it was gripped there and the base never moved. Whisk: reaches at x 0.374 were blocked at every pitch tried, until a slipped grasp had left it 11 cm nearer.",
+   "key": "Cup: grip the handle, about 13 cm nearer the robot than the cup centre, and pull towards the robot before lifting. Whisk: once it lay nearer (x 0.262), line the base up with it, measure again and grasp vertically at its yaw. Success came neither at release nor after an 11 to 15 cm rise, but 10 to 12 steps into the arm's move home.",
+   "steps": [
+    {
+     "what": "Cup: look at the handle with the wrist camera, go above it, descend and close.",
+     "before": "Hand open, pointing down at counter-top height, about 10 cm nearer the robot than the cup centre. (295, 360): the handle's wrist pixel; z=0.765: handle height, just under the cup top; 0.85: about 8 cm above it; 0.755: 1 cm below it.",
+     "code": [
+      "h = robot.to_world('wrist', (295, 360), z=0.765)",
+      "hx, hy, hz = h.xyz",
+      "m1 = robot.goto((hx, hy, 0.85), pitch=90, yaw=0)",
+      "m2 = robot.goto((hx, hy, 0.755), pitch=90, yaw=0)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "The descent stopped 28 mm short, yet the handle was held (about 3.2 cm).",
+     "why": "From above the cup centre, measuring gave no depth readings."
+    },
+    {
+     "what": "Cup: pull towards the robot, then lift.",
+     "before": "Handle held in the drawer at z 0.761. -0.12: 12 cm towards the robot; 1.05: 13 cm above the counter top.",
+     "code": [
+      "m3 = robot.goto(by=(-0.12, 0, 0.02))",
+      "m4 = robot.goto((hx - 0.12, hy, 1.05), pitch=90, yaw=0)"
+     ],
+     "after": "The pull stopped 29 mm short near a joint limit; the lift still reached z 1.041 with the cup held.",
+     "why": "To clear the counter edge."
+    },
+    {
+     "what": "Whisk: grasp what can be reached; it slipped but came nearer (not planned).",
+     "before": "Base at (-0.208, 0.358), whisk at (0.374, 0.493). cx, cy: its centre; 0.670: 1 cm above the drawer floor; yaw 44: its grip yaw; roll 180: the same grip turned round.",
+     "code": [
+      "m = robot.goto((cx, cy, 0.670), pitch=75, yaw=44, roll=180, speed=0.10)",
+      "g = robot.gripper('close')",
+      "print(\"lift:\", robot.goto((cx, cy, 0.78), pitch=75, yaw=44))"
+     ],
+     "after": "Reach blocked; fingers closed on 0.8 cm at x 0.276 and the whisk slipped out, now at x 0.262.",
+     "why": ""
+    },
+    {
+     "what": "Whisk: raise the hand, bring the base in line, measure again and grasp vertically.",
+     "before": "Hand low and empty. 0.05: forward; 0.13: sideways, base y to whisk y. cx, cy, yaw: from the new measurement, taken after the drive; 0.82: 12 cm above the whisk; on_z + 0.005: 5 mm above the drawer floor.",
+     "code": [
+      "print(\"drive:\", robot.drive(0.05, 0.13, 0))",
+      "whisk = robot.measure('whisk')",
+      "m1 = robot.goto((cx, cy, 0.82), pitch=90, yaw=yaw, roll=0, grip=0.8)",
+      "m2 = robot.goto((cx, cy, whisk.on_z + 0.005), pitch=90, yaw=yaw, roll=0, speed=0.10)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Base 42 cm behind the whisk; whisk held (2.9 cm).",
+     "why": "From the earlier base position the arm kept stopping at wrist and hand-twist limits."
+    },
+    {
+     "what": "Carry high over a free counter spot, lower and open.",
+     "before": "Cup held above the counter top. 0.50, -0.05: free spot; 1.08: 16 cm above the counter; 0.99: 7 cm above it, as the cup hangs below the hand (whisk: about 2 cm above).",
+     "code": [
+      "m1 = robot.goto((0.50, -0.05, 1.08), pitch=90, yaw=0)",
+      "m2 = robot.goto((0.50, -0.05, 0.99), pitch=90, yaw=0)",
+      "g = robot.gripper('open')"
+     ],
+     "after": "Object released; episode not ended.",
+     "why": ""
+    },
+    {
+     "what": "Lift the empty hand straight up and send the arm home.",
+     "before": "Open hand at the release point. 0.12: 12 cm up.",
+     "code": [
+      "m3 = robot.goto(by=(0, 0, 0.12))",
+      "h = robot.home()"
+     ],
+     "after": "Success during the move home.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

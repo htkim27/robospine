@@ -1,0 +1,97 @@
+{
+ "run": "20261229_073406_none_OpenStandMixerHead_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "Visual scan spots the stand mixer on the counter directly ahead. The cream-colored mixer head extends toward the positive axis with the bowl and whisk, while the hinge sits on the negative side. Opening the mechanism requires tilting the head upward around that hinge pivot point.",
+   "text": "",
+   "code": "print(robot.state())\nm_head = robot.measure('stand mixer head')\nprint(m_head)\nm_mixer = robot.measure('stand mixer')\nprint(m_mixer)\nrobot.look('left', grid=True)\nrobot.look('right', grid=True)\n",
+   "output": "step 0 of 450 (450 left)\narm: grasp point (0.254, 0.010, 1.298) pitch 73 yaw 11 roll 7  gripper open 0.51  (home)\nbase: (0.000, 0.000) heading 0\nThing#1 'stand mixer head'  center (0.448, 0.152, 0.999)  top 1.075  size 0.395×0.119×0.153  grip_yaw 86°  on z 0.923  3 views (left, right, wrist)\n  note: 'stand mixer head' is also outlined where there is no depth, not measured (another one, or a part of this one that camera sees and the depth does not): left (267, 238) score 0.37; place one with robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=\nThing#2 'stand mixer'  center (0.447, 0.150, 0.999)  top 1.075  size 0.393×0.119×0.152  grip_yaw 86°  on z 0.923  3 views (left, right, wrist)\n  note: other 'stand mixer' seen: at (0.42, 0.15, 0.97) score 0.47\n  note: 'stand mixer' is also outlined where there is no depth, not measured (another one, or a part of this one that camera sees and the depth does not): left (410, 368) score 0.61; place one with robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=\n[picture attached: right (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "Triangulating key points between stereo perspectives reveals distinct coordinate shifts for the mixer head hinge and the front-bottom tip. Projecting these pixel correspondences into spatial coordinates should resolve the precise 3D pose of the mixer assembly.",
+   "text": "",
+   "code": "hinge = robot.to_world('left', (307, 255), pair=('right', (202, 255)))\nnose = robot.to_world('left', (226, 248), pair=('right', (122, 248)))\nbowl_rim = robot.to_world('left', (210, 265), pair=('right', (110, 265)))\nprint('hinge:', hinge)\nprint('nose:', nose)\nprint('bowl_rim:', bowl_rim)\n\n# Check reachability of a point just under the nose, with pitch=0, yaw=0\nstart_pt = (nose.at[0], nose.at[1], nose.at[2] - 0.025)\npre_pt = (nose.at[0] - 0.12, nose.at[1], nose.at[2] - 0.025)\nprint('pre_pt:', pre_pt, robot.goto(pre_pt, pitch=0, yaw=0, dry_run=True))\nprint('start_pt:', start_pt, robot.goto(start_pt, pitch=0, yaw=0, dry_run=True))\n",
+   "output": "hinge: Spot (0.456, 0.003, 1.113) from left (307, 255) on two views (left + right)  rays 0.5 mm apart, 34° between them  (~4.9 mm per pixel)\nnose: Spot (0.440, 0.221, 1.145) from left (226, 248) on two views (left + right)  rays 41.9 mm apart, 34° between them  (~5.1 mm per pixel)  ⚠ the rays pass 42 mm apart: the two pixels probably do not show the same point\nbowl_rim: Spot (0.433, 0.263, 1.095) from left (210, 265) on two views (left + right)  rays 53.5 mm apart, 32° between them  (~5.4 mm per pixel)  ⚠ the rays pass 54 mm apart: the two pixels probably do not show the same point\n",
+   "error": "Traceback (cell lines):\n  line 9:  start_pt = (nose.at[0], nose.at[1], nose.at[2] - 0.025)\nAttributeError: 'Spot' object has no attribute 'at'"
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 0,
+   "thinking": "High-precision coordinate extraction yields a reliable hinge location at `(0.456, 0.003, 1.113)` with sub-millimeter ray spacing. Pixel discrepancies between stereo views introduce minor vertical offsets, making the primary camera projection more trustworthy for the target coordinates. Projecting pixel coordinates directly into the world frame establishes the intended manipulation target.",
+   "text": "",
+   "code": "h = tuple(hinge)\nprint('hinge xyz:', h)\nnose_d = robot.to_world('left', (226, 248))\nprint('nose_d:', nose_d)\n# Also check a point slightly right of the nose tip, on the underside of the head\nunder_d = robot.to_world('left', (245, 250))\nprint('under_d:', under_d)\n\nn = tuple(nose_d)\nstart_pt = (n[0], n[1], n[2] - 0.025)\npre_pt = (n[0] - 0.12, n[1], n[2] - 0.025)\nprint('pre_pt:', pre_pt, robot.goto(pre_pt, pitch=0, yaw=0, dry_run=True))\nprint('start_pt:', start_pt, robot.goto(start_pt, pitch=0, yaw=0, dry_run=True))\n\nrobot.look('left', marks=[('world', h, 'hinge'), ('world', start_pt, 'start')])\n",
+   "output": "hinge xyz: (0.4555, 0.0028, 1.1131)\nnose_d: Spot left (226, 248): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\nunder_d: Spot left (245, 250): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n",
+   "error": "Traceback (cell lines):\n  line 9:  n = tuple(nose_d)\nNotFound: no world point for left (226.0, 248.0): no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z="
+  },
+  {
+   "cell": 4,
+   "from": 0,
+   "to": 154,
+   "thinking": "Initial assessment suggested stereo depth fails on the plain cream head, but pairing works effectively. Locating the matching coordinate for the nose bottom in the right image places the cream head feature near the expected horizontal shift relative to the left view.\n\nTriangulating left and right coordinates yields 3D points for the underside of the head. Simulating the approach confirms reachability for both pre-path and start positions beneath the chin. Configuring the arc push maneuver around the hinge axis enables upward rotation without firmly grasping the component.",
+   "text": "",
+   "code": "# Find best y in right camera for nose bottom left (226, 248)\nbest = None\nfor ry in range(220, 248, 2):\n    for rx in range(112, 128, 2):\n        s = robot.to_world('left', (226, 248), pair=('right', (rx, ry)))\n        # check ray distance from string or just pick closest\n        d = s.ray_distance if hasattr(s, 'ray_distance') else None\n        if best is None or (d is not None and d < best[0]):\n            best = (d, rx, ry, s)\nprint('nose:', best[3])\nn = tuple(best[3])\nh = tuple(hinge)\n\nstart_pt = (n[0], n[1], n[2] - 0.025)\npre_pt = (n[0] - 0.14, n[1], n[2] - 0.025)\nm1 = robot.goto(pre_pt, pitch=0, yaw=0, dry_run=True)\nm2 = robot.goto(start_pt, pitch=0, yaw=0, dry_run=True)\nprint('dry pre:', m1)\nprint('dry start:', m2)\n\nif m1.ok and m2.ok:\n    print('move pre:', robot.goto(pre_pt, pitch=0, yaw=0, grip='close'))\n    print('move start:', robot.goto(start_pt, pitch=0, yaw=0))\n    p = robot.push_arc(h, 60, axis='x')\n    print('push_arc:', p)\nrobot.look('all', tile=True)\n",
+   "output": "nose: Spot (0.413, 0.228, 1.203) from left (226, 248) on two views (left + right)  rays 29.8 mm apart, 35° between them  (~4.8 mm per pixel)  ⚠ the rays pass 30 mm apart: the two pixels probably do not show the same point\ndry pre: Move (dry run): reachable  target (0.273, 0.228, 1.178) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\ndry start: Move (dry run): reachable  target (0.413, 0.228, 1.178) pitch 0 yaw 0 roll 0\nmove pre: Move: at (0.271, 0.230, 1.180) pitch 3 yaw 0 roll 1  ±3 mm 3°  30 steps  [420 steps left]\n  note: the arm is near a joint limit there\nmove start: Move: short of target - at (0.388, 0.234, 1.181) pitch 0 yaw 0 roll 0, 26 mm / 0° from (0.413, 0.228, 1.178) pitch 0 yaw 0 roll 0  36 steps  [384 steps left]\n  note: the hand ended 2.6 cm from the target, though relative to the base it got within 1.0 cm: the base was pushed during the move (the hand or the arm pressed on something) - look\npush_arc: Push: the hand went 0 of 60 deg around the hinge (touched nothing) - at (0.389, 0.197, 1.298) pitch 0 yaw 0 roll 0  88 steps  [296 steps left]\n  note: the hand went 12 cm along the push without meeting anything: look where the part is, and start nearer it\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 154,
+   "to": 154,
+   "thinking": "Previous estimates place the stand mixer head center around `z = 0.999` with a top bound of `1.075`. The triangulated hinge position sits noticeably higher at `1.113`, creating a vertical discrepancy that requires reconciling with the object dimensions.",
+   "text": "",
+   "code": "marks = []\nfor z in [1.06, 1.08, 1.10, 1.12, 1.14, 1.16]:\n    marks.append(('world', (0.45, 0.22, z), f'{z:.2f}'))\nmarks.append(('world', (0.456, 0.003, 1.113), 'hinge'))\nrobot.look('right', marks=marks, crop=(80, 180, 280, 340), zoom=2)\n",
+   "output": "[picture attached: right (marks, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 154,
+   "to": 348,
+   "thinking": "Visual inspection of the latest frame confirms precise target coordinates, specifically aligning the hinge and mapping the cream head elevations accurately. Previous movement obstruction stemmed from a minor offset in the starting coordinates at that specific y-axis position.",
+   "text": "",
+   "code": "h = (0.456, 0.003, 1.113)\npre = (0.32, 0.22, 1.10)\nunder = (0.44, 0.22, 1.10)\nm1 = robot.goto(pre, pitch=0, yaw=0, dry_run=True)\nm2 = robot.goto(under, pitch=0, yaw=0, dry_run=True)\nprint('dry pre:', m1)\nprint('dry under:', m2)\nif m1.ok and m2.ok:\n    print('move pre:', robot.goto(pre, pitch=0, yaw=0))\n    print('move under:', robot.goto(under, pitch=0, yaw=0))\n    p = robot.push_arc(h, 60, axis='x')\n    print('push_arc:', p)\nrobot.look('all', tile=True)\n",
+   "output": "dry pre: Move (dry run): reachable  target (0.320, 0.220, 1.100) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\ndry under: Move (dry run): reachable  target (0.440, 0.220, 1.100) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\nmove pre: Move: at (0.323, 0.217, 1.104) pitch -1 yaw 0 roll 0  ±6 mm 1°  22 steps  [274 steps left]\n  note: the arm is near a joint limit there\nmove under: Move: short of target - at (0.434, 0.228, 1.111) pitch 1 yaw -1 roll 0, 14 mm / 1° from (0.440, 0.220, 1.100) pitch 0 yaw 0 roll 0  20 steps  [254 steps left]\n  note: the arm is near a joint limit there\n  note: the arm stopped with joint 6 (the wrist) at the end of its travel: ask for other angles: another pitch (pointing near level: more down; pointing down close to the base: less), or the roll 180 degrees off (the fingers are symmetric); or move the base\npush_arc: Push: the hand went 61 of 60 deg around the hinge (all the way) - at (0.432, 0.064, 1.346) pitch 1 yaw 2 roll 56  152 steps  [102 steps left]\n  note: the hand's track turns about a line 7 cm from the center given\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 348,
+   "to": 366,
+   "thinking": "Visual inspection reveals the mixer head is fully tilted open. Episode termination likely requires retracting the gripper away from the mechanism while releasing the grasp. Testing a linear retraction combined with opening the hand to complete the sequence.",
+   "text": "",
+   "code": "print(robot.goto(by=(-0.15, 0.0, 0.0)))\nrobot.look('all', tile=True)\n",
+   "output": "Move: at (0.288, 0.061, 1.344) pitch 1 yaw 2 roll 56  ±7 mm 0°  18 steps  [84 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 366,
+   "to": 383,
+   "thinking": "Initial hypothesis was that the open head mechanism would trigger the episode termination, but the fingertips remain in contact with the whisk. Re-evaluating the current frame reveals the task requires a retraction movement. Planning a spatial translation to clear the tool interface before final completion.",
+   "text": "",
+   "code": "print(robot.goto(by=(-0.10, 0.0, 0.10)))\nrobot.look('all', tile=True)\n",
+   "output": "Move: at (0.189, 0.062, 1.443) pitch 2 yaw 2 roll 56  ±2 mm 1°  17 steps  [67 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 383,
+   "to": 428,
+   "thinking": "Initial evaluation assumed the head tilt in the frame satisfied the clearance threshold, but the episode remains active. Re-examining the visual data indicates the current angle sits near sixty degrees rather than the required steeper orientation for completion. Remaining step capacity permits further articulation to reach the definitive target threshold.",
+   "text": "",
+   "code": "print(robot.goto((0.43, 0.06, 1.36), pitch=0, yaw=0, roll=0))\nprint(robot.goto(by=(0.0, -0.10, 0.0)))\nrobot.look('all', tile=True)\n",
+   "output": "Move: at (0.425, 0.060, 1.358) pitch -2 yaw 0 roll 2  ±5 mm 3°  28 steps  [39 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "run": "20261230_223421_trace_CoffeeSetupMug_s1",
+ "task": "CoffeeSetupMug",
+ "seed": "1",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_230545_none_CoffeeSetupMug_s1"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.14679999999999999,
+ "sha256": [
+  "83a21959ca24cf2ecf5b47007a3bf0f6182a4113c854bbef9e5fb09e1471dfd8",
+  "6dbd77573a23fdd02b5054633751bc066e38f4dc955a9d2f9704a8777d7bb455"
+ ],
+ "failed": [
+  {
+   "did": "It worked straight at the machine (yaw 0) from a base directly behind the mug, spent about 335 steps on rim pinches that never carried the mug, then gripped the body at pitch 35, yaw 0, was blocked sliding in, released 76 mm short and gave up with 41 steps left.",
+   "quote": "SLIDE: Move: BLOCKED - at (0.368, -0.099, 1.014) pitch 38 yaw 0 roll 0, 100 mm / 3° from (0.467, -0.109, 1.025) pitch 35 yaw 0 roll 0  22 steps  [120 steps left]"
+  }
+ ],
+ "decided": "Bring the mug in from the side, held by its body: base offset about 0.25 m sideways, hand at yaw about -50, pitch 25. Do not push in at yaw 0 under the portafilter, and do not script lowering and release after a blocked slide: check that each move arrived, and if not, back off with the mug still held and change the angle.",
+ "evidence": "Success: blocked 61 mm short at yaw -40, pitch 40, it kept hold, turned to yaw -50, pitch 25 and got within about 1 cm of the spout point; failure: at yaw 0, pitch 35 it was blocked 100 mm short, still 76 mm short after lowering, and opened there.",
+ "sure": false
+}

@@ -1,0 +1,194 @@
+{
+ "source_sha256": "4d05228ebdb0099ac7c505b5a4ec292983d709a1845b834280e6b192fb14eca4",
+ "source_tokens": 3846,
+ "target": 2370,
+ "tokens": 2421,
+ "tries": 3,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.5552404,
+ "cards": [
+  {
+   "title": "TurnOffStove: grip the knob, turn by yaw (from above) or roll (upright front)",
+   "tasks": [
+    "TurnOffStove"
+   ],
+   "scene": "A) Two kitchens, knobs reachable from above, bar 35° or 77° counter-clockwise of off. B) Two kitchens, upright front, knobs at z 0.84-0.85: level hand. C) Upright front, z 0.815, reachable only at pitch 40.",
+   "key": "Grip with room left to turn, then turn in place: A lowers yaw to 0 or slightly past; B raises roll from 35 or 90 to 175-180; C raises roll from -20 to 35, twice. Success comes during the turn, knob held.",
+   "steps": [
+    {
+     "what": "A: descend from 8-14 cm above, grip, lower yaw",
+     "before": "(0.253, 0.212): knob centre; z 0.935: 1 cm above the knob; yaw 77: bar's angle.",
+     "code": [
+      "m=robot.goto((0.253,0.212,0.935),pitch=90,yaw=77,roll=0,grip=0.5,speed=0.12);print(m)",
+      "g=robot.gripper('close');print(g)",
+      "    for y in (50,25,0,-8):",
+      "        print(robot.goto(m.at if y==99 else (0.253,0.212,0.935),pitch=90,yaw=y,roll=0))"
+     ],
+     "after": "Success between yaw 28 and 0.",
+     "why": "Fingers must close across the bar."
+    },
+    {
+     "what": "B, C: back the base until dry runs reach the knob",
+     "before": "-0.08: metres backwards. End 0.47 m from the knob (B) or 0.65 m (C).",
+     "code": [
+      "d = robot.drive(-0.08, 0, 0)"
+     ],
+     "after": "",
+     "why": "B failed at 0.33-0.39 m, C at 0.35-0.55."
+    },
+    {
+     "what": "B: grip level, raise roll in stages",
+     "before": "Hand 7 cm in front. 0.215: knob face; y, z: centre; roll 35: knob's angle in the wrist picture.",
+     "code": [
+      "m2 = robot.goto((0.215, y, z), pitch=0, yaw=0, roll=35)",
+      "g = robot.gripper('close')",
+      "    for r in [90, 135, 175]:",
+      "        m = robot.goto(roll=r)"
+     ],
+     "after": "Success between roll 126 and 180.",
+     "why": "Carry on if the finger gap shrinks or a joint limit is reported. Turning at pitch 60 blocked."
+    },
+    {
+     "what": "C: grip along the 40° line, turn, release, back out; repeat",
+     "before": "x, y, z: knob; pre: 6 cm back along the line, open hand, roll -20.",
+     "code": [
+      "m1 = robot.goto((x - 0.01, y, z), pitch=40, yaw=0, roll=-20)",
+      "g = robot.gripper('close')",
+      "m2 = robot.goto(roll=35)",
+      "robot.gripper('open')",
+      "robot.goto(pre, pitch=40, yaw=0, roll=-20)"
+     ],
+     "after": "Second turn succeeded.",
+     "why": "From grips at roll 0 turns blocked."
+    }
+   ]
+  },
+  {
+   "title": "TurnOnElectricKettle: press the lever from the side, under the handle",
+   "tasks": [
+    "TurnOnElectricKettle"
+   ],
+   "scene": "Five kitchens, no driving. Lever: small tab low on the right side (-y), handle usually 3-6 cm above it. Reachable hand angles differed.",
+   "key": "Triangulate the lever from two views. Slip the closed gripper under the handle, press slowly straight down to 1.5-3 cm below the lever. Choose the angle by dry runs of staging and pressed poses: yaw 90 with pitch 0, 40 or 45; or diagonal, pitch 30 yaw 45 or pitch 45 yaw 60. Yaw 0 failed.",
+   "steps": [
+    {
+     "what": "Yaw 90: stage outside, move in, press",
+     "before": "lx, ly, lz: lever. Stage 10 cm outside, 1.2 cm above (pitch 40-45: 10-15 cm outside, 11-15 cm above); then 8 mm short; then 3 cm below.",
+     "code": [
+      "m1 = robot.goto((lx, -0.22, lz + 0.012), pitch=0, yaw=90, grip='close')",
+      "m2 = robot.goto((lx, ly - 0.008, lz + 0.012), pitch=0, yaw=90, speed=0.1)",
+      "m3 = robot.goto((lx, ly - 0.008, lz - 0.030), pitch=0, yaw=90, speed=0.1)"
+     ],
+     "after": "Success during the press. If it stops short, push again to 4 cm below.",
+     "why": "The handle blocks a straight descent."
+    },
+    {
+     "what": "Or diagonal: the same",
+     "before": "Closed hand staged 4 cm back in x and y, 3 cm above.",
+     "code": [
+      "m2 = robot.goto((lx - 0.006, ly - 0.006, lz + 0.015), pitch=30, yaw=45, speed=0.1)",
+      "m3 = robot.goto((lx - 0.006, ly - 0.006, lz - 0.025), pitch=30, yaw=45, speed=0.05)"
+     ],
+     "after": "Success during the press.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "TurnOnMicrowave: press start with the closed gripper, then back well away",
+   "tasks": [
+    "TurnOnMicrowave"
+   ],
+   "scene": "Keypad facing the robot. Start's place on it differed: find it in the pictures, triangulate from two views. In one kitchen level poses failed dry runs: back up 0.20 m and keep pitch 10.",
+   "key": "Push straight in, aiming 1.5-2 cm behind the button, then pull straight back 16-22 cm. Success came only during the retreat; 10 cm was not enough in one kitchen.",
+   "steps": [
+    {
+     "what": "Line up, press slowly, pull back",
+     "before": "Closed hand 10-16 cm in front. sy, sz: button; its x is 0.325. Targets: 4.5 cm in front, 2 cm beyond, 20 cm in front.",
+     "code": [
+      "robot.goto((0.28, sy, sz), pitch=0, yaw=0, roll=0)",
+      "robot.goto((0.345, sy, sz), pitch=0, yaw=0, roll=0, speed=0.08)",
+      "robot.goto((0.12, sy, sz), pitch=0, yaw=0, roll=0)"
+     ],
+     "after": "Success about 15 steps into the retreat.",
+     "why": "The press stops 26-35 mm short; that shows contact."
+    }
+   ]
+  },
+  {
+   "title": "TurnOnSinkFaucet: push the lever sideways from the gap, or grip, arc and pull it",
+   "tasks": [
+    "TurnOnSinkFaucet"
+   ],
+   "scene": "Five kitchens, short upright lever, moved to -y. Push from the gap between body and lever: A) gap 3.5 cm; B) 6 cm; C) lever tilted 50° toward the robot, spout close. Grip with free space on the lever's right (-y): D) one grip; E) thin rod that slipped.",
+   "key": "Push: closed fingers in the gap, then 6-8 cm in -y, 1 cm down. Grip: arc toward the robot about the lever's foot, then pull 5-6 cm right, still gripping. Success came during the sideways move. In C gripped pulls slipped; in D closed-hand pushes were blocked.",
+   "steps": [
+    {
+     "what": "A: enter from the front, push",
+     "before": "Base 0.70 m short of the lever. P: in the gap, 2 cm from the lever, mid-height; y: 30. Closed hand 13 cm back along its pointing direction.",
+     "code": [
+      "A=dict(pitch=20,yaw=y,roll=90)",
+      "m=robot.goto(tuple(P),speed=0.15,**A);print(m)",
+      "print(robot.goto(by=(0,-0.06,-0.01),speed=0.15,**A))"
+     ],
+     "after": "Success.",
+     "why": "Roll 90 keeps the hand clear of the spout."
+    },
+    {
+     "what": "B: lower in from above, push",
+     "before": "Closed hand moved over the outside, then over the gap, then into it at lever-tip height.",
+     "code": [
+      "A=dict(pitch=42,yaw=90,roll=0)",
+      "print(robot.goto(by=(0,-0.08,-0.012),speed=.12,**A))"
+     ],
+     "after": "Success.",
+     "why": "Pitch 60 was blocked 5.4 cm too high."
+    },
+    {
+     "what": "C: enter from the front beside the lever, sweep",
+     "before": "Tip (0.779, -0.144, 1.042). P: 2-3 cm beyond it, 3 cm to +y, 1-2 cm below; Q: 7.5 cm further in -y.",
+     "code": [
+      "C=dict(pitch=22,yaw=25,roll=-78)",
+      "P=(0.803,-0.110,1.028);Q=(0.803,-0.185,1.018)",
+      "m=robot.goto(P,**C);print(m)",
+      "if m.at[1]>-0.125: print(robot.goto(Q,**C))"
+     ],
+     "after": "Success.",
+     "why": "The check confirms the hand is on the +y side of the tip."
+    },
+    {
+     "what": "D, E: grip from the right, arc toward the robot",
+     "before": "Open hand 6.5 cm right. target: lever, 3-4 cm above its foot; pivot: foot; ang -75 (D) or -60, then -20 (E).",
+     "code": [
+      "m2 = robot.goto(target, pitch=20, yaw=90, roll=0, speed=0.1)",
+      "g = robot.gripper('close')",
+      "a1 = robot.arc(pivot, ang, axis='y', speed=0.08)"
+     ],
+     "after": "Roll about -75, near a joint limit.",
+     "why": ""
+    },
+    {
+     "what": "D: pull 5 cm right with less roll",
+     "before": "Still gripping, first moved 3 cm nearer and lower at these angles.",
+     "code": [
+      "m2 = robot.goto((0.625, -0.095, 0.970), pitch=15, yaw=75, roll=-50, speed=0.1)"
+     ],
+     "after": "Success.",
+     "why": "The pull at roll -76 was unreachable."
+    },
+    {
+     "what": "E: regrip at roll 0, arc again, pull",
+     "before": "Open hand back on the tilted lever, pitch 20, yaw 90.",
+     "code": [
+      "g1 = robot.gripper('close')",
+      "a1 = robot.arc(pivot, -50, axis='y', speed=0.12)",
+      "m1 = robot.goto(by=(0.0, -0.06, -0.01), speed=0.15)"
+     ],
+     "after": "Success.",
+     "why": "Pulling near the joint limit, or after a regrip without a fresh arc, slipped."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "source_sha256": "251811c0a4952ab7e779a6b8be504be22af4b0155a5c825f7deaf4d4d7785eaa",
+ "source_tokens": 5158,
+ "target": 2579,
+ "tokens": 2296,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.13610119999999998,
+ "cards": [
+  {
+   "title": "OpenDrawer: grip the horizontal bar handle, then back the base straight away",
+   "tasks": [
+    "OpenDrawer"
+   ],
+   "scene": "Four kitchens: a drawer under a counter with a horizontal bar handle at z 0.74-0.76, measured from the left and right cameras; base heading 0, drawer opens towards -x. They differed in the hand pitch that reached the bar: 8, 34-36, 40-42 or 45.",
+   "key": "Base in line with the handle's y and 0.70-0.74 m back from it, hand at roll 90, slow last move (speed 0.1-0.15), close on the bar, then drive straight back in stages without opening the gripper until the episode ends (in one kitchen after the hand had moved back about 31 cm).",
+   "decided": "Seen in one kitchen: a nearly level pitch (about 8) got the hand onto the bar, and that needed the base about 0.74 m back. If level poses are unreachable or the hand stops short, do not steepen or drive closer: back the base off, level the hand at handle height, go straight in. Do not trust a dry run's \"reachable\" for steep poses under a counter.\nSeen in another kitchen, not certain: grasp depth decided it. Come in at 40-42 from in front and above, base about 0.71 m back, to within about 2.5 cm of the measured handle before closing. Do not trust \"holding\" when the hand stopped 4 cm or more short and the width reads well above the bar's; reopen and approach at a shallower pitch, not at 75-90.",
+   "evidence": "Level kitchen: success with base 0.74 m back, pitch 8, hand at x 0.287 (handle 0.29), grip 2.1 cm, after pitch 37 had blocked at x 0.220; failure with base x -0.254 to -0.121, pitch 10 unreachable, pitch 55-85 stopped at x 0.19-0.243, all grips empty.\nGrasp depth kitchen: success 24 mm short, pitch 40, grip 2.3 cm, held through 15 cm pulls; failure 43 mm short, pitch 57, grip 3.7 cm, slipped out in a 35 cm pull; later tries at pitch 58-90 stopped short or were blocked above the counter.",
+   "steps": [
+    {
+     "what": "Park the base square in front of the handle, 0.70-0.74 m back.",
+     "before": "Hand empty. -0.45: about 0.74 m short of the handle's x (0.29); 0.587: the handle's y; heading 0: facing the drawer.",
+     "code": [
+      "print(robot.drive(to=(-0.45,0.587),heading=0))"
+     ],
+     "after": "Base within about 1 cm of the target.",
+     "why": "From 0.39-0.47 m the arm was blocked with the elbow fully bent; at 0.65 m a grip slipped."
+    },
+    {
+     "what": "Way A, if a level pose is reachable: back the hand off, level it at handle height, go straight in.",
+     "before": "Open hand blocked at pitch 37 short of the handle (0.29, 0.587, 0.742). Entries are hand target and pitch: 16 cm before the handle; same x at handle height, pitch 8; 7.5 cm before; at the handle.",
+     "code": [
+      "for q,pit in (((0.13,0.575,0.79),37),((0.13,0.587,0.745),8),((0.215,0.587,0.743),8),((0.292,0.587,0.743),8)):",
+      "    try: m=robot.goto(q,pitch=pit,yaw=0,roll=90,speed=0.15)"
+     ],
+     "after": "Hand at the bar, pitch 8; 3 cm off in y, still on the 19 cm long bar.",
+     "why": "Descending approaches at pitch 30 and 37 were blocked by contact."
+    },
+    {
+     "what": "Way B, if dry runs or joint limits rule out level poses (three kitchens): come in tilted 35-45 down, here from in front and above.",
+     "before": "Handle (0.333, 0.694, 0.742), hand open about 10 cm before and 9 cm above it, pitch 44. First point: 6 cm short and 5 cm above; second: the measured handle.",
+     "code": [
+      "print(robot.goto((0.275,0.692,0.795),pitch=42,yaw=0,roll=90))",
+      "m=robot.goto((0.335,0.692,0.742),pitch=42,yaw=0,roll=90,speed=0.1);print(m)"
+     ],
+     "after": "Hand 24 mm short of target, close enough to grasp.",
+     "why": "In two other kitchens the hand started 10-12 cm in front at handle height: pitch 35, ending 1 cm short and 1 cm below the measured handle (aiming 1.5 cm past it was blocked), or pitch 45. Home the arm first if a wrist limit stops it."
+    },
+    {
+     "what": "Close the gripper and check that it holds.",
+     "before": "Open fingers at the bar.",
+     "code": [
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding, 2.1-2.3 cm wide in two kitchens, 3.1 and 4.2 cm in the others.",
+     "why": "If it closes empty, reopen before trying again. In one kitchen a grip about 5 cm short slipped, one about 2 cm short held."
+    },
+    {
+     "what": "Drive the base straight back in stages, gripper closed.",
+     "before": "Handle held, base facing the drawer. d: metres straight back per pull.",
+     "code": [
+      "for d in(0.15,0.15,0.1):",
+      "    r=robot.drive(-d,0,0);print(r)",
+      "    if r.blocked: break"
+     ],
+     "after": "Success came during a drive in three kitchens.",
+     "why": "A first pull of 15-20 cm did not end the episode in two kitchens."
+    },
+    {
+     "what": "If the base stops before the episode ends, keep the grip and pull on with the arm.",
+     "before": "One kitchen: base stopped after 25 of 35 cm, still holding. by: 10 cm straight back from the current hand position.",
+     "code": [
+      "m = robot.goto(by=(-0.10, 0, 0))"
+     ],
+     "after": "Success during this move.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "OpenDrawer: hook closed fingers behind the bar from above, then back away",
+   "tasks": [
+    "OpenDrawer"
+   ],
+   "scene": "One kitchen: drawer under a countertop, horizontal bar about 16 cm wide at z 0.76. The counter's edge sits above the bar at about the same x; the gap between bar and drawer face is only a few centimetres. Used after three open-finger approaches at roll 90 stopped short or were blocked.",
+   "key": "Closed fingers, pitched 57-58 down with roll 0, went behind the bar from above, and the base drove straight back with the arm held still.",
+   "decided": "Get the closed fingertips behind the bar before pulling: home the arm, start about 16 cm in front of and 21 cm above the bar, slide down at pitch 58, roll 0 to about 2.5 cm past the bar's centre in x. Do not push there from a hand already low in front of the bar, and do not drive back after a BLOCKED move that leaves the hand short of the bar; reachable dry runs do not show that the way is free.",
+   "evidence": "One kitchen, bar centre x about 0.222: success reached x 0.241-0.245 at z 0.76 unblocked, and a 15 cm drive brought the drawer out; failure started at x 0.202, z 0.733, was blocked at x 0.206 and 0.211 (target 0.255), and its 35 cm drive did not end the episode.",
+   "steps": [
+    {
+     "what": "Close the empty gripper, home the arm, and park the base square to the handle, about 0.64 m from the hook point in x.",
+     "before": "Arm home, fingers closed, base in line with the handle at x -0.618. 0.22: metres forward.",
+     "code": [
+      "print(robot.drive(forward=0.22,left=0,turn=0))"
+     ],
+     "after": "Base x -0.390; hook pose reachable at pitch 50, 58 and 65.",
+     "why": "From x -0.618 the arm would have been almost straight."
+    },
+    {
+     "what": "Go in front of and above the counter edge, then slide down along the finger direction behind the bar.",
+     "before": "0.06, .97: 16 cm before and 21 cm above the bar; .663: the bar's middle in y; x .248, z .758: between bar centre (x 0.222) and drawer face (x 0.262). P: pitch 58; pt(k): k metres back from there along the 58° line.",
+     "code": [
+      "P=58",
+      "def pt(k,x=.250,z=.757): return (x-k*math.cos(math.radians(P)),.663,z+k*math.sin(math.radians(P)))",
+      "print(robot.goto((0.06,.663,.97),pitch=P,yaw=0,roll=0))",
+      "a=robot.goto(pt(.10,x=.248,z=.758),pitch=P,yaw=0,roll=0);print(a)",
+      "b=robot.goto(pt(0,x=.248,z=.758),pitch=P,yaw=0,roll=0,speed=0.1);print(b)"
+     ],
+     "after": "Hand at x 0.241, z 0.760, not blocked; fingertips behind the bar, between its posts.",
+     "why": ""
+    },
+    {
+     "what": "Push the hook slightly deeper.",
+     "before": "by: 4 mm towards the drawer, 12 mm down.",
+     "code": [
+      "print(robot.goto(by=(0.004,0,-0.012),speed=0.1))"
+     ],
+     "after": "Hand at x 0.245, z 0.756, pitch 57.",
+     "why": ""
+    },
+    {
+     "what": "Drive the base straight back, then keep driving.",
+     "before": "Fingers hooked, heading 0. -0.15, -0.3: metres of first and further pull.",
+     "code": [
+      "print(robot.drive(forward=-0.15,left=0,turn=0))",
+      "print(robot.drive(forward=-0.3,left=0,turn=0))"
+     ],
+     "after": "Drawer about 15 cm out after the first drive; success during the second.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

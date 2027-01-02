@@ -1,0 +1,122 @@
+{
+ "source_sha256": "e8abe549fbb4917d969bd34ef487e1d4b75c87f7d82d632033d8c6c3f0784977",
+ "source_tokens": 2762,
+ "target": 1381,
+ "tokens": 1523,
+ "tries": 3,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.27297800000000005,
+ "cards": [
+  {
+   "title": "CloseToasterOvenDoor: push up and forward in an arc from the front, pitch 45",
+   "tasks": [
+    "CloseToasterOvenDoor"
+   ],
+   "scene": "Two kitchens, door open about level towards the robot, hinge 18-22 cm behind handle or front edge. With the base 0.71 m before the hinge the arc went through; from 0.70 m in the other it blocked until the base drove closer.",
+   "key": "No grasp: push the closed gripper from the front edge up and forward to above the hinge. If blocked, pull back, drive 0.12 m closer, push again.",
+   "steps": [
+    {
+     "what": "Close the gripper, back off, go to the front edge.",
+     "before": "Base at x 0; -0.25: metres back. Then goto 9 cm and 3 cm before the handle, at its height, pitch 45.",
+     "code": [
+      "g = robot.gripper('close')",
+      "d = robot.drive(forward=-0.25)"
+     ],
+     "after": "Hand at the edge; stopping 2-6 cm short did no harm.",
+     "why": "Without backing off, low points were unreachable at pitch 0-30; a top-down handle grasp blocked and slipped."
+    },
+    {
+     "what": "Push along an arc about the hinge.",
+     "before": "Hinge x 0.449, z 0.965; handle x 0.272, z 0.956. Points end 3 cm before the hinge, 18 cm above it.",
+     "code": [
+      "('up1',   (0.26, -0.01, 1.04)),",
+      "('up2',   (0.33, -0.01, 1.12)),",
+      "('shut1', (0.42, -0.01, 1.15)),",
+      "m = robot.goto(xyz, pitch=chosen_p, yaw=0, roll=0)"
+     ],
+     "after": "Success, or blocked with the door at about 45°.",
+     "why": ""
+    },
+    {
+     "what": "If blocked: pull back, drive closer, repeat the arc up to the hinge's x, 18 cm above it.",
+     "before": "Hand at (0.178, -0.057, 1.117); goto is 4 cm back, 8 cm lower.",
+     "code": [
+      "m0 = robot.goto((0.14, -0.06, 1.04), pitch=45, yaw=0, roll=0)",
+      "d = robot.drive(forward=0.12)"
+     ],
+     "after": "Success on the repeated arc.",
+     "why": "The elbow had been too wide open to push."
+    }
+   ]
+  },
+  {
+   "title": "CloseToasterOvenDoor: hook under the door, lift, then push shut",
+   "tasks": [
+    "CloseToasterOvenDoor"
+   ],
+   "scene": "Three kitchens, door about level, gap above the counter (z 0.92) fits closed fingers. A, B: entered under the front edge. C: 5 cm gap open from the right, entered under the side edge.",
+   "key": "Slide closed fingers deep under the door and swing it slowly around the hinge. The arm stalls near the top: drive 10-12 cm closer (A, B) or go round and push the face (C).",
+   "steps": [
+    {
+     "what": "A, B: from the front, slide slowly under the edge.",
+     "before": "A: base 0.94 m before the hinge, pitch 33, hand first 8 cm before the handle and 3.5 cm below it. x 0.212: 3 cm past the handle; z: 1.5 cm above the counter.",
+     "code": [
+      "m=robot.goto((0.212,0,0.937),speed=0.15,**kw);print(m)"
+     ],
+     "after": "Fingers under the door. B: base 0.67 m before the hinge, pitch 42.",
+     "why": "Pitch 0 (A) and 15-30 (B) could not reach this low; going less deep lost the door."
+    },
+    {
+     "what": "A: lift in steps, then drive with the hand held up.",
+     "before": "wp(a,r,o): point at door angle a, r from the hinge (3 cm less than the handle), o below the door plane. First wp(15,.225,.045). 0.12: just over the 10 cm from hand to hinge.",
+     "code": [
+      "for a,o in ((30,.035),(46,.022)):",
+      "    m=robot.goto(wp(a,.225,o),speed=.2,**kw);print(m)",
+      "m=robot.goto(wp(63,.22,.005),speed=.2,**kw);print(m)",
+      "print(robot.drive(0.12,0,0))"
+     ],
+     "after": "Success during the drive.",
+     "why": "r at the handle's distance lost the door."
+    },
+    {
+     "what": "B: swing with push_arc, back off, drive closer, push the upper part.",
+     "before": "Hinge (0.36, z 0.985); 85: degrees. Final push: 4 cm beyond the hinge, 16 cm above it.",
+     "code": [
+      "p=robot.push_arc((0.36,0.016,0.985),85,axis='y',press=0.05)",
+      "print(robot.goto((0.20,-0.01,1.14),pitch=50))",
+      "print(robot.drive(0.1,0,0))",
+      "m=robot.goto((0.40,-0.01,1.145),pitch=50,speed=0.15);print(m)"
+     ],
+     "after": "Arc strained after 29° but the door stayed up; success on the push.",
+     "why": ""
+    },
+    {
+     "what": "C: from the side, slide under and swing up.",
+     "before": "Base 0.15 m back. Side edge y -0.03, hinge (.43, z .97). First goto: 10 cm outside the edge; second: 7 cm inside. a: degrees, repeated with 20, 20, 12.",
+     "code": [
+      "print(robot.goto((.28,-.13,.95),pitch=15,yaw=90,roll=0))",
+      "m=robot.goto((.275,0.045,.945)); print(m)",
+      "for a in (20,25):",
+      "    m=robot.arc((.43,0,.97),a,axis='y',speed=.12); print(m)"
+     ],
+     "after": "Blocked about 20° short of closed; door stayed up.",
+     "why": "Only 3 cm under at default speed left it flat."
+    },
+    {
+     "what": "C: hand out sideways, round to the front, push the face.",
+     "before": "by: 13 cm right. Pushes just below the handle, to the hinge's x (.43), then 2.5 cm further.",
+     "code": [
+      "print(robot.goto(by=(-.02,-.13,-.02)))",
+      "print(robot.goto((.16,-.05,1.065),pitch=5,yaw=45,roll=0))",
+      "m=robot.goto((.27,0.0,1.065),pitch=2,yaw=28,roll=0); print(m)",
+      "    print(robot.goto((.43,.07,1.065)))",
+      "print(robot.goto((.455,.075,1.065)))"
+     ],
+     "after": "Success on the last push.",
+     "why": "Squaring up at yaw 0 failed: too close, elbow fully bent."
+    }
+   ]
+  }
+ ]
+}

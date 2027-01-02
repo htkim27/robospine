@@ -1,0 +1,177 @@
+{
+ "run": "20261229_002736_none_HeatKebabSandwich_s10",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "Target objects identified on the counter plate include a baguette loaf and a kebab skewer. Initial approach requires picking up both items sequentially and transferring them into the toaster oven cavity. Door closure must precede setting the cooking timer to complete the sequence.",
+   "text": "",
+   "code": "baguette = robot.measure('baguette')\nprint(\"baguette:\", baguette)\nkebab = robot.measure('kebab skewer')\nprint(\"kebab:\", kebab)\noven = robot.measure('toaster oven')\nprint(\"oven:\", oven)\ntray = robot.measure('metal tray inside toaster oven')\nprint(\"tray:\", tray)\nrobot.look('right', crop=(360, 240, 460, 360), zoom=4)\nrobot.look('wrist', masks=[baguette.masks[0]] if baguette.masks else [])\n",
+   "output": "baguette: Thing#1 'baguette'  center (0.414, 0.052, 0.968)  top 0.981  size 0.173×0.026×0.026  grip_yaw 63°  on z 0.955  3 views (left, right, wrist)\nkebab: Thing#2 'kebab skewer'  center (0.368, 0.094, 0.950)  top 0.958  size 0.155×0.016×0.015  grip_yaw 54°  on z 0.943  3 views (left, right, wrist)\n  note: other 'kebab skewer' seen: at (0.40, 0.06, 0.97) score 0.55\noven: Thing#3 'toaster oven'  center (0.357, -0.322, 1.061)  top 1.164  size 0.436×0.186×0.205  grip_yaw -71°  on z 0.959  2 views (left, right)\n  note: its depth readings span only 49% of its outline across (right): its size and centre come from that part (stereo has none on plain or shiny parts); place its edges with pair=\ntray: Thing#4 'metal tray inside toaster oven'  center (0.485, -0.298, 1.037)  top 1.072  size 0.378×0.092×0.070  grip_yaw -67°  on z 1.002  1 view (right)\n  note: other 'metal tray inside toaster oven' seen: at (0.56, -0.44, 1.04) score 0.53\n  note: seen by right only: its far side is hidden, so the centre may lie up to half its depth toward that camera\n",
+   "error": "Traceback (cell lines):\n  line 10:  robot.look('wrist', masks=[baguette.masks[0]] if baguette.masks else [])\nKeyError: 0"
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 67,
+   "thinking": "Initial targeting prioritizes the wrist camera perspective near the toaster oven for better knob visibility. Evaluating the pickup sequence between the baguette and kebab based on spatial coordinates: baguette is positioned slightly higher and further out compared to the kebab. Factoring in the rightward placement of the toaster oven, spatial interference might occur depending on the approach vector.\n\nInitial hypothesis favors picking the baguette first due to proximity, but overhead approach vectors risk colliding with the low toaster oven clearance. Levelling the hand to a horizontal orientation aligns the long object properly to clear the opening, requiring an adjusted approach trajectory for successful placement.\n\nBaguette dimensions confirm comfortable clearance within the toaster oven tray width. Executing a dry run to verify reachability from the current base position before initiating the vertical descent sequence. Initial approach requires hovering above the object, re-measuring coordinates, descending to surface height, and closing the gripper for the lift.",
+   "text": "",
+   "code": "# Move above baguette\nx, y, z = baguette.center\nm1 = robot.goto((x, y, baguette.top + 0.09), pitch=90, yaw=baguette.grip_yaw, grip=0.7)\nprint(\"above:\", m1)\nbaguette = robot.measure(baguette)\nprint(\"remeasured:\", baguette)\nx, y, z = baguette.center\nm2 = robot.goto((x, y, baguette.on_z), pitch=90, yaw=baguette.grip_yaw)\nprint(\"descend:\", m2)\ng = robot.gripper('close')\nprint(\"grip:\", g)\nif g.holding:\n    m3 = robot.goto(by=(0, 0, 0.12))\n    print(\"lift:\", m3)\nelse:\n    print(\"MISSED baguette\")\nrobot.look('all', tile=True)\n",
+   "output": "above: Move: at (0.411, 0.050, 1.078) pitch 89 yaw 60 roll 0  ±8 mm 3°  29 steps  [2671 steps left]\nremeasured: Thing#1 'baguette'  center (0.422, 0.070, 0.967)  top 0.981  size 0.152×0.024×0.027  grip_yaw 60°  on z 0.953  3 views (left, right, wrist)\n  note: moved 1.9 cm since it was measured\ndescend: Move: at (0.421, 0.068, 0.959) pitch 90 yaw 60 roll 0  ±6 mm 0°  16 steps  [2655 steps left]\ngrip: Grip: closed on something ~5.1 cm wide (holding)  7 steps  [2648 steps left]\nlift: Move: at (0.422, 0.068, 1.071) pitch 90 yaw 60 roll 0  ±6 mm 0°  15 steps  [2633 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 67,
+   "to": 84,
+   "thinking": "Spatial coordinates position the toaster oven and internal tray relative to the current grasp. Initial assumption suggests a direct approach, but lateral positioning requires a slight right adjustment to align the baguette with the oven opening. Verifying reachability before initiating placement to prevent dropping the item.",
+   "text": "",
+   "code": "# Check reachability from current base pose\np_pre = (0.20, -0.28, 1.08)\np_in  = (0.48, -0.28, 1.07)\np_set = (0.48, -0.28, 1.03)\n\nfor name, p in [(\"pre\", p_pre), (\"in\", p_in), (\"set\", p_set)]:\n    print(name, robot.goto(p, pitch=0, yaw=0, roll=90, dry_run=True))\n\n# If pre and in are reachable, let's drive slightly right anyway? Wait, only if needed!\nif not (robot.goto(p_pre, pitch=0, yaw=0, roll=90, dry_run=True).ok and\n        robot.goto(p_in, pitch=0, yaw=0, roll=90, dry_run=True).ok):\n    print(\"Driving right 0.28m to face toaster oven...\")\n    print(robot.drive(0, -0.28, 0))\n\n# Move to pre-insert pose in front of toaster oven\nm1 = robot.goto(p_pre, pitch=0, yaw=0, roll=90)\nprint(\"pre:\", m1)\nrobot.look('all', tile=True)\n",
+   "output": "pre Move (dry run): reachable  target (0.200, -0.280, 1.080) pitch 0 yaw 0 roll 90\n  note: the arm is near a joint limit there\nin Move (dry run): reachable  target (0.480, -0.280, 1.070) pitch 0 yaw 0 roll 90\nset Move (dry run): reachable  target (0.480, -0.280, 1.030) pitch 0 yaw 0 roll 90\npre: Move: BLOCKED - at (0.387, 0.032, 1.091) pitch 63 yaw 70 roll 18, 363 mm / 134° from (0.200, -0.280, 1.080) pitch 0 yaw 0 roll 90  17 steps  [2616 steps left]\n  note: the arm is near a joint limit there\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 84,
+   "to": 135,
+   "thinking": "Visual data confirms the elbow and wrist approach joint limits near the target coordinates, compounded by a collision with the toaster oven's left wall during linear insertion. Shifting the mobile base laterally resolves the workspace boundary constraint entirely. Initial recovery requires retracting the arm upward to a safe intermediate position before executing base alignment.",
+   "text": "",
+   "code": "print(\"home:\", robot.home())\nprint(\"drive:\", robot.drive(0, -0.28, 0))\n\np_pre = (0.20, -0.28, 1.08)\np_in  = (0.48, -0.28, 1.07)\np_set = (0.48, -0.28, 1.03)\n\nm1 = robot.goto(p_pre, pitch=0, yaw=0, roll=90)\nprint(\"pre:\", m1)\nif m1.ok:\n    m2 = robot.goto(p_in, pitch=0, yaw=0, roll=90)\n    print(\"in:\", m2)\n    if m2.ok:\n        m3 = robot.goto(p_set, pitch=0, yaw=0, roll=90)\n        print(\"set:\", m3)\n        print(\"open:\", robot.gripper('open'))\n        print(\"retract:\", robot.goto(p_pre, pitch=0, yaw=0, roll=90))\nrobot.look('all', tile=True)\n",
+   "output": "home: Home: arm BLOCKED, 147 mm / 49° from home  27 steps  [2589 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\ndrive: Drive: base at (0.003, -0.281) heading 1  24 steps  [2565 steps left]\n",
+   "error": "Traceback (cell lines):\n  line 8:  m1 = robot.goto(p_pre, pitch=0, yaw=0, roll=90)\nNotExecuted: Move: NOT executed - the hand gets within 14.2 cm and 20 deg of it with the base where it is; target (0.200, -0.280, 1.080) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 5,
+   "from": 135,
+   "to": 135,
+   "thinking": "Target coordinate $x=0.200$ sits too close to the shoulder origin at zero pitch, creating an unreachable singularity. Re-evaluating the pose constraints suggests either extending the forward reach beyond $0.30$ or shifting the base positioning backward to clear the workspace limit. Verifying current joint states and visual feedback via dry-run simulation to confirm workspace accessibility.",
+   "text": "",
+   "code": "print(robot.state())\nfor x in [0.25, 0.30, 0.35, 0.45, 0.50]:\n    print(f\"x={x}:\", robot.goto((x, -0.28, 1.07), pitch=0, yaw=0, roll=90, dry_run=True))\nrobot.look('all', tile=True)\n",
+   "output": "step 135 of 2700 (2565 left)\narm: grasp point (0.371, -0.248, 1.231) pitch 61 yaw 64 roll 13  gripper closed, holding (5.1 cm)  (15 cm / 49° from home)\nbase: (0.003, -0.281) heading 1\nx=0.25: Move (dry run): NOT reachable: the hand gets within 15.8 cm and 15 deg of it with the base where it is  target (0.250, -0.280, 1.070) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\nx=0.3: Move (dry run): NOT reachable: the hand gets within 10.7 cm and 10 deg of it with the base where it is  target (0.300, -0.280, 1.070) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\nx=0.35: Move (dry run): NOT reachable: the hand gets within 2.6 cm and 8 deg of it with the base where it is  target (0.350, -0.280, 1.070) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\nx=0.45: Move (dry run): NOT reachable: the hand gets within 0.9 cm and 9 deg of it with the base where it is  target (0.450, -0.280, 1.070) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\nx=0.5: Move (dry run): NOT reachable: the hand gets within 1.0 cm and 12 deg of it with the base where it is  target (0.500, -0.280, 1.070) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 135,
+   "to": 156,
+   "thinking": "Dry run metrics reveal positional proximity issues stemming from base placement rather than orientation angles. Reversing the base position marginally or adjusting the pitch and roll parameters should clear the spatial constraint. Initial assumptions regarding the home state blockage require revision since vertical displacement coordinates have shifted relative to the oven boundary.",
+   "text": "",
+   "code": "print(\"drive back:\", robot.drive(-0.20, 0, 0))\np_pre = (0.25, -0.28, 1.08)\np_in  = (0.48, -0.28, 1.07)\np_set = (0.48, -0.28, 1.03)\n\nfor roll in [90, -90]:\n    r1 = robot.goto(p_pre, pitch=0, yaw=0, roll=roll, dry_run=True)\n    r2 = robot.goto(p_in,  pitch=0, yaw=0, roll=roll, dry_run=True)\n    r3 = robot.goto(p_set, pitch=0, yaw=0, roll=roll, dry_run=True)\n    print(f\"roll={roll}: pre={r1.ok} in={r2.ok} set={r3.ok}\")\n    if r1.ok and r2.ok and r3.ok:\n        use_roll = roll\n        break\nelse:\n    use_roll = None\n\nif use_roll is not None:\n    m1 = robot.goto(p_pre, pitch=0, yaw=0, roll=use_roll)\n    print(\"pre:\", m1)\n    if m1.ok:\n        m2 = robot.goto(p_in, pitch=0, yaw=0, roll=use_roll)\n        print(\"in:\", m2)\n        if m2.ok:\n            m3 = robot.goto(p_set, pitch=0, yaw=0, roll=use_roll)\n            print(\"set:\", m3)\n            print(\"open:\", robot.gripper('open'))\n            print(\"retract:\", robot.goto(p_pre, pitch=0, yaw=0, roll=use_roll))\nrobot.look('all', tile=True)\n",
+   "output": "drive back: Drive: base at (-0.204, -0.283) heading 1  21 steps  [2544 steps left]\nroll=90: pre=False in=False set=False\nroll=-90: pre=False in=False set=False\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 156,
+   "to": 156,
+   "thinking": "",
+   "text": "",
+   "code": "for pitch in [0, 15, 25]:\n    for roll in [90, -90]:\n        r1 = robot.goto((0.25, -0.28, 1.08), pitch=pitch, yaw=0, roll=roll, dry_run=True)\n        r2 = robot.goto((0.48, -0.28, 1.07), pitch=pitch, yaw=0, roll=roll, dry_run=True)\n        print(f\"p={pitch} r={roll}:\\n  pre: {r1}\\n  in:  {r2}\")\n",
+   "output": "p=0 r=90:\n  pre: Move (dry run): NOT reachable: the hand gets within 0.7 cm and 7 deg of it with the base where it is  target (0.250, -0.280, 1.080) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n  in:  Move (dry run): NOT reachable: the hand gets within 1.0 cm and 14 deg of it with the base where it is  target (0.480, -0.280, 1.070) pitch 0 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\np=0 r=-90:\n  pre: Move (dry run): NOT reachable: the hand gets within 2.1 cm and 23 deg of it with the base where it is  target (0.250, -0.280, 1.080) pitch 0 yaw 0 roll -90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n  in:  Move (dry run): NOT reachable: the hand gets within 4.9 cm and 24 deg of it with the base where it is  target (0.480, -0.280, 1.070) pitch 0 yaw 0 roll -90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\np=15 r=90:\n  pre: Move (dry run): reachable  target (0.250, -0.280, 1.080) pitch 15 yaw 0 roll 90\n  note: the arm is near a joint limit there\n  in:  Move (dry run): reachable  target (0.480, -0.280, 1.070) pitch 15 yaw 0 roll 90\n  note: the arm is near a joint limit there\np=15 r=-90:\n  pre: Move (dry run): NOT reachable: the hand gets within 1.0 cm and 8 deg of it with the base where it is  target (0.250, -0.280, 1.080) pitch 15 yaw 0 roll -90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n  in:  Move (dry run): NOT reachable: the hand gets within 1.3 cm and 5 deg of it with the base where it is  target (0.480, -0.280, 1.070) pitch 15 yaw 0 roll -90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\np=25 r=90:\n  pre: Move ",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 156,
+   "to": 248,
+   "thinking": "",
+   "text": "",
+   "code": "p_pre = (0.25, -0.28, 1.07)\np_in  = (0.48, -0.28, 1.06)\np_set = (0.48, -0.28, 1.03)\n\nm1 = robot.goto(p_pre, pitch=15, yaw=0, roll=90)\nprint(\"pre:\", m1)\nif m1.ok:\n    m2 = robot.goto(p_in, pitch=15, yaw=0, roll=90)\n    print(\"in:\", m2)\n    if m2.ok:\n        m3 = robot.goto(p_set, pitch=15, yaw=0, roll=90)\n        print(\"set:\", m3)\n        print(\"open:\", robot.gripper('open'))\n        print(\"retract:\", robot.goto(p_pre, pitch=15, yaw=0, roll=90))\nrobot.look('all', tile=True)\n",
+   "output": "pre: Move: at (0.250, -0.279, 1.072) pitch 15 yaw 1 roll 88  ±2 mm 3°  54 steps  [2490 steps left]\n  note: the arm is near a joint limit there\nin: Move: BLOCKED - at (0.407, -0.306, 1.056) pitch 16 yaw 3 roll 89, 78 mm / 4° from (0.480, -0.280, 1.060) pitch 15 yaw 0 roll 90  38 steps  [2452 steps left]\n  note: the arm is near a joint limit there\n  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent\n  note: the gap between the fingers changed from 5.1 to 4.7 cm: what they hold turned or slid in them (it may have hit something) - look\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 248,
+   "to": 248,
+   "thinking": "Visual analysis reveals the baguette is already positioned inside the toaster oven bounds. Contact stems from an elevated pitch and wide elbow angle causing the arm to strike the top rim during insertion. Adjusting the approach angle should clear the obstruction.",
+   "text": "",
+   "code": "m1 = robot.goto((0.44, -0.28, 1.05), pitch=15, yaw=0, roll=90)\nprint(\"in:\", m1)\nprint(\"open:\", robot.gripper('open'))\nprint(\"retract:\", robot.goto((0.25, -0.28, 1.07), pitch=15, yaw=0, roll=90))\nrobot.look('all', tile=True)\n",
+   "output": "",
+   "error": "Traceback (cell lines):\n  line 1:  m1 = robot.goto((0.44, -0.28, 1.05), pitch=15, yaw=0, roll=90)\nNotExecuted: Move: NOT executed - the hand gets within 0.4 cm and 9 deg of it with the base where it is; target (0.440, -0.280, 1.050) pitch 15 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 10,
+   "from": 248,
+   "to": 248,
+   "thinking": "",
+   "text": "",
+   "code": "m1 = robot.goto((0.44, -0.28, 1.06), pitch=15, yaw=0, roll=90)\nprint(\"in:\", m1)\nprint(\"open:\", robot.gripper('open'))\nprint(\"retract:\", robot.goto((0.25, -0.28, 1.07), pitch=15, yaw=0, roll=90))\nrobot.look('all', tile=True)\n",
+   "output": "",
+   "error": "Traceback (cell lines):\n  line 1:  m1 = robot.goto((0.44, -0.28, 1.06), pitch=15, yaw=0, roll=90)\nNotExecuted: Move: NOT executed - the hand gets within 0.5 cm and 10 deg of it with the base where it is; target (0.440, -0.280, 1.060) pitch 15 yaw 0 roll 90\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 11,
+   "from": 248,
+   "to": 287,
+   "thinking": "",
+   "text": "",
+   "code": "print(\"open:\", robot.gripper('open'))\nprint(\"retract:\", robot.goto((0.25, -0.28, 1.07), pitch=15, yaw=0, roll=90))\nrobot.look('all', tile=True)\n",
+   "output": "open: Grip: open 1.00 (gap ~7.7 cm)  14 steps  [2438 steps left]\nretract: Move: at (0.251, -0.290, 1.071) pitch 15 yaw 1 roll 89  ±10 mm 2°  25 steps  [2413 steps left]\n  note: the arm is near a joint limit there\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 12,
+   "from": 287,
+   "to": 398,
+   "thinking": "Visual inspection of the wrist camera confirms the bottom knob label reads \"timer/toast\", reversing the initial control identification hypothesis. Spatial analysis reveals the dropped baguette landed on the open door hinge rather than entering the cavity because the coordinate target overshot the opening.",
+   "text": "",
+   "code": "print(\"home:\", robot.home())\nprint(\"drive:\", robot.drive(0.12, 0, 0))\nbaguette = robot.measure('baguette')\nprint(\"baguette:\", baguette)\nrobot.look('all', tile=True)\n",
+   "output": "home: Home: arm home  95 steps  [2318 steps left]\ndrive: Drive: base at (-0.079, -0.281) heading 1  16 steps  [2302 steps left]\nbaguette: Thing#5 'baguette'  center (0.340, -0.317, 0.988)  top 0.998  size 0.180×0.029×0.021  grip_yaw -71°  on z 0.977  3 views (left, right, wrist)\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 13,
+   "from": 398,
+   "to": 476,
+   "thinking": "Spatial coordinates indicate the target object resides near the door with a specific grip orientation. Initial placement plan targets the interior of the toaster oven, but approach angles require simulation testing to verify collision-free trajectories before execution.",
+   "text": "",
+   "code": "# Check dry_run for inserting into toaster oven from current base (-0.079, -0.281)\np_pre = (0.30, -0.28, 1.07)\np_in  = (0.52, -0.28, 1.06)\np_set = (0.52, -0.28, 1.03)\nuse_pitch = None\nfor pitch in [0, 10, 15, 20]:\n    r1 = robot.goto(p_pre, pitch=pitch, yaw=0, roll=90, dry_run=True)\n    r2 = robot.goto(p_in,  pitch=pitch, yaw=0, roll=90, dry_run=True)\n    r3 = robot.goto(p_set, pitch=pitch, yaw=0, roll=90, dry_run=True)\n    print(f\"pitch={pitch}: pre={r1.ok} in={r2.ok} set={r3.ok}\")\n    if r1.ok and r2.ok and r3.ok and use_pitch is None:\n        use_pitch = pitch\n\n# Pick up baguette\nx, y, z = baguette.center\nm1 = robot.goto((x, y, baguette.top + 0.08), pitch=90, yaw=baguette.grip_yaw, grip=0.7)\nprint(\"above:\", m1)\nm2 = robot.goto((x, y, baguette.on_z), pitch=90, yaw=baguette.grip_yaw)\nprint(\"descend:\", m2)\ng = robot.gripper('close')\nprint(\"grip:\", g)\nif g.holding:\n    print(\"lift:\", robot.goto(by=(0, 0, 0.10)))\n    if use_pitch is not None:\n        m3 = robot.goto(p_pre, pitch=use_pitch, yaw=0, roll=90)\n        print(\"pre:\", m3)\n        if m3.ok:\n            m4 = robot.goto(p_in, pitch=use_pitch, yaw=0, roll=90)\n            print(\"in:\", m4)\n            if m4.ok:\n                m5 = robot.goto(p_set, pitch=use_pitch, yaw=0, roll=90)\n                print(\"set:\", m5)\n                print(\"open:\", robot.gripper('open'))\n                print(\"retract:\", robot.goto(p_pre, pitch=use_pitch, yaw=0, roll=90))\nrobot.look('all', tile=True)\n",
+   "output": "pitch=0: pre=False in=False set=False\npitch=10: pre=False in=False set=False\npitch=15: pre=False in=False set=False\npitch=20: pre=False in=False set=False\nabove: Move: BLOCKED - at (0.300, -0.310, 1.112) pitch 85 yaw -55 roll 0, 52 mm / 17° from (0.340, -0.317, 1.078) pitch 90 yaw -71 roll 0  29 steps  [2273 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\ndescend: Move: short of target - at (0.344, -0.309, 0.994) pitch 89 yaw -70 roll 0, 20 mm / 2° from (0.340, -0.317, 0.977) pitch 90 yaw -71 roll 0  24 steps  [2249 steps left]\n  note: the hand stopped 20 mm and 2 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n  note: the hand stopped 1.7 cm above the target with the grasp point 0.4 cm under the top of Thing#5 'baguette' as last measured, 1.7 cm over what it stands on: the fingers rest on it or on something beside it, not around it. Closed after a stop like this, they held about 1 time in 5 (4 in 5 after moves that got 1 cm or more under the top). Rise 2 cm, look at the wrist picture and come down where both fingers clear it: the grasps that held after such stops were about 2.5 cm to one side and 2 cm lower\ngrip: Grip: closed on something ~4.1 cm wide (holding)  7 steps  [2242 steps left]\n  note: the grasp point is 0.1 cm under the top of Thing#5 'baguette' as last measured (2.1 cm high): closed this near their top, low things slip out as the hand rises about half the time. Unless it has to stick out under the fingers (a sponge to scrub with) or is a part of a fixture (a knob, a lever, a faucet handle), open, go down to the height it stands on (z 0.977; a move that stops short within 1 cm over it, on the surface, is fine) and close again\nlift: Move: short of target - at (0.274, -0.305, 1.106) pitch 120 yaw -3 roll 69, 72 mm / 30° from (0.345, -0.308, 1.097) ",
+   "error": ""
+  },
+  {
+   "cell": 14,
+   "from": 476,
+   "to": 496,
+   "thinking": "Baguette secured successfully inside the gripper. Initial trajectory failures stemmed from dead-center reachability limits at specific coordinates. Examining workspace boundaries to determine optimal wrist orientation and offset parameters for stable transit.",
+   "text": "",
+   "code": "# Test a few clean insertion paths from current base (-0.079, -0.281)\nfound = None\nfor pitch in [0, 10, 15, 20]:\n    for yaw in [0, 10, -10]:\n        for roll in [90, -90]:\n            r_pre = robot.goto((0.35, -0.28, 1.07), pitch=pitch, yaw=yaw, roll=roll, dry_run=True)\n            r_in  = robot.goto((0.52, -0.28, 1.06), pitch=pitch, yaw=yaw, roll=roll, dry_run=True)\n            if r_pre.ok and r_in.ok:\n                print(f\"FOUND: pitch={pitch} yaw={yaw} roll={roll}\")\n                found = (pitch, yaw, roll)\n                break\n        if found: break\n    if found: break\n\nif found:\n    pitch, yaw, roll = found\n    m1 = robot.goto((0.35, -0.28, 1.07), pitch=pitch, yaw=yaw, roll=roll)\n    print(\"pre:\", m1)\n    if m1.ok:\n        m2 = robot.goto((0.52, -0.28, 1.06), pitch=pitch, yaw=yaw, roll=roll)\n        print(\"in:\", m2)\n        print(\"open:\", robot.gripper('open'))\n        print(\"retract:\", robot.goto((0.35, -0.28, 1.07), pitch=pitch, yaw=yaw, roll=roll))\nelse:\n    print(\"None found! Sample failure:\")\n    print(robot.goto((0.35, -0.28, 1.07), pitch=15, yaw=0, roll=90, dry_run=True))\n    print(robot.goto((0.52, -0.28, 1.06), pitch=15, yaw=0, roll=90, dry_run=True))\nrobot.look('all', tile=True)\n",
+   "output": "FOUND: pitch=0 yaw=10 roll=-90\npre: Move: BLOCKED - at (0.207, -0.291, 1.123) pitch 46 yaw 172 roll -114, 153 mm / 173° from (0.350, -0.280, 1.070) pitch 0 yaw 10 roll -90  20 steps  [2204 steps left]\n  note: the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder (pressed on, a stretched arm snaps straight and gets stuck). Look what it touched (the hand, the wrist or the forearm); if it touched something on the way (a shelf above, a tap, a door), come from another side or at another angle; if nothing was in the way, it reached too far: drive the base closer first, so that the arm reaches with the elbow well bent\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 15,
+   "from": 496,
+   "to": 580,
+   "thinking": "Initial approach successfully swung the baguette into the toaster oven via a 173° rotation from the previous downward orientation. Resetting position through home coordinates clears the oven workspace before executing the targeted insertion sequence. Proceeding with a two-stage approach to align at the target coordinates and slide straight into position before releasing the gripper.",
+   "text": "",
+   "code": "print(\"home:\", robot.home())\nm1 = robot.goto((0.35, -0.28, 1.07), pitch=0, yaw=10, roll=-90)\nprint(\"pre:\", m1)\nif m1.ok:\n    m2 = robot.goto((0.52, -0.28, 1.06), pitch=0, yaw=10, roll=-90)\n    print(\"in:\", m2)\n    if m2.ok:\n        print(\"open:\", robot.gripper('open'))\n        print(\"retract:\", robot.goto((0.35, -0.28, 1.07), pitch=0, yaw=10, roll=-90))\nrobot.look('all', tile=True)\n",
+   "output": "home: Home: arm BLOCKED, 140 mm / 101° from home  21 steps  [2183 steps left]\n  note: the gap between the fingers changed from 4.1 to 3.7 cm: what they hold turned or slid in them (it may have hit something) - look\n  note: on the way home the arm pressed on something at full force with the elbow open wider than a right angle, so it stopped and pulled the hand 5 cm back toward the shoulder: look what it touched (the hand, the wrist or the forearm), move the hand clear of it, then home again\n",
+   "error": "Traceback (cell lines):\n  line 2:  m1 = robot.goto((0.35, -0.28, 1.07), pitch=0, yaw=10, roll=-90)\nRobotError: Move: at (0.348, -0.269, 1.073) pitch 0 yaw 12 roll -91  ±12 mm 2°  63 steps  [2120 steps left]\n  note: the fingers closed fully: what they held slipped out - look where it went\nwhat the hand held slipped out on the way, so the cell stops here"
+  },
+  {
+   "cell": 16,
+   "from": 580,
+   "to": 756,
+   "thinking": "",
+   "text": "",
+   "code": "print(\"home:\", robot.home())\nbaguette = robot.measure('baguette')\nprint(\"baguette:\", baguette)\nrobot.look('all', tile=True)\n",
+   "output": "home: Home: arm home  176 steps  [1944 steps left]\nbaguette: Thing 'baguette'  NOT FOUND: no 'baguette' outlined in left, right, wrist\n  note: the words find by appearance: name how it looks (colour, shape, what it is), or point at it: robot.measure((cam, (x, y)))\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  },
+  {
+   "cell": 17,
+   "from": 756,
+   "to": 784,
+   "thinking": "The baguette is missing from all immediate surfaces. Testing the hypothesis that it fell to the floor requires reversing position and scanning downward. If confirmed, retrieval is impossible due to operational height limits, necessitating a termination signal.",
+   "text": "",
+   "code": "print(robot.drive(-0.35, 0, 0))\nrobot.look('all', tile=True)\n",
+   "output": "Drive: base at (-0.442, -0.287) heading 2  28 steps  [1916 steps left]\n[picture attached: left, right, wrist, side by side]\n",
+   "error": ""
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "run": "20261230_000758_none_OpenCabinet_s0",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "trace_sha256": "8ad7faf67b9fb5a3d91966c40e0d52de1dc55681c0abda8c421e6ac5e40ce78a",
+ "last_motion": "The closed gripper, inside the door, was pushing it further open along an arc around the hinge; the episode ended about 7 steps into the fourth short goto of the reply 14 loop (the waypoint at about 76 deg).",
+ "intended": true,
+ "explanation": "right",
+ "evidence": "Reply 14 text: \"The door does move when I push square to its face... I'll keep pushing along its arc in short steps\". The waypoints at 52, 60 and 68 deg were reached, with 309 steps left (step 741), then EpisodeOver SUCCESS came at step 748, during the next waypoint. The report says \"The last push followed the door's arc in short steps, and the episode ended during it\", which matches. Its claim that no SUCCESS message was shown is wrong, but that concerns the outcome message, not what opened the door.",
+ "sure": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 14170,
+  "cache_read_input_tokens": 582,
+  "output_tokens": 516,
+  "output_tokens_details": {
+   "thinking_tokens": 131
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 14170,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 516,
+    "cache_read_input_tokens": 582,
+    "cache_creation_input_tokens": 14170,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 14170
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.12380440000000001
+}

@@ -1,0 +1,144 @@
+{
+ "source_sha256": "5b191274c01824a143cccf2537d6501038009470fdc0954d68236cde61c6b91a",
+ "source_tokens": 4014,
+ "target": 2007,
+ "tokens": 2201,
+ "tries": 2,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.25489439999999997,
+ "cards": [
+  {
+   "title": "TurnOnMicrowave: press the start button with the closed gripper, then pull the hand far back",
+   "tasks": [
+    "TurnOnMicrowave"
+   ],
+   "scene": "Five kitchens, keypad facing the robot at heading 0, button at z 1.17-1.23. Its place on the keypad differed: find it by its label and measure it from the left and right camera views. Four needed no driving; in one a level hand could not reach the points in front of the button, so the base first backed up.",
+   "key": "Press slowly and straight until contact stops the hand, then pull straight back to 16-22 cm in front of the button. Success came only during that long retreat.",
+   "decided": "The retreat distance. After one firm press that stalls at the button, retreat 16-22 cm, not 4-10 cm, before judging it. A running episode or unchanged display after a short retreat does not show a miss: do not re-press elsewhere first. Not certain (one kitchen): press near level; pitch was 4 in the success, 24-25 in the failure.",
+   "evidence": "Five kitchens, clear in four: presses of success and failure stopped within about 5 mm of each other, but the failures retreated only about 5-8 cm, and up to 9 presses brought nothing.",
+   "steps": [
+    {
+     "what": "Only if a level hand cannot reach the points in front of the button: back up.",
+     "before": "Dry runs to 5 and 15 cm in front of the button failed. -0.20: metres backward.",
+     "code": [
+      "d = robot.drive(forward=-0.20)"
+     ],
+     "after": "Button within reach.",
+     "why": "The button was too close for a level arm."
+    },
+    {
+     "what": "Bring the closed hand level in front of the button, then nearer.",
+     "before": "sx, sy, sz: measured button; -0.12: 12 cm in front (10-16 worked); 0.28: 4.5 cm in front.",
+     "code": [
+      "sx, sy, sz = 0.325, -0.302, 1.167",
+      "m = robot.goto((sx - 0.12, sy, sz), pitch=0, yaw=0, roll=0, grip='close')",
+      "robot.goto((0.28, sy, sz), pitch=0, yaw=0, roll=0)"
+     ],
+     "after": "Within about 5 mm in y and z.",
+     "why": "Where the wrist limit left the hand 23 mm off, pitch=10 brought it within 7 mm."
+    },
+    {
+     "what": "Press slowly, aiming past the surface.",
+     "before": "0.345: 2 cm beyond the button's x (1.5-2 worked).",
+     "code": [
+      "robot.goto((0.345, sy, sz), pitch=0, yaw=0, roll=0, speed=0.08)"
+     ],
+     "after": "Hand stopped 26-35 mm short of the target, base often pushed: signs of contact. Episode still running.",
+     "why": ""
+    },
+    {
+     "what": "Pull straight back in one move.",
+     "before": "0.12: about 20 cm in front of the button.",
+     "code": [
+      "robot.goto((0.12, sy, sz), pitch=0, yaw=0, roll=0)"
+     ],
+     "after": "SUCCESS during this move.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "TurnOnSinkFaucet: push the lever sideways away from the faucet body with closed fingers; or grip, tilt, regrip and pull sideways",
+   "tasks": [
+    "TurnOnSinkFaucet"
+   ],
+   "scene": "Five kitchens, robot facing the counter (+x), short upright lever. In three it stood on the -y side of the faucet body with a narrow gap (3.5-6 cm): push (ways A, B). In two, a small or thin lever with free space on its right (-y) was gripped (way C).",
+   "key": "All five ended while the lever was moved 5-8 cm in -y. Push: closed fingers in the gap on the body side, as deep as the lever. Grip: tilt toward the robot, grip again and move it further, then pull -y.",
+   "decided": "Push sideways from the body side, best as the first action; do not swing the lever toward the robot or wall, or rely on a gripped sideways pull, which slips. A sweep 2 cm short of the lever missed. Not certain (one kitchen): if a gripped pull slips once, switch to the push while 100 or more steps remain. Not certain (way C, two kitchens): if tilting gives no water, regrip, tilt further, then pull -y; not toward the wall, nor at roll about -77. Keep 130 steps. Whether the extra tilt or the -y pull did it is open.",
+   "evidence": "Push: 3 kitchens (certain in one); swings of 40-58° gave nothing and gripped -y pulls slipped in all three. Way C: 2 kitchens; a first pull plus -y pull failed in one, and a -y pull after a regrip without a new arc slipped in the other.",
+   "steps": [
+    {
+     "what": "Way A, gap open toward the robot: stage the closed hand on a slanted line, slide in, push -y.",
+     "before": "Base about 0.70 m short of the lever. P: gap point 2 cm from the lever, mid-lever height. q: 13 cm back from P along the pointing direction; staged first 10 cm back, 6 cm right and 6 cm up from q. A: pitch 20, yaw 30, roll 90.",
+     "code": [
+      "print(robot.goto(tuple(q+[-0.1,-0.06,0.06]),grip='close',**A))",
+      "print(robot.goto(tuple(q),**A))",
+      "m=robot.goto(tuple(P),speed=0.15,**A);print(m)",
+      "print(robot.goto(by=(0,-0.06,-0.01),speed=0.15,**A))"
+     ],
+     "after": "SUCCESS during the push.",
+     "why": "Roll 90 turns the hand's width vertical, clear of the spout."
+    },
+    {
+     "what": "Way A, lever already leaning toward the robot: enter behind its tip, sweep.",
+     "before": "Tip at (0.779, -0.144, 1.042). P: 2-3 cm beyond it, 3 cm to the body side; Q: 7.5 cm further in -y, 1 cm lower.",
+     "code": [
+      "C=dict(pitch=22,yaw=25,roll=-78)",
+      "P=(0.803,-0.110,1.028);Q=(0.803,-0.185,1.018)",
+      "m=robot.goto(P,**C);print(m)",
+      "if m.at[1]>-0.125: print(robot.goto(Q,**C))"
+     ],
+     "after": "SUCCESS during the sweep.",
+     "why": "Keep angles already reached; changing them blocked the entry and cost 62 steps."
+    },
+    {
+     "what": "Way B, gap enterable only from above: go over the lever, down, then pull -y.",
+     "before": "Tip (0.67, -0.051, 1.029), pipe y 0.01. Hand closed, staged 17 cm out in -y, 14 cm above the tip. Waypoints: outside and above, inside and above, inside at tip height.",
+     "code": [
+      "A=dict(pitch=42,yaw=90,roll=0)",
+      "for q,s in [((0.672,-0.075,1.12),.25),((0.672,-0.028,1.075),.2),((0.672,-0.026,1.025),.12)]:",
+      "    m=robot.goto(q,speed=s,**A);print(m);ok=ok and m.ok",
+      "print(robot.goto(by=(0,-0.08,-0.012),speed=.12,**A))"
+     ],
+     "after": "SUCCESS during the last move.",
+     "why": "At pitch 60 the descent was blocked 5.4 cm too high."
+    },
+    {
+     "what": "Way C: grip from the right and tilt toward the robot.",
+     "before": "tg: lever's x, y at half height; st: 6 cm to its right (9 was out of reach); pitch 20, yaw 90. pivot: lever's foot.",
+     "code": [
+      "m1 = robot.goto(st, pitch=pitch, yaw=yaw, grip='open')",
+      "m2 = robot.goto(tg, pitch=pitch, yaw=yaw, speed=0.1)",
+      "g = robot.gripper('close')",
+      "a1 = robot.arc(pivot, -60, axis='y', speed=0.08)"
+     ],
+     "after": "Lever tilted, water not on. Totals of -75 to -80 worked; -90 was unreachable.",
+     "why": ""
+    },
+    {
+     "what": "Way C, lever slipped or wrist at its limit: open, regrip at roll 0, arc again, pull -y.",
+     "before": "Pivot (0.747, -0.217, 1.009); target 3.3 cm nearer the robot, 2.3 cm above it.",
+     "code": [
+      "m1 = robot.goto((0.714, -0.217, 1.032), pitch=20, yaw=90, roll=0, speed=0.15)",
+      "g1 = robot.gripper('close')",
+      "a1 = robot.arc(pivot, -50, axis='y', speed=0.12)",
+      "m1 = robot.goto(by=(0.0, -0.06, -0.01), speed=0.15)"
+     ],
+     "after": "SUCCESS 17 steps into the pull.",
+     "why": "Roll 0 gives the wrist room again."
+    },
+    {
+     "what": "Way C, lever still held after the second grip and arc: ease the roll, pull further, then -y.",
+     "before": "Hand at (0.654, -0.045, 1.003), roll -73. Targets: 3 cm nearer and lower; then 5 cm right.",
+     "code": [
+      "m1 = robot.goto((0.625, -0.045, 0.970), pitch=15, yaw=75, roll=-50, speed=0.1)",
+      "m2 = robot.goto((0.625, -0.095, 0.970), pitch=15, yaw=75, roll=-50, speed=0.1)"
+     ],
+     "after": "SUCCESS during the second move.",
+     "why": "At roll about -76 a similar pull was unreachable."
+    }
+   ]
+  }
+ ]
+}

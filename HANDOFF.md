@@ -2,6 +2,7 @@
 
 > 마지막 갱신: 2026-12-30 (survey-watch + survey-trend)
 > 다음 세션은 이 문서와 `CLAUDE.md`를 먼저 읽고 시작한다.
+> 이 문서는 **서베이**의 인계만 다룬다. 시뮬레이션 실험의 현재 상태는 [`experiments/TODO.md`](experiments/TODO.md)에 있다.
 
 ## 1. 지금 어디까지 왔나
 

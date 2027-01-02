@@ -1,0 +1,28 @@
+{
+ "run": "20261229_073406_none_OpenStandMixerHead_s0",
+ "task": "OpenStandMixerHead",
+ "seed": "0",
+ "failed_runs": [
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_001026_none_OpenStandMixerHead_s0"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.209236,
+ "sha256": [
+  "038cc335f88a0561a9329eb7d7ce9c76947ea8cbe71222858d2bef5be0d74e67",
+  "f59e5867314fb61558e015652e813683584e18b47ecf594d52a9ff9e6308f6f8"
+ ],
+ "failed": [
+  {
+   "did": "With the base backed off 22 cm, it pushed up under the nose with the hand yawed -25° and pitched 8°. The hand slid off after 45°, a retry about 10 cm from the hinge stalled, and later 43° and 46° arcs there ran out of steps before success.",
+   "quote": "Push: the hand went 45 of 75 deg around the hinge (the hand slid off) - at (0.445, 0.160, 1.391) pitch 22 yaw -14 roll 41  108 steps  [224 steps left]"
+  }
+ ],
+ "decided": "The nose lift has to hold through the whole arc, with steps left for a further push past the hinge. Go in under the nose with the hand straight (yaw 0, pitch 0), and do not fall back to a level hand about 10 cm from the hinge, which stalled. Why the hand slipped is not certain: yaw, pitch, base position and the given hinge point all differed.",
+ "evidence": "Both started the lift at almost the same spot (y 0.228 and 0.230, z about 1.11), but the success went 61 of 60° and had 102 steps left for the final push, while the failure slid off at 45 of 75°, then moved only about 2 cm of a 57 mm miss near the hinge, and had 23 steps left after its last full arc.",
+ "sure": false
+}

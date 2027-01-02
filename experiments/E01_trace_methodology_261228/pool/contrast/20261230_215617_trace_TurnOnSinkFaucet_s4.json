@@ -1,0 +1,64 @@
+{
+ "run": "20261230_215617_trace_TurnOnSinkFaucet_s4",
+ "task": "TurnOnSinkFaucet",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_041407_none_TurnOnSinkFaucet_s4"
+  },
+  {
+   "experiment": "E01_07_opus_collect",
+   "run": "20261230_040934_none_TurnOnSinkFaucet_s4"
+  },
+  {
+   "experiment": "E01_09_faucet_opus",
+   "run": "20261230_215858_trace_TurnOnSinkFaucet_s4"
+  },
+  {
+   "experiment": "E01_10_faucet_neon_no_report",
+   "run": "20261230_221210_trace_no_report_TurnOnSinkFaucet_s4"
+  },
+  {
+   "experiment": "E01_11_faucet_opus_no_report",
+   "run": "20261230_221407_trace_no_report_TurnOnSinkFaucet_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.668376,
+ "sha256": [
+  "43c6c1e8bdb679801331b1262dc0ac281ef909b4a50c8ba3a78ce0ff56ea46b0",
+  "dd8c488cf81aed35e5be82064a06e0a6037d58fdee2f737170cbd1c3d1062c11",
+  "e1b1627feeafa34cbda9771f4b1fe2483107b590191e43a48cc4b9c08b566de7",
+  "26864da8c497c064f291a50b35e2e005aae1dbc758f5163772d589a600fe3750",
+  "f3ed50bf4b470c1f70fafc1e451ecc99f4cfe439588e2a224cff6d2d23770a44",
+  "8ee4c0e6ee52afa440ea064a4c610d4e3e1cbfdafca367ff5522a1770c5cb365"
+ ],
+ "failed": [
+  {
+   "did": "It never held the lever: the one grip, from the front (yaw 0), closed empty, and closed-finger pushes in ±x and ±y slid past or stalled until it gave up at step 598.",
+   "quote": "grip: Grip: closed fully (empty - unless it is something thin: check a picture)  14 steps  [273 steps left]"
+  },
+  {
+   "did": "It gripped the lever and swung it about 50° toward the robot, then let go and spent the rest pushing it back toward the wall, with no sideways pull, until the steps ran out.",
+   "quote": "m=robot.goto((0.797,-0.217,1.066),pitch=77,yaw=0,roll=90,speed=0.11);print(m)"
+  },
+  {
+   "did": "After arcs toward the robot ended in a slip near a joint limit, it swung the lever toward the wall; its only held sideways pull, from that side with 44 steps left, slipped off, and the steps ran out.",
+   "quote": "Move: at (0.769, -0.261, 1.031) pitch 20 yaw 70 roll 42  ±5 mm 0°  12 steps  [32 steps left]"
+  },
+  {
+   "did": "It tilted the lever toward the robot and pulled sideways from the same twisted grip (roll -78), which was blocked; it then let go and only pushed with closed fingers, never regripping, and gave up at step 576.",
+   "quote": "m1 (-y): Move: BLOCKED - at (0.710, -0.216, 1.031) pitch 4 yaw 71 roll -78, 40 mm / 2° from (0.708, -0.256, 1.025) pitch 4 yaw 70 roll -80  12 steps  [371 steps left]"
+  },
+  {
+   "did": "It arced on to the joint limit until the lever slipped out, lost about 200 steps to blocked moves, then dragged open fingers sideways without gripping, and the steps ran out.",
+   "quote": "Drive: base at (0.013, -0.479) heading -2  15 steps  [15 steps left]"
+  }
+ ],
+ "decided": "When tilting the lever about 45-80° toward the robot does not turn it on, do not reverse it, push it with closed fingers, or pull from a wrist near its joint limit (roll about -77). Open, regrip the tilted lever at roll 0, arc about -50° again, and pull 6 cm sideways away from the faucet body while still holding, with at least 130 steps kept for this. Whether the sideways pull itself or the extra tilt before it turned the faucet on is not certain.",
+ "evidence": "The success regripped at roll 0, arced to roll -52 with a 1.7 cm grip gap, and ended 17 steps into the -y pull; in the failures a -y pull at roll -78 was blocked, one on the lever leaning toward the wall slipped off, one with open fingers ended with no success, and two never pulled sideways with the lever held.",
+ "sure": false
+}

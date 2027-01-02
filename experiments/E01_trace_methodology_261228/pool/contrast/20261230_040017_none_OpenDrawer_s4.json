@@ -1,0 +1,28 @@
+{
+ "run": "20261230_040017_none_OpenDrawer_s4",
+ "task": "OpenDrawer",
+ "seed": "4",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261230_040152_none_OpenDrawer_s4"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.25941600000000004,
+ "sha256": [
+  "7e22aa27ac8f14fc0484ad0f3216bdd02eee4bdec47372f53b4bea65f727ecfa",
+  "5e638a00ccb3297ffebc063f212b540d10ead4fa4f977ccd6b127d6e0145ff38"
+ ],
+ "failed": [
+  {
+   "did": "It kept trying to grip the bar with open fingers at many pitches and rolls, and tried the closed-finger hook only at the end, moving from in front of and below the bar's top instead of from above; the hand stopped about 4-5 cm short in x, the base drove back without the hook in place, and it gave up with 64 steps left.",
+   "quote": "behind: Move: BLOCKED - at (0.211, 0.652, 0.739) pitch 70 yaw 1 roll 4, 46 mm / 3° from (0.255, 0.665, 0.735) pitch 70 yaw 0 roll 0  10 steps  [92 steps left]"
+  }
+ ],
+ "decided": "Get the closed fingertips behind the bar before pulling: home the arm, start about 16 cm in front of and 21 cm above the bar, then slide down at pitch 58, roll 0 to about 2.5 cm past the bar's centre in x. Do not push towards that point from a hand already low in front of the bar, and do not drive back after a BLOCKED move that leaves the hand short of the bar; reachable dry runs do not show that the way is free.",
+ "evidence": "With the bar centre at x about 0.222, the success reached x 0.241-0.245 at z 0.76 unblocked and a 15 cm drive back brought the drawer out, while the failure's hook started at x 0.202, z 0.733, was blocked at x 0.206 and 0.211 (target 0.255), and its 35 cm drive back did not end the episode.",
+ "sure": true
+}

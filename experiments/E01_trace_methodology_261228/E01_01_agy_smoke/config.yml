@@ -1,0 +1,14 @@
+title: "agy로 HexaShell을 끝까지 돌릴 수 있는가"
+status: done
+bench: "RoboCasa365 (pretrain50)"
+via: agy                   # agy, or api with api_base: https://...
+model: gemini-4-neon
+effort: low
+turns: 40
+minutes: 40
+sam3_url:                  # SAM 3 접근 승인 전이라 물체 윤곽 도구 없이 실행했다
+tasks: [KettleBoiling]
+seeds: [0]
+conditions:
+  none: {}
+videos: []

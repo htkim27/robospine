@@ -1,0 +1,896 @@
+scene,need,record_task,record_seed,score,best_in_pool
+KettleBoiling_s20,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+KettleBoiling_s20,hold the kettle on the counter,TurnOffStove,1,0,3
+KettleBoiling_s20,hold the kettle on the counter,CoffeeSetupMug,3,1,3
+KettleBoiling_s20,hold the kettle on the counter,TurnOffStove,2,0,3
+KettleBoiling_s20,set the kettle on a burner,CoffeeSetupMug,0,2,3
+KettleBoiling_s20,set the kettle on a burner,TurnOffStove,1,0,3
+KettleBoiling_s20,set the kettle on a burner,CoffeeSetupMug,3,2,3
+KettleBoiling_s20,set the kettle on a burner,TurnOffStove,2,0,3
+KettleBoiling_s20,turn the burner on,CoffeeSetupMug,0,0,2
+KettleBoiling_s20,turn the burner on,TurnOffStove,1,2,2
+KettleBoiling_s20,turn the burner on,CoffeeSetupMug,3,0,2
+KettleBoiling_s20,turn the burner on,TurnOffStove,2,2,2
+KettleBoiling_s21,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+KettleBoiling_s21,hold the kettle on the counter,TurnOffStove,1,0,3
+KettleBoiling_s21,hold the kettle on the counter,CoffeeSetupMug,3,1,3
+KettleBoiling_s21,hold the kettle on the counter,TurnOffStove,2,0,3
+KettleBoiling_s21,set the kettle on a burner,CoffeeSetupMug,0,2,3
+KettleBoiling_s21,set the kettle on a burner,TurnOffStove,1,0,3
+KettleBoiling_s21,set the kettle on a burner,CoffeeSetupMug,3,2,3
+KettleBoiling_s21,set the kettle on a burner,TurnOffStove,2,0,3
+KettleBoiling_s21,turn the burner on,CoffeeSetupMug,0,0,2
+KettleBoiling_s21,turn the burner on,TurnOffStove,1,2,2
+KettleBoiling_s21,turn the burner on,CoffeeSetupMug,3,0,2
+KettleBoiling_s21,turn the burner on,TurnOffStove,2,2,2
+KettleBoiling_s22,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+KettleBoiling_s22,hold the kettle on the counter,TurnOffStove,1,0,3
+KettleBoiling_s22,hold the kettle on the counter,CoffeeSetupMug,3,1,3
+KettleBoiling_s22,hold the kettle on the counter,TurnOffStove,2,0,3
+KettleBoiling_s22,set the kettle on a burner,CoffeeSetupMug,0,2,3
+KettleBoiling_s22,set the kettle on a burner,TurnOffStove,1,0,3
+KettleBoiling_s22,set the kettle on a burner,CoffeeSetupMug,3,2,3
+KettleBoiling_s22,set the kettle on a burner,TurnOffStove,2,0,3
+KettleBoiling_s22,turn the burner on,CoffeeSetupMug,0,0,2
+KettleBoiling_s22,turn the burner on,TurnOffStove,1,2,2
+KettleBoiling_s22,turn the burner on,CoffeeSetupMug,3,0,2
+KettleBoiling_s22,turn the burner on,TurnOffStove,2,2,2
+KettleBoiling_s23,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+KettleBoiling_s23,hold the kettle on the counter,TurnOffStove,1,0,3
+KettleBoiling_s23,hold the kettle on the counter,CoffeeSetupMug,3,1,3
+KettleBoiling_s23,hold the kettle on the counter,TurnOffStove,2,0,3
+KettleBoiling_s23,set the kettle on a burner,CoffeeSetupMug,0,2,3
+KettleBoiling_s23,set the kettle on a burner,TurnOffStove,1,0,3
+KettleBoiling_s23,set the kettle on a burner,CoffeeSetupMug,3,2,3
+KettleBoiling_s23,set the kettle on a burner,TurnOffStove,2,0,3
+KettleBoiling_s23,turn the burner on,CoffeeSetupMug,0,0,2
+KettleBoiling_s23,turn the burner on,TurnOffStove,1,2,2
+KettleBoiling_s23,turn the burner on,CoffeeSetupMug,3,0,2
+KettleBoiling_s23,turn the burner on,TurnOffStove,2,2,2
+KettleBoiling_s24,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+KettleBoiling_s24,hold the kettle on the counter,TurnOffStove,1,0,3
+KettleBoiling_s24,hold the kettle on the counter,CoffeeSetupMug,3,1,3
+KettleBoiling_s24,hold the kettle on the counter,TurnOffStove,2,0,3
+KettleBoiling_s24,set the kettle on a burner,CoffeeSetupMug,0,2,3
+KettleBoiling_s24,set the kettle on a burner,TurnOffStove,1,0,3
+KettleBoiling_s24,set the kettle on a burner,CoffeeSetupMug,3,2,3
+KettleBoiling_s24,set the kettle on a burner,TurnOffStove,2,0,3
+KettleBoiling_s24,turn the burner on,CoffeeSetupMug,0,0,2
+KettleBoiling_s24,turn the burner on,TurnOffStove,1,2,2
+KettleBoiling_s24,turn the burner on,CoffeeSetupMug,3,0,2
+KettleBoiling_s24,turn the burner on,TurnOffStove,2,2,2
+PrepareCoffee_s20,hold the mug in the open cabinet,OpenCabinet,4,0,2
+PrepareCoffee_s20,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+PrepareCoffee_s20,hold the mug in the open cabinet,TurnOnMicrowave,0,0,2
+PrepareCoffee_s20,hold the mug in the open cabinet,OpenCabinet,2,0,2
+PrepareCoffee_s20,set the mug under the dispenser,OpenCabinet,4,0,3
+PrepareCoffee_s20,set the mug under the dispenser,CoffeeSetupMug,0,3,3
+PrepareCoffee_s20,set the mug under the dispenser,TurnOnMicrowave,0,0,3
+PrepareCoffee_s20,set the mug under the dispenser,OpenCabinet,2,0,3
+PrepareCoffee_s20,press the start button of the coffee machine,OpenCabinet,4,0,2
+PrepareCoffee_s20,press the start button of the coffee machine,CoffeeSetupMug,0,0,2
+PrepareCoffee_s20,press the start button of the coffee machine,TurnOnMicrowave,0,2,2
+PrepareCoffee_s20,press the start button of the coffee machine,OpenCabinet,2,0,2
+PrepareCoffee_s21,hold the mug in the open cabinet,OpenCabinet,4,0,2
+PrepareCoffee_s21,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+PrepareCoffee_s21,hold the mug in the open cabinet,TurnOnMicrowave,0,0,2
+PrepareCoffee_s21,hold the mug in the open cabinet,OpenCabinet,2,0,2
+PrepareCoffee_s21,set the mug under the dispenser,OpenCabinet,4,0,3
+PrepareCoffee_s21,set the mug under the dispenser,CoffeeSetupMug,0,3,3
+PrepareCoffee_s21,set the mug under the dispenser,TurnOnMicrowave,0,0,3
+PrepareCoffee_s21,set the mug under the dispenser,OpenCabinet,2,0,3
+PrepareCoffee_s21,press the start button of the coffee machine,OpenCabinet,4,0,2
+PrepareCoffee_s21,press the start button of the coffee machine,CoffeeSetupMug,0,0,2
+PrepareCoffee_s21,press the start button of the coffee machine,TurnOnMicrowave,0,2,2
+PrepareCoffee_s21,press the start button of the coffee machine,OpenCabinet,2,0,2
+PrepareCoffee_s22,hold the mug in the open cabinet,OpenCabinet,4,0,2
+PrepareCoffee_s22,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+PrepareCoffee_s22,hold the mug in the open cabinet,TurnOnMicrowave,0,0,2
+PrepareCoffee_s22,hold the mug in the open cabinet,OpenCabinet,2,0,2
+PrepareCoffee_s22,set the mug under the dispenser,OpenCabinet,4,0,3
+PrepareCoffee_s22,set the mug under the dispenser,CoffeeSetupMug,0,3,3
+PrepareCoffee_s22,set the mug under the dispenser,TurnOnMicrowave,0,0,3
+PrepareCoffee_s22,set the mug under the dispenser,OpenCabinet,2,0,3
+PrepareCoffee_s22,press the start button of the coffee machine,OpenCabinet,4,0,2
+PrepareCoffee_s22,press the start button of the coffee machine,CoffeeSetupMug,0,0,2
+PrepareCoffee_s22,press the start button of the coffee machine,TurnOnMicrowave,0,2,2
+PrepareCoffee_s22,press the start button of the coffee machine,OpenCabinet,2,0,2
+PrepareCoffee_s23,hold the mug in the open cabinet,OpenCabinet,4,0,2
+PrepareCoffee_s23,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+PrepareCoffee_s23,hold the mug in the open cabinet,TurnOnMicrowave,0,0,2
+PrepareCoffee_s23,hold the mug in the open cabinet,OpenCabinet,2,0,2
+PrepareCoffee_s23,set the mug under the dispenser,OpenCabinet,4,0,3
+PrepareCoffee_s23,set the mug under the dispenser,CoffeeSetupMug,0,3,3
+PrepareCoffee_s23,set the mug under the dispenser,TurnOnMicrowave,0,0,3
+PrepareCoffee_s23,set the mug under the dispenser,OpenCabinet,2,0,3
+PrepareCoffee_s23,press the start button of the coffee machine,OpenCabinet,4,0,2
+PrepareCoffee_s23,press the start button of the coffee machine,CoffeeSetupMug,0,0,2
+PrepareCoffee_s23,press the start button of the coffee machine,TurnOnMicrowave,0,2,2
+PrepareCoffee_s23,press the start button of the coffee machine,OpenCabinet,2,0,2
+PrepareCoffee_s24,hold the mug in the open cabinet,OpenCabinet,4,0,2
+PrepareCoffee_s24,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+PrepareCoffee_s24,hold the mug in the open cabinet,TurnOnMicrowave,0,0,2
+PrepareCoffee_s24,hold the mug in the open cabinet,OpenCabinet,2,0,2
+PrepareCoffee_s24,set the mug under the dispenser,OpenCabinet,4,0,3
+PrepareCoffee_s24,set the mug under the dispenser,CoffeeSetupMug,0,3,3
+PrepareCoffee_s24,set the mug under the dispenser,TurnOnMicrowave,0,0,3
+PrepareCoffee_s24,set the mug under the dispenser,OpenCabinet,2,0,3
+PrepareCoffee_s24,press the start button of the coffee machine,OpenCabinet,4,0,2
+PrepareCoffee_s24,press the start button of the coffee machine,CoffeeSetupMug,0,0,2
+PrepareCoffee_s24,press the start button of the coffee machine,TurnOnMicrowave,0,2,2
+PrepareCoffee_s24,press the start button of the coffee machine,OpenCabinet,2,0,2
+SteamInMicrowave_s20,hold the vegetable in the sink,PickPlaceSinkToCounter,0,3,3
+SteamInMicrowave_s20,hold the vegetable in the sink,OpenCabinet,4,0,3
+SteamInMicrowave_s20,hold the vegetable in the sink,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s20,hold the vegetable in the sink,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s20,hold the vegetable in the sink,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s20,set the vegetable into the bowl,PickPlaceSinkToCounter,0,2,3
+SteamInMicrowave_s20,set the vegetable into the bowl,OpenCabinet,4,0,3
+SteamInMicrowave_s20,set the vegetable into the bowl,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s20,set the vegetable into the bowl,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s20,set the vegetable into the bowl,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s20,hold the bowl on the counter,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s20,hold the bowl on the counter,OpenCabinet,4,0,3
+SteamInMicrowave_s20,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s20,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s20,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s20,set the bowl into the microwave,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s20,set the bowl into the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s20,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s20,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s20,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s20,close the microwave door,PickPlaceSinkToCounter,0,0,2
+SteamInMicrowave_s20,close the microwave door,OpenCabinet,4,1,2
+SteamInMicrowave_s20,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+SteamInMicrowave_s20,close the microwave door,CloseToasterOvenDoor,3,1,2
+SteamInMicrowave_s20,close the microwave door,TurnOnMicrowave,0,0,2
+SteamInMicrowave_s20,press the start button of the microwave,PickPlaceSinkToCounter,0,0,3
+SteamInMicrowave_s20,press the start button of the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s20,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+SteamInMicrowave_s20,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s20,press the start button of the microwave,TurnOnMicrowave,0,3,3
+SteamInMicrowave_s21,hold the vegetable in the sink,PickPlaceSinkToCounter,0,3,3
+SteamInMicrowave_s21,hold the vegetable in the sink,OpenCabinet,4,0,3
+SteamInMicrowave_s21,hold the vegetable in the sink,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s21,hold the vegetable in the sink,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s21,hold the vegetable in the sink,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s21,set the vegetable into the bowl,PickPlaceSinkToCounter,0,2,3
+SteamInMicrowave_s21,set the vegetable into the bowl,OpenCabinet,4,0,3
+SteamInMicrowave_s21,set the vegetable into the bowl,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s21,set the vegetable into the bowl,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s21,set the vegetable into the bowl,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s21,hold the bowl on the counter,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s21,hold the bowl on the counter,OpenCabinet,4,0,3
+SteamInMicrowave_s21,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s21,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s21,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s21,set the bowl into the microwave,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s21,set the bowl into the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s21,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s21,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s21,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s21,close the microwave door,PickPlaceSinkToCounter,0,0,2
+SteamInMicrowave_s21,close the microwave door,OpenCabinet,4,1,2
+SteamInMicrowave_s21,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+SteamInMicrowave_s21,close the microwave door,CloseToasterOvenDoor,3,1,2
+SteamInMicrowave_s21,close the microwave door,TurnOnMicrowave,0,0,2
+SteamInMicrowave_s21,press the start button of the microwave,PickPlaceSinkToCounter,0,0,3
+SteamInMicrowave_s21,press the start button of the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s21,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+SteamInMicrowave_s21,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s21,press the start button of the microwave,TurnOnMicrowave,0,3,3
+SteamInMicrowave_s22,hold the vegetable in the sink,PickPlaceSinkToCounter,0,3,3
+SteamInMicrowave_s22,hold the vegetable in the sink,OpenCabinet,4,0,3
+SteamInMicrowave_s22,hold the vegetable in the sink,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s22,hold the vegetable in the sink,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s22,hold the vegetable in the sink,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s22,set the vegetable into the bowl,PickPlaceSinkToCounter,0,2,3
+SteamInMicrowave_s22,set the vegetable into the bowl,OpenCabinet,4,0,3
+SteamInMicrowave_s22,set the vegetable into the bowl,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s22,set the vegetable into the bowl,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s22,set the vegetable into the bowl,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s22,hold the bowl on the counter,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s22,hold the bowl on the counter,OpenCabinet,4,0,3
+SteamInMicrowave_s22,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s22,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s22,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s22,set the bowl into the microwave,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s22,set the bowl into the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s22,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s22,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s22,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s22,close the microwave door,PickPlaceSinkToCounter,0,0,2
+SteamInMicrowave_s22,close the microwave door,OpenCabinet,4,1,2
+SteamInMicrowave_s22,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+SteamInMicrowave_s22,close the microwave door,CloseToasterOvenDoor,3,1,2
+SteamInMicrowave_s22,close the microwave door,TurnOnMicrowave,0,0,2
+SteamInMicrowave_s22,press the start button of the microwave,PickPlaceSinkToCounter,0,0,3
+SteamInMicrowave_s22,press the start button of the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s22,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+SteamInMicrowave_s22,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s22,press the start button of the microwave,TurnOnMicrowave,0,3,3
+SteamInMicrowave_s23,hold the vegetable in the sink,PickPlaceSinkToCounter,0,3,3
+SteamInMicrowave_s23,hold the vegetable in the sink,OpenCabinet,4,0,3
+SteamInMicrowave_s23,hold the vegetable in the sink,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s23,hold the vegetable in the sink,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s23,hold the vegetable in the sink,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s23,set the vegetable into the bowl,PickPlaceSinkToCounter,0,2,3
+SteamInMicrowave_s23,set the vegetable into the bowl,OpenCabinet,4,0,3
+SteamInMicrowave_s23,set the vegetable into the bowl,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s23,set the vegetable into the bowl,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s23,set the vegetable into the bowl,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s23,hold the bowl on the counter,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s23,hold the bowl on the counter,OpenCabinet,4,0,3
+SteamInMicrowave_s23,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s23,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s23,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s23,set the bowl into the microwave,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s23,set the bowl into the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s23,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s23,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s23,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s23,close the microwave door,PickPlaceSinkToCounter,0,0,2
+SteamInMicrowave_s23,close the microwave door,OpenCabinet,4,1,2
+SteamInMicrowave_s23,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+SteamInMicrowave_s23,close the microwave door,CloseToasterOvenDoor,3,1,2
+SteamInMicrowave_s23,close the microwave door,TurnOnMicrowave,0,0,2
+SteamInMicrowave_s23,press the start button of the microwave,PickPlaceSinkToCounter,0,0,3
+SteamInMicrowave_s23,press the start button of the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s23,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+SteamInMicrowave_s23,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s23,press the start button of the microwave,TurnOnMicrowave,0,3,3
+SteamInMicrowave_s24,hold the vegetable in the sink,PickPlaceSinkToCounter,0,3,3
+SteamInMicrowave_s24,hold the vegetable in the sink,OpenCabinet,4,0,3
+SteamInMicrowave_s24,hold the vegetable in the sink,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s24,hold the vegetable in the sink,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s24,hold the vegetable in the sink,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s24,set the vegetable into the bowl,PickPlaceSinkToCounter,0,2,3
+SteamInMicrowave_s24,set the vegetable into the bowl,OpenCabinet,4,0,3
+SteamInMicrowave_s24,set the vegetable into the bowl,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s24,set the vegetable into the bowl,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s24,set the vegetable into the bowl,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s24,hold the bowl on the counter,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s24,hold the bowl on the counter,OpenCabinet,4,0,3
+SteamInMicrowave_s24,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s24,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s24,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s24,set the bowl into the microwave,PickPlaceSinkToCounter,0,1,3
+SteamInMicrowave_s24,set the bowl into the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s24,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+SteamInMicrowave_s24,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s24,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+SteamInMicrowave_s24,close the microwave door,PickPlaceSinkToCounter,0,0,2
+SteamInMicrowave_s24,close the microwave door,OpenCabinet,4,1,2
+SteamInMicrowave_s24,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+SteamInMicrowave_s24,close the microwave door,CloseToasterOvenDoor,3,1,2
+SteamInMicrowave_s24,close the microwave door,TurnOnMicrowave,0,0,2
+SteamInMicrowave_s24,press the start button of the microwave,PickPlaceSinkToCounter,0,0,3
+SteamInMicrowave_s24,press the start button of the microwave,OpenCabinet,4,0,3
+SteamInMicrowave_s24,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+SteamInMicrowave_s24,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+SteamInMicrowave_s24,press the start button of the microwave,TurnOnMicrowave,0,3,3
+PreSoakPan_s20,hold the pan on the counter,PickPlaceCounterToCabinet,0,3,3
+PreSoakPan_s20,hold the pan on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s20,hold the pan on the counter,PickPlaceCounterToCabinet,3,3,3
+PreSoakPan_s20,hold the pan on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s20,set the pan into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s20,set the pan into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s20,set the pan into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s20,set the pan into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s20,hold the sponge on the counter,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s20,hold the sponge on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s20,hold the sponge on the counter,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s20,hold the sponge on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s20,set the sponge into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s20,set the sponge into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s20,set the sponge into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s20,set the sponge into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s20,turn on the water,PickPlaceCounterToCabinet,0,0,3
+PreSoakPan_s20,turn on the water,TurnOnSinkFaucet,0,3,3
+PreSoakPan_s20,turn on the water,PickPlaceCounterToCabinet,3,0,3
+PreSoakPan_s20,turn on the water,TurnOnSinkFaucet,2,3,3
+PreSoakPan_s21,hold the pan on the counter,PickPlaceCounterToCabinet,0,3,3
+PreSoakPan_s21,hold the pan on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s21,hold the pan on the counter,PickPlaceCounterToCabinet,3,3,3
+PreSoakPan_s21,hold the pan on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s21,set the pan into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s21,set the pan into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s21,set the pan into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s21,set the pan into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s21,hold the sponge on the counter,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s21,hold the sponge on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s21,hold the sponge on the counter,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s21,hold the sponge on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s21,set the sponge into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s21,set the sponge into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s21,set the sponge into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s21,set the sponge into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s21,turn on the water,PickPlaceCounterToCabinet,0,0,3
+PreSoakPan_s21,turn on the water,TurnOnSinkFaucet,0,3,3
+PreSoakPan_s21,turn on the water,PickPlaceCounterToCabinet,3,0,3
+PreSoakPan_s21,turn on the water,TurnOnSinkFaucet,2,3,3
+PreSoakPan_s22,hold the pan on the counter,PickPlaceCounterToCabinet,0,3,3
+PreSoakPan_s22,hold the pan on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s22,hold the pan on the counter,PickPlaceCounterToCabinet,3,3,3
+PreSoakPan_s22,hold the pan on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s22,set the pan into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s22,set the pan into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s22,set the pan into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s22,set the pan into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s22,hold the sponge on the counter,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s22,hold the sponge on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s22,hold the sponge on the counter,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s22,hold the sponge on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s22,set the sponge into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s22,set the sponge into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s22,set the sponge into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s22,set the sponge into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s22,turn on the water,PickPlaceCounterToCabinet,0,0,3
+PreSoakPan_s22,turn on the water,TurnOnSinkFaucet,0,3,3
+PreSoakPan_s22,turn on the water,PickPlaceCounterToCabinet,3,0,3
+PreSoakPan_s22,turn on the water,TurnOnSinkFaucet,2,3,3
+PreSoakPan_s23,hold the pan on the counter,PickPlaceCounterToCabinet,0,3,3
+PreSoakPan_s23,hold the pan on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s23,hold the pan on the counter,PickPlaceCounterToCabinet,3,3,3
+PreSoakPan_s23,hold the pan on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s23,set the pan into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s23,set the pan into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s23,set the pan into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s23,set the pan into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s23,hold the sponge on the counter,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s23,hold the sponge on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s23,hold the sponge on the counter,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s23,hold the sponge on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s23,set the sponge into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s23,set the sponge into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s23,set the sponge into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s23,set the sponge into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s23,turn on the water,PickPlaceCounterToCabinet,0,0,3
+PreSoakPan_s23,turn on the water,TurnOnSinkFaucet,0,3,3
+PreSoakPan_s23,turn on the water,PickPlaceCounterToCabinet,3,0,3
+PreSoakPan_s23,turn on the water,TurnOnSinkFaucet,2,3,3
+PreSoakPan_s24,hold the pan on the counter,PickPlaceCounterToCabinet,0,3,3
+PreSoakPan_s24,hold the pan on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s24,hold the pan on the counter,PickPlaceCounterToCabinet,3,3,3
+PreSoakPan_s24,hold the pan on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s24,set the pan into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s24,set the pan into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s24,set the pan into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s24,set the pan into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s24,hold the sponge on the counter,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s24,hold the sponge on the counter,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s24,hold the sponge on the counter,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s24,hold the sponge on the counter,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s24,set the sponge into the sink,PickPlaceCounterToCabinet,0,1,3
+PreSoakPan_s24,set the sponge into the sink,TurnOnSinkFaucet,0,0,3
+PreSoakPan_s24,set the sponge into the sink,PickPlaceCounterToCabinet,3,1,3
+PreSoakPan_s24,set the sponge into the sink,TurnOnSinkFaucet,2,0,3
+PreSoakPan_s24,turn on the water,PickPlaceCounterToCabinet,0,0,3
+PreSoakPan_s24,turn on the water,TurnOnSinkFaucet,0,3,3
+PreSoakPan_s24,turn on the water,PickPlaceCounterToCabinet,3,0,3
+PreSoakPan_s24,turn on the water,TurnOnSinkFaucet,2,3,3
+DeliverStraw_s20,open the drawer,OpenDrawer,2,3,3
+DeliverStraw_s20,open the drawer,PickPlaceDrawerToCounter,0,0,3
+DeliverStraw_s20,open the drawer,OpenDrawer,3,3,3
+DeliverStraw_s20,hold the straw in the drawer,OpenDrawer,2,0,3
+DeliverStraw_s20,hold the straw in the drawer,PickPlaceDrawerToCounter,0,3,3
+DeliverStraw_s20,hold the straw in the drawer,OpenDrawer,3,0,3
+DeliverStraw_s20,set the straw into the glass cup,OpenDrawer,2,0,1
+DeliverStraw_s20,set the straw into the glass cup,PickPlaceDrawerToCounter,0,1,1
+DeliverStraw_s20,set the straw into the glass cup,OpenDrawer,3,0,1
+DeliverStraw_s21,open the drawer,OpenDrawer,2,3,3
+DeliverStraw_s21,open the drawer,PickPlaceDrawerToCounter,0,0,3
+DeliverStraw_s21,open the drawer,OpenDrawer,3,3,3
+DeliverStraw_s21,hold the straw in the drawer,OpenDrawer,2,0,3
+DeliverStraw_s21,hold the straw in the drawer,PickPlaceDrawerToCounter,0,3,3
+DeliverStraw_s21,hold the straw in the drawer,OpenDrawer,3,0,3
+DeliverStraw_s21,set the straw into the glass cup,OpenDrawer,2,0,1
+DeliverStraw_s21,set the straw into the glass cup,PickPlaceDrawerToCounter,0,1,1
+DeliverStraw_s21,set the straw into the glass cup,OpenDrawer,3,0,1
+DeliverStraw_s22,open the drawer,OpenDrawer,2,3,3
+DeliverStraw_s22,open the drawer,PickPlaceDrawerToCounter,0,0,3
+DeliverStraw_s22,open the drawer,OpenDrawer,3,3,3
+DeliverStraw_s22,hold the straw in the drawer,OpenDrawer,2,0,3
+DeliverStraw_s22,hold the straw in the drawer,PickPlaceDrawerToCounter,0,3,3
+DeliverStraw_s22,hold the straw in the drawer,OpenDrawer,3,0,3
+DeliverStraw_s22,set the straw into the glass cup,OpenDrawer,2,0,1
+DeliverStraw_s22,set the straw into the glass cup,PickPlaceDrawerToCounter,0,1,1
+DeliverStraw_s22,set the straw into the glass cup,OpenDrawer,3,0,1
+DeliverStraw_s23,open the drawer,OpenDrawer,2,3,3
+DeliverStraw_s23,open the drawer,PickPlaceDrawerToCounter,0,0,3
+DeliverStraw_s23,open the drawer,OpenDrawer,3,3,3
+DeliverStraw_s23,hold the straw in the drawer,OpenDrawer,2,0,3
+DeliverStraw_s23,hold the straw in the drawer,PickPlaceDrawerToCounter,0,3,3
+DeliverStraw_s23,hold the straw in the drawer,OpenDrawer,3,0,3
+DeliverStraw_s23,set the straw into the glass cup,OpenDrawer,2,0,1
+DeliverStraw_s23,set the straw into the glass cup,PickPlaceDrawerToCounter,0,1,1
+DeliverStraw_s23,set the straw into the glass cup,OpenDrawer,3,0,1
+DeliverStraw_s24,open the drawer,OpenDrawer,2,3,3
+DeliverStraw_s24,open the drawer,PickPlaceDrawerToCounter,0,0,3
+DeliverStraw_s24,open the drawer,OpenDrawer,3,3,3
+DeliverStraw_s24,hold the straw in the drawer,OpenDrawer,2,0,3
+DeliverStraw_s24,hold the straw in the drawer,PickPlaceDrawerToCounter,0,3,3
+DeliverStraw_s24,hold the straw in the drawer,OpenDrawer,3,0,3
+DeliverStraw_s24,set the straw into the glass cup,OpenDrawer,2,0,1
+DeliverStraw_s24,set the straw into the glass cup,PickPlaceDrawerToCounter,0,1,1
+DeliverStraw_s24,set the straw into the glass cup,OpenDrawer,3,0,1
+WaffleReheat_s20,open the microwave door,OpenCabinet,4,2,2
+WaffleReheat_s20,open the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s20,open the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s20,open the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s20,open the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s20,hold the bowl on the counter,OpenCabinet,4,0,3
+WaffleReheat_s20,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s20,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s20,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+WaffleReheat_s20,hold the bowl on the counter,TurnOnMicrowave,2,0,3
+WaffleReheat_s20,set the bowl into the microwave,OpenCabinet,4,0,3
+WaffleReheat_s20,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s20,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s20,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+WaffleReheat_s20,set the bowl into the microwave,TurnOnMicrowave,2,0,3
+WaffleReheat_s20,close the microwave door,OpenCabinet,4,1,2
+WaffleReheat_s20,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s20,close the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s20,close the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s20,close the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s20,press the start button of the microwave,OpenCabinet,4,0,3
+WaffleReheat_s20,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+WaffleReheat_s20,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s20,press the start button of the microwave,TurnOnMicrowave,0,3,3
+WaffleReheat_s20,press the start button of the microwave,TurnOnMicrowave,2,3,3
+WaffleReheat_s21,open the microwave door,OpenCabinet,4,2,2
+WaffleReheat_s21,open the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s21,open the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s21,open the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s21,open the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s21,hold the bowl on the counter,OpenCabinet,4,0,3
+WaffleReheat_s21,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s21,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s21,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+WaffleReheat_s21,hold the bowl on the counter,TurnOnMicrowave,2,0,3
+WaffleReheat_s21,set the bowl into the microwave,OpenCabinet,4,0,3
+WaffleReheat_s21,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s21,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s21,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+WaffleReheat_s21,set the bowl into the microwave,TurnOnMicrowave,2,0,3
+WaffleReheat_s21,close the microwave door,OpenCabinet,4,1,2
+WaffleReheat_s21,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s21,close the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s21,close the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s21,close the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s21,press the start button of the microwave,OpenCabinet,4,0,3
+WaffleReheat_s21,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+WaffleReheat_s21,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s21,press the start button of the microwave,TurnOnMicrowave,0,3,3
+WaffleReheat_s21,press the start button of the microwave,TurnOnMicrowave,2,3,3
+WaffleReheat_s22,open the microwave door,OpenCabinet,4,2,2
+WaffleReheat_s22,open the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s22,open the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s22,open the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s22,open the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s22,hold the bowl on the counter,OpenCabinet,4,0,3
+WaffleReheat_s22,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s22,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s22,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+WaffleReheat_s22,hold the bowl on the counter,TurnOnMicrowave,2,0,3
+WaffleReheat_s22,set the bowl into the microwave,OpenCabinet,4,0,3
+WaffleReheat_s22,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s22,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s22,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+WaffleReheat_s22,set the bowl into the microwave,TurnOnMicrowave,2,0,3
+WaffleReheat_s22,close the microwave door,OpenCabinet,4,1,2
+WaffleReheat_s22,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s22,close the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s22,close the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s22,close the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s22,press the start button of the microwave,OpenCabinet,4,0,3
+WaffleReheat_s22,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+WaffleReheat_s22,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s22,press the start button of the microwave,TurnOnMicrowave,0,3,3
+WaffleReheat_s22,press the start button of the microwave,TurnOnMicrowave,2,3,3
+WaffleReheat_s23,open the microwave door,OpenCabinet,4,2,2
+WaffleReheat_s23,open the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s23,open the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s23,open the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s23,open the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s23,hold the bowl on the counter,OpenCabinet,4,0,3
+WaffleReheat_s23,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s23,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s23,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+WaffleReheat_s23,hold the bowl on the counter,TurnOnMicrowave,2,0,3
+WaffleReheat_s23,set the bowl into the microwave,OpenCabinet,4,0,3
+WaffleReheat_s23,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s23,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s23,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+WaffleReheat_s23,set the bowl into the microwave,TurnOnMicrowave,2,0,3
+WaffleReheat_s23,close the microwave door,OpenCabinet,4,1,2
+WaffleReheat_s23,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s23,close the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s23,close the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s23,close the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s23,press the start button of the microwave,OpenCabinet,4,0,3
+WaffleReheat_s23,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+WaffleReheat_s23,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s23,press the start button of the microwave,TurnOnMicrowave,0,3,3
+WaffleReheat_s23,press the start button of the microwave,TurnOnMicrowave,2,3,3
+WaffleReheat_s24,open the microwave door,OpenCabinet,4,2,2
+WaffleReheat_s24,open the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s24,open the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s24,open the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s24,open the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s24,hold the bowl on the counter,OpenCabinet,4,0,3
+WaffleReheat_s24,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s24,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s24,hold the bowl on the counter,TurnOnMicrowave,0,0,3
+WaffleReheat_s24,hold the bowl on the counter,TurnOnMicrowave,2,0,3
+WaffleReheat_s24,set the bowl into the microwave,OpenCabinet,4,0,3
+WaffleReheat_s24,set the bowl into the microwave,PickPlaceCounterToCabinet,0,1,3
+WaffleReheat_s24,set the bowl into the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s24,set the bowl into the microwave,TurnOnMicrowave,0,0,3
+WaffleReheat_s24,set the bowl into the microwave,TurnOnMicrowave,2,0,3
+WaffleReheat_s24,close the microwave door,OpenCabinet,4,1,2
+WaffleReheat_s24,close the microwave door,PickPlaceCounterToCabinet,0,0,2
+WaffleReheat_s24,close the microwave door,CloseToasterOvenDoor,3,1,2
+WaffleReheat_s24,close the microwave door,TurnOnMicrowave,0,0,2
+WaffleReheat_s24,close the microwave door,TurnOnMicrowave,2,0,2
+WaffleReheat_s24,press the start button of the microwave,OpenCabinet,4,0,3
+WaffleReheat_s24,press the start button of the microwave,PickPlaceCounterToCabinet,0,0,3
+WaffleReheat_s24,press the start button of the microwave,CloseToasterOvenDoor,3,0,3
+WaffleReheat_s24,press the start button of the microwave,TurnOnMicrowave,0,3,3
+WaffleReheat_s24,press the start button of the microwave,TurnOnMicrowave,2,3,3
+WashLettuce_s20,hold the lettuce on the counter,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s20,hold the lettuce on the counter,TurnOnSinkFaucet,0,0,3
+WashLettuce_s20,hold the lettuce on the counter,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s20,hold the lettuce on the counter,TurnOnSinkFaucet,2,0,3
+WashLettuce_s20,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s20,set the lettuce into the sink under the water,TurnOnSinkFaucet,0,0,3
+WashLettuce_s20,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s20,set the lettuce into the sink under the water,TurnOnSinkFaucet,2,0,3
+WashLettuce_s20,turn on the water,PickPlaceCounterToCabinet,0,0,3
+WashLettuce_s20,turn on the water,TurnOnSinkFaucet,0,3,3
+WashLettuce_s20,turn on the water,PickPlaceCounterToCabinet,3,0,3
+WashLettuce_s20,turn on the water,TurnOnSinkFaucet,2,3,3
+WashLettuce_s21,hold the lettuce on the counter,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s21,hold the lettuce on the counter,TurnOnSinkFaucet,0,0,3
+WashLettuce_s21,hold the lettuce on the counter,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s21,hold the lettuce on the counter,TurnOnSinkFaucet,2,0,3
+WashLettuce_s21,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s21,set the lettuce into the sink under the water,TurnOnSinkFaucet,0,0,3
+WashLettuce_s21,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s21,set the lettuce into the sink under the water,TurnOnSinkFaucet,2,0,3
+WashLettuce_s21,turn on the water,PickPlaceCounterToCabinet,0,0,3
+WashLettuce_s21,turn on the water,TurnOnSinkFaucet,0,3,3
+WashLettuce_s21,turn on the water,PickPlaceCounterToCabinet,3,0,3
+WashLettuce_s21,turn on the water,TurnOnSinkFaucet,2,3,3
+WashLettuce_s22,hold the lettuce on the counter,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s22,hold the lettuce on the counter,TurnOnSinkFaucet,0,0,3
+WashLettuce_s22,hold the lettuce on the counter,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s22,hold the lettuce on the counter,TurnOnSinkFaucet,2,0,3
+WashLettuce_s22,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s22,set the lettuce into the sink under the water,TurnOnSinkFaucet,0,0,3
+WashLettuce_s22,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s22,set the lettuce into the sink under the water,TurnOnSinkFaucet,2,0,3
+WashLettuce_s22,turn on the water,PickPlaceCounterToCabinet,0,0,3
+WashLettuce_s22,turn on the water,TurnOnSinkFaucet,0,3,3
+WashLettuce_s22,turn on the water,PickPlaceCounterToCabinet,3,0,3
+WashLettuce_s22,turn on the water,TurnOnSinkFaucet,2,3,3
+WashLettuce_s23,hold the lettuce on the counter,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s23,hold the lettuce on the counter,TurnOnSinkFaucet,0,0,3
+WashLettuce_s23,hold the lettuce on the counter,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s23,hold the lettuce on the counter,TurnOnSinkFaucet,2,0,3
+WashLettuce_s23,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s23,set the lettuce into the sink under the water,TurnOnSinkFaucet,0,0,3
+WashLettuce_s23,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s23,set the lettuce into the sink under the water,TurnOnSinkFaucet,2,0,3
+WashLettuce_s23,turn on the water,PickPlaceCounterToCabinet,0,0,3
+WashLettuce_s23,turn on the water,TurnOnSinkFaucet,0,3,3
+WashLettuce_s23,turn on the water,PickPlaceCounterToCabinet,3,0,3
+WashLettuce_s23,turn on the water,TurnOnSinkFaucet,2,3,3
+WashLettuce_s24,hold the lettuce on the counter,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s24,hold the lettuce on the counter,TurnOnSinkFaucet,0,0,3
+WashLettuce_s24,hold the lettuce on the counter,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s24,hold the lettuce on the counter,TurnOnSinkFaucet,2,0,3
+WashLettuce_s24,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,0,1,3
+WashLettuce_s24,set the lettuce into the sink under the water,TurnOnSinkFaucet,0,0,3
+WashLettuce_s24,set the lettuce into the sink under the water,PickPlaceCounterToCabinet,3,1,3
+WashLettuce_s24,set the lettuce into the sink under the water,TurnOnSinkFaucet,2,0,3
+WashLettuce_s24,turn on the water,PickPlaceCounterToCabinet,0,0,3
+WashLettuce_s24,turn on the water,TurnOnSinkFaucet,0,3,3
+WashLettuce_s24,turn on the water,PickPlaceCounterToCabinet,3,0,3
+WashLettuce_s24,turn on the water,TurnOnSinkFaucet,2,3,3
+LoadDishwasher_s20,hold the cup on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s20,hold the cup on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s20,hold the cup on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s20,hold the cup on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s20,set the cup on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s20,set the cup on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s20,set the cup on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s20,set the cup on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s20,hold the bowl on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s20,hold the bowl on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s20,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s20,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s20,set the bowl on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s20,set the bowl on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s20,set the bowl on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s20,set the bowl on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s20,push the rack in,OpenCabinet,4,0,3
+LoadDishwasher_s20,push the rack in,CoffeeSetupMug,0,0,3
+LoadDishwasher_s20,push the rack in,PickPlaceCounterToCabinet,0,0,3
+LoadDishwasher_s20,push the rack in,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s20,close the dishwasher door,OpenCabinet,4,1,2
+LoadDishwasher_s20,close the dishwasher door,CoffeeSetupMug,0,0,2
+LoadDishwasher_s20,close the dishwasher door,PickPlaceCounterToCabinet,0,0,2
+LoadDishwasher_s20,close the dishwasher door,CloseToasterOvenDoor,3,2,2
+LoadDishwasher_s21,hold the cup on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s21,hold the cup on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s21,hold the cup on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s21,hold the cup on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s21,set the cup on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s21,set the cup on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s21,set the cup on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s21,set the cup on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s21,hold the bowl on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s21,hold the bowl on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s21,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s21,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s21,set the bowl on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s21,set the bowl on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s21,set the bowl on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s21,set the bowl on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s21,push the rack in,OpenCabinet,4,0,3
+LoadDishwasher_s21,push the rack in,CoffeeSetupMug,0,0,3
+LoadDishwasher_s21,push the rack in,PickPlaceCounterToCabinet,0,0,3
+LoadDishwasher_s21,push the rack in,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s21,close the dishwasher door,OpenCabinet,4,1,2
+LoadDishwasher_s21,close the dishwasher door,CoffeeSetupMug,0,0,2
+LoadDishwasher_s21,close the dishwasher door,PickPlaceCounterToCabinet,0,0,2
+LoadDishwasher_s21,close the dishwasher door,CloseToasterOvenDoor,3,2,2
+LoadDishwasher_s22,hold the cup on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s22,hold the cup on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s22,hold the cup on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s22,hold the cup on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s22,set the cup on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s22,set the cup on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s22,set the cup on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s22,set the cup on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s22,hold the bowl on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s22,hold the bowl on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s22,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s22,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s22,set the bowl on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s22,set the bowl on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s22,set the bowl on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s22,set the bowl on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s22,push the rack in,OpenCabinet,4,0,3
+LoadDishwasher_s22,push the rack in,CoffeeSetupMug,0,0,3
+LoadDishwasher_s22,push the rack in,PickPlaceCounterToCabinet,0,0,3
+LoadDishwasher_s22,push the rack in,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s22,close the dishwasher door,OpenCabinet,4,1,2
+LoadDishwasher_s22,close the dishwasher door,CoffeeSetupMug,0,0,2
+LoadDishwasher_s22,close the dishwasher door,PickPlaceCounterToCabinet,0,0,2
+LoadDishwasher_s22,close the dishwasher door,CloseToasterOvenDoor,3,2,2
+LoadDishwasher_s23,hold the cup on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s23,hold the cup on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s23,hold the cup on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s23,hold the cup on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s23,set the cup on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s23,set the cup on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s23,set the cup on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s23,set the cup on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s23,hold the bowl on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s23,hold the bowl on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s23,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s23,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s23,set the bowl on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s23,set the bowl on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s23,set the bowl on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s23,set the bowl on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s23,push the rack in,OpenCabinet,4,0,3
+LoadDishwasher_s23,push the rack in,CoffeeSetupMug,0,0,3
+LoadDishwasher_s23,push the rack in,PickPlaceCounterToCabinet,0,0,3
+LoadDishwasher_s23,push the rack in,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s23,close the dishwasher door,OpenCabinet,4,1,2
+LoadDishwasher_s23,close the dishwasher door,CoffeeSetupMug,0,0,2
+LoadDishwasher_s23,close the dishwasher door,PickPlaceCounterToCabinet,0,0,2
+LoadDishwasher_s23,close the dishwasher door,CloseToasterOvenDoor,3,2,2
+LoadDishwasher_s24,hold the cup on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s24,hold the cup on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s24,hold the cup on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s24,hold the cup on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s24,set the cup on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s24,set the cup on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s24,set the cup on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s24,set the cup on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s24,hold the bowl on the counter,OpenCabinet,4,0,3
+LoadDishwasher_s24,hold the bowl on the counter,CoffeeSetupMug,0,3,3
+LoadDishwasher_s24,hold the bowl on the counter,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s24,hold the bowl on the counter,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s24,set the bowl on the pulled-out rack,OpenCabinet,4,0,3
+LoadDishwasher_s24,set the bowl on the pulled-out rack,CoffeeSetupMug,0,2,3
+LoadDishwasher_s24,set the bowl on the pulled-out rack,PickPlaceCounterToCabinet,0,1,3
+LoadDishwasher_s24,set the bowl on the pulled-out rack,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s24,push the rack in,OpenCabinet,4,0,3
+LoadDishwasher_s24,push the rack in,CoffeeSetupMug,0,0,3
+LoadDishwasher_s24,push the rack in,PickPlaceCounterToCabinet,0,0,3
+LoadDishwasher_s24,push the rack in,CloseToasterOvenDoor,3,0,3
+LoadDishwasher_s24,close the dishwasher door,OpenCabinet,4,1,2
+LoadDishwasher_s24,close the dishwasher door,CoffeeSetupMug,0,0,2
+LoadDishwasher_s24,close the dishwasher door,PickPlaceCounterToCabinet,0,0,2
+LoadDishwasher_s24,close the dishwasher door,CloseToasterOvenDoor,3,2,2
+GetToastedBread_s20,press the toaster lever down,TurnOnElectricKettle,1,2,2
+GetToastedBread_s20,press the toaster lever down,PickPlaceToasterToCounter,0,0,2
+GetToastedBread_s20,press the toaster lever down,TurnOnElectricKettle,3,2,2
+GetToastedBread_s20,press the toaster lever down,PickPlaceToasterToCounter,4,0,2
+GetToastedBread_s20,press the toaster lever down,TurnOnElectricKettle,0,2,2
+GetToastedBread_s20,hold the bread in the toaster,TurnOnElectricKettle,1,0,3
+GetToastedBread_s20,hold the bread in the toaster,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s20,hold the bread in the toaster,TurnOnElectricKettle,3,0,3
+GetToastedBread_s20,hold the bread in the toaster,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s20,hold the bread in the toaster,TurnOnElectricKettle,0,0,3
+GetToastedBread_s20,set the bread on the plate,TurnOnElectricKettle,1,0,3
+GetToastedBread_s20,set the bread on the plate,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s20,set the bread on the plate,TurnOnElectricKettle,3,0,3
+GetToastedBread_s20,set the bread on the plate,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s20,set the bread on the plate,TurnOnElectricKettle,0,0,3
+GetToastedBread_s21,press the toaster lever down,TurnOnElectricKettle,1,2,2
+GetToastedBread_s21,press the toaster lever down,PickPlaceToasterToCounter,0,0,2
+GetToastedBread_s21,press the toaster lever down,TurnOnElectricKettle,3,2,2
+GetToastedBread_s21,press the toaster lever down,PickPlaceToasterToCounter,4,0,2
+GetToastedBread_s21,press the toaster lever down,TurnOnElectricKettle,0,2,2
+GetToastedBread_s21,hold the bread in the toaster,TurnOnElectricKettle,1,0,3
+GetToastedBread_s21,hold the bread in the toaster,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s21,hold the bread in the toaster,TurnOnElectricKettle,3,0,3
+GetToastedBread_s21,hold the bread in the toaster,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s21,hold the bread in the toaster,TurnOnElectricKettle,0,0,3
+GetToastedBread_s21,set the bread on the plate,TurnOnElectricKettle,1,0,3
+GetToastedBread_s21,set the bread on the plate,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s21,set the bread on the plate,TurnOnElectricKettle,3,0,3
+GetToastedBread_s21,set the bread on the plate,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s21,set the bread on the plate,TurnOnElectricKettle,0,0,3
+GetToastedBread_s22,press the toaster lever down,TurnOnElectricKettle,1,2,2
+GetToastedBread_s22,press the toaster lever down,PickPlaceToasterToCounter,0,0,2
+GetToastedBread_s22,press the toaster lever down,TurnOnElectricKettle,3,2,2
+GetToastedBread_s22,press the toaster lever down,PickPlaceToasterToCounter,4,0,2
+GetToastedBread_s22,press the toaster lever down,TurnOnElectricKettle,0,2,2
+GetToastedBread_s22,hold the bread in the toaster,TurnOnElectricKettle,1,0,3
+GetToastedBread_s22,hold the bread in the toaster,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s22,hold the bread in the toaster,TurnOnElectricKettle,3,0,3
+GetToastedBread_s22,hold the bread in the toaster,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s22,hold the bread in the toaster,TurnOnElectricKettle,0,0,3
+GetToastedBread_s22,set the bread on the plate,TurnOnElectricKettle,1,0,3
+GetToastedBread_s22,set the bread on the plate,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s22,set the bread on the plate,TurnOnElectricKettle,3,0,3
+GetToastedBread_s22,set the bread on the plate,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s22,set the bread on the plate,TurnOnElectricKettle,0,0,3
+GetToastedBread_s23,press the toaster lever down,TurnOnElectricKettle,1,2,2
+GetToastedBread_s23,press the toaster lever down,PickPlaceToasterToCounter,0,0,2
+GetToastedBread_s23,press the toaster lever down,TurnOnElectricKettle,3,2,2
+GetToastedBread_s23,press the toaster lever down,PickPlaceToasterToCounter,4,0,2
+GetToastedBread_s23,press the toaster lever down,TurnOnElectricKettle,0,2,2
+GetToastedBread_s23,hold the bread in the toaster,TurnOnElectricKettle,1,0,3
+GetToastedBread_s23,hold the bread in the toaster,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s23,hold the bread in the toaster,TurnOnElectricKettle,3,0,3
+GetToastedBread_s23,hold the bread in the toaster,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s23,hold the bread in the toaster,TurnOnElectricKettle,0,0,3
+GetToastedBread_s23,set the bread on the plate,TurnOnElectricKettle,1,0,3
+GetToastedBread_s23,set the bread on the plate,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s23,set the bread on the plate,TurnOnElectricKettle,3,0,3
+GetToastedBread_s23,set the bread on the plate,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s23,set the bread on the plate,TurnOnElectricKettle,0,0,3
+GetToastedBread_s24,press the toaster lever down,TurnOnElectricKettle,1,2,2
+GetToastedBread_s24,press the toaster lever down,PickPlaceToasterToCounter,0,0,2
+GetToastedBread_s24,press the toaster lever down,TurnOnElectricKettle,3,2,2
+GetToastedBread_s24,press the toaster lever down,PickPlaceToasterToCounter,4,0,2
+GetToastedBread_s24,press the toaster lever down,TurnOnElectricKettle,0,2,2
+GetToastedBread_s24,hold the bread in the toaster,TurnOnElectricKettle,1,0,3
+GetToastedBread_s24,hold the bread in the toaster,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s24,hold the bread in the toaster,TurnOnElectricKettle,3,0,3
+GetToastedBread_s24,hold the bread in the toaster,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s24,hold the bread in the toaster,TurnOnElectricKettle,0,0,3
+GetToastedBread_s24,set the bread on the plate,TurnOnElectricKettle,1,0,3
+GetToastedBread_s24,set the bread on the plate,PickPlaceToasterToCounter,0,3,3
+GetToastedBread_s24,set the bread on the plate,TurnOnElectricKettle,3,0,3
+GetToastedBread_s24,set the bread on the plate,PickPlaceToasterToCounter,4,3,3
+GetToastedBread_s24,set the bread on the plate,TurnOnElectricKettle,0,0,3
+ArrangeTea_s20,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+ArrangeTea_s20,hold the kettle on the counter,OpenCabinet,4,0,3
+ArrangeTea_s20,hold the kettle on the counter,CloseFridge,1,0,3
+ArrangeTea_s20,hold the kettle on the counter,CoffeeSetupMug,1,1,3
+ArrangeTea_s20,set the kettle on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s20,set the kettle on the tray,OpenCabinet,4,0,3
+ArrangeTea_s20,set the kettle on the tray,CloseFridge,1,0,3
+ArrangeTea_s20,set the kettle on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s20,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+ArrangeTea_s20,hold the mug in the open cabinet,OpenCabinet,4,0,2
+ArrangeTea_s20,hold the mug in the open cabinet,CloseFridge,1,0,2
+ArrangeTea_s20,hold the mug in the open cabinet,CoffeeSetupMug,1,1,2
+ArrangeTea_s20,set the mug on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s20,set the mug on the tray,OpenCabinet,4,0,3
+ArrangeTea_s20,set the mug on the tray,CloseFridge,1,0,3
+ArrangeTea_s20,set the mug on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s20,close the cabinet doors,CoffeeSetupMug,0,0,2
+ArrangeTea_s20,close the cabinet doors,OpenCabinet,4,1,2
+ArrangeTea_s20,close the cabinet doors,CloseFridge,1,2,2
+ArrangeTea_s20,close the cabinet doors,CoffeeSetupMug,1,0,2
+ArrangeTea_s21,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+ArrangeTea_s21,hold the kettle on the counter,OpenCabinet,4,0,3
+ArrangeTea_s21,hold the kettle on the counter,CloseFridge,1,0,3
+ArrangeTea_s21,hold the kettle on the counter,CoffeeSetupMug,1,1,3
+ArrangeTea_s21,set the kettle on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s21,set the kettle on the tray,OpenCabinet,4,0,3
+ArrangeTea_s21,set the kettle on the tray,CloseFridge,1,0,3
+ArrangeTea_s21,set the kettle on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s21,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+ArrangeTea_s21,hold the mug in the open cabinet,OpenCabinet,4,0,2
+ArrangeTea_s21,hold the mug in the open cabinet,CloseFridge,1,0,2
+ArrangeTea_s21,hold the mug in the open cabinet,CoffeeSetupMug,1,1,2
+ArrangeTea_s21,set the mug on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s21,set the mug on the tray,OpenCabinet,4,0,3
+ArrangeTea_s21,set the mug on the tray,CloseFridge,1,0,3
+ArrangeTea_s21,set the mug on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s21,close the cabinet doors,CoffeeSetupMug,0,0,2
+ArrangeTea_s21,close the cabinet doors,OpenCabinet,4,1,2
+ArrangeTea_s21,close the cabinet doors,CloseFridge,1,2,2
+ArrangeTea_s21,close the cabinet doors,CoffeeSetupMug,1,0,2
+ArrangeTea_s22,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+ArrangeTea_s22,hold the kettle on the counter,OpenCabinet,4,0,3
+ArrangeTea_s22,hold the kettle on the counter,CloseFridge,1,0,3
+ArrangeTea_s22,hold the kettle on the counter,CoffeeSetupMug,1,1,3
+ArrangeTea_s22,set the kettle on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s22,set the kettle on the tray,OpenCabinet,4,0,3
+ArrangeTea_s22,set the kettle on the tray,CloseFridge,1,0,3
+ArrangeTea_s22,set the kettle on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s22,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+ArrangeTea_s22,hold the mug in the open cabinet,OpenCabinet,4,0,2
+ArrangeTea_s22,hold the mug in the open cabinet,CloseFridge,1,0,2
+ArrangeTea_s22,hold the mug in the open cabinet,CoffeeSetupMug,1,1,2
+ArrangeTea_s22,set the mug on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s22,set the mug on the tray,OpenCabinet,4,0,3
+ArrangeTea_s22,set the mug on the tray,CloseFridge,1,0,3
+ArrangeTea_s22,set the mug on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s22,close the cabinet doors,CoffeeSetupMug,0,0,2
+ArrangeTea_s22,close the cabinet doors,OpenCabinet,4,1,2
+ArrangeTea_s22,close the cabinet doors,CloseFridge,1,2,2
+ArrangeTea_s22,close the cabinet doors,CoffeeSetupMug,1,0,2
+ArrangeTea_s23,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+ArrangeTea_s23,hold the kettle on the counter,OpenCabinet,4,0,3
+ArrangeTea_s23,hold the kettle on the counter,CloseFridge,1,0,3
+ArrangeTea_s23,hold the kettle on the counter,CoffeeSetupMug,1,1,3
+ArrangeTea_s23,set the kettle on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s23,set the kettle on the tray,OpenCabinet,4,0,3
+ArrangeTea_s23,set the kettle on the tray,CloseFridge,1,0,3
+ArrangeTea_s23,set the kettle on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s23,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+ArrangeTea_s23,hold the mug in the open cabinet,OpenCabinet,4,0,2
+ArrangeTea_s23,hold the mug in the open cabinet,CloseFridge,1,0,2
+ArrangeTea_s23,hold the mug in the open cabinet,CoffeeSetupMug,1,1,2
+ArrangeTea_s23,set the mug on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s23,set the mug on the tray,OpenCabinet,4,0,3
+ArrangeTea_s23,set the mug on the tray,CloseFridge,1,0,3
+ArrangeTea_s23,set the mug on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s23,close the cabinet doors,CoffeeSetupMug,0,0,2
+ArrangeTea_s23,close the cabinet doors,OpenCabinet,4,1,2
+ArrangeTea_s23,close the cabinet doors,CloseFridge,1,2,2
+ArrangeTea_s23,close the cabinet doors,CoffeeSetupMug,1,0,2
+ArrangeTea_s24,hold the kettle on the counter,CoffeeSetupMug,0,1,3
+ArrangeTea_s24,hold the kettle on the counter,OpenCabinet,4,0,3
+ArrangeTea_s24,hold the kettle on the counter,CloseFridge,1,0,3
+ArrangeTea_s24,hold the kettle on the counter,CoffeeSetupMug,1,1,3
+ArrangeTea_s24,set the kettle on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s24,set the kettle on the tray,OpenCabinet,4,0,3
+ArrangeTea_s24,set the kettle on the tray,CloseFridge,1,0,3
+ArrangeTea_s24,set the kettle on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s24,hold the mug in the open cabinet,CoffeeSetupMug,0,2,2
+ArrangeTea_s24,hold the mug in the open cabinet,OpenCabinet,4,0,2
+ArrangeTea_s24,hold the mug in the open cabinet,CloseFridge,1,0,2
+ArrangeTea_s24,hold the mug in the open cabinet,CoffeeSetupMug,1,1,2
+ArrangeTea_s24,set the mug on the tray,CoffeeSetupMug,0,2,3
+ArrangeTea_s24,set the mug on the tray,OpenCabinet,4,0,3
+ArrangeTea_s24,set the mug on the tray,CloseFridge,1,0,3
+ArrangeTea_s24,set the mug on the tray,CoffeeSetupMug,1,2,3
+ArrangeTea_s24,close the cabinet doors,CoffeeSetupMug,0,0,2
+ArrangeTea_s24,close the cabinet doors,OpenCabinet,4,1,2
+ArrangeTea_s24,close the cabinet doors,CloseFridge,1,2,2
+ArrangeTea_s24,close the cabinet doors,CoffeeSetupMug,1,0,2

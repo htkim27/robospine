@@ -1,0 +1,46 @@
+{
+ "run": "20261230_035648_none_CloseToasterOvenDoor_s4",
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "trace_sha256": "843f6b4852845d6b586026f98fb96bc5af86153b89f5fd930aa1ca358460162b",
+ "last_motion": "The closed hand was making the short forward push from about (0.423, 0.063, 1.063) toward (0.455, 0.075, 1.065) against the front of the nearly closed door, the first motion of reply 12, about 3 steps in.",
+ "intended": true,
+ "explanation": "right",
+ "evidence": "Reply 11 pushed the door front to (0.423, 0.063, 1.063), ending at step 369. Reply 12 says \"The door is almost flush. One more short push should finish it\", then runs goto((.455,.075,1.065)); EpisodeOver came at step 372, only 3 steps later and with no Move result printed, so the first push was still running and the retreat had not begun. The closing report says \"the episode ended on one more short push\" on the front of the door, which matches. Its doubt about whether SUCCESS was shown is not a wrong account of the cause.",
+ "sure": true,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 9206,
+  "cache_read_input_tokens": 582,
+  "output_tokens": 398,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 9206,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 398,
+    "cache_read_input_tokens": 582,
+    "cache_creation_input_tokens": 9206,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 9206
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "list_price_usd": 0.08173240000000001
+}

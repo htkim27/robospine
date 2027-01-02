@@ -1,0 +1,67 @@
+{
+ "run": "20261230_225408_trace_TurnOnSinkFaucet_s2",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "",
+   "text": "",
+   "code": "robot.look('right', crop=(190,170,290,290), zoom=5, grid=True)\nrobot.look('left', crop=(260,170,360,290), zoom=5, grid=True)\nrobot.look('wrist', crop=(270,0,390,120), zoom=5, grid=True)",
+   "output": "[picture attached: wrist (grid, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "I'm checking whether this faucet matches the RoboCasa handle joint, which counts as on between about 0.40 and pi, and I'm unsure which axis the joint turns on here. My earlier forward tilt of 50° didn't complete, so I'm trying a different approach: I'm moving my hand toward the lever and pushing it, with the fingertip near the lever tip.\n\nI'm checking the joint sign convention: forward rotation would wrap past π and read as off, while pushing the lever backward would read as on, but the tip only moves a little, so I'm not sure the push reached that far.\n\nI'm working out where the lever sits relative to the faucet column and spout, since a hand pushing straight in from above would hit the spout. I'm considering a wedge approach from the inside, pushing the lever outward, and checking whether the hand's width and thickness fit in the gap between lever and column.\n\nI'm weighing a different approach for the lever: pushing it from the front with the hand held level and the fingers closed, going in between the lever and the faucet column so the hand's thickness stays clear of the spout.\n\nI'm looking at whether the hand can hook over the top of the lever and pull it, since the tip only sits a few centimeters below the lever's top edge. I want to measure that clearance and also check where the spout head hangs along the z axis.",
+   "text": "",
+   "code": "P=lambda a,b,c,d:print(robot.to_world(a,b,pair=(c,d)))\nP('right',(240,243),'wrist',(349,11))   # lever tip\nP('right',(240,255),'wrist',(343,46))   # lever root\nP('right',(232,257),'wrist',(313,47))   # red dot\nP('right',(222,250),'left',(285,250))   # column top/pipe base\nP('right',(212,182),'left',(292,182))   # arch top\nP('right',(203,273),'left',(303,274))   # spout head bottom\nT=robot.to_world('right',(240,243),pair=('wrist',(349,11)));print(T)\nfor t in [(0.0,-0.05)]:\n  for y in (90,75,60):\n    for p in (50,65,80): print(y,p,[robot.goto((0.86,yy,z),pitch=p,yaw=y,roll=0,dry_run=True).ok for yy,z in ((-0.1,1.15),(-0.1,1.03),(-0.2,1.0))])",
+   "output": "Spot (0.657, -0.053, 1.040) from right (240, 243) on two views (right + wrist)  rays 5.3 mm apart, 22° between them  (~8.5 mm per pixel)  ⚠ the rays pass 5 mm apart: the two pixels probably do not show the same point\nSpot (0.647, -0.054, 1.001) from right (240, 255) on two views (right + wrist)  rays 3.2 mm apart, 23° between them  (~8.2 mm per pixel)\nSpot (0.677, -0.018, 0.969) from right (232, 257) on two views (right + wrist)  rays 0.2 mm apart, 20° between them  (~9.5 mm per pixel)\nSpot (0.652, 0.006, 1.009) from right (222, 250) on two views (right + left)  rays 1.2 mm apart, 29° between them  (~6.6 mm per pixel)\nSpot (0.610, 0.010, 1.259) from right (212, 182) on two views (right + left)  rays 1.4 mm apart, 32° between them  (~5.4 mm per pixel)\nSpot (0.462, 0.007, 1.048) from right (203, 273) on two views (right + left)  rays 1.3 mm apart, 33° between them  (~5.2 mm per pixel)\nSpot (0.657, -0.053, 1.040) from right (240, 243) on two views (right + wrist)  rays 5.3 mm apart, 22° between them  (~8.5 mm per pixel)  ⚠ the rays pass 5 mm apart: the two pixels probably do not show the same point\n90 50 [False, False, False]\n90 65 [False, False, False]\n90 80 [False, False, False]\n75 50 [False, False, False]\n75 65 [False, False, False]\n75 80 [False, False, False]\n60 50 [False, False, False]\n60 65 [False, False, False]\n60 80 [False, False, False]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 59,
+   "thinking": "I'm pinning down the faucet base and the lever geometry, and the arm is blocking my view of the left side. I'm going to move it to a staging point so I can remeasure the gap between the lever and the pipe.\n\nI'm working out whether the finger fits in the gap above the lever, tilting it at about 55 degrees and turning it 90 degrees. The clearance looks tight, but contact should be fine if I come down from above. I'll stage it before descending.",
+   "text": "",
+   "code": "print(robot.goto((0.60,-0.22,1.17),pitch=55,yaw=90,roll=0,grip='close'))\nrobot.look('right', crop=(190,190,270,290), zoom=6, grid=True)\nrobot.look('left', crop=(270,190,350,290), zoom=6, grid=True)\nrobot.look('wrist', grid=True)\nfor p in (45,55,65,75):\n  for y in (90,75): print(p,y,[robot.goto(q,pitch=p,yaw=y,roll=0,dry_run=True).ok for q in ((0.65,-0.03,1.11),(0.65,-0.025,1.025),(0.65,-0.12,1.0))])",
+   "output": "Move: at (0.598, -0.223, 1.171) pitch 55 yaw 91 roll 1  ±3 mm 1°  59 steps  [541 steps left]\n45 90 [True, True, True]\n45 75 [True, True, True]\n55 90 [True, True, True]\n55 75 [True, True, True]\n65 90 [True, True, True]\n65 75 [True, True, True]\n75 90 [True, True, True]\n75 75 [True, True, True]\n",
+   "error": ""
+  },
+  {
+   "cell": 4,
+   "from": 59,
+   "to": 59,
+   "thinking": "I'm checking the left and wrist pairing: the lever is hidden behind the head in the left image, so only the hub at the top-left is visible. With the wrist moved, the right-side tip lands around (240,243) and the wrist tip around (332,249), and the world conversion already uses the current poses, so that part looks fine. The incoming hand sits at x=0.65, right at the edge of the spout arch, and I'm tracing the palm back from the tip to see whether it clears the arch at y around -0.1.\n\nI'm checking the hand's width against the spout: the palm clears the arch at y near -0.1, and once y goes past -0.06 the spout narrows to about ±0.012, which still leaves enough room.",
+   "text": "",
+   "code": "P('right',(240,243),'wrist',(332,248))\nP('right',(240,255),'wrist',(325,276))\nP('right',(232,257),'wrist',(317,250))\nP('left',(281,251),'wrist',(321,227))\nfor q in [(0.65,-0.05,1.045),(0.65,-0.05,1.0),(0.65,0.0,1.01)]: print(robot.to_pixel(q,'wrist'),robot.to_pixel(q,'right'))\nrobot.look('wrist',crop=(280,200,370,310),zoom=6,grid=True)",
+   "output": "Spot (0.670, -0.051, 1.029) from right (240, 243) on two views (right + wrist)  rays 3.0 mm apart, 45° between them  (~4.5 mm per pixel)\nSpot (0.671, -0.051, 0.982) from right (240, 255) on two views (right + wrist)  rays 6.4 mm apart, 44° between them  (~4.6 mm per pixel)  ⚠ the rays pass 6 mm apart: the two pixels probably do not show the same point\nSpot (0.665, -0.021, 0.978) from right (232, 257) on two views (right + wrist)  rays 4.6 mm apart, 45° between them  (~4.6 mm per pixel)\nSpot (0.674, 0.009, 0.990) from left (281, 251) on two views (left + wrist)  rays 7.0 mm apart, 66° between them  (~3.5 mm per pixel)  ⚠ the rays pass 7 mm apart: the two pixels probably do not show the same point\n(313.3, 234.9) (238.4, 242.0)\n(307.5, 263.0) (238.9, 254.2)\n(304.1, 219.0) (223.5, 250.1)\n[picture attached: wrist (grid, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 5,
+   "from": 59,
+   "to": 110,
+   "thinking": "I'm placing the fingertip at a point just short of the lever's tip, then extending it about a centimeter further out. The hub's top sits near the same height, so as I pull the lever back along negative y, I need to keep the tip above that level so it doesn't dip and catch.\n\nI'm bringing the finger down from 1.10 to 1.025 along the same y value of -0.022, so it stays level with the lever and doesn't catch the hub.",
+   "text": "",
+   "code": "A=dict(pitch=60,yaw=90,roll=0)\nok=True\nfor q,s in [((0.672,-0.022,1.12),.25),((0.672,-0.022,1.027),.12)]:\n    m=robot.goto(q,speed=s,**A);print(m);ok=ok and m.ok\n    if not ok:break\nrobot.look('wrist'); \nif ok: print(robot.goto(by=(0,-0.07,-0.012),speed=.12,**A))\nrobot.look('wrist')\nrobot.look('left', crop=(270,190,350,290), zoom=6, grid=True)",
+   "output": "Move: at (0.667, -0.023, 1.118) pitch 60 yaw 88 roll -2  ±6 mm 1°  34 steps  [507 steps left]\nMove: BLOCKED - at (0.672, -0.021, 1.081) pitch 60 yaw 89 roll -1, 54 mm / 1° from (0.672, -0.022, 1.027) pitch 60 yaw 90 roll 0  17 steps  [490 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\n[picture attached: left (grid, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 110,
+   "to": 172,
+   "thinking": "I'm checking whether the wrist camera is hitting the pipe: the tip sits at about y -0.021, and the fingers, with their radius and thickness, seem to reach roughly the pipe's edge at y -0.012. I'm trying to work out whether the fingers are pushed slightly too far, or whether the lever under the finger is what's touching it.\n\nI'm testing pitch 45 instead of 60: the camera then clears the pipe, and the lever and the hand's underside both stay above it.\n\nThe first descent failed because the wrist camera side of the hand is touching the faucet pipe. I'm backing off and flattening the hand to 42° before trying the outward hook again.",
+   "text": "",
+   "code": "A=dict(pitch=42,yaw=90,roll=0)\nok=True\nfor q,s in [((0.672,-0.075,1.12),.25),((0.672,-0.028,1.075),.2),((0.672,-0.026,1.025),.12)]:\n    m=robot.goto(q,speed=s,**A);print(m);ok=ok and m.ok\n    if not ok:break\nrobot.look('wrist')\nif ok or (m.at[2]<1.04):\n    print(robot.goto(by=(0,-0.08,-0.012),speed=.12,**A))\n    robot.look('wrist')\nrobot.look('left', crop=(270,190,350,290), zoom=6, grid=True)",
+   "output": "Move: at (0.670, -0.072, 1.116) pitch 43 yaw 89 roll -1  ±6 mm 1°  14 steps  [476 steps left]\nMove: at (0.676, -0.035, 1.080) pitch 42 yaw 92 roll 1  ±10 mm 1°  12 steps  [464 steps left]\nMove: at (0.671, -0.025, 1.027) pitch 42 yaw 90 roll 0  ±2 mm 0°  15 steps  [449 steps left]\n",
+   "error": "EpisodeOver: the environment reports SUCCESS: the task is complete"
+  }
+ ]
+}

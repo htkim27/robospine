@@ -1,0 +1,164 @@
+{
+ "source_sha256": "a1a2ebd87f94dc55d8659b3ef04f8f136945132d439869cf338a1b9a4baab7c8",
+ "source_tokens": 5775,
+ "target": 2887,
+ "tokens": 2791,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.15567319999999998,
+ "cards": [
+  {
+   "title": "TurnOnSinkFaucet: closed fingers behind the lever, push it sideways away from the faucet body",
+   "tasks": [
+    "TurnOnSinkFaucet"
+   ],
+   "scene": "Three kitchens, robot facing the counter (heading 0, +x). A short upright lever stands on the -y side of the faucet body (column, pipe or spout), with a narrow gap between them (about 3.5 cm and 6 cm in two kitchens). In two the lever was still upright when pushed; in the third it had first been tilted about 50° toward the robot. The hand entered the gap from the front, or from above.",
+   "key": "Put the closed fingers in the gap on the body side of the lever, as deep as the lever itself, then move 6-8 cm in -y, away from the body, and about 1 cm down. No grasp is needed. All three episodes ended during this move, so the lever's final position was not seen.",
+   "decided": "Move the lever sideways, away from the faucet body, with closed fingers on its body side; best as the first action. Do not swing it toward the robot or the wall, and do not rely on gripping it and pulling sideways: the fingers slip off. Depth matters: a sweep 2 cm short of the lever missed. Not certain (one kitchen): if a gripped pull slips once, switch to this push while 100 or more steps remain.",
+   "evidence": "Seen in 3 kitchens (certain in one, not certain in two): success came during the -y push, within 29 and 21 steps in two of them. Swings of 40-58° toward the robot or the wall gave nothing; gripped -y pulls slipped in all three. In one kitchen a -y pull on a lever already tilted about 50° also failed, cause not certain.",
+   "steps": [
+    {
+     "what": "Drive in front of the lever.",
+     "before": "Start. Target: at the lever's y, about 0.70 m short of it in x, facing the faucet. Another kitchen used 0.79 m short and 0.18 m to the -y side.",
+     "code": [
+      "print(robot.drive(to=(0.05,-0.30),heading=0))"
+     ],
+     "after": "Base at (0.051, -0.307); lever in reach.",
+     "why": ""
+    },
+    {
+     "what": "Way A, from the front, when the gap is open toward the robot: stage the closed hand on a slanted line into the gap.",
+     "before": "Lever at (0.755, -0.305), z 1.025-1.10. P: gap point at the lever's x, 2 cm from the lever toward the column, mid-lever height. d: pointing direction for yaw y=30, pitch 20 down. q: 13 cm back from P. The move goes to q plus 10 cm back, 6 cm right, 6 cm up.",
+     "code": [
+      "P=np.array([0.76,-0.284,1.065]);best=None",
+      "y=30;A=dict(pitch=20,yaw=y,roll=90)",
+      "d=np.array([math.cos(math.radians(y))*math.cos(math.radians(20)),math.sin(math.radians(y))*math.cos(math.radians(20)),-math.sin(math.radians(20))])",
+      "q=P-0.13*d",
+      "print(robot.goto(tuple(q+[-0.1,-0.06,0.06]),grip='close',**A))"
+     ],
+     "after": "Hand closed, right of and above the approach line.",
+     "why": "Roll 90 turns the hand's width vertical, to keep it clear of the spout."
+    },
+    {
+     "what": "Way A: go to q, slide slowly into the gap, then push.",
+     "before": "P, q, A as above. by: 6 cm in -y, 1 cm down; base still.",
+     "code": [
+      "print(robot.goto(tuple(q),**A))",
+      "m=robot.goto(tuple(P),speed=0.15,**A);print(m)",
+      "        print(robot.goto(by=(0,-0.06,-0.01),speed=0.15,**A))"
+     ],
+     "after": "Fingers at (0.755, -0.288, 1.065), then SUCCESS during the push.",
+     "why": ""
+    },
+    {
+     "what": "Way A on a lever already leaning toward the robot: enter behind its tip, check, sweep.",
+     "before": "Lever tip at (0.779, -0.144, 1.042). P: 2-3 cm beyond the tip in x, 3 cm to its body side, 1-2 cm below it. Q: 7.5 cm from P in -y, past the tip, 1 cm lower. The check asks that the hand is on the body side.",
+     "code": [
+      "C=dict(pitch=22,yaw=25,roll=-78)",
+      "P=(0.803,-0.110,1.028);Q=(0.803,-0.185,1.018)",
+      "m=robot.goto(P,**C);print(m)",
+      "if m.at[1]>-0.125: print(robot.goto(Q,**C))"
+     ],
+     "after": "Hand stopped 17 mm short at y -0.112 but behind the tip; SUCCESS during the sweep.",
+     "why": "Keep the angles the hand has already reached: an entry at yaw 20, roll -90 was blocked and cost 62 steps."
+    },
+    {
+     "what": "Way B, from above, when a finger can only enter the gap from above: stage, then go over the lever and down with a flat hand.",
+     "before": "Lever tip (0.67, -0.051, 1.029), pipe y 0.01. Stage: 17 cm out in -y, 14 cm above the tip, pointing +y at the pipe. Waypoints at the lever's x: 2.4 cm outside the lever and 9 cm above the tip; 2.3 cm inside and 4.6 cm above; 2.5 cm inside at tip height.",
+     "code": [
+      "print(robot.goto((0.60,-0.22,1.17),pitch=55,yaw=90,roll=0,grip='close'))",
+      "A=dict(pitch=42,yaw=90,roll=0)",
+      "for q,s in [((0.672,-0.075,1.12),.25),((0.672,-0.028,1.075),.2),((0.672,-0.026,1.025),.12)]:",
+      "    m=robot.goto(q,speed=s,**A);print(m);ok=ok and m.ok"
+     ],
+     "after": "Fingertip at (0.671, -0.025, 1.027), between lever and pipe.",
+     "why": "At pitch 60 the descent was blocked 5.4 cm too high, presumably by the wrist-camera side of the hand on the pipe; pitch 42 went through."
+    },
+    {
+     "what": "Way B: pull the lever away from the pipe, slowly.",
+     "before": "Closed fingertip in the gap at tip height. by: 8 cm in -y, 1.2 cm down.",
+     "code": [
+      "        print(robot.goto(by=(0,-0.08,-0.012),speed=.12,**A))"
+     ],
+     "after": "SUCCESS during this move.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "TurnOnSinkFaucet: grip the lever, tilt it toward the robot, regrip, then pull sideways",
+   "tasks": [
+    "TurnOnSinkFaucet"
+   ],
+   "scene": "Two kitchens with a small or thin upright lever (5-7 cm above its pivot), about 0.70-0.75 m ahead of the start and up to 0.22 m to the right, with free space for the hand on its right (-y). The base was blocked early when driving forward and right, but the lever was in reach.",
+   "key": "Grip the lever from the right (yaw 90), arc it toward the robot about a y-axis at its foot, grip again and move it further, then pull 5-6 cm to the right (-y) with the gripper still closed. Both episodes ended during that sideways pull; the arcs and pulls toward the robot alone did not end them.",
+   "decided": "Not certain, both kitchens: if tilting toward the robot does not turn the water on, grip the lever a second time, tilt or pull it further toward the robot while holding, then pull sideways away from the body. Do not reverse toward the wall, push with closed fingers, or pull with the wrist near its joint limit (roll about -77). Keep at least 130 steps for this. Whether the sideways pull or the extra tilt before it turned the water on is not certain.",
+   "evidence": "2 kitchens. In one, a first held pull to x 0.656 (pivot x 0.690) plus a sideways pull failed; a second grip pulled to x 0.634 plus a sideways pull succeeded. In the other, regrip at roll 0, arc to roll -52 and -y pull succeeded 17 steps into the pull; a -y pull at roll -78 was blocked, and one after a regrip without a new arc slipped out.",
+   "steps": [
+    {
+     "what": "Drive forward and right until the lever is in reach.",
+     "before": "Base at (0, 0), heading 0. Metres; negative left = right. The second drive was needed only where the lever was 0.22 m to the right.",
+     "code": [
+      "d = robot.drive(forward=0.10, left=-0.30, turn=0)",
+      "d = robot.drive(forward=0.0, left=-0.20, turn=0)"
+     ],
+     "after": "Blocked short of the goals, but lever in reach.",
+     "why": ""
+    },
+    {
+     "what": "Reach in from the right with open fingers and grip.",
+     "before": "tg: the lever's x and y, halfway between foot and top. st: the same point 6 cm to the right. pitch 20, yaw 90 (hand points +y).",
+     "code": [
+      "m1 = robot.goto(st, pitch=pitch, yaw=yaw, grip='open')",
+      "m2 = robot.goto(tg, pitch=pitch, yaw=yaw, speed=0.1)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Rod held, grip about 0.9 cm wide.",
+     "why": "A stage point 9 cm to the side was out of reach."
+    },
+    {
+     "what": "Tilt the lever toward the robot.",
+     "before": "pivot: the lever's foot. Negative angle about y moves the top toward the robot and down.",
+     "code": [
+      "a1 = robot.arc(pivot, -60, axis='y', speed=0.08)",
+      "a2 = robot.arc(pivot, -20, axis='y', speed=0.08)"
+     ],
+     "after": "Roll -77, near a joint limit; water not on.",
+     "why": "The other kitchen used one arc of -75; -90 was not reachable."
+    },
+    {
+     "what": "Way A, after the lever slipped out or the wrist is at its limit: regrip at roll 0 and arc again.",
+     "before": "Lever leaning toward the robot, pivot (0.747, -0.217, 1.009). Target: 3.3 cm nearer the robot than the pivot, same y, 2.3 cm above it.",
+     "code": [
+      "g0 = robot.gripper('open')",
+      "m1 = robot.goto((0.714, -0.217, 1.032), pitch=20, yaw=90, roll=0, speed=0.15)",
+      "g1 = robot.gripper('close')",
+      "a1 = robot.arc(pivot, -50, axis='y', speed=0.12)"
+     ],
+     "after": "Stopped 22 mm short, roll -52, grip gap 1.7 cm; water not on.",
+     "why": "Roll 0 gives the wrist room again."
+    },
+    {
+     "what": "Way A: pull the held lever sideways.",
+     "before": "Lever held. by: 6 cm in -y, 1 cm down.",
+     "code": [
+      "m1 = robot.goto(by=(0.0, -0.06, -0.01), speed=0.15)"
+     ],
+     "after": "SUCCESS 17 steps in.",
+     "why": ""
+    },
+    {
+     "what": "Way B, lever still held after the second grip and its -75 arc: ease the roll and pull further, then sideways.",
+     "before": "Hand at (0.654, -0.045, 1.003), roll -73, pivot (0.690, -0.035, 0.984). First target: about 3 cm nearer the robot and 3 cm lower; second: 5 cm to the right of it.",
+     "code": [
+      "m1 = robot.goto((0.625, -0.045, 0.970), pitch=15, yaw=75, roll=-50, speed=0.1)",
+      "m2 = robot.goto((0.625, -0.095, 0.970), pitch=15, yaw=75, roll=-50, speed=0.1)"
+     ],
+     "after": "First move stopped at (0.634, -0.046, 0.991), gap 3.7 cm; SUCCESS during the second.",
+     "why": "A similar pull that kept roll about -76 was refused as unreachable."
+    }
+   ]
+  }
+ ]
+}

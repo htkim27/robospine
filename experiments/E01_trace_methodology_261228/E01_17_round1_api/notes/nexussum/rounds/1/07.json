@@ -1,0 +1,221 @@
+{
+ "source_sha256": "45e436cc580b5ff4ab3f895259a1ff913c1a2a37e85b683e1006e05ace16ae1d",
+ "source_tokens": 5781,
+ "target": 2890,
+ "tokens": 3133,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.16187799999999997,
+ "cards": [
+  {
+   "title": "OpenCabinet: two doors, handle held, arm arcs then base turn about the hinge",
+   "tasks": [
+    "OpenCabinet"
+   ],
+   "scene": "Two kitchens: closed upper cabinet straight ahead, two doors (0.45 m or 0.6 m wide) hinged at the outer edges, vertical bar handles side by side at the middle (8 or 12 cm apart, z about 1.45 to 1.68). Floor in front free enough for the base to swing round each hinge. The wide doors allowed two 30° arcs; the narrow ones needed the second angle chosen by dry run.",
+   "key": "Grip each handle and swing the door about its measured hinge: arm arcs to about 60-65°, then turn the base about the same hinge by about 30° more. Do both doors. Both episodes ended during the base turn on the second (right) door; arcs to 60-65° had not been enough.",
+   "steps": [
+    {
+     "what": "Grip the left handle at mid-height from a base about 0.7 m back.",
+     "before": "Base about 0.68-0.7 m from the handles, heading 0, y near the handle's. Handle measured at (0.342, -0.036), z 1.53 on the bar. First goto: 10 cm in front, gripper part open (0.6) because the other handle is close.",
+     "code": [
+      "print(robot.goto((0.24,-0.033,1.53),pitch=0,yaw=0,grip=0.6))",
+      "print(robot.goto((0.342,-0.036,1.53),pitch=0,yaw=0))",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding something about 2 cm wide.",
+     "why": "From about 0.77 m the move to the handle was refused in one kitchen (arm almost straight); driving 9 cm forward fixed it."
+    },
+    {
+     "what": "Swing the left door to about 60° with two arm arcs.",
+     "before": "Handle held, base still. H1: left hinge, x, y from the door's measured outer edge (x may be set 1-2 cm deeper), z = grip height. Negative angles open the left door.",
+     "code": [
+      "H1 = (0.445, 0.610, 1.565)",
+      "print(robot.arc(H1, -30))",
+      "print(\"arc -30:\", robot.arc(H1, -30))"
+     ],
+     "after": "Hand at yaw -60, still holding.",
+     "why": "With the 0.45 m door, 45° or more after the first 30° was out of reach; dry runs of -60, -55, -45, -35 picked -35."
+    },
+    {
+     "what": "Open it about 30° further by turning the base round the hinge.",
+     "before": "Handle held at yaw about -60. H1[:2]: hinge x, y.",
+     "code": [
+      "print(\"drive -30:\", robot.drive(turn=-30, about=H1[:2]))"
+     ],
+     "after": "Base heading -30. The handle slipped out on the way in both kitchens, but the one door measured afterwards was about 85° open.",
+     "why": "The arm alone cannot reach much beyond 60-65°."
+    },
+    {
+     "what": "Back away from the open door, home the arm, drive in front of the right handle.",
+     "before": "Hand empty beside the left door, base at (-0.475, 0.440) heading -30. First target: 28 cm back, 8 cm further left. x -0.60: sideways move clear of door and cabinet; x -0.27: 0.68 m from the handle; y -0.09: the right handle's y.",
+     "code": [
+      "print(robot.drive(to=(-0.75, 0.52)))",
+      "print(robot.home())",
+      "print(robot.drive(to=(-0.60, -0.09), heading=0))",
+      "print(robot.drive(to=(-0.27, -0.09), heading=0))"
+     ],
+     "after": "Base in front of the right handle, arm home, left door still open.",
+     "why": "Moving the hand 8 cm sideways first worked in one kitchen but was refused in the other (arm almost straight); there the base moved instead."
+    },
+    {
+     "what": "Grip the right handle the same way, then two arcs and a base turn.",
+     "before": "Right handle held, base heading 0. H2: right hinge from the measured outer edge, z = grip height. Positive angles open the right door.",
+     "code": [
+      "H2 = (0.445, -0.675, 1.565)",
+      "print(\"arc +30:\", robot.arc(H2, 30))",
+      "print(\"arc +30 more:\", robot.arc(H2, 30))",
+      "print(\"drive +30:\", robot.drive(turn=30, about=H2[:2]))"
+     ],
+     "after": "Success during the drive (27° or 30° commanded).",
+     "why": "In the narrow-door kitchen the second arc was 40° and stalled 5° short at 65°; the base turn still worked."
+    }
+   ]
+  },
+  {
+   "title": "OpenCabinet: two doors, pull each 50°, then push both wider from inside",
+   "tasks": [
+    "OpenCabinet"
+   ],
+   "scene": "Wall cabinet above a counter, two doors hinged at their outer sides, vertical bar handles 9 cm apart at the middle, 3 cm in front of the door plane. Alternative to the base turn: both doors are first pulled part open, leaving a gap for the hand.",
+   "key": "Pulling each door about 50° did not end the episode; pushing both wider from the inside with the closed hand did. It ended during the push on the right door, after the left was nearly 90° open.",
+   "steps": [
+    {
+     "what": "Grip the right handle and swing the door 50° in two arcs.",
+     "before": "Base about 0.66 m back from the handle, which is at (0.405, 0.032), z 1.56 mid-handle; approached from 10 cm in front, last move at speed 0.12. hR: hinge, x the door plane (3 cm behind the handle), y the door's outer edge. Positive opens the right door.",
+     "code": [
+      "hR=(0.43,-0.42,1.56)",
+      "print(robot.arc(hR,25)); print(robot.state().holding)",
+      "print(robot.arc(hR,25)); print(robot.state())"
+     ],
+     "after": "Yaw 50, still holding, door about 50° open.",
+     "why": "From this base 25° more was out of reach."
+    },
+    {
+     "what": "Release, retreat along the hand's direction, drive clear, then go to the left handle.",
+     "before": "Hand on the right handle at yaw 50; d: its pointing direction, -0.07*d retreats 7 cm. Drive: 15 cm back, 15 cm left. Then return to the first base distance, y 3 cm left of the left handle.",
+     "code": [
+      "print(robot.gripper(0.9))",
+      "d=np.array([math.cos(math.radians(50)),math.sin(math.radians(50)),0])",
+      "print(robot.goto(by=tuple(-0.07*d),speed=0.15))",
+      "print(robot.drive(-0.15,0.15,0))",
+      "print(robot.drive(to=(-0.26,0.155),heading=0))"
+     ],
+     "after": "Base in front of the left handle, hand free.",
+     "why": ""
+    },
+    {
+     "what": "Grip the left handle likewise and swing that door 50°.",
+     "before": "Left handle held. hL: x the door plane, y the outer edge. Negative opens the left door.",
+     "code": [
+      "hL=(0.43,0.575,1.56)",
+      "    print(robot.arc(hL,-25)); print(robot.arc(hL,-25)); print(robot.state())"
+     ],
+     "after": "Both doors about 50° open.",
+     "why": ""
+    },
+    {
+     "what": "Release, back off, recentre the base and put the closed hand between the doors.",
+     "before": "Hand released and 7 cm back from the left handle. Drive: 17 cm back, 12 cm right. y 0.08: midway between the closed handles; x 0.14: inside the door edges, in front of the cabinet.",
+     "code": [
+      "print(robot.drive(-0.17,-0.12,0))",
+      "print(robot.goto((-0.10,0.08,1.56),pitch=0,yaw=0,roll=0,grip='close'))",
+      "print(robot.goto((0.14,0.08,1.56),pitch=0,yaw=20,roll=0))"
+     ],
+     "after": "Closed hand between the doors, base about 0.86 m from the door plane.",
+     "why": ""
+    },
+    {
+     "what": "Push the left door wider from inside.",
+     "before": "Targets move left towards the hinge's y (0.575), about 30 cm in front of the door plane; yaw 35 points the hand at that door.",
+     "code": [
+      "for p,y in (((0.14,0.28,1.56),35),((0.10,0.44,1.56),35),((0.08,0.53,1.56),35)):",
+      "    m=robot.goto(p,pitch=0,yaw=y,roll=0,speed=0.15);print(m)",
+      "    if m.blocked: break"
+     ],
+     "after": "Hand stopped 27 mm short; door nearly 90° open, episode still running.",
+     "why": ""
+    },
+    {
+     "what": "Cross to the right door and push it the same way.",
+     "before": "First two targets return through the gap; the rest go right to just past the right hinge's y (-0.42), yaw -35.",
+     "code": [
+      "for p,y,s in (((0.13,0.30,1.56),10,.25),((0.14,-0.10,1.56),-30,.25),((0.12,-0.24,1.56),-35,.2),((0.09,-0.38,1.56),-35,.15),((0.08,-0.44,1.56),-35,.15)):",
+      "    m=robot.goto(p,pitch=0,yaw=y,roll=0,speed=s);print(m)",
+      "    if m.blocked: break"
+     ],
+     "after": "Success on the way from y -0.234 to y -0.38.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "OpenCabinet: single door, pull by the handle, then sweep it open from behind",
+   "tasks": [
+    "OpenCabinet"
+   ],
+   "scene": "Single-door upper cabinet, hinged on its right, vertical handle near the left edge (z about 1.41 to 1.69). Another cabinet on the right near the hinge, where the opening door and hand go.",
+   "key": "The pull stalled at about 60° without success. The closed gripper, placed behind the door well inside its free edge, then swept round the hinge in short 8° moves; success came past 68°, heading for 76° (hand angle).",
+   "steps": [
+    {
+     "what": "Grip the handle and pull along an arc round the hinge.",
+     "before": "Base backed off to about 0.7 m from the handle; handle gripped with a level hand at z 1.54, last 13 cm at speed 0.12. H: hinge from the measured right door edge (0.368, -0.463), x slightly deeper. 30, then a = 20, 15.",
+     "code": [
+      "H=(0.385,-0.46,1.54)",
+      "    m=robot.arc(H,30);print(m)",
+      "        m=robot.arc(H,a);print(m)"
+     ],
+     "after": "Yaw 60, still holding, stalled 38 mm short of 64°.",
+     "why": ""
+    },
+    {
+     "what": "Release, get clear of the door, bring the arm home.",
+     "before": "Hand stalled on the handle. Two retreat moves were blocked; the last goes 5 cm back, 3 cm left, 8 cm down.",
+     "code": [
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(-0.05,0.03,-0.08)))",
+      "print(robot.home())"
+     ],
+     "after": "Door swung partly shut, about 41° open, free edge at (-0.013, -0.047).",
+     "why": ""
+    },
+    {
+     "what": "Take the closed gripper round the free edge to the inner side.",
+     "before": "Arm home. First point: 25 cm left of the free edge, below push height; then up; then 8 cm deeper than the edge and 5 cm left of it. Yaw -80 to -85 points the fingers right.",
+     "code": [
+      "print(robot.goto((-0.03,0.2,1.35),pitch=0,yaw=-80,roll=0,grip='close'))",
+      "print(robot.goto((-0.03,0.18,1.52)))",
+      "print(robot.goto((0.07,0.0,1.52),yaw=-85))"
+     ],
+     "after": "Hand behind the edge, not blocked.",
+     "why": ""
+    },
+    {
+     "what": "Move deeper behind the door before pushing.",
+     "before": "Free edge now at (0.007, -0.033). First point backs off left; x 0.15: 14 cm deeper than the edge; y -0.07: 4 cm right of it. push_arc: hinge at hand height, 60°.",
+     "code": [
+      "print(robot.goto((0.05,0.05,1.5),pitch=0,yaw=-90))",
+      "print(robot.goto((0.15,-0.01,1.5),yaw=-95))",
+      "m=robot.goto((0.15,-0.07,1.5),speed=0.1);print(m)",
+      "p=robot.push_arc((0.385,-0.46,1.5),60,press=0.04);print(p);print(robot.state())"
+     ],
+     "after": "Hand 0.47 m from the hinge; push_arc reported 0° and no contact.",
+     "why": "From near the free edge, push_arc met nothing and a straight 22 cm push jammed."
+    },
+    {
+     "what": "Sweep round the hinge in 8° moves.",
+     "before": "r0, a0: the hand's measured distance and angle round the hinge (0.47 m, 44°); a starts at a0. q: next point, radius shrinking slightly; yaw turns 0.3° per degree.",
+     "code": [
+      "    a+=8",
+      "    r=max(0.40,r0-0.002*(a-a0)); t=math.radians(a)",
+      "    q=(0.385-r*math.sin(t),-0.46+r*math.cos(t),1.5)",
+      "    try: m=robot.goto(q,pitch=0,yaw=-95-0.3*(a-a0))"
+     ],
+     "after": "52°, 60° and 68° all reached; success during the move to 76°.",
+     "why": "Short moves got through where the long push and push_arc failed."
+    }
+   ]
+  }
+ ]
+}

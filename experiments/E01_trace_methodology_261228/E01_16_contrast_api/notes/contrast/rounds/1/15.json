@@ -1,0 +1,170 @@
+{
+ "source_sha256": "eb52c9fca03ef70926abed8998da559cef75fd51e55d96141c68e2fbf57796c4",
+ "source_tokens": 5421,
+ "target": 2710,
+ "tokens": 2357,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.1397532,
+ "cards": [
+  {
+   "title": "PickPlaceSinkToCounter: low food (orange, steak, mango, broccoli) from sink to plate",
+   "tasks": [
+    "PickPlaceSinkToCounter"
+   ],
+   "scene": "Four kitchens. The food lay in the sink 0.46-0.7 m ahead of the base, the plate on the counter to the side. In three kitchens the plate was 0.55-0.68 m to the right and the base had to drive; in one (broccoli) it was about 0.49 m to the left of the food and within reach without driving. The plate often gave no stereo depth. The steak was only 0.7 cm thick and lay far out (0.7 m).",
+   "key": "Hold the food in a light top-down grip at its measured grip_yaw, with the fingers down at the surface under it. Carry it 10-18 cm above the counter, release 2.5-5 cm above the plate or counter plane, rise 11-16 cm, then call home(). In all four kitchens success came neither at the release nor during the rise, but 11-18 steps into home(), as the empty hand moved away.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Hover open above the food, pointing straight down, and measure it again.",
+     "before": "Hand empty, base at start. mx, my, mango.top: measured centre and top; 0.10: 10 cm above the top; gyaw: measured grip_yaw.",
+     "code": [
+      "m1 = robot.goto((mx, my, mango.top + 0.10), pitch=90, yaw=gyaw, grip='open')",
+      "mango2 = robot.measure(mango)"
+     ],
+     "after": "Open hand above the food; for the mango the centre moved by 8 mm and the yaw by 10°.",
+     "why": "For the thin steak, measuring from above failed (no depth); the values measured from home, with a hover 15 cm above the sink surface, worked."
+    },
+    {
+     "what": "Descend to the surface under the food and close lightly.",
+     "before": "Open hand above the food. mx2, my2, gyaw2: newest centre and grip yaw; grasp_z: height of the surface under it (on_z) for mango and steak, on_z + 5 mm for the orange, about 1 cm above the sink floor for the broccoli.",
+     "code": [
+      "m2 = robot.goto((mx2, my2, grasp_z), pitch=90, yaw=gyaw2)",
+      "g = robot.gripper('light')"
+     ],
+     "after": "Hand stopped 5-16 mm above the surface; grip reports holding, 5-7 cm wide.",
+     "why": ""
+    },
+    {
+     "what": "Lift straight up out of the sink (orange, mango).",
+     "before": "Food held. mx2, my2, gyaw2: as at the grasp; 1.05: about 10 cm above the counter or plate.",
+     "code": [
+      "m3 = robot.goto((mx2, my2, 1.05), pitch=90, yaw=gyaw2)"
+     ],
+     "after": "Hand at z about 1.04, food held.",
+     "why": ""
+    },
+    {
+     "what": "If the straight lift is BLOCKED, go up with the hand pulled back toward the robot.",
+     "before": "Steak held, straight lift at x 0.71 stopped at z 0.84. 0.58: 8 cm nearer the base than the hand; -0.172: the hand's current y; 1.06: 14 cm above the counter; -61: the grip yaw.",
+     "code": [
+      "m_lift = robot.goto((0.58, -0.172, 1.06), pitch=90, yaw=-61)"
+     ],
+     "after": "Hand clear of the sink at z 1.050, steak held.",
+     "why": "The arm pressed on something in the straight lift. The broccoli's 0.36 m lift was also blocked, but ended tilted above the counter, still holding; a goto with pitch=90, roll=0 to a point on the way set the hand upright again."
+    },
+    {
+     "what": "If the plate is out of reach or cannot be measured, drive the base sideways toward it with the food held high.",
+     "before": "Food held above counter height, base at start. dy: plate y minus base y. Driving level with the plate worked (steak), as did stopping 10 cm (orange) or 0.31 m (mango) short of it in y.",
+     "code": [
+      "dy = py - robot.state().base[1]",
+      "dr = robot.drive(0, dy, 0)"
+     ],
+     "after": "Base beside the plate, heading 0, food still held; plate 0.32-0.48 m ahead.",
+     "why": "From the start the arm would be stretched almost straight or not reach. The orange's plate, seen without depth at first, could be measured after the drive."
+    },
+    {
+     "what": "Locate the plate; without depth, use its pixel on a known height.",
+     "before": "Plate seen in one picture. cx, cy: centroid of its mask; 0.953: counter height read at a pixel by the plate's edge (0.943) plus 1 cm.",
+     "code": [
+      "plate_spot = robot.to_world('right', (cx, cy), z=0.953)",
+      "px, py, pz = plate_spot.xyz"
+     ],
+     "after": "Plate centre good enough to place on.",
+     "why": "measure() failed on the plate for lack of depth in the steak and mango kitchens; for the orange it worked after the drive."
+    },
+    {
+     "what": "Move over the plate, lower, open.",
+     "before": "Food held, plate in reach. px, py, pz: the plate spot; hover 12 cm, release 3 cm above it. Elsewhere: release 4.5 cm above the measured plate top (orange), 2.4 cm above the counter (steak), or lowering at speed 0.08-0.12 until the hand stopped 2.9 cm above the assumed counter height (broccoli).",
+     "code": [
+      "print('Move over plate:', robot.goto((px, py, pz + 0.12), pitch=90))",
+      "print('Lower:', robot.goto((px, py, pz + 0.03), pitch=90))",
+      "print('Open:', robot.gripper('open'))"
+     ],
+     "after": "Food released over the plate centre; episode not yet over.",
+     "why": ""
+    },
+    {
+     "what": "Rise straight up, then send the arm home.",
+     "before": "Gripper open at the plate. px, py, pz: the plate spot; 0.15: to 15 cm above it.",
+     "code": [
+      "print('Lift:', robot.goto((px, py, pz + 0.15), pitch=90))",
+      "print('Home:', robot.home())"
+     ],
+     "after": "Success during home().",
+     "why": "The release and the rise alone did not end the episode; the further retraction did."
+    }
+   ]
+  },
+  {
+   "title": "PickPlaceSinkToCounter: tall upright milk carton from sink to plate",
+   "tasks": [
+    "PickPlaceSinkToCounter"
+   ],
+   "scene": "One kitchen. A carton (6.3×4.4×15 cm) stood upright in the sink, top at z 0.822; the plate was on the counter (z about 0.935) to the left, and only the left camera gave a position for it.",
+   "key": "Turning the hand 45° from the measured grip_yaw let the fingers get 1.7 cm below the carton's top and hold it. It was released just above the plate, at a point taken from the plate's outline. Success came 6 steps into home(), after the hand had opened and risen 16 cm.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Raise the open hand above the carton, turned 45°.",
+     "before": "Hand empty after a failed grasp. cx, cy: measured carton centre, shifted 1.5 cm; 0.95: 13 cm above its top; yaw -3: grip_yaw (-48) + 45.",
+     "code": [
+      "m1 = robot.goto((cx + 0.015, cy - 0.015, 0.95), pitch=90, yaw=-3, grip='open')"
+     ],
+     "after": "Carton visible in the wrist picture.",
+     "why": "At the measured grip_yaw the hand was blocked 6 cm above the carton top and closed empty."
+    },
+    {
+     "what": "Centre from the wrist picture, descend and close.",
+     "before": "Open hand above the carton. (230, 355): carton pixel in the wrist picture; z=0.82: carton top; 0.76: 6 cm below the top.",
+     "code": [
+      "spot = robot.to_world('wrist', (230, 355), z=0.82)",
+      "tx, ty, _ = spot.xyz",
+      "m2 = robot.goto((tx, ty, 0.76), pitch=90, yaw=-3)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Descent blocked 1.7 cm below the top, 13.4 cm above the carton's base, but the grip held, 6.2 cm wide.",
+     "why": ""
+    },
+    {
+     "what": "Lift straight up, draw the carton in, drive to the plate.",
+     "before": "Carton held. tx, ty: grasp point; 1.08: 27 cm above the grasp; (0.40, 0.20, 1.15): 13 cm closer in x and 7 cm higher; 0.45: metres to the left.",
+     "code": [
+      "m3 = robot.goto((tx, ty, 1.08), pitch=90, yaw=-3)",
+      "m_in = robot.goto((0.40, 0.20, 1.15), pitch=90, yaw=-3)",
+      "d = robot.drive(0, 0.45, 0)"
+     ],
+     "after": "Base beside the plate, plate outlined in the left picture.",
+     "why": ""
+    },
+    {
+     "what": "Locate the plate from its outline and lower slowly.",
+     "before": "Carton held high. u, v: centre of the plate outline in the left picture; z=0.935: plate height; 1.16: 22.5 cm above it; 1.075: 14 cm above it, just over the 13.4 cm from grasp to carton base.",
+     "code": [
+      "spot = robot.to_world('left', (u, v), z=0.935)",
+      "px, py, pz = spot.xyz",
+      "m1 = robot.goto((px, py, 1.16), pitch=90, yaw=-3)",
+      "m2 = robot.goto((px, py, 1.075), pitch=90, yaw=-3, speed=0.10)"
+     ],
+     "after": "Hand over the plate centre, not blocked.",
+     "why": "measure('plate') had depth on only 44% of the outline and gave a centre about 10 cm away from this one."
+    },
+    {
+     "what": "Open, rise straight up, send the arm home.",
+     "before": "Carton just above or on the plate. px, py: plate centre; 1.24: 16.5 cm above the release height.",
+     "code": [
+      "g = robot.gripper('open')",
+      "m3 = robot.goto((px, py, 1.24), pitch=90, yaw=-3)",
+      "h = robot.home()"
+     ],
+     "after": "Success during home().",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

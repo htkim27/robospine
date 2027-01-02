@@ -1,0 +1,15 @@
+# What the experiments run on. setup.sh installs exactly this and `setup.sh --check` compares a machine with it.
+# One "name: value" per line: setup.sh reads the file with sed.
+hexashell_repo: https://github.com/HexaFuture/HexaShell.git
+hexashell_commit: cedcc8049b850efed76bdf769a2b4375889bfb10
+robocasa_commit: b4684e6ee37d377cc392e98302a6b916d588b415
+robosuite_commit: 5ce6643f3092639d08f7b0f90ed1c6a84f50552c
+robocasa_diff_sha256: 17684f437c509005c5952890468c1c2e2956e87f83cfd250fce864341f0798a9
+sam3_weights_sha256: 9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e
+sam3_commit: 8a0d491a3db545df8ef4a72893a01dbb5de8a33d
+python_policy: 3.11.16
+python_bench-robocasa: 3.12.14
+python_sam3: 3.11.16
+asset_types: tex tex_generative fixtures_lw objs_objaverse objs_aigen objs_lw
+asset_files: 123434
+robocasa_split: pretrain50

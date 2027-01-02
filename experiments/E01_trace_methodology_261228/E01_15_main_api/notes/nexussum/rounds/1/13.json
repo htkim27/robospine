@@ -1,0 +1,71 @@
+{
+ "source_sha256": "8f0cfd75c8e79e2477975e19c55e1491613c1e0c53a41e917a621d741421a83c",
+ "source_tokens": 1302,
+ "target": 651,
+ "tokens": 740,
+ "tries": 2,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.093328,
+ "cards": [
+  {
+   "title": "PickPlaceDrawerToCounter: tongs from an open drawer",
+   "tasks": [
+    "PickPlaceDrawerToCounter"
+   ],
+   "scene": "Drawer already open, tongs flat on its floor, hinge end towards the robot, head under the counter. Only about 20 cm between counter edge and drawer front for the hand.",
+   "key": "Move the base back and square behind the drawer; from the first pose three tries stopped short. Success came only while the empty hand moved back and up after release.",
+   "steps": [
+    {
+     "what": "Raise the hand out, then drive the base back and in line with the tongs.",
+     "before": "Hand stuck in the drawer, gripper empty. x -0.33: 0.6 m behind the grasp; y -0.42: y of the grasp; heading 0 faces the drawer.",
+     "code": [
+      "print(robot.goto(by=(0,0,.15)))",
+      "print(robot.drive(to=(-0.33,0.0),heading=0))",
+      "print(robot.drive(to=(-0.33,-0.42),heading=0))"
+     ],
+     "after": "Hand clear, base in line.",
+     "why": "From the old base the descent stopped 3 to 6 cm high at pitch 72 to 87."
+    },
+    {
+     "what": "Go above the hinge end, then down slowly and close.",
+     "before": "Gripper open 0.70. First point 20 cm above the tongs; g2: 2 cm from the hinge end towards the head, 0.5 cm above the drawer floor; yaw: along the tongs.",
+     "code": [
+      "print(robot.goto((0.26,-0.432,0.90),pitch=80,yaw=14))",
+      "g2=np.array([0.272,-0.430,0.706])",
+      "m=robot.goto(tuple(g2),pitch=82,yaw=13,speed=0.12);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding, 2.5 cm wide.",
+     "why": ""
+    },
+    {
+     "what": "Lift a little, pull back from under the counter, then lift straight up.",
+     "before": "Head 12 cm under the counter. by: 3.5 cm up, 14 cm back in all while rising, 20 cm up.",
+     "code": [
+      "print(robot.goto(by=(0,0,.035),speed=0.12))",
+      "print(robot.goto(by=(-.09,0,.03),speed=0.12))",
+      "for a in [dict(by=(-.015,0,.065)),dict(by=(-.035,0,.01))]:",
+      "m=robot.goto(speed=.12,**a);print(m)",
+      "m=robot.goto(by=(0,0,.20),speed=.15);print(m)"
+     ],
+     "after": "Hand above the counter, still holding.",
+     "why": ""
+    },
+    {
+     "what": "Carry over the counter, lower, release, rise, back away.",
+     "before": "Counter top z 0.92; x 0.44: 11 cm in from its edge; z 0.929: 1 cm above it. by: 12 cm up, then 20 cm back and 8 cm up.",
+     "code": [
+      "m=robot.goto((0.40,-0.40,1.02),pitch=82,yaw=13);print(m)",
+      "print(robot.goto((0.44,-0.39,0.929),pitch=82,yaw=13,speed=.08))",
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(0,0,.12)))",
+      "print(robot.goto(by=(-.2,0,.08)))"
+     ],
+     "after": "Success during the last move.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

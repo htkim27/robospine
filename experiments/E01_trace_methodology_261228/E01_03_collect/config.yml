@@ -1,0 +1,18 @@
+title: "atomic 태스크에서 실행 기록을 모은다"
+status: done               # planned, running, done (a done experiment cannot be run again)
+blocked:
+bench: "RoboCasa365 (pretrain50)"
+via: agy                   # agy, or api with api_base: https://...
+model: gemini-4-neon
+effort: low
+turns:                     # empty: HexaShell's own limit (60 replies atomic, 100 composite)
+minutes: 120               # HexaShell's own limit
+sam3_url: http://127.0.0.1:18300
+tasks: [CloseBlenderLid, CloseFridge, CloseToasterOvenDoor, CoffeeSetupMug, NavigateKitchen, OpenCabinet, OpenDrawer,
+        OpenStandMixerHead, PickPlaceCounterToCabinet, PickPlaceCounterToStove, PickPlaceDrawerToCounter,
+        PickPlaceSinkToCounter, PickPlaceToasterToCounter, SlideDishwasherRack, TurnOffStove, TurnOnElectricKettle,
+        TurnOnMicrowave, TurnOnSinkFaucet]
+seeds: 0-4
+conditions:                # the first is the baseline of the paired comparison
+  none: {}
+videos: []                 # runs shown in Git; empty: chosen by `exp report`

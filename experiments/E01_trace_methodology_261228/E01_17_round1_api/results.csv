@@ -1,0 +1,6 @@
+run,condition,task,seed,attempt,status,success,end,step,step_limit,turns,seconds,input_tokens,cached_tokens,output_tokens,thinking_tokens,model,effort,via,sam3,draft,commit,harness_commit,video,video_source,trace,note
+20261231_190622_C1_round1_DeliverStraw_s20,C1_round1,DeliverStraw,20,1,interrupted,,,,,,,,,,,google/gemini-4-neon,low,api,True,False,9a9eab39f4a7f5297919419c7dcc55f19ebc1111,cedcc8049b850efed76bdf769a2b4375889bfb10,no,,no,
+20261231_190622_C1_round1_KettleBoiling_s20,C1_round1,KettleBoiling,20,1,interrupted,,,,,,,,,,,google/gemini-4-neon,low,api,True,False,9a9eab39f4a7f5297919419c7dcc55f19ebc1111,cedcc8049b850efed76bdf769a2b4375889bfb10,no,,no,
+20261231_190622_C1_round1_PreSoakPan_s20,C1_round1,PreSoakPan,20,1,interrupted,,,,,,,,,,,google/gemini-4-neon,low,api,True,False,9a9eab39f4a7f5297919419c7dcc55f19ebc1111,cedcc8049b850efed76bdf769a2b4375889bfb10,no,,no,
+20261231_190622_C1_round1_PrepareCoffee_s20,C1_round1,PrepareCoffee,20,1,interrupted,,,,,,,,,,,google/gemini-4-neon,low,api,True,False,9a9eab39f4a7f5297919419c7dcc55f19ebc1111,cedcc8049b850efed76bdf769a2b4375889bfb10,no,,no,
+20261231_190622_C1_round1_SteamInMicrowave_s20,C1_round1,SteamInMicrowave,20,1,interrupted,,,,,,,,,,,google/gemini-4-neon,low,api,True,False,9a9eab39f4a7f5297919419c7dcc55f19ebc1111,cedcc8049b850efed76bdf769a2b4375889bfb10,no,,no,

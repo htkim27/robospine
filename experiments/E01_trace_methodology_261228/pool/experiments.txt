@@ -1,0 +1,9 @@
+E01_03_collect
+E01_07_opus_collect
+E01_08_faucet_neon
+E01_09_faucet_opus
+E01_10_faucet_neon_no_report
+E01_11_faucet_opus_no_report
+E01_12_same_task_neon
+E01_13_last_six_neon
+E01_14_last_six_opus

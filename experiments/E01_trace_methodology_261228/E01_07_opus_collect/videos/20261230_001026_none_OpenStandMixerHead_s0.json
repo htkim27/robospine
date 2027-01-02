@@ -1,0 +1,157 @@
+{
+ "run": "20261230_001026_none_OpenStandMixerHead_s0",
+ "fps": 20,
+ "source": "recorded",
+ "cells": [
+  {
+   "cell": 1,
+   "from": 0,
+   "to": 0,
+   "thinking": "",
+   "text": "",
+   "code": "t=robot.measure('stand mixer');print(t)\nh=robot.measure('cream colored mixer head');print(h)\nfor p in [(228,240),(245,215),(300,215),(295,243),(322,235)]:\n    try: print(p,robot.to_world('left',p))\n    except Exception as e: print(p,e)\nfor c in ['left','right']:\n    try: print(robot.find(c,'cream colored mixer head'))\n    except Exception as e: print(e)\nrobot.look('left',crop=(190,180,350,340),zoom=4);robot.look('right',crop=(90,180,250,340),zoom=4)",
+   "output": "Thing#1 'stand mixer'  center (0.447, 0.150, 0.999)  top 1.075  size 0.393×0.119×0.152  grip_yaw 86°  on z 0.923  3 views (left, right, wrist)\n  note: other 'stand mixer' seen: at (0.42, 0.15, 0.97) score 0.47\n  note: 'stand mixer' is also outlined where there is no depth, not measured (another one, or a part of this one that camera sees and the depth does not): left (410, 368) score 0.61; place one with robot.to_world(cam, (x, y), ...): use pair= (the same point in another picture) or, on a level surface of known height, z=\nThing 'cream colored mixer head'  NOT FOUND: no 'cream colored mixer head' outlined in left, right, wrist\n  note: the words find by appearance: name how it looks (colour, shape, what it is), or point at it: robot.measure((cam, (x, y)))\n(228, 240) Spot left (228, 240): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(245, 215) Spot left (245, 215): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(300, 215) Spot left (300, 215): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(295, 243) Spot left (295, 243): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n(322, 235) Spot left (322, 235): NONE — no stereo depth there (off the picture, plain, shiny, see-through, small, seen by one camera only, or the robot): use pair= (the same point in another picture) or, on a level surface of known height, z=\n[] (nothing found:",
+   "error": ""
+  },
+  {
+   "cell": 2,
+   "from": 0,
+   "to": 0,
+   "thinking": "I'm working out the mixer head's orientation along the y-axis, with the front on the left and the pivot on the right. I'm estimating the knob's centre and the back end of the knob from the left and right crops, and I still need to locate the hinge.\n\nI'm fixing the hinge, nose and beater-neck positions from the paired crops, with coordinates given for each left and right point. The last step is to pin down the pivot from those estimates.",
+   "text": "",
+   "code": "P={'knob':((295,244.5),(172.5,240)),'back':((327.5,233),(225,231)),'neckL':((295,264),(189,253)),'colcream_r':((322,250),(215,246)),'nose':((222.5,234),(115,226)),'beater':((250,266),(147.5,255)),'bowlL':((207.5,271),(109,262)),'bowlR':((275.5,271),(176,258))}\nfor k,(a,b) in P.items(): print(k,robot.to_world('left',a,pair=('right',b)))\nprint(robot.state())\nrobot.look('wrist',grid=True)",
+   "output": "knob Spot (0.400, 0.057, 1.186) from left (295, 244) on two views (left + right)  rays 0.8 mm apart, 36° between them  (~4.3 mm per pixel)\nback Spot (0.479, -0.057, 1.171) from left (328, 233) on two views (left + right)  rays 15.4 mm apart, 34° between them  (~4.9 mm per pixel)  ⚠ the rays pass 15 mm apart: the two pixels probably do not show the same point\nneckL Spot (0.448, 0.039, 1.107) from left (295, 264) on two views (left + right)  rays 21.9 mm apart, 34° between them  (~4.9 mm per pixel)  ⚠ the rays pass 22 mm apart: the two pixels probably do not show the same point\ncolcream_r Spot (0.452, -0.035, 1.137) from left (322, 250) on two views (left + right)  rays 17.3 mm apart, 34° between them  (~4.8 mm per pixel)  ⚠ the rays pass 17 mm apart: the two pixels probably do not show the same point\nnose Spot (0.439, 0.230, 1.199) from left (222, 234) on two views (left + right)  rays 19.7 mm apart, 34° between them  (~4.9 mm per pixel)  ⚠ the rays pass 20 mm apart: the two pixels probably do not show the same point\nbeater Spot (0.451, 0.160, 1.099) from left (250, 266) on two views (left + right)  rays 2.0 mm apart, 33° between them  (~5.2 mm per pixel)\nbowlL Spot (0.441, 0.271, 1.086) from left (208, 271) on two views (left + right)  rays 31.1 mm apart, 32° between them  (~5.5 mm per pixel)  ⚠ the rays pass 31 mm apart: the two pixels probably do not show the same point\nbowlR Spot (0.467, 0.086, 1.075) from left (276, 271) on two views (left + right)  rays 18.5 mm apart, 33° between them  (~5.2 mm per pixel)  ⚠ the rays pass 18 mm apart: the two pixels probably do not show the same point\nstep 0 of 450 (450 left)\narm: grasp point (0.254, 0.010, 1.298) pitch 73 yaw 11 roll 7  gripper open 0.51  (home)\nbase: (0.000, 0.000) heading 0\n[picture attached: wrist (grid)]\n",
+   "error": ""
+  },
+  {
+   "cell": 3,
+   "from": 0,
+   "to": 0,
+   "thinking": "I'm working out the mixer head's geometry: the axis sits near x≈0.45, with the nose at y≈0.24 and the hinge around (0.45, 0.0, 1.13). To raise the nose, I need a positive rotation about +x, and my hand has to get under the nose in front of the bowl rim, so I'm measuring the gap there.\n\nI'm weighing a level hand that hooks the near lower flank of the head at x≈0.42, since the bowl rim is only about 5 cm below the nose and clears the approach from the front. Going in from the side leaves the hinge constraint to deal with, but the lift can come from underneath. Before committing, I want a clear look at the underside, so I'll move the hand to a pre-pose at (0.25, 0.2, 1.11) and check whether the base is too close.",
+   "text": "",
+   "code": "for y in (.17,.2,.22):\n  for x in (.24,.28,.45):\n    for z in (1.11,1.3):\n      print(x,y,z,robot.goto((x,y,z),pitch=0,yaw=0,roll=0,dry_run=True))\nm=robot.goto((.24,.2,1.13),pitch=0,yaw=0,roll=0,grip='close');print(m)\nrobot.look('left',crop=(170,170,370,370),zoom=4);robot.look('right',crop=(70,150,270,350),zoom=4);robot.look('wrist',grid=True)",
+   "output": "0.24 0.17 1.11 Move (dry run): NOT reachable: the hand gets within 9.8 cm and 9 deg of it with the base where it is  target (0.240, 0.170, 1.110) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.24 0.17 1.3 Move (dry run): reachable  target (0.240, 0.170, 1.300) pitch 0 yaw 0 roll 0\n0.28 0.17 1.11 Move (dry run): NOT reachable: the hand gets within 2.2 cm and 2 deg of it with the base where it is  target (0.280, 0.170, 1.110) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.28 0.17 1.3 Move (dry run): reachable  target (0.280, 0.170, 1.300) pitch 0 yaw 0 roll 0\n0.45 0.17 1.11 Move (dry run): NOT reachable: the hand gets within 2.9 cm and 10 deg of it with the base where it is  target (0.450, 0.170, 1.110) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.45 0.17 1.3 Move (dry run): reachable  target (0.450, 0.170, 1.300) pitch 0 yaw 0 roll 0\n0.24 0.2 1.11 Move (dry run): NOT reachable: the hand gets within 10.8 cm and 9 deg of it with the base where it is  target (0.240, 0.200, 1.110) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height\n0.24 0.2 1.3 Move (dry run): reachable  target (0.240, 0.200, 1.300) pitch 0 yaw 0 roll 0\n0.28 0.2 1.11 Move (dry run): reachable  target (0.280, 0.200, 1.110) pitch 0 yaw 0 roll 0\n  note: the arm is near a joint limit there\n0.28 0.2 1.3 Move (dry run): reachable  target (0.280, 0.200, 1.300) pitch 0 yaw 0 roll 0\n0.45 0.2 1.11 Move (dry run): NOT reachable: the hand gets within 1.8 cm and 5 deg of it with the base where it is  target (0.450, 0.200, 1.110) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or heig",
+   "error": "Traceback (cell lines):\n  line 5:  m=robot.goto((.24,.2,1.13),pitch=0,yaw=0,roll=0,grip='close');print(m)\nNotExecuted: Move: NOT executed - the hand gets within 9.1 cm and 8 deg of it with the base where it is; target (0.240, 0.200, 1.130) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 4,
+   "from": 0,
+   "to": 21,
+   "thinking": "I'm too close to the target, so I'll back the base up about 0.2. Going forward is blocked anyway, so after that the hand moves.",
+   "text": "",
+   "code": "print(robot.drive(-.22,0,0))\nm=robot.goto((.24,.2,1.115),pitch=0,yaw=0,roll=0,grip='close');print(m)\nrobot.look('left',crop=(170,130,370,330),zoom=4);robot.look('right',crop=(70,130,270,330),zoom=4);robot.look('wrist',grid=True)",
+   "output": "Drive: base at (-0.228, 0.000) heading 0  21 steps  [429 steps left]\n",
+   "error": "Traceback (cell lines):\n  line 2:  m=robot.goto((.24,.2,1.115),pitch=0,yaw=0,roll=0,grip='close');print(m)\nNotExecuted: Move: NOT executed - the hand gets within 2.1 cm and 6 deg of it with the base where it is; target (0.240, 0.200, 1.115) pitch 0 yaw 0 roll 0\n  note: from here the arm cannot get there: drive the base closer (robot.drive), or ask for another pitch or height"
+  },
+  {
+   "cell": 5,
+   "from": 21,
+   "to": 21,
+   "thinking": "Joint limits are the snag here, so I'm weighing whether adjusting yaw could help, or whether pitch near 15 degrees or moving on from the waypoint is the better move. I'll scan the options next.",
+   "text": "",
+   "code": "for x,y in ((.24,.2),(.3,.2),(.43,.2)):\n  for z in (1.115,1.25):\n    for p in (-15,0,20):\n      for yw in (-25,0,20):\n        for r in (0,90):\n          d=robot.goto((x,y,z),pitch=p,yaw=yw,roll=r,dry_run=True)\n          print(x,z,p,yw,r,d.ok, 'limit' if 'limit' in str(d) else '')",
+   "output": "0.24 1.115 -15 -25 0 True limit\n0.24 1.115 -15 -25 90 True limit\n0.24 1.115 -15 0 0 False \n0.24 1.115 -15 0 90 False \n0.24 1.115 -15 20 0 False \n0.24 1.115 -15 20 90 False \n0.24 1.115 0 -25 0 True \n0.24 1.115 0 -25 90 True limit\n0.24 1.115 0 0 0 False \n0.24 1.115 0 0 90 False \n0.24 1.115 0 20 0 False \n0.24 1.115 0 20 90 True limit\n0.24 1.115 20 -25 0 True \n0.24 1.115 20 -25 90 True limit\n0.24 1.115 20 0 0 True \n0.24 1.115 20 0 90 True limit\n0.24 1.115 20 20 0 True limit\n0.24 1.115 20 20 90 True limit\n0.24 1.25 -15 -25 0 True \n0.24 1.25 -15 -25 90 True limit\n0.24 1.25 -15 0 0 False \n0.24 1.25 -15 0 90 False \n0.24 1.25 -15 20 0 False \n0.24 1.25 -15 20 90 True limit\n0.24 1.25 0 -25 0 True \n0.24 1.25 0 -25 90 True \n0.24 1.25 0 0 0 True \n0.24 1.25 0 0 90 True limit\n0.24 1.25 0 20 0 False \n0.24 1.25 0 20 90 True \n0.24 1.25 20 -25 0 True \n0.24 1.25 20 -25 90 True \n0.24 1.25 20 0 0 True \n0.24 1.25 20 0 90 True \n0.24 1.25 20 20 0 True \n0.24 1.25 20 20 90 True \n0.3 1.115 -15 -25 0 True limit\n0.3 1.115 -15 -25 90 True limit\n0.3 1.115 -15 0 0 False \n0.3 1.115 -15 0 90 False \n0.3 1.115 -15 20 0 False \n0.3 1.115 -15 20 90 False \n0.3 1.115 0 -25 0 True \n0.3 1.115 0 -25 90 True limit\n0.3 1.115 0 0 0 False \n0.3 1.115 0 0 90 False \n0.3 1.115 0 20 0 False \n0.3 1.115 0 20 90 False \n0.3 1.115 20 -25 0 True \n0.3 1.115 20 -25 90 True limit\n0.3 1.115 20 0 0 True \n0.3 1.115 20 0 90 True limit\n0.3 1.115 20 20 0 True limit\n0.3 1.115 20 20 90 True limit\n0.3 1.25 -15 -25 0 True \n0.3 1.25 -15 -25 90 True limit\n0.3 1.25 -15 0 0 False \n0.3 1.25 -15 0 90 False \n0.3 1.25 -15 20 0 False \n0.3 1.25 -15 20 90 False \n0.3 1.25 0 -25 0 True \n0.3 1.25 0 -25 90 True \n0.3 1.25 0 0 0 True limit\n0.3 1.25 0 0 90 True limit\n0.3 1.25 0 20 0 False \n0.3 1.25 0 20 90 True limit\n0.3 1.25 20 -25 0 True \n0.3 1.25 20 -25 90 True \n0.3 1.25 20 0 0 True \n0.3 1.25 20 0 90 True \n0.3 1.25 20 20 0 True \n0.3 1.25 20 20 90 True \n0.43 1.115 -15 -25 0 True limit\n0.43 1.115 -15 -25 90 True limit\n0.43 1.115 -15 0 0 False \n0.43 1.115 ",
+   "error": ""
+  },
+  {
+   "cell": 6,
+   "from": 21,
+   "to": 64,
+   "thinking": "I'm settling on a yaw of -25 with pitch and roll at zero, since that points the view from the front-left toward the hinge side. Shifting the base left would also help the yaw, so I'll go with -25 and start from the position (0.24, 0.28, 1.115) looking inward.\n\nThe arm was too cramped, so I backed the base up 0.22 m to get under the nose. I'm bringing the hand in at about 25° to the right, then I'll check the gap beside the nose.",
+   "text": "",
+   "code": "m=robot.goto((.24,.29,1.2),pitch=0,yaw=-25,roll=0,grip='close');print(m)\nrobot.look('left',crop=(170,130,370,330),zoom=4);robot.look('right',crop=(70,130,270,330),zoom=4);robot.look('wrist',grid=True)\ntry: print(robot.measure('stand mixer'))\nexcept Exception as e: print(e)",
+   "output": "Move: at (0.239, 0.285, 1.192) pitch 0 yaw -25 roll 0  ±9 mm 1°  43 steps  [386 steps left]\nThing#2 'stand mixer'  center (0.441, 0.095, 1.086)  top 1.233  size 0.260×0.059×0.295  grip_yaw 84°  on z 0.938  3 views (left, right, wrist)\n",
+   "error": ""
+  },
+  {
+   "cell": 7,
+   "from": 64,
+   "to": 64,
+   "thinking": "I'm converting each key point from the image grid into pixel coordinates using the scale and offset, starting with the nose's left edge and bottom, then the neck attachment, on both the left and right sides.\n\nI'm finishing the coordinate conversions for the bowl rim, knob, and cream column corner, then noting the wrist.",
+   "text": "",
+   "code": "P={'knob':((273.5,204.5),(200,202)),'nosemid':((211.2,196),(150,190)),'nosebot':((220,216),(157.5,207.5)),'neckbot':((235.5,226),(176,217.5)),'rimL':((199.5,230),(143,222.5)),'colL':((276,224.5),(215.5,220)),'ball':((271.5,168.5),(206,167))}\nfor k,(a,b) in P.items(): print(k,robot.to_world('left',a,pair=('right',b)))\nfor k,a,b in (('nosebot-w',(220,216),(222,362)),('nosemid-w',(211.2,196),(203,315)),('rimL-w',(199.5,230),(165,428)),('neck',(235.5,226),(278,390))): print(k,robot.to_world('left',a,pair=('wrist',b)))",
+   "output": "knob Spot (0.398, 0.057, 1.185) from left (274, 204) on two views (left + right)  rays 1.4 mm apart, 31° between them  (~5.8 mm per pixel)\nnosemid Spot (0.444, 0.231, 1.198) from left (211, 196) on two views (left + right)  rays 15.3 mm apart, 29° between them  (~6.5 mm per pixel)  ⚠ the rays pass 15 mm apart: the two pixels probably do not show the same point\nnosebot Spot (0.431, 0.209, 1.142) from left (220, 216) on two views (left + right)  rays 7.6 mm apart, 29° between them  (~6.6 mm per pixel)  ⚠ the rays pass 8 mm apart: the two pixels probably do not show the same point\nneckbot Spot (0.450, 0.161, 1.097) from left (236, 226) on two views (left + right)  rays 0.4 mm apart, 29° between them  (~6.7 mm per pixel)\nrimL Spot (0.441, 0.270, 1.087) from left (200, 230) on two views (left + right)  rays 22.9 mm apart, 28° between them  (~7.1 mm per pixel)  ⚠ the rays pass 23 mm apart: the two pixels probably do not show the same point\ncolL Spot (0.455, 0.032, 1.093) from left (276, 224) on two views (left + right)  rays 8.7 mm apart, 29° between them  (~6.5 mm per pixel)  ⚠ the rays pass 9 mm apart: the two pixels probably do not show the same point\nball Spot (0.460, 0.051, 1.271) from left (272, 168) on two views (left + right)  rays 1.9 mm apart, 30° between them  (~6.0 mm per pixel)\nnosebot-w Spot (0.478, 0.209, 1.129) from left (220, 216) on two views (left + wrist)  rays 15.3 mm apart, 15° between them  (~11.9 mm per pixel)  ⚠ the rays pass 15 mm apart: the two pixels probably do not show the same point\nnosemid-w Spot (0.503, 0.226, 1.180) from left (211, 196) on two views (left + wrist)  rays 2.1 mm apart, 18° between them  (~10.0 mm per pixel)\nrimL-w Spot (0.500, 0.268, 1.068) from left (200, 230) on two views (left + wrist)  rays 1.9 mm apart, 6° between them  (~32.1 mm per pixel)\nneck Spot (0.450, 0.162, 1.103) from left (236, 226) on two views (left + wrist)  rays 9.3 mm apart, 19° between them  (~9.5 mm per pixel)  ⚠ the rays pass 9 mm apart: the two pixel",
+   "error": ""
+  },
+  {
+   "cell": 8,
+   "from": 64,
+   "to": 118,
+   "thinking": "I'm working out the nose position near y≈0.232 and the bowl rim height around z≈1.08, with the fingertip target at (0.46, 0.21). The hand body will sit roughly 10cm behind the tip, over the near rim at x≈0.37.\n\nI'm deciding the hand's pitch: tilting it slightly down, around 8 to 10 degrees, so the hand body clears the near rim. For the lift I'll translate the hand along a circular arc of radius about 0.21 with constant orientation, since that keeps reachability simple and the finger contact under the nose should slide along with it.",
+   "text": "",
+   "code": "d=np.array([math.cos(math.radians(25)),-math.sin(math.radians(25))])\nT=np.array([.455,.205]);S=T-.17*d\nm=robot.goto((S[0],S[1],1.112),pitch=8,yaw=-25,roll=0);print(m)\nrobot.look('wrist')\nm=robot.goto((T[0],T[1],1.110),pitch=8,yaw=-25,roll=0,speed=.12);print(m)\nrobot.look('left',crop=(150,130,350,330),zoom=3);robot.look('right',crop=(70,130,270,330),zoom=3)",
+   "output": "Move: at (0.297, 0.279, 1.115) pitch 7 yaw -25 roll 0  ±5 mm 1°  14 steps  [372 steps left]\n  note: the arm is near a joint limit there\nMove: short of target - at (0.444, 0.230, 1.107) pitch 8 yaw -25 roll 0, 28 mm / 0° from (0.455, 0.205, 1.110) pitch 8 yaw -25 roll 0  40 steps  [332 steps left]\n  note: the arm is near a joint limit there\n  note: the hand stopped 27 mm and 0 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 9,
+   "from": 118,
+   "to": 226,
+   "thinking": "I'm placing the tip near the neck, just under the nose, and then pushing upward along the arc centered at (0.45, 0.0, 1.13) around the x-axis.",
+   "text": "The fingertips are now under the nose, touching the beater neck. Now I'll push the head up around its hinge.",
+   "code": "p=robot.push_arc((.45,.01,1.13),75,axis='x',push=(0,0,1),press=.04);print(p)\nprint(robot.state())\nrobot.look('left',crop=(150,80,350,280),zoom=3);robot.look('right',crop=(70,80,270,280),zoom=3)",
+   "output": "Push: the hand went 45 of 75 deg around the hinge (the hand slid off) - at (0.445, 0.160, 1.391) pitch 22 yaw -14 roll 41  108 steps  [224 steps left]\n  note: after 45 deg the hand came 4 cm farther from the hinge, as a hand that slid off the part (or touched nothing) does (on the part it keeps its distance): look where the hand is and whether the part turned\n  note: the hand's track turns about a line 13 cm from the center given\nstep 226 of 450 (224 left)\narm: grasp point (0.445, 0.160, 1.391) pitch 22 yaw -14 roll 41  gripper closing (0.1 cm)  (45 cm / 74° from home)\nbase: (-0.229, 0.001) heading 0\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 10,
+   "from": 226,
+   "to": 226,
+   "thinking": "I've lost contact with the object, probably slipping off the nose. I need a contact point further in, around y ≈ 0.19, but that's hard to reach near the neck. The usable strip is narrow, between about 0.2 and 0.225, so I'm considering using a finger underneath instead.\n\nI'm weighing the finger placement at the side, between the neck and the column, where the head's bottom edge and rim leave enough clearance. The lever arm is shorter, but the neck keeps the object from sliding outward, so it's more secure. As the head rotates, the neck and beater swing up and away from the hand, so the hand should stay clear.\n\nI'm weighing whether to reach for the nose with a different yaw, or keep the side contact at y ≈ 0.09-0.1, where the neck acts as a stop. Hooking the finger behind the neck and pulling up and toward +y could also work, since that would torque the head about its hinge.\n\nNow I'm working out how to reposition the hinge and handle the drive path. I'll shift the base so the yaw stays straight, then move in segments with a small upward overshoot to keep clearance.\n\nI'm checking the retreat path, making sure the hand clears the flank of the head as it moves toward the pre-pose. The line looks clear above the head's top edge and the hand stays behind the flank, so I'll dry-run it.\n\nThe hand slipped off the nose, so I'll try hooking the fingers under the head between the beater neck and the column instead. First I'm checking which hand angles can reach that spot.",
+   "text": "",
+   "code": "for yw in (-25,-10,0,10):\n  for p in (0,8,15,22):\n    o=[]\n    for t in ((.27,.105,1.112),(.45,.105,1.112),(.45,.09,1.2),(.45,.04,1.24)):\n      x,y,z=t\n      if x<.3: y=.105+.18*-math.tan(math.radians(yw))\n      d=robot.goto((x,y,z),pitch=p,yaw=yw,roll=0,dry_run=True); o.append((d.ok,'lim' if 'limit' in str(d) else ''))\n    print(yw,p,o)\nrobot.look('left',marks=[('world',(.42,.105,1.112),'t')],crop=(150,130,350,330),zoom=3);robot.look('right',marks=[('world',(.42,.105,1.112),'t')],crop=(130,140,260,270),zoom=5)",
+   "output": "-25 0 [(True, ''), (True, ''), (True, ''), (True, '')]\n-25 8 [(True, ''), (True, ''), (True, ''), (True, '')]\n-25 15 [(True, ''), (True, ''), (True, ''), (True, '')]\n-25 22 [(True, ''), (True, ''), (True, ''), (True, '')]\n-10 0 [(True, 'lim'), (True, 'lim'), (True, 'lim'), (True, 'lim')]\n-10 8 [(True, 'lim'), (True, 'lim'), (True, ''), (True, '')]\n-10 15 [(True, ''), (True, ''), (True, ''), (True, '')]\n-10 22 [(True, ''), (True, ''), (True, ''), (True, '')]\n0 0 [(False, ''), (False, ''), (False, ''), (False, '')]\n0 8 [(False, ''), (False, ''), (True, 'lim'), (True, '')]\n0 15 [(True, 'lim'), (True, 'lim'), (True, ''), (True, '')]\n0 22 [(True, ''), (True, ''), (True, ''), (True, '')]\n10 0 [(False, ''), (False, ''), (False, ''), (False, '')]\n10 8 [(False, ''), (False, ''), (True, 'lim'), (True, '')]\n10 15 [(False, ''), (True, 'lim'), (True, ''), (True, '')]\n10 22 [(True, 'lim'), (True, ''), (True, ''), (True, '')]\n[picture attached: right (marks, crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 11,
+   "from": 226,
+   "to": 285,
+   "thinking": "I've got the spot just beside the neck, with the aim at z 1.112, which looks fine in the right view. I'm checking a 10° pitch up from the tip to see whether the hand body clears the head flank near x .39, and it looks okay. Next I'll pre-pose and then insert.",
+   "text": "",
+   "code": "m=robot.goto((.28,.137,1.118),pitch=10,yaw=-10,roll=0);print(m)\nif m.ok:\n    m=robot.goto((.455,.106,1.112),pitch=10,yaw=-10,roll=0,speed=.2);print(m)\nrobot.look('left',crop=(150,130,350,330),zoom=3);robot.look('right',crop=(70,130,270,330),zoom=3)",
+   "output": "Move: at (0.283, 0.135, 1.125) pitch 10 yaw -10 roll 2  ±8 mm 2°  31 steps  [193 steps left]\nMove: short of target - at (0.441, 0.103, 1.112) pitch 9 yaw -7 roll 0, 15 mm / 3° from (0.455, 0.106, 1.112) pitch 10 yaw -10 roll 0  28 steps  [165 steps left]\n  note: the arm stopped with joint 6 (the wrist) at the end of its travel: ask for other angles: another pitch (pointing near level: more down; pointing down close to the base: less), or the roll 180 degrees off (the fingers are symmetric); or move the base\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 12,
+   "from": 285,
+   "to": 315,
+   "thinking": "I'm moving on to a lift with plain goto increments and raising the pitch to 20 along the way. Starting at (.445, .105, 1.17), I'm checking the circle: its radius runs from the hinge at (0, 1.12), and the underside contact tip sets a radius of .105. As the angle θ grows, the hooked point against the neck shifts in y and z, and the finger's pressing direction turns to the normal.\n\nI'm checking the overshoot at the press point, which looks to be about 3 cm past where it should stop.",
+   "text": "",
+   "code": "for th in (25,45):\n    a=math.radians(th);r=.105;pr=.025\n    m=robot.goto((.45,r*math.cos(a)-pr*math.sin(a),1.115+r*math.sin(a)+pr*math.cos(a)),pitch=15,yaw=-10,roll=0,speed=.15);print(th,m)\n    robot.look('left',crop=(150,110,350,310),zoom=3);robot.look('right',crop=(70,110,270,310),zoom=3)",
+   "output": "25 Move: short of target - at (0.438, 0.100, 1.129) pitch 15 yaw -8 roll 0, 57 mm / 2° from (0.450, 0.085, 1.182) pitch 15 yaw -10 roll 0  20 steps  [145 steps left]\n  note: the hand stopped 57 mm and 2 deg from the target and was not getting closer (it touches something, or the arm is near the edge of what it can do there): look; with nothing in the way, drive the base closer or ask for another pitch\n45 Move: BLOCKED - at (0.437, 0.099, 1.127) pitch 15 yaw -8 roll 0, 92 mm / 2° from (0.450, 0.057, 1.207) pitch 15 yaw -10 roll 0  10 steps  [135 steps left]\n  note: the hand stopped behind its plan: it is pressing on something - look before going on\n",
+   "error": ""
+  },
+  {
+   "cell": 13,
+   "from": 315,
+   "to": 391,
+   "thinking": "I'm checking whether the head is actually lifting, or whether the base just got pushed and shifted the scene. The force might be too much for such a short lever, and the hand could be getting blocked by the knob or the head's side. I'm also wondering if damping is the real problem, and moving slower might help.\n\nI'm weighing whether the push is lifting the head at all, since the scene may just be shifting, and whether a longer lever at the nose or slower motion would help. The first push seems to have carried the head partway before slipping off as the nose tilted, so I'm considering pressing again with push_arc at a light press from where I am now, with about 135 steps left.\n\nI'm checking whether the hand's palm is jamming against the knob and the flank, since the palm's front edge seems to sit right beneath them once the finger length is accounted for. That would explain why the push stalls out rather than lifting the head.\n\nI'm working out where the hand's palm actually sits, since the finger length puts its front edge right under the knob and flank. If the palm is jamming against the yoke or the head's side, that would explain why the push stalls. I'm considering a first try at a wider y offset, so the hand lands on the neck where it seemed to work before.\n\nI'm weighing a palm offset toward the far side of the neck, with the hand yawed around -35° so the palm swings away from the hinge and the fingers still reach the neck on the right.\n\nI'm checking whether a yaw of about -35° would swing the palm away from the hinge toward the nose, since the first attempt's geometry put the palm outside the contact area. I'm also wondering if my estimate of the rotation center was off, because the hand ended up farther from it than expected, which would mean the head slid outward instead of turning.\n\nI'm considering pulling the hand back slightly and lowering it, then re-yawing to about -35° so the palm swings toward the +y side, where the neck is. That should cost around 20 steps, and I'd still have budget left for the push itself.\n\nI'm checking whether the palm's front edge, sitting under the knob, is what's blocking the lift, since the knob sits only a few centimeters out from the pivot. If the palm is stuck there, moving the tip farther out might reduce the resistance.\n\nI'm considering rolling the hand by about +20° first, so the palm's far (+y) edge lifts and the contact moves out to a longer lever. That would let the head sit on the palm like a tray, and the palm edge along y from 0 to 0.2 seems to clear the neck and the nose.\n\nI'm thinking about rolling the hand about 20° before the arc, so the palm's far edge sits higher and the head rides on it like a tray. That should keep the lift on a longer lever, and the push itself would go around the hinge with a light press. I still need to check that the lowered palm clears the bowl rim.\n\nI'm planning to roll the hand about 20° before the arc, so the palm's far edge lifts and the head rides on it like a tray. I'll lower it slightly to about 1.115 first, then push around the hinge with a light press.\n\nThe second attempt stalled because the palm pressed the knob near the hinge, where it has little leverage. Next I'll hook the fingers beside the neck, roll the hand to lift the nose side, and follow the head around its hinge.",
+   "text": "",
+   "code": "m=robot.goto((.44,.105,1.112),pitch=15,yaw=-8,roll=20);print(m)\np=robot.push_arc((.45,.0,1.12),40,axis='x',push=(0,0,1),press=.05,tilt=10);print(p)\nprint(robot.state())\nrobot.look('left',crop=(150,80,350,280),zoom=3);robot.look('right',crop=(70,80,270,280),zoom=3)",
+   "output": "Move: at (0.434, 0.110, 1.103) pitch 15 yaw -7 roll 20  ±12 mm 1°  36 steps  [99 steps left]\nPush: the hand went 43 of 40 deg around the hinge (all the way) - at (0.425, 0.080, 1.195) pitch 16 yaw 2 roll 50  40 steps  [59 steps left]\n  note: the hand's track turns about a line 2 cm from the center given\nstep 391 of 450 (59 left)\narm: grasp point (0.425, 0.080, 1.195) pitch 16 yaw 2 roll 50  gripper closing (0.1 cm)  (42 cm / 76° from home)\nbase: (-0.235, 0.007) heading 2\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 14,
+   "from": 391,
+   "to": 427,
+   "thinking": "",
+   "text": "Rolling the hand worked. The head is now tipped up about 45° and resting on it. I'll keep pushing around the same hinge to open it fully.",
+   "code": "p=robot.push_arc((.45,.0,1.12),45,axis='x',press=.05,tilt=10);print(p)\nrobot.look('left',crop=(150,80,350,280),zoom=3);robot.look('right',crop=(70,80,270,280),zoom=3)",
+   "output": "Push: the hand went 46 of 45 deg around the hinge (all the way) - at (0.421, 0.015, 1.199) pitch 8 yaw 7 roll 78  36 steps  [23 steps left]\n  note: the hand's track turns about a line 5 cm from the center given\n[picture attached: right (crop)]\n",
+   "error": ""
+  },
+  {
+   "cell": 15,
+   "from": 427,
+   "to": 450,
+   "thinking": "I'm aiming for roughly 65 to 70 degrees and pushing straight down along negative y, moving fast. I'm weighing whether to keep going with the same push_arc at 40 steps with that downward push, maybe at maximum pressure.",
+   "text": "The head is at roughly 70° with 23 steps left, so I'm using them to push on in the same direction.",
+   "code": "p=robot.push_arc((.45,.0,1.12),40,axis='x',push=(0,-1,0),press=.05,tilt=0);print(p)\nrobot.look('left',crop=(150,80,350,280),zoom=3)",
+   "output": "",
+   "error": "EpisodeOver: the step budget is used up (450 of 450); the episode is over"
+  }
+ ]
+}

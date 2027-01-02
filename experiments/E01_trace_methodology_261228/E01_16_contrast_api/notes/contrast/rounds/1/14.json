@@ -1,0 +1,62 @@
+{
+ "source_sha256": "600c7955ed792b31612d3b8726adc30f71c80ffac5b965b2d6fe33b343f1b2ff",
+ "source_tokens": 1479,
+ "target": 739,
+ "tokens": 603,
+ "tries": 2,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.09678640000000001,
+ "cards": [
+  {
+   "title": "PickPlaceDrawerToCounter",
+   "tasks": [
+    "PickPlaceDrawerToCounter"
+   ],
+   "scene": "One kitchen. Drawer already open, tongs flat on its floor (z 0.70), hinge end near, head under the counter. About 20 cm gap for the hand between counter edge and drawer front.",
+   "key": "Base moved back and squared up behind the drawer, so the hand reached the hinge end. The episode ended only while the empty hand was backing up and away.",
+   "decided": "Most likely: failed grasps left no steps for the retreat after release; a straight rise of 12 to 17 cm did not end the episode. If the descent is blocked, move the base at once; do not close 2 to 4 cm high; pull the object out from under the counter before lifting; keep about 40 steps after release. (Not certain.)",
+   "evidence": "Success: held from step 392, released at 558, ended 17 steps into the retreat. Failure: lost its grip in a straight lift, lasting grip only at 635, released at 727, 3 steps left to retreat.",
+   "steps": [
+    {
+     "what": "Raise the hand out of the drawer, then drive back and in line with the tongs.",
+     "before": "Hand stuck 4 cm above the grasp, base (0, 0). x -0.33: 0.6 m behind the grasp; y -0.42: the grasp's y.",
+     "code": [
+      "print(robot.drive(to=(-0.33,-0.42),heading=0))"
+     ],
+     "after": "Base squared to the drawer.",
+     "why": "From the first base the descent stopped 3 to 6 cm high at any pitch."
+    },
+    {
+     "what": "From 20 cm above, go down slowly and close.",
+     "before": "Gripper open 0.70. g2: 2 cm from the hinge end towards the head, 0.5 cm above the floor; yaw along the tongs.",
+     "code": [
+      "m=robot.goto(tuple(g2),pitch=82,yaw=13,speed=0.12);print(m)"
+     ],
+     "after": "Holding, 2.5 cm wide.",
+     "why": ""
+    },
+    {
+     "what": "Lift 3.5 cm, pull back 14 cm in total while rising, then lift 20 cm.",
+     "before": "Tongs held, head 12 cm under the counter.",
+     "code": [
+      "print(robot.goto(by=(-.09,0,.03),speed=0.12))"
+     ],
+     "after": "Above the counter, still holding.",
+     "why": ""
+    },
+    {
+     "what": "Carry over at 10 cm height, lower to 1 cm above the counter, 11 cm in from its edge; open, rise, back away.",
+     "before": "by: 12 cm up, then 20 cm back and 8 cm up.",
+     "code": [
+      "print(robot.gripper('open'))",
+      "print(robot.goto(by=(0,0,.12)))",
+      "print(robot.goto(by=(-.2,0,.08)))"
+     ],
+     "after": "Success during the last move.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

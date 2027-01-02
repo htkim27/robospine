@@ -1,0 +1,43 @@
+task,need,kind,detail,upright
+KettleBoiling,hold the kettle on the counter,hold,handle/open,yes
+KettleBoiling,set the kettle on a burner,set,flat,yes
+KettleBoiling,turn the burner on,knob,on,
+PrepareCoffee,hold the mug in the open cabinet,hold,mug/shelf,yes
+PrepareCoffee,set the mug under the dispenser,set,overhang,yes
+PrepareCoffee,press the start button of the coffee machine,button,coffee machine,
+SteamInMicrowave,hold the vegetable in the sink,hold,small/sink,
+SteamInMicrowave,set the vegetable into the bowl,set,hollow,
+SteamInMicrowave,hold the bowl on the counter,hold,rim/open,yes
+SteamInMicrowave,set the bowl into the microwave,set,box,yes
+SteamInMicrowave,close the microwave door,door,side/close/microwave,
+SteamInMicrowave,press the start button of the microwave,button,microwave,
+PreSoakPan,hold the pan on the counter,hold,bar/open,
+PreSoakPan,set the pan into the sink,set,hollow,
+PreSoakPan,hold the sponge on the counter,hold,small/open,
+PreSoakPan,set the sponge into the sink,set,hollow,
+PreSoakPan,turn on the water,faucet,on,
+DeliverStraw,open the drawer,slide,out/drawer,
+DeliverStraw,hold the straw in the drawer,hold,bar/drawer,
+DeliverStraw,set the straw into the glass cup,set,insert,yes
+WaffleReheat,open the microwave door,door,side/open/microwave,
+WaffleReheat,hold the bowl on the counter,hold,rim/open,yes
+WaffleReheat,set the bowl into the microwave,set,box,yes
+WaffleReheat,close the microwave door,door,side/close/microwave,
+WaffleReheat,press the start button of the microwave,button,microwave,
+WashLettuce,hold the lettuce on the counter,hold,small/open,
+WashLettuce,set the lettuce into the sink under the water,set,hollow,
+WashLettuce,turn on the water,faucet,on,
+LoadDishwasher,hold the cup on the counter,hold,rim/open,
+LoadDishwasher,set the cup on the pulled-out rack,set,hollow,
+LoadDishwasher,hold the bowl on the counter,hold,rim/open,
+LoadDishwasher,set the bowl on the pulled-out rack,set,hollow,
+LoadDishwasher,push the rack in,slide,in/rack,
+LoadDishwasher,close the dishwasher door,door,bottom/close/dishwasher,
+GetToastedBread,press the toaster lever down,lever,toaster,
+GetToastedBread,hold the bread in the toaster,hold,slab/slot,
+GetToastedBread,set the bread on the plate,set,flat,
+ArrangeTea,hold the kettle on the counter,hold,handle/open,yes
+ArrangeTea,set the kettle on the tray,set,flat,yes
+ArrangeTea,hold the mug in the open cabinet,hold,mug/shelf,yes
+ArrangeTea,set the mug on the tray,set,flat,yes
+ArrangeTea,close the cabinet doors,door,side/close/cabinet,

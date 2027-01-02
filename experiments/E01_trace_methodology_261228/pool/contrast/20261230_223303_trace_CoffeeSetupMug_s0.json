@@ -1,0 +1,28 @@
+{
+ "run": "20261230_223303_trace_CoffeeSetupMug_s0",
+ "task": "CoffeeSetupMug",
+ "seed": "0",
+ "failed_runs": [
+  {
+   "experiment": "E01_03_collect",
+   "run": "20261229_072939_none_CoffeeSetupMug_s0"
+  }
+ ],
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "tries": 1,
+ "list_price_usd": 0.120104,
+ "sha256": [
+  "05a65bb3f947102bb5c60062b48040317afc790480d3b2cb6d88bbb8cd195e19",
+  "422e4251a4d92f45cf38bc755f0f2dbe427b617e37ac0a948b63dce8ff8e4706"
+ ],
+ "failed": [
+  {
+   "did": "It backed up only 0.15 m, held the mug by its near rim with the hand vertical (pitch 90, yaw 90), and was blocked on the carry to the tray; the script ran on without checking, opened the gripper while still blocked, and the mug fell to the floor out of reach.",
+   "quote": "OVER_TRAY: Move: BLOCKED - at (0.166, -0.049, 1.064) pitch 81 yaw 94 roll 0, 108 mm / 9° from (0.257, -0.107, 1.055) pitch 90 yaw 90 roll 0  11 steps  [480 steps left]"
+  }
+ ],
+ "decided": "The carry to the tray had to stay unblocked, and the gripper had to open only over the tray. Carry with the hand tilted (pitch 60, yaw 0) on the side rim rather than vertical at yaw 90 on the near rim, and check each move's result: after BLOCKED, keep the grip, look and back out; never run on to the next move and the release. Which difference caused the block (hand pose, 6.5 cm instead of 7 cm commanded lift, or base distance) is not certain.",
+ "evidence": "Both held the rim wall (0.8 vs 0.7 cm), but the success reached (0.275, -0.068, 1.069) at pitch 60 and released at (0.280, -0.072, 1.046), while the failure stopped 108 mm short at pitch 81, was blocked again 178 mm from the place pose, and opened there.",
+ "sure": false
+}

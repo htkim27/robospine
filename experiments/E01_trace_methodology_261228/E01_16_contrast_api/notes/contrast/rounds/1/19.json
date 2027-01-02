@@ -1,0 +1,117 @@
+{
+ "source_sha256": "eefb4a4c4f96bef21919dbd3534c03f5f3ce39a82612817a8c78bb4ee043b262",
+ "source_tokens": 4347,
+ "target": 2173,
+ "tokens": 1623,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.1057372,
+ "cards": [
+  {
+   "title": "TurnOffStove: knobs on the front face, turned by rolling the hand",
+   "tasks": [
+    "TurnOffStove"
+   ],
+   "scene": "Three kitchens with the knobs in a row on a front panel facing the robot. In two, at z 0.84 to 0.85, a level hand (pitch 0) worked. In the third, at z 0.815, the hand reached the knob only pitched down about 40°, with the base 0.65 m back.",
+   "key": "Point the hand at the knob, grip it, and increase the roll in place. Start from a low roll so that a long turn fits before the joint limit. Success came during the turn, before release. If one turn does not end the episode, release, return to the starting roll, regrip and turn the same way again.",
+   "decided": "Pick the knob by the burner icon beside it, not by which knob sits sideways. Grip and turn with the hand level, placing the base so that this pose is reachable; do not settle for pitch 10 to 55 or push the knob with closed fingers. (One kitchen; not certain that pitch caused the jams, as base position and grip also differed. In the z 0.815 kitchen, pitch 40 succeeded.)",
+   "evidence": "Same knob: at pitch 0 the roll went from 35 past 132 unblocked; at pitch 10 to 20 it stopped after about 9 to 22° per grip. The failure at pitch 47 to 55 was on the wrong knob and rolled 8° at most. In a second kitchen a turn at pitch 60 was blocked (10 of 90°), and the level hand then succeeded.",
+   "steps": [
+    {
+     "what": "Back the base off, square to the stove, until the knob and a point 7 to 8 cm before it are both reachable.",
+     "before": "Base too close. x, y, z: measured knob centre; bx: current base x; 0.65: base-to-knob distance for pitch 40. For a level hand, 0.47 m and 0.57 m worked.",
+     "code": [
+      "print(\"drive:\", robot.drive((x - 0.65) - bx, 0, 0))"
+     ],
+     "after": "Dry runs to the knob pass.",
+     "why": "Too close, poses are unreachable: 0.33 and 0.39 m failed for a level hand, 0.23 to 0.55 m for pitch 40. Too far also fails: at about 0.57 m one level hand reached nothing, another only after the arm had first moved to the knob tilted."
+    },
+    {
+     "what": "Level way: approach with the roll already low, go in and close.",
+     "before": "Hand open before the knob. y, z: knob centre; 0.145: 7 cm before the knob face, 0.215: the face; roll 35: the knob's angle in the wrist picture.",
+     "code": [
+      "m1 = robot.goto((0.145, y, z), pitch=0, yaw=0, roll=35, grip=0.5)",
+      "m2 = robot.goto((0.215, y, z), pitch=0, yaw=0, roll=35)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Holding about 3.7 cm. The other level kitchen gripped at roll 90, holding 3.1 cm.",
+     "why": "An earlier grip at roll 195, turned down to 148 and then up to 207, did not end the episode; starting at 35 left room for a longer turn."
+    },
+    {
+     "what": "Turn by increasing the roll in stages.",
+     "before": "Knob held at roll 35, base still; r: roll targets.",
+     "code": [
+      "for r in [90, 135, 175]:",
+      "    m = robot.goto(roll=r)"
+     ],
+     "after": "Success during the move from 132 to 175. In the other kitchen (from roll 90, speed 0.1) the hand was blocked by a joint limit at 126, yet success came during the next move, to 180.",
+     "why": ""
+    },
+    {
+     "what": "Pitched way, if only a tilted hand reaches: approach along the 40° line at roll -20 and grip.",
+     "before": "Base 0.65 m back. pre: 4.6 cm before and 3.9 cm above the knob; x - 0.01: 1 cm short of it.",
+     "code": [
+      "pre = (x - 0.046, y, z + 0.039)",
+      "print(\"pre:\", robot.goto(pre, pitch=40, yaw=0, roll=-20, grip='open'))",
+      "m1 = robot.goto((x - 0.01, y, z), pitch=40, yaw=0, roll=-20)",
+      "g = robot.gripper('close')"
+     ],
+     "after": "Holding about 4.0 cm.",
+     "why": "Grips at roll 0 blocked after 6 to 8° either way."
+    },
+    {
+     "what": "Turn to roll +35, then release, go back to pre at roll -20, regrip and turn again.",
+     "before": "Knob held at roll -20, pitch 40.",
+     "code": [
+      "m2 = robot.goto(roll=35)",
+      "robot.gripper('open')",
+      "robot.goto(pre, pitch=40, yaw=0, roll=-20)"
+     ],
+     "after": "The first turn reached roll 33 without ending the episode; success came during the second.",
+     "why": ""
+    }
+   ]
+  },
+  {
+   "title": "TurnOffStove: knobs turned from above by yawing the hand",
+   "tasks": [
+    "TurnOffStove"
+   ],
+   "scene": "Two kitchens with the knobs in a row, reachable from above at z about 0.92. In both the leftmost knob was taken as the front left burner's. It stood about 35° from off in one and 77° in the other.",
+   "key": "With the gripper straight down (pitch 90) and its yaw matched to the knob's angle from off, close on the knob and lower the yaw (clockwise) to 0 or slightly past, position fixed. Success came during the turn, before release.",
+   "decided": "",
+   "evidence": "",
+   "steps": [
+    {
+     "what": "Locate the knob and move above it.",
+     "before": "Hand empty. Pixels: the knob centre in the left and wrist pictures; go 8 to 14 cm above the point found, pitch 90.",
+     "code": [
+      "spot = robot.to_world('left', (207, 370), pair=('wrist', (58, 321)))"
+     ],
+     "after": "Open gripper above the knob.",
+     "why": "In one kitchen measuring the knob outlines failed for lack of depth readings; pairing two views worked."
+    },
+    {
+     "what": "Descend with the yaw at the knob's angle, then close.",
+     "before": "x, y: knob centre; z 0.935: about 1 cm above the measured knob point; yaw 77: the bar's angle from off, estimated from the picture (35 in the other kitchen).",
+     "code": [
+      "m=robot.goto((0.253,0.212,0.935),pitch=90,yaw=77,roll=0,grip=0.5,speed=0.12);print(m)",
+      "g=robot.gripper('close');print(g)"
+     ],
+     "after": "Holding about 2.1 cm (3.8 cm in the other kitchen).",
+     "why": "The fingers then close across the bar."
+    },
+    {
+     "what": "Turn the held knob by lowering the yaw to just past off.",
+     "before": "Knob held at yaw 35; -5 is 5° past the estimated off angle.",
+     "code": [
+      "m2 = robot.goto(yaw=-5)"
+     ],
+     "after": "Success during this turn. From 77 the yaw went in stages 50, 25, 0 at the fixed grasp point; success came between 28 and 0.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

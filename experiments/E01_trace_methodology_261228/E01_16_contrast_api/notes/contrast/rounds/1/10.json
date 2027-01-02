@@ -1,0 +1,134 @@
+{
+ "source_sha256": "086162b6fd4ecd866afbfee4dfa8e89f5a70542e4479f0d96a8a5117f3891d87",
+ "source_tokens": 4792,
+ "target": 2396,
+ "tokens": 2430,
+ "tries": 1,
+ "model": "claude-opus-5-6",
+ "effort": "medium",
+ "list_price_usd": 0.13283319999999998,
+ "cards": [
+  {
+   "title": "OpenStandMixerHead: go in from the front under the head's free end, push up in one 80° arc",
+   "tasks": [
+    "OpenStandMixerHead"
+   ],
+   "scene": "Three kitchens. Mixer on the counter, side-on: free end (nose) to the left (+y), hinge at the right (-y), hinge line along x (away from the robot). There was room to bring the hand in from the robot's side under the nose. In two the base was backed off 12 cm and the hand pitched; in the third the hand went in level without a base move.",
+   "key": "Closed fingers under the free end, about 19-24 cm from the hinge, push it up in an arc about the hinge; no button or knob is needed. An 80° push ended the episode during the push (two kitchens). A 60° push did not; a further straight 10 cm push towards the hinge side did (one kitchen).",
+   "decided": "None of this is certain; one kitchen each.\n- Make the first push count: check the reached position and have the fingers at least 1 cm past the measured front underside of the tip, then push with the angle sign that raises the free end (positive here; a dry-run arc must end higher). Do not push from a short or blocked reach, or back up so far (28-39 cm) that the arm strains. The hinge estimate may also have mattered.\n- Ask for about 80° in one push, not 60°; if the arc completes without success, keep pushing higher from there instead of withdrawing, as the head may not stay up. The approach also differed.\n- The lift must hold through the whole arc, with steps left for a further push past the hinge. Go in with yaw 0, pitch 0; do not fall back to a level hand about 10 cm from the hinge, which stalled. Why the hand slipped is unknown.",
+   "evidence": "- Success: +80° from x 0.291 (tip underside 0.278), base 12.5 cm back. Failures: from x 0.258, 0.271, 0.281 it slid off at 44°, 32°, 53°; one from x 0.287 was sent -55° and cost 172 steps.\n- Success during an 80° push from the front; the failure's hand did 61 of 60° from the free end, and no success came after it moved away.\n- Success: 61 of 60° and 102 steps left for the final push; failure from almost the same spot slid off at 45 of 75° and had 23 steps left after its last full arc.",
+   "steps": [
+    {
+     "what": "Back the base off if a pitched entry is used.",
+     "before": "Base at its start pose, facing the mixer. -0.12: 12 cm straight back.",
+     "code": [
+      "print(robot.drive(-0.12,0,0))"
+     ],
+     "after": "Base 12.5 cm back, heading 0.",
+     "why": "In one kitchen, dry runs from the start could mostly not get a level hand under the head; 10 cm further back, pitches of 20-50° were reachable."
+    },
+    {
+     "what": "Pitched way: bring the closed hand in front of the free end, lower it, then slide it slowly in under the edge.",
+     "before": "Front lower edge of the head at (0.271, 0.14, 1.155), free end at y 0.16. Points: 12 cm in front and 11 cm above the edge; 6.5 cm in front, 5 cm above; 4.5 cm in front at its height; at its x, 2.7 cm below.",
+     "code": [
+      "print(robot.goto((0.15,0.14,1.27),pitch=35,yaw=0,roll=0,grip='close'))",
+      "print(robot.goto((0.205,0.14,1.205),pitch=35))",
+      "print(robot.goto((0.225,0.14,1.15),pitch=35))",
+      "m=robot.goto((0.272,0.14,1.128),pitch=30,speed=0.12);print(m)"
+     ],
+     "after": "Hand 2 cm below the edge, pitch 30. In the other kitchen: 1.3 cm past the tip underside, 5 cm below it, 2 cm from the tip towards the hinge, pitch 27, after an extra 2 cm slide at speed .15.",
+     "why": ""
+    },
+    {
+     "what": "Level way: slide the closed hand in under the nose at pitch 0.",
+     "before": "Gripper already closed, head down. Hinge measured at (0.456, 0.003, 1.113). under: x about the hinge's, 22 cm from it towards the nose, 1 cm below it; pre: 12 cm nearer the robot.",
+     "code": [
+      "pre = (0.32, 0.22, 1.10)",
+      "under = (0.44, 0.22, 1.10)",
+      "    print('move pre:', robot.goto(pre, pitch=0, yaw=0))",
+      "    print('move under:', robot.goto(under, pitch=0, yaw=0))"
+     ],
+     "after": "14 mm short with a wrist joint at its limit; the arc still worked.",
+     "why": "A try 8 cm higher touched nothing: its arc went 0 of 60°."
+    },
+    {
+     "what": "Push the free end up in an arc about the hinge.",
+     "before": "Closed fingers under the free end. Center: estimated hinge, x of the fingers, 19 cm to their right (-y), z about the head's lower edge. 80: degrees; positive lifts a +y end.",
+     "code": [
+      "print(robot.push_arc((0.27,-0.05,1.16),80,axis='x'))"
+     ],
+     "after": "Success during the push; the final head angle was not recorded.",
+     "why": ""
+    },
+    {
+     "what": "If the arc completes without success, push straight on towards the hinge side.",
+     "before": "After a 60° arc and backing off, the hand was returned to the arc's end point with roll 0: 6 cm to the nose side of the hinge, 25 cm above it. by: 10 cm along -y, past the hinge.",
+     "code": [
+      "print(robot.goto(by=(0.0, -0.10, 0.0)))"
+     ],
+     "after": "Success during this move.",
+     "why": "Neither the 60° arc nor backing the hand away had ended the episode."
+    }
+   ]
+  },
+  {
+   "title": "OpenStandMixerHead: go in from beyond the nose, push up 60-65°, then back the hand off",
+   "tasks": [
+    "OpenStandMixerHead"
+   ],
+   "scene": "Two kitchens. Mixer side-on as above: nose to the left (+y), hinge at the right (-y), hinge line along x, free space to the left of the nose. In one the hand pointed at the mixer (yaw -90) and slid under the nose; in the other sliding under was blocked, so it pushed from beside the nose (yaw 0, pitch 30) after a base move.",
+   "key": "The closed hand comes from the nose's free end and pushes the head up in a 60-65° arc about the hinge, with no release button. Success was not reported at the end of the arc, but 4 steps into moving the hand back off the head to +y and up. In one kitchen a 6 cm nudge came before; its effect cannot be told apart from the withdrawal's.",
+   "decided": "Not certain, one kitchen: bring the closed hand down about 8 cm beyond the nose tip, on the side away from the hinge, and about 5 cm below it, and run push_arc from there even if a goto under the nose is blocked. Do not poke forward from the robot's side into the gap between bowl and head, or lift by the front knob.",
+   "evidence": "Success: from (0.323, 0.229, 1.149), nose tip at (0.34, 0.147, 1.20), the arc went 60 of 60° and the head tilted. Failure: forward entries at y 0.137-0.165 were blocked, a 25° arc at the knob ran freely but left the head closed, and a last 75° arc was blocked.",
+   "steps": [
+    {
+     "what": "If the nose can be reached under: bring the closed hand level beyond the nose, pointing at the hinge, then slide it in.",
+     "before": "Nose point (0.37, 0.04, 1.15). First point: 10 cm outside it, 4 cm below; second: 2 cm past it towards the hinge. yaw -90 points to -y.",
+     "code": [
+      "m1 = robot.goto((0.37, 0.14, 1.11), pitch=0, yaw=-90, roll=0, grip='close')",
+      "m2 = robot.goto((0.37, 0.02, 1.11), pitch=0, yaw=-90, roll=0)"
+     ],
+     "after": "Each move stopped about 2 cm short; the push still worked.",
+     "why": "Do not put the slide behind `if m1.ok`: it was skipped once because of the 20 mm miss."
+    },
+    {
+     "what": "If the arm cannot get down beside the nose: move the base back and towards the nose side, then lower the closed hand there.",
+     "before": "Base at (0, 0), heading 0; nose tip at y 0.147, z 1.20. Drive: 25 cm back, 15 cm left, level with the nose. Hand target: 7 cm beyond the tip, 6 cm below it.",
+     "code": [
+      "d = robot.drive(-0.25, 0.15, 0)",
+      "m1 = robot.goto((0.340, 0.220, 1.140), pitch=30, yaw=0)"
+     ],
+     "after": "Hand 24 mm short, but low enough for the push.",
+     "why": "From the original base position the hand stopped 47-79 mm away."
+    },
+    {
+     "what": "Push the head up in an arc about the hinge.",
+     "before": "Closed hand under the nose. Center: estimated hinge, 24 cm from the nose point towards -y and 9 cm below it. 65: degrees; positive lifts a +y nose. The other kitchen used 60 about its measured hinge.",
+     "code": [
+      "p = robot.push_arc((0.37, -0.20, 1.06), 65, axis='x')"
+     ],
+     "after": "Full arc done, head tilted back (nearly vertical after 65°), no success yet. The hand's track turned about a line 9-15 cm from the given center, which did no harm.",
+     "why": ""
+    },
+    {
+     "what": "Optional: nudge the head further open.",
+     "before": "Hand where the arc ended. by: 6 cm towards the hinge side, 2 cm down.",
+     "code": [
+      "m1 = robot.goto(by=(0, -0.06, -0.02))"
+     ],
+     "after": "Episode still running.",
+     "why": "Done in one kitchen only."
+    },
+    {
+     "what": "Back the hand off the raised head.",
+     "before": "Head up, hand still at it. by: 10 cm to +y, away from the hinge side, and 5 cm up (15 cm and 5 cm after the nudge).",
+     "code": [
+      "print(robot.goto(by=(0, 0.10, 0.05)))"
+     ],
+     "after": "Success 4 steps into the move, in both kitchens.",
+     "why": ""
+    }
+   ]
+  }
+ ]
+}

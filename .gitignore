@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+
+# full run records and videos: large, stay on this machine (see experiments/README.md)
+/runs/
+
+# keys
+.env
+.env.*
